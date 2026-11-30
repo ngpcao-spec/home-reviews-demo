@@ -33,7 +33,11 @@ export function placeProfile(items:unknown,identity:PriceIdentity,now=Date.now()
  const x=obj(items[0]),at=text(x.scrapedAt);
  if(text(x.cid)!==identity.google_id||identity.place_id&&x.placeId!==identity.place_id||x.language!==identity.language)throw Error('PLACE_PROFILE_IDENTITY_MISMATCH');
  if(!at||!Number.isFinite(Date.parse(at))||Date.parse(at)>now+300000||!Array.isArray(x.reviews)||x.reviews.length)throw Error('PLACE_PROFILE_RESULT_INVALID');
- const source={source:'google_maps_place_details',observed_at:at,collection_language:identity.language};
+ return projectPlaceProfile(x,identity,at,'google_maps_place_details');
+}
+
+export function projectPlaceProfile(x:Obj,identity:PriceIdentity,at:string,origin:string){
+ const source={source:origin,observed_at:at,collection_language:identity.language};
  const group=(fields:string[])=>({...source,source_fields:fields});
  const categories=placeCategories([text(x.categoryName),...strings(x.categories)].filter((s):s is string=>s!==null));
  const entries=new Map<string,{group:string;label:string;value:boolean;source_fields:string[]}>();

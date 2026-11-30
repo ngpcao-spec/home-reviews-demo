@@ -363,14 +363,13 @@ export async function resolveEstablishmentCandidate(
   observe?: import('./resolution-diagnostics.ts').ResolutionObserver,
 ) {
   const provider = providerName()
+  if (provider === 'apify') {
+    const result = await fetchApifyPlace(apifyToken(), { placeUrl: query, language }, observe)
+    return { provider, ...result }
+  }
   const result = provider === 'mock'
     ? getMockGoogleReviews(query)
-    : provider === 'apify'
-      ? await fetchApifyPlace(apifyToken(), {
-        placeUrl: query,
-        language,
-      }, observe)
-      : await fetchOutscraperReviews({
+    : await fetchOutscraperReviews({
       query,
       apiKey: outscraperKey(),
       reviewsLimit: 1,

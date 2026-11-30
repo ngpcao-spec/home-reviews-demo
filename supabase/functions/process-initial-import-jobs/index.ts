@@ -26,6 +26,7 @@ import {advanceInitialApify} from '../_shared/initial-import-apify.ts'
 import {prepareManualReviewReload, ReviewReloadValidationError} from '../_shared/manual-review-reload.ts'
 import {sharedInitialReservation,saveSharedInitialResult} from '../_shared/shared-initial-import.ts'
 import {sharedRpc,sharedRuntimeRequested} from '../_shared/shared-operation-supabase.ts'
+import {apifyPlaceMetadata} from '../_shared/apify-place-metadata.ts'
 
 interface InitialImportJob {
   id: string
@@ -249,6 +250,8 @@ async function persistResult(
       importStatus: 'completed',
       reviewsTarget: job.reviews_target,
       reportedGoogleTotal: fetched.establishment.rawPlacePayload?.reviewsCount ?? fetched.establishment.rawPlacePayload?.reviewsNumber ?? null,
+      ...(fetched.provider === 'apify' && job.provider_run_id && job.provider_dataset_id
+        ? { apifyPlaceProfile: apifyPlaceMetadata(fetched.establishment, 'google_maps_initial_import') } : {}),
     },
   }))
   if (finalized !== true) throw new Error('INITIAL_IMPORT_LEASE_LOST')

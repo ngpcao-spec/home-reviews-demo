@@ -304,6 +304,9 @@ export function normalizeApifyDataset(
     state: first.state,
     countryCode: first.countryCode,
     location: first.location,
+    openingHours: first.openingHours,
+    timeZone: first.timeZone,
+    timezone: first.timezone,
     // Place-level Google indications, not reviewContext customer spending.
     price: first.price,
     priceLevel: first.priceLevel,
@@ -374,7 +377,7 @@ export async function fetchApifyPlace(
   token: string,
   request: Pick<ApifyReviewRequest, 'placeUrl' | 'language'>,
   observe?: import('./resolution-diagnostics.ts').ResolutionObserver,
-): Promise<{ establishment: NormalizedEstablishment }> {
+): Promise<{ establishment: NormalizedEstablishment; lookupRun: ApifyRunState }> {
   collectionLanguage(request.language)
   if (!token.trim()) throw new ApifyError('APIFY_TOKEN_MISSING', 503)
   observe?.('link_resolution')
@@ -405,5 +408,5 @@ export async function fetchApifyPlace(
   }
   const { establishment } = normalizeApifyDataset(items, request.placeUrl, resolvedUrl)
   console.info('GOOGLE_PLACE_LOOKUP_COMPLETED', { run_id: completed.runId, language: request.language })
-  return { establishment }
+  return { establishment, lookupRun: completed }
 }

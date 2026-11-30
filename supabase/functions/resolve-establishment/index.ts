@@ -10,6 +10,7 @@ import {assertIngestionAllowed} from '../_shared/recent-review-policy.ts'
 import {sharedRpc,sharedRuntimeRequested} from '../_shared/shared-operation-supabase.ts'
 import {placeIdFromMapsLink} from '../_shared/shared-initial-import.ts'
 import type {NormalizedEstablishment} from '../_shared/outscraper.ts'
+import {apifyPlaceMetadata} from '../_shared/apify-place-metadata.ts'
 
 interface RequestBody { input?: unknown }
 
@@ -75,6 +76,16 @@ Deno.serve(async (request) => {
     }
 
     const resolution=diagnostics.completed()
+    if ('lookupRun' in resolved && resolved.lookupRun) {
+      const profile = apifyPlaceMetadata(resolved.establishment, 'google_maps_lookup')
+      if (profile) {
+        const { error } = await admin.rpc('stage_apify_place_lookup', {
+          p_diagnostic: resolution.diagnostic_id, p_org: membership.organization_id, p_user: user.id,
+          p_run: resolved.lookupRun.runId, p_dataset: resolved.lookupRun.datasetId, p_profile: profile,
+        })
+        if (error) console.warn('APIFY_PLACE_LOOKUP_PROFILE_NOT_SAVED', { code: error.code })
+      }
+    }
     return json({ candidate: resolved.establishment, resolution })
   } catch (error) {
     diagnostics.failed(error)
