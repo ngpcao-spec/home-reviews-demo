@@ -40,7 +40,7 @@ export function createRestaurantLightV12Edge(test = false) {
     },
     providerKey: () => Deno.env.get('RESTAURANT_LIGHT_V12_AI_ENABLED')==='true' ? Deno.env.get('OPENAI_API_KEY') ?? '' : '',
     channel: test ? 'test' : undefined,
-    cacheVersion: 'dated-reports-v1',
+    cacheVersion: 'dated-reports-v2',
     model: Deno.env.get('RESTAURANT_LIGHT_V12_MODEL')==='terra' ? 'terra' : 'sol',
     prices: (() => {
       const [input,cached,output] = ['INPUT','CACHED_INPUT','OUTPUT'].map(field=>{

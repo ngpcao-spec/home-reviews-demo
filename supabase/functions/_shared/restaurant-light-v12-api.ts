@@ -79,7 +79,7 @@ export function restaurantV12Handler(options: Options) {
       audit = {identity,candidates:[],reportCount:0,run:null,sentToAi:false}
       if (raw.action !== undefined && raw.action !== 'search') throw Error('invalidOuting')
       const search = readSearch(raw)
-      const p = prepare(await options.catalogue(identity.organization,search.locale),search,now())
+      const p = prepare(await options.catalogue(identity.organization,search.locale),search,now(),raw.client)
       audit.candidates = p.candidates.map(c=>c.card.id)
       audit.reportCount = p.candidates.filter(c=>c.input.report).length
       const respond = async (choices:ReturnType<typeof validatedChoices>,source:string,error:string|null=null,

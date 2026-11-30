@@ -44,14 +44,18 @@ describe('Light V12 presélection',()=>{
   })
 
   it('moves from 5 to 10 or 20 km only as needed and excludes excluded IDs and far listings',()=>{
-    const list=Array.from({length:9},(_,i)=>venue(i+1,{point:{latitude:12.24+(i<3?0:i<6?.064:i<8?.12:.30),longitude:109.19}}))
+    const list=Array.from({length:13},(_,i)=>venue(i+1,{point:{latitude:12.24+(i<4?0:i<10?.064:i<12?.12:.30),longitude:109.19}}))
     const fields={mode:'gps',origin:point}
     const first=prepare(catalogue(list),search(fields),now)
     expect(first.radius).toBe(10)
-    expect(first.candidates.length).toBe(6)
-    const more=prepare(catalogue(list),search({...fields,seen:first.candidates.map(x=>x.card.id)}),now)
+    expect(first.candidates).toHaveLength(10)
+    const firstPage=results(first,null,'presel')
+    expect(firstPage.more).toBe(true)
+    const seen=[...firstPage.main,...firstPage.alternatives].map(x=>x.id)
+    const more=prepare(catalogue(list),search({...fields,seen}),now)
     expect(more.radius).toBe(20)
-    expect(more.candidates.map(r=>r.card.id)).toEqual([id(7),id(8)])
+    expect(more.candidates.map(r=>r.card.id)).toEqual([id(11),id(12)])
+    expect(results(more,null,'presel').more).toBe(false)
     expect(prepare(catalogue(list),search({mode:'zone',zone:'Đà Nẵng'}),now).candidates).toHaveLength(0)
   })
 
@@ -71,17 +75,23 @@ describe('Light V12 presélection',()=>{
     expect(result('Uniquement du bún bò').alternatives).toEqual([])
   })
 
-  it('reserves complementary slots under the 20-candidate limit and shows fewer than six if needed',()=>{
-    const list=Array.from({length:27},(_,i)=>venue(i+1,{
-      score:4,menu:i<24?[{name:'Bún bò'}]:[{name:'Cơm tấm'}],
+  it('reserves complementary slots under the 20-candidate limit and adapts the ten results to actual matches',()=>{
+    const list=Array.from({length:30},(_,i)=>venue(i+1,{
+      score:4,menu:i<22?[{name:'Bún bò'}]:[{name:'Cơm tấm'}],
     }))
     const first=prepare(catalogue(list),search({wish:'Bún bò'}),now)
     expect(first.candidates).toHaveLength(20)
-    expect([first.mainCount,first.altCount]).toEqual([4,2])
-    const fewer=prepare(catalogue([list[0],list[24],list[25]]),search({wish:'Bún bò'}),now)
+    expect([first.mainCount,first.altCount]).toEqual([7,3])
+    const fewer=prepare(catalogue([list[0],list[22],list[23]]),search({wish:'Bún bò'}),now)
     expect([fewer.mainCount,fewer.altCount]).toEqual([1,2])
-    const three=prepare(catalogue([...list.slice(0,3),...list.slice(24)]),search({wish:'Bún bò'}),now)
-    expect([three.mainCount,three.altCount]).toEqual([3,3])
+    const four=prepare(catalogue([...list.slice(0,4),...list.slice(22)]),search({wish:'Bún bò'}),now)
+    expect([four.mainCount,four.altCount]).toEqual([4,6])
+    const directOnly=prepare(catalogue(list.slice(0,22)),search({wish:'Bún bò'}),now)
+    expect([directOnly.mainCount,directOnly.altCount]).toEqual([10,0])
+    const home=prepare(catalogue(list),search({wish:'Bún bò'}),now,'home')
+    expect([home.mainCount,home.altCount]).toEqual([4,2])
+    expect(providerRequest(home).max_output_tokens).toBe(3600)
+    expect(providerRequest(home).instructions).toContain('six distinct')
   })
 
   it('uses next meal or an exact valid time without accepting past dates or guessed timezones',()=>{
@@ -109,6 +119,25 @@ it('checks IDs and their groups and rejects duplicate or oversized provider resu
   expect(validatedChoices({choices:[choice('r1','main'),choice('r1','main')]},p)).toBeNull()
   expect(providerRequest(p)).toMatchObject({model:'gpt-6.1-sol',reasoning:{effort:'low'},store:false})
   expect(providerRequest(p,'terra')).toMatchObject({model:'gpt-6.1-terra',reasoning:{effort:'high'}})
+})
+
+it('accepts ten ranked choices and rejects eleven or choices exceeding the allocation of a group',()=>{
+  const venues=Array.from({length:17},(_,index)=>venue(index+1,{
+    menu:[{name:index<10?'Bún bò':'Cơm tấm'}],
+  }))
+  const p=prepare(catalogue(venues),search({wish:'Bún bò'}),now)
+  const main=p.candidates.filter(x=>x.group==='main')
+  const alternatives=p.candidates.filter(x=>x.group==='alternative')
+  const proposed=(primary:number,secondary:number)=>[...main.slice(0,primary),...alternatives.slice(0,secondary)]
+    .map(x=>choice(x.id,x.group))
+  expect(validatedChoices({choices:proposed(7,3)},p)).toHaveLength(10)
+  expect(validatedChoices({choices:proposed(8,3)},p)).toBeNull()
+  expect(validatedChoices({choices:proposed(8,2)},p)).toBeNull()
+  expect(validatedChoices({choices:proposed(6,4)},p)).toBeNull()
+  const request=providerRequest(p,'terra')
+  expect(request).toMatchObject({model:'gpt-6.1-terra',reasoning:{effort:'high'},max_output_tokens:6000})
+  expect(request.instructions).toContain('ten distinct')
+  expect(request.text.format.schema.properties.choices.maxItems).toBe(10)
 })
 
 it('builds the cache identity from eligibility, group, language, origin, version and audience scope',async()=>{
@@ -161,12 +190,12 @@ it('uses the latest valid report, retains corpus-changed evidence and refreshes 
 it('rolls the production cache namespace even when the selected venues have no reports',async()=>{
   const data = catalogue([venue(1)])
   const prepared = prepare(data,search(),now)
-  const oldKey = await searchIdentity(prepared,'helpeat',providerRequest(prepared,'terra'))
-  const newKey = await searchIdentity(prepared,'helpeat:dated-reports-v1',providerRequest(prepared,'terra'))
+  const oldKey = await searchIdentity(prepared,'helpeat:dated-reports-v1',providerRequest(prepared,'terra'))
+  const newKey = await searchIdentity(prepared,'helpeat:dated-reports-v2',providerRequest(prepared,'terra'))
   const receipts:Record<string,unknown>[]=[]
   const handler = restaurantV12Handler({
     authorize:async()=>({user:'owner',scope:'helpeat',organization:null}),
-    catalogue:async()=>data, now:()=>now, model:'terra', cacheVersion:'dated-reports-v1',
+    catalogue:async()=>data, now:()=>now, model:'terra', cacheVersion:'dated-reports-v2',
     providerKey:()=> 'unit-fixture-key',
     reserve:async(_user,hash)=>{
       expect(hash).not.toBe(oldKey)
@@ -180,9 +209,9 @@ it('rolls the production cache namespace even when the selected venues have no r
   const response=await handler(new Request('https://preview.example.test',{
     method:'POST',body:JSON.stringify({client:'helpeat',...search()}),
   }))
-  expect(response.headers.get('X-Helpeat-Cache-Version')).toBe('dated-reports-v1')
+  expect(response.headers.get('X-Helpeat-Cache-Version')).toBe('dated-reports-v2')
   expect(await response.json()).toMatchObject({source:'cache'})
-  expect(receipts).toMatchObject([{cache_version:'dated-reports-v1',report_count:0,sent_to_ai:false,cache_hit:true}])
+  expect(receipts).toMatchObject([{cache_version:'dated-reports-v2',report_count:0,sent_to_ai:false,cache_hit:true}])
 })
 
 it('authorizes each audience separately, caches one call and suppresses retries and empty searches',async()=>{
