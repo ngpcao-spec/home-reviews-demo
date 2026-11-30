@@ -52,6 +52,7 @@ test('a visible daily suggestion keeps one impression, and its meal can be confi
     switch (url.pathname.split('/').at(-1)) {
       case 'user': return send(user)
       case 'helpeat_profiles': return send([{ locale: 'fr', zone: 'Khánh Hòa' }])
+      case 'helpeat_notification_settings': return send([])
       case 'helpeat-meal-notifications':
         expect(request.postDataJSON()).toMatchObject({ action: 'status' })
         return send({ enabled: false, onboarding: 'later' })
