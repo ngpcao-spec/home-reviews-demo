@@ -53,8 +53,8 @@ function Destination({ label }: { label: string }) {
   return <div>{label}:{location.search}</div>
 }
 
-function renderWizard(state?: unknown, language: 'fr' | 'vi' = 'fr') {
-  return render(
+function wizard(state?: unknown, language: 'fr' | 'vi' = 'fr') {
+  return (
     <I18nProvider language={language}>
       <MemoryRouter initialEntries={[{ pathname: '/etablissements/ajouter', state }]}>
         <Routes>
@@ -63,8 +63,12 @@ function renderWizard(state?: unknown, language: 'fr' | 'vi' = 'fr') {
           <Route path="/etablissements" element={<Destination label="établissements" />} />
         </Routes>
       </MemoryRouter>
-    </I18nProvider>,
+    </I18nProvider>
   )
+}
+
+function renderWizard(state?: unknown, language: 'fr' | 'vi' = 'fr') {
+  return render(wizard(state, language))
 }
 
 async function completeSuccessfulAdd() {
@@ -145,6 +149,62 @@ describe('confirmation d’ajout d’un établissement', () => {
     expect(screen.getByText(/fermer l’application/)).toBeVisible()
     expect(addEstablishment).toHaveBeenCalledTimes(1)
     expect(screen.queryByPlaceholderText('Lien Google Maps')).not.toBeInTheDocument()
+  })
+
+  it('écarte l’erreur d’un autre établissement reçue pendant la recherche', async () => {
+    const user = userEvent.setup()
+    let completeSearch!: (place: typeof candidate) => void
+    resolveEstablishment.mockReturnValueOnce(new Promise<typeof candidate>((resolve) => {
+      completeSearch = resolve
+    }))
+    const newQuery = 'https://maps.app.goo.gl/nouveau'
+    const newPlace = { ...candidate, placeRef: 'new-google-id', name: 'Hải Sản Bến Cảng' }
+    const view = renderWizard()
+    await user.type(screen.getByPlaceholderText('Lien Google Maps'), newQuery)
+    await user.click(screen.getByRole('button', { name: 'Rechercher l’établissement' }))
+
+    initialImportJobs = [{
+      id: 'previous-job', organizationId: 'org', userId: 'user', query: 'https://maps.app.goo.gl/precedent',
+      expectedGoogleId: 'previous-google-id', status: 'failed', reviewsTarget: 150,
+      reviewsFetched: 150, reviewsInserted: 0, errorCode: 'ESTABLISHMENT_MISMATCH',
+      candidate: { ...candidate, name: 'Cilantro Restaurant 2' }, createdAt: '', updatedAt: '',
+    }]
+    view.rerender(wizard())
+    completeSearch(newPlace)
+
+    expect(await screen.findByText(newPlace.name)).toBeVisible()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ajouter cet établissement' }))
+    expect(addEstablishment).toHaveBeenCalledExactlyOnceWith(newQuery, newPlace)
+    expect(retryEstablishmentImport).not.toHaveBeenCalled()
+  })
+
+  it('continue de suivre sa tâche lorsque la liste reçoit une autre tâche plus récente', async () => {
+    const user = userEvent.setup()
+    addEstablishment.mockResolvedValueOnce({ importJobId: 'own-import', status: 'queued' })
+    const view = renderWizard()
+    await user.type(screen.getByPlaceholderText('Lien Google Maps'), 'https://maps.app.goo.gl/test')
+    await user.click(screen.getByRole('button', { name: 'Rechercher l’établissement' }))
+    await user.click(await screen.findByRole('button', { name: 'Ajouter cet établissement' }))
+    expect(await screen.findByText('Import en cours…')).toBeVisible()
+
+    const ownJob: InitialImportJob = {
+      id: 'own-import', organizationId: 'org', userId: 'user', query: 'https://maps.app.goo.gl/test',
+      expectedGoogleId: candidate.placeRef, status: 'running', reviewsTarget: 150,
+      reviewsFetched: 14, reviewsInserted: 0, candidate, createdAt: '', updatedAt: '',
+    }
+    initialImportJobs = [
+      { ...ownJob, id: 'other-import', status: 'failed', errorCode: 'ESTABLISHMENT_MISMATCH' },
+      ownJob,
+    ]
+    view.rerender(wizard())
+    expect(await screen.findByText('14 / 150 avis récupérés')).toBeVisible()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+
+    initialImportJobs = [initialImportJobs[0], { ...ownJob, status: 'failed', errorCode: 'ESTABLISHMENT_MISMATCH' }]
+    view.rerender(wizard())
+    expect(await screen.findByRole('alert')).toHaveTextContent('La fiche Google Maps a changé')
+    expect(retryEstablishmentImport).not.toHaveBeenCalled()
   })
 
   it.each([
