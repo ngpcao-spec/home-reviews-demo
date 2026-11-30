@@ -158,6 +158,33 @@ it('uses the latest valid report, retains corpus-changed evidence and refreshes 
   expect(providerRequest(before,'terra').instructions).toBe(providerRequest(corrected,'terra').instructions)
 })
 
+it('rolls the production cache namespace even when the selected venues have no reports',async()=>{
+  const data = catalogue([venue(1)])
+  const prepared = prepare(data,search(),now)
+  const oldKey = await searchIdentity(prepared,'helpeat',providerRequest(prepared,'terra'))
+  const newKey = await searchIdentity(prepared,'helpeat:dated-reports-v1',providerRequest(prepared,'terra'))
+  const receipts:Record<string,unknown>[]=[]
+  const handler = restaurantV12Handler({
+    authorize:async()=>({user:'owner',scope:'helpeat',organization:null}),
+    catalogue:async()=>data, now:()=>now, model:'terra', cacheVersion:'dated-reports-v1',
+    providerKey:()=> 'unit-fixture-key',
+    reserve:async(_user,hash)=>{
+      expect(hash).not.toBe(oldKey)
+      expect(hash).toBe(newKey)
+      return {state:'ok',result:{choices:[choice('r1','main')]}}
+    },
+    finish:async()=>{ throw Error('unexpected_provider_finish') },
+    recordSearch:async(_user,receipt)=>{ receipts.push(receipt) },
+    http:async()=>{ throw Error('unexpected_provider_call') },
+  })
+  const response=await handler(new Request('https://preview.example.test',{
+    method:'POST',body:JSON.stringify({client:'helpeat',...search()}),
+  }))
+  expect(response.headers.get('X-Helpeat-Cache-Version')).toBe('dated-reports-v1')
+  expect(await response.json()).toMatchObject({source:'cache'})
+  expect(receipts).toMatchObject([{cache_version:'dated-reports-v1',report_count:0,sent_to_ai:false,cache_hit:true}])
+})
+
 it('authorizes each audience separately, caches one call and suppresses retries and empty searches',async()=>{
   const entries=new Map<string,{state:string;result?:unknown}>()
   const runIds=new Map<string,string>()

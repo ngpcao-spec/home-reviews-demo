@@ -17,10 +17,10 @@ export function createRestaurantLightV12Edge(test = false) {
       }
       const {data,error} = await context.client.rpc('helpeat_google_user')
       if (error || context.user.is_anonymous || data!==context.user.id) throw Error('FORBIDDEN')
-      return {user:context.user.id,scope:test?'helpeat:test:dated-reports-v1':'helpeat',organization:null}
+      return {user:context.user.id,scope:test?'helpeat:test':'helpeat',organization:null}
     },
     async catalogue(organization,language) {
-      const rpc = test ? 'restaurant_light_v12_test_source' : 'restaurant_light_v12_source'
+      const rpc = organization === null ? 'restaurant_light_v12_test_source' : 'restaurant_light_v12_source'
       const {data,error} = await adminClient.rpc(rpc,{p_organization:organization,p_language:language})
       if (error || !data) throw Error('UNAVAILABLE')
       return data
@@ -40,6 +40,7 @@ export function createRestaurantLightV12Edge(test = false) {
     },
     providerKey: () => Deno.env.get('RESTAURANT_LIGHT_V12_AI_ENABLED')==='true' ? Deno.env.get('OPENAI_API_KEY') ?? '' : '',
     channel: test ? 'test' : undefined,
+    cacheVersion: 'dated-reports-v1',
     model: Deno.env.get('RESTAURANT_LIGHT_V12_MODEL')==='terra' ? 'terra' : 'sol',
     prices: (() => {
       const [input,cached,output] = ['INPUT','CACHED_INPUT','OUTPUT'].map(field=>{

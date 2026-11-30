@@ -11,6 +11,7 @@ type Options = {
   providerKey?:()=>string
   model?:'sol'|'terra'
   channel?:'test'
+  cacheVersion?:string
   prices?:{input:number; cached:number; output:number}
   http?: typeof fetch
   now?:()=>Date
@@ -41,7 +42,8 @@ export function restaurantV12Handler(options: Options) {
   const now = options.now ?? (()=>new Date())
   const headers = {'Access-Control-Allow-Origin':options.origin ?? 'https://ngpcao-spec.github.io',
     'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization,apikey,x-client-info,content-type',
-    'Cache-Control':'no-store','Vary':'Origin'}
+    'Cache-Control':'no-store','Vary':'Origin',
+    ...(options.cacheVersion ? {'X-Helpeat-Cache-Version':options.cacheVersion} : {})}
   const reply = (data:unknown,status=200)=>Response.json(data,{status,headers})
 
   return async (request:Request) => {
@@ -51,14 +53,15 @@ export function restaurantV12Handler(options: Options) {
     if (request.method === 'OPTIONS') return new Response(null,{status:204,headers})
     if (request.method !== 'POST') return reply({error:'invalidOuting'},405)
     const startedSearch = performance.now()
-    let audit: {identity:Identity; candidates:string[]; run:string|null; sentToAi:boolean} | null = null
+    let audit: {identity:Identity; candidates:string[]; reportCount:number; run:string|null; sentToAi:boolean} | null = null
     const record = async (source:string, returned:string[], error:string|null, metrics?:Record<string,unknown>) => {
       if (!audit || !options.recordSearch) return
-      const {identity,candidates,run,sentToAi} = audit
+      const {identity,candidates,reportCount,run,sentToAi} = audit
       const event = {version,scope:identity.organization ? 'home' : 'helpeat',source,cache_hit:source==='cache',
         ...(options.channel ? {channel:options.channel} : {}),
+        ...(!identity.organization && options.cacheVersion ? {cache_version:options.cacheVersion} : {}),
         duration_ms:Math.round(performance.now()-startedSearch),candidate_count:candidates.length,candidate_ids:candidates,
-        recommended_ids:returned,run_id:run,sent_to_ai:sentToAi,error,metrics:metrics??null}
+        report_count:reportCount,recommended_ids:returned,run_id:run,sent_to_ai:sentToAi,error,metrics:metrics??null}
       try { await options.recordSearch(identity.user,event) }
       catch { console.error('restaurant_light_v12_search_audit_unavailable', JSON.stringify(event)) }
     }
@@ -73,11 +76,12 @@ export function restaurantV12Handler(options: Options) {
         const zones = [...new Set(catalog.restaurants.flatMap(x=>(x.zones ?? []).filter(Boolean)))].sort()
         return reply({version,zones})
       }
-      audit = {identity,candidates:[],run:null,sentToAi:false}
+      audit = {identity,candidates:[],reportCount:0,run:null,sentToAi:false}
       if (raw.action !== undefined && raw.action !== 'search') throw Error('invalidOuting')
       const search = readSearch(raw)
       const p = prepare(await options.catalogue(identity.organization,search.locale),search,now())
       audit.candidates = p.candidates.map(c=>c.card.id)
+      audit.reportCount = p.candidates.filter(c=>c.input.report).length
       const respond = async (choices:ReturnType<typeof validatedChoices>,source:string,error:string|null=null,
         metrics?:Record<string,unknown>) => {
         const payload = results(p,choices,source)
@@ -88,7 +92,9 @@ export function restaurantV12Handler(options: Options) {
       const key = options.providerKey?.()
       if (!key || !options.reserve || !options.finish) return await respond(null,'presel','ai_disabled')
       const input = providerRequest(p,options.model)
-      const attempt = await options.reserve(identity.user,await searchIdentity(p,identity.scope,input))
+      const cacheScope = !identity.organization && options.cacheVersion
+        ? identity.scope+':'+options.cacheVersion : identity.scope
+      const attempt = await options.reserve(identity.user,await searchIdentity(p,cacheScope,input))
       audit.run = attempt.id ?? null
       if (attempt.state === 'ok') {
         const choices = validatedChoices(attempt.result,p)
