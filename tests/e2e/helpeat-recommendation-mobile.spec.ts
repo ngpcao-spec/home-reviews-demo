@@ -52,7 +52,9 @@ test('a visible daily suggestion keeps one impression, and its meal can be confi
     switch (url.pathname.split('/').at(-1)) {
       case 'user': return send(user)
       case 'helpeat_profiles': return send([{ locale: 'fr', zone: 'Khánh Hòa' }])
-      case 'helpeat_notification_settings': return send([])
+      case 'helpeat-meal-notifications':
+        expect(request.postDataJSON()).toMatchObject({ action: 'status' })
+        return send({ enabled: false, onboarding: 'later' })
       case 'helpeat_catalog': return send({ source: 'HOME Reviews', version: 1, restaurants: [{
         id: venueId, name: 'Quán du port', zone: 'Khánh Hòa', venueType: 'street_food', specialty: 'Phở',
         dishes: [{ id: dishId, enabled: true, name: 'Phở', priceVnd: 50000 }],
