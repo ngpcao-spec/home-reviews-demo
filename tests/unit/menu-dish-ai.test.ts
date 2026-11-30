@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import type { PGlite } from '@electric-sql/pglite'
 import Ajv from 'ajv'
 import { dishDatabase, ORG, ORG2, USER, USER2, savedMenu } from '../fixtures/dish-associations-database'
+import { configureMenus } from '../fixtures/rainminer-menu-database'
 import { advanceMenuDishAi, classifyMenuWithAi, CONTRACT, menuAiRequest, validateMenuClassification, type MenuClassification, type MenuItem, type MenuPacket } from '../../supabase/functions/_shared/menu-dish-ai'
 import type { DishProfile, DishMatch } from '../../src/lib/restaurant-dishes'
 import bun from '../fixtures/bun-bo-huong-giang-menu-saved.json'
@@ -104,12 +105,38 @@ it('admin operations report menu availability and respect the existing classific
    "select public.home_reviews_admin_menu_action($1,'prepare_classification',$2) v",[est,run])).rows[0].v
  expect(await prepare('different-archived-menu')).toBe('stale_menu')
  expect(await prepare('admin-current-menu')).toBe('classification_disabled')
- await db.query("update private.menu_dish_ai_settings set enabled=true,enabled_since='1970-01-01'")
+ await db.query("update private.menu_dish_ai_settings set enabled=true,enabled_since=clock_timestamp()+interval '1 day'")
+ await db.query('select private.refresh_restaurant_dishes($1)',[est])
+ expect((await db.query('select id from private.menu_dish_ai_runs')).rows).toHaveLength(0)
  expect(await prepare('admin-current-menu')).toBe('queued')
  expect(await prepare('admin-current-menu')).toBe('queued')
  expect((await db.query('select id from private.menu_dish_ai_runs')).rows).toHaveLength(1)
  expect((await db.query('select id from public.rainminer_menu_jobs')).rows).toHaveLength(1)
  expect(await snapshot('jobs')).toMatchObject({total:6,rows:expect.arrayContaining([expect.objectContaining({kind:'action',status:'stale_menu'})])})
+})
+
+it('authorizes one paid collection with explicit confirmation and keeps equivalent requests idempotent', async()=>{
+ const venue=await add('Menu demandé','ChIJAdminCollect',ORG2)
+ await add('Hors de la demande','ChIJAdminUnrelated',ORG2)
+ await asUser()
+ const request=crypto.randomUUID()
+ const collect=async(confirmed:boolean)=>(await db.query<{v:string}>(
+   "select public.home_reviews_admin_menu_action($1,'collect_menu',$2,$3) v",[venue,request,confirmed])).rows[0].v
+ await db.exec('savepoint ordinary')
+ await expect(collect(true)).rejects.toThrow('ADMIN_REQUIRED')
+ await db.exec('rollback to savepoint ordinary')
+ await db.query('insert into private.home_reviews_platform_admins values($1)',[USER])
+ expect(await collect(true)).toBe('MENU_LAUNCHES_DISABLED')
+ await db.exec('savepoint not_confirmed')
+ await expect(collect(false)).rejects.toThrow('MENU_PAID_CONFIRMATION_REQUIRED')
+ await db.exec('rollback to savepoint not_confirmed')
+ await configureMenus(db)
+ expect(await collect(true)).toBe('collection_requested')
+ await db.query('update private.rainminer_menu_config set launches_enabled=false')
+ expect(await collect(true)).toBe('collection_requested')
+ expect((await db.query('select establishment_id,trigger_kind,status,run_id from public.rainminer_menu_jobs')).rows)
+  .toEqual([{establishment_id:venue,trigger_kind:'manual',status:'queued',run_id:null}])
+ expect((await db.query('select id from private.menu_dish_ai_runs')).rows).toEqual([])
 })
 
 it('admin cancellation touches only the exact unclaimed, unshared collection', async()=>{

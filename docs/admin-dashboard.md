@@ -32,8 +32,8 @@ accessibles.
 
 ## Interpréter les données et utiliser la file
 
-- Une proposition correspond à une carte quotidienne Helpeat réellement
-  visible. Une même paire plat/restaurant ne compte qu'une fois par compte et
+- Une proposition correspond à une carte quotidienne Helpeat visible sur
+  l'écran. Un même plat dans un même restaurant compte une fois par compte et
   par date/créneau ciblés. Une sélection correspond à l'enregistrement depuis
   la suggestion. Le repas confirmé est lu dans le journal lié; remplacer le
   plat ou effacer le repas retire la confirmation. Les statistiques utilisent la
@@ -43,14 +43,30 @@ accessibles.
   collectes terminées depuis le début du mois au Vietnam. Le stockage des
   réponses de classement contient des décomptes de tokens, sans montant
   facturé. Le tableau sépare les coûts connus des coûts inconnus.
-- Pour relancer une collecte payante, ouvrir la fiche. Le droit d'organisation,
-  les confirmations et les plafonds Rainminer continuent de s'appliquer.
-  « Classer le menu enregistré » passe par le circuit standard v12, qui
-  réutilise son cache et applique sa date d'activation. Il ne force pas de
-  retraitement d'archives, ne relance pas la collecte et ne modifie pas les
-  décisions manuelles.
+- « Récupérer le menu » demande une confirmation explicite et utilise la
+  file Rainminer, ses plafonds et sa déduplication pour la fiche choisie.
+  « Classer le menu enregistré » utilise le menu non vide sélectionné, même
+  s'il a été collecté avant l'activation. Le circuit v12 réutilise son cache
+  et préserve les décisions manuelles. La date d'activation continue de
+  protéger toutes les admissions automatiques.
 - Une collecte peut être annulée depuis le tableau de bord uniquement tant
   qu'elle attend dans la file, qu'aucun lancement fournisseur n'a été tenté et
   qu'aucune autre fiche ne partage cette demande. Un traitement en cours ou
   au résultat incertain doit être vérifié auprès d'Apify. Les demandes de
   classement et d'annulation sont visibles dans l'historique d'administration.
+
+## Vérification locale
+
+Les tests SQL utilisent une base PGlite isolée. Le test
+`tests/unit/admin-shared-schema.test.ts` applique les deux migrations dans
+la même base et vérifie les droits. Définir `HELPEAT_E2E_ROOT` avec le chemin
+du checkout Helpeat. Dans le dossier HOME Reviews, exécuter
+`npm run test -- tests/unit/admin-shared-schema.test.ts tests/unit/menu-dish-ai.test.ts`.
+
+Pour Playwright, définir `VITE_ROUTER_MODE=hash`, `VITE_DEMO_MODE=false`,
+`VITE_SUPABASE_URL=https://auth-fixture.supabase.co` et
+`VITE_SUPABASE_ANON_KEY=fixture-key`, puis lancer
+`npx playwright test tests/e2e/admin-mobile.spec.ts tests/e2e/helpeat-recommendation-mobile.spec.ts --project=iphone-14`.
+Ces trois parcours utilisent les clients applicatifs et des réponses
+Supabase simulées. Les tests PGlite vérifient séparément les fonctions SQL,
+la déduplication et les changements apportés au journal.

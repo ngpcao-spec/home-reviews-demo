@@ -35,10 +35,10 @@ it('shows measured suggestions and drills down by restaurant with the selected s
   mock.access = true
   mock.operations.mockResolvedValue({
     active: 2, missing: 1, queued: 0, running: 0, uncertain: 0, failures: 0,
-    rainminerUsd: null, unpricedCollections: 0, classificationsWithUsage: 0,
+    rainminerUsd: null, unpricedCollections: 0, classificationsWithUsage: 0, classificationsWithoutPrice: 0,
   })
   mock.stats.mockImplementation(async (_filters, dish) => ({
-    since: '2026-11-28', total: 1, offered: 8, selected: 2, confirmed: 1,
+    since: '2026-11-28', periodObserved: true, total: 1, offered: 8, selected: 2, confirmed: 1,
     zones: ['Khánh Hòa'], venues: [{ id: 'venue-a', name: 'Quán du port' }],
     rows: [{ dish_key: 'banh cuon', name: 'Bánh cuốn', venue_id: dish ? 'venue-a' : null,
       venue_name: dish ? 'Quán du port' : null, offered: 8, selected: 2, confirmed: 1 }],

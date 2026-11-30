@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { useApp } from '../app/AppContext'
@@ -33,7 +33,7 @@ function Pagination({ m, offset, total, update }: { m: Messages; offset: number;
   </div>
 }
 
-function Totals({ counts }: { counts: ReadonlyArray<readonly [string, number]> }) {
+function Totals({ counts }: { counts: ReadonlyArray<readonly [string, number | string]> }) {
   return <dl className="admin-totals">
     {counts.map(([label, value]) => <div className="card" key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
   </dl>
@@ -46,6 +46,7 @@ function Operations({ userId, tab, m, locale }: {
   const [search, setSearch] = useState('')
   const [missing, setMissing] = useState(false)
   const [offset, setOffset] = useState(0)
+  const collectionRequests = useRef(new Map<string, string>())
   const cache = useQueryClient()
   const snapshot = useQuery({
     queryKey: [adminKey, 'snapshot', userId, tab, search, offset, missing],
@@ -55,12 +56,19 @@ function Operations({ userId, tab, m, locale }: {
   })
   const command = useMutation({
     mutationFn: ({ venue, action, reference }: { venue: string; action: MenuAction; reference: string }) => runMenuAction(venue, action, reference),
+    onSuccess: (_, { venue, action }) => { if (action === 'collect_menu') collectionRequests.current.delete(venue) },
     onSettled: () => cache.invalidateQueries({ queryKey: [adminKey, 'snapshot', userId] }),
   })
-  const execute = (venue: string, action: MenuAction, reference: string) => {
-    if (!command.isPending && window.confirm(action === 'cancel_collection' ? m.confirmCancel : m.confirmPrepare)) {
-      command.mutate({ venue, action, reference })
+  const execute = (venue: string, action: MenuAction, reference = '') => {
+    if (command.isPending || !window.confirm({
+      collect_menu: m.confirmCollect, cancel_collection: m.confirmCancel, prepare_classification: m.confirmPrepare,
+    }[action])) return
+    if (action === 'collect_menu') {
+      // Keep the same reservation if an acknowledgement is lost.
+      reference = collectionRequests.current.get(venue) ?? crypto.randomUUID()
+      collectionRequests.current.set(venue, reference)
     }
+    command.mutate({ venue, action, reference })
   }
   const result = snapshot.data
   const overview = tab === 'overview' ? result as AdminOverview | undefined : undefined
@@ -89,6 +97,7 @@ function Operations({ userId, tab, m, locale }: {
         <h2>{m.expenses}</h2>
         <p>{m.recorded} : <strong>{money(locale, overview.rainminerUsd, m.noValue)}</strong></p>
         <p>{overview.unpricedCollections} {m.unpriced}</p>
+        <p>{overview.classificationsWithoutPrice} {m.unpricedClassifications}</p>
         <p>{overview.classificationsWithUsage} {m.usage}</p>
       </section>
     </>}
@@ -110,6 +119,8 @@ function Operations({ userId, tab, m, locale }: {
               {venue.classification_error && <small className="admin-code">{venue.classification_error}</small>}</dd></div>
           </dl>
           <div className="admin-actions">
+            <button type="button" className="secondary-button" disabled={Boolean(venue.collection_block) || command.isPending}
+              onClick={() => execute(venue.id, 'collect_menu')}>{m.collect}</button>
             {venue.has_details ? <Link className="admin-link" to={'/etablissements/' + venue.id}>{m.details}</Link>
               : <small>{m.restricted}</small>}
             {venue.menu_id && Boolean(venue.menu_lines) && <button type="button" className="secondary-button"
@@ -117,6 +128,7 @@ function Operations({ userId, tab, m, locale }: {
               title={venue.classification_enabled ? undefined : m.classification_disabled}
               onClick={() => execute(venue.id, 'prepare_classification', venue.menu_id!)}>{m.prepare}</button>}
           </div>
+          {venue.collection_block && <p className="admin-muted">{text(m, venue.collection_block)}</p>}
         </article>)}
       </div>}
       {tab === 'jobs' && <>
@@ -192,9 +204,10 @@ function DishStatistics({ userId, m, locale }: { userId: string; m: Messages; lo
     {report.isError && <p role="alert">{report.error.message === '42501' ? m.denied : m.unavailable}
       {' '}<button type="button" className="secondary-button" onClick={() => void report.refetch()}>{m.refresh}</button></p>}
     {report.isFetching && <p role="status">{m.load}</p>}
-    {!report.isFetching && !report.isError && result && (result.since ? <>
+    {!report.isFetching && !report.isError && result && (result.periodObserved && result.since ? <>
       <p className="admin-muted">{m.partial} {dateLabel(locale, result.since)}.</p>
-      <Totals counts={[[m.offered, result.offered], [m.selected, result.selected], [m.confirmed, result.confirmed]]} />
+      <Totals counts={[[m.offered, result.offered], [m.selected, result.selected],
+        [m.confirmed, result.confirmed], [m.rate, percentage(locale, result)]]} />
       <div className="admin-controls">
         <h2>{title}</h2>
         {dish && <button className="secondary-button" type="button" onClick={() => { setDish(null); setOffset(0) }}>{m.backToDishes}</button>}
@@ -210,7 +223,7 @@ function DishStatistics({ userId, m, locale }: { userId: string; m: Messages; lo
         </table>
       </div> : <p>{m.none}</p>}
       <Pagination m={m} offset={offset} total={result.total} update={setOffset} />
-    </> : <p role="status">{m.noData}</p>)}
+    </> : <p role="status">{result.since ? m.noPeriodData : m.noData}</p>)}
   </>
 }
 

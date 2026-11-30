@@ -4,7 +4,7 @@ import { supabase } from './supabase'
 export const adminKey = 'home-reviews-admin'
 export const adminPageSize = 50
 export type AdminTab = 'overview' | 'restaurants' | 'jobs' | 'dishes'
-export type MenuAction = 'cancel_collection' | 'prepare_classification'
+export type MenuAction = 'collect_menu' | 'cancel_collection' | 'prepare_classification'
 export type DishSource = 'menu' | 'manual' | 'restaurant_name'
 
 export interface AdminOverview {
@@ -17,6 +17,7 @@ export interface AdminOverview {
   rainminerUsd: number | null
   unpricedCollections: number
   classificationsWithUsage: number
+  classificationsWithoutPrice: number
 }
 
 export interface AdminVenue {
@@ -31,6 +32,7 @@ export interface AdminVenue {
   classification_status: string | null
   classification_error: string | null
   classification_enabled: boolean
+  collection_block: string | null
   contract: string | null
   restaurant_type: string | null
   menu_profile: string | null
@@ -60,6 +62,7 @@ export interface Counts { offered: number; selected: number; confirmed: number }
 export interface DishRow extends Counts { dish_key: string; name: string; venue_id: string | null; venue_name: string | null }
 export interface DishReport extends AdminPage<DishRow>, Counts {
   since: string | null
+  periodObserved: boolean
   zones: string[]
   venues: { id: string; name: string }[]
 }
@@ -95,7 +98,9 @@ export function readDishReport(filters: DishFilters, dish: string | null, offset
 }
 
 export function runMenuAction(venue: string, action: MenuAction, reference: string) {
-  return rpc<string>('home_reviews_admin_menu_action', { p_establishment: venue, p_action: action, p_reference: reference })
+  return rpc<string>('home_reviews_admin_menu_action', {
+    p_establishment: venue, p_action: action, p_reference: reference, p_confirm_paid: action === 'collect_menu',
+  })
 }
 
 export function dateInVietnam(date = new Date()) {
