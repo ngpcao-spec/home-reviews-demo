@@ -58,16 +58,17 @@ export function AddEstablishmentPage() {
   const [query, setQuery] = useState(restored?.query ?? '')
   const [candidate, setCandidate] = useState<PlaceCandidate | undefined>(restored?.candidate)
   const [result, setResult] = useState<AddEstablishmentResult | undefined>(restored?.result)
+  const [resumeAvailableJob, setResumeAvailableJob] = useState(!restored)
   const [loading, setLoading] = useState(false)
   const [retrying, setRetrying] = useState(false)
   const [errorCode, setErrorCode] = useState('')
   const error = errorCode ? messageFor(errorCode, messages) : ''
   const currentJob = result?.importJobId
     ? initialImportJobs.find((job) => job.id === result.importJobId)
-    : initialImportJobs[0]
+    : resumeAvailableJob ? initialImportJobs[0] : undefined
 
   useEffect(() => {
-    const job = initialImportJobs[0]
+    const job = currentJob
     if (!job) return
     const restoredCandidate: PlaceCandidate = {
       placeRef: job.expectedGoogleId,
@@ -95,7 +96,7 @@ export function AddEstablishmentPage() {
     setResult(jobResult)
     setErrorCode(job.status === 'failed' || job.result?.importStatus === 'partial' ? job.errorCode ?? 'IMPORT_COLLECTION_PARTIAL' : '')
     setStep(job.status === 'completed' || job.status === 'failed' ? 'success' : 'import')
-  }, [initialImportJobs, messages])
+  }, [currentJob, messages])
 
   useEffect(() => {
     if (step !== 'import' || !currentJob || !['queued', 'running', 'retry'].includes(currentJob.status)) return
@@ -104,6 +105,8 @@ export function AddEstablishmentPage() {
   }, [currentJob, refreshInitialImports, step])
 
   const search = async () => {
+    setResumeAvailableJob(false)
+    setResult(undefined)
     setErrorCode('')
     if (!query.trim()) {
       setErrorCode('GOOGLE_MAPS_LINK_REQUIRED')
@@ -182,7 +185,10 @@ export function AddEstablishmentPage() {
         <Link2 />
         <input
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setResumeAvailableJob(false)
+            setQuery(event.target.value)
+          }}
           onKeyDown={(event) => { if (event.key === 'Enter') void search() }}
           placeholder={messages.add.mapLink}
           inputMode="url"
