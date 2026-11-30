@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { prepare, providerRequest, readSearch, results, searchIdentity, validatedChoices, type Catalogue, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
 import { restaurantV12Handler } from '../../supabase/functions/_shared/restaurant-light-v12-api.ts'
 import { recommendationSheet } from '../fixtures/restaurant-recommendation-catalogue'
@@ -190,12 +190,12 @@ it('uses the latest valid report, retains corpus-changed evidence and refreshes 
 it('rolls the production cache namespace even when the selected venues have no reports',async()=>{
   const data = catalogue([venue(1)])
   const prepared = prepare(data,search(),now)
-  const oldKey = await searchIdentity(prepared,'helpeat:dated-reports-v1',providerRequest(prepared,'terra'))
-  const newKey = await searchIdentity(prepared,'helpeat:dated-reports-v2',providerRequest(prepared,'terra'))
+  const oldKey = await searchIdentity(prepared,'helpeat:dated-reports-v2',providerRequest(prepared,'terra'))
+  const newKey = await searchIdentity(prepared,'helpeat:dated-reports-v3',providerRequest(prepared,'terra'))
   const receipts:Record<string,unknown>[]=[]
   const handler = restaurantV12Handler({
     authorize:async()=>({user:'owner',scope:'helpeat',organization:null}),
-    catalogue:async()=>data, now:()=>now, model:'terra', cacheVersion:'dated-reports-v2',
+    catalogue:async()=>data, now:()=>now, model:'terra', cacheVersion:'dated-reports-v3',
     providerKey:()=> 'unit-fixture-key',
     reserve:async(_user,hash)=>{
       expect(hash).not.toBe(oldKey)
@@ -209,9 +209,47 @@ it('rolls the production cache namespace even when the selected venues have no r
   const response=await handler(new Request('https://preview.example.test',{
     method:'POST',body:JSON.stringify({client:'helpeat',...search()}),
   }))
-  expect(response.headers.get('X-Helpeat-Cache-Version')).toBe('dated-reports-v2')
+  expect(response.headers.get('X-Helpeat-Cache-Version')).toBe('dated-reports-v3')
   expect(await response.json()).toMatchObject({source:'cache'})
-  expect(receipts).toMatchObject([{cache_version:'dated-reports-v2',report_count:0,sent_to_ai:false,cache_hit:true}])
+  expect(receipts).toMatchObject([{cache_version:'dated-reports-v3',report_count:0,sent_to_ai:false,cache_hit:true}])
+})
+
+it('keeps the AI explanations for a slower Helpeat response and records a genuine timeout without retrying',async()=>{
+  let duration = 65_000
+  const timeout = vi.spyOn(AbortSignal,'timeout').mockImplementation(limit=>{
+    const controller = new AbortController()
+    if (duration > limit) controller.abort(new DOMException('Simulated provider delay','TimeoutError'))
+    return controller.signal
+  })
+  const receipts:Record<string,unknown>[]=[]
+  const http = vi.fn<typeof fetch>(async(_url,options)=>{
+    options?.signal?.throwIfAborted()
+    return Response.json({status:'completed',model:'gpt-6.1-terra',
+      output:[{content:[{type:'output_text',text:JSON.stringify({choices:[choice('r1','main')]})}]}]})
+  })
+  const handler = restaurantV12Handler({
+    authorize:async(_request,audience)=>({user:'owner',scope:audience.kind,
+      organization:audience.kind==='home'?audience.organization:null}),
+    catalogue:async()=>catalogue([venue(1)]), now:()=>now, model:'terra', providerKey:()=> 'unit-fixture-key',
+    reserve:async()=>({state:'reserved',id:'run'}),finish:async()=>{},
+    recordSearch:async(_user,receipt)=>{ receipts.push(receipt) },http,
+  })
+  const run = async (client:'helpeat'|'home')=>(await handler(new Request('https://preview.example.test',{
+    method:'POST',body:JSON.stringify({...search(),client,organization:id(40)}),
+  }))).json()
+  try {
+    expect(await run('helpeat')).toMatchObject({source:'ai',main:[{reason:'Une adresse adaptée.'}]})
+    expect(timeout).toHaveBeenLastCalledWith(90_000)
+    duration = 90_001
+    expect(await run('helpeat')).toMatchObject({source:'fallback',main:[{reason:null}]})
+    expect(receipts.at(-1)).toMatchObject({error:'provider_timeout',sent_to_ai:true})
+    duration = 65_000
+    expect(await run('home')).toMatchObject({source:'fallback'})
+    expect(timeout).toHaveBeenLastCalledWith(45_000)
+    expect(http).toHaveBeenCalledTimes(3)
+  } finally {
+    timeout.mockRestore()
+  }
 })
 
 it('authorizes each audience separately, caches one call and suppresses retries and empty searches',async()=>{

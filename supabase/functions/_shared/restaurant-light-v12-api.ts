@@ -108,8 +108,9 @@ export function restaurantV12Handler(options: Options) {
       let provider
       let choices: ReturnType<typeof validatedChoices> = null
       let errorCode: string | null = null
+      const signal = AbortSignal.timeout(raw.client==='helpeat' ? 90_000 : 45_000)
       try {
-        const response = await http('https://api.openai.com/v1/responses',{method:'POST',redirect:'error',signal:AbortSignal.timeout(45_000),
+        const response = await http('https://api.openai.com/v1/responses',{method:'POST',redirect:'error',signal,
           headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(input)})
         if (!response.ok) throw Error('provider_http')
         provider = await response.json()
@@ -119,7 +120,8 @@ export function restaurantV12Handler(options: Options) {
         choices = validatedChoices(JSON.parse(content ?? ''),p)
         if (!choices) throw Error('provider_output')
       } catch (error) {
-        errorCode = error instanceof Error && /^provider_/.test(error.message) ? error.message : 'provider_error'
+        errorCode = signal.aborted ? 'provider_timeout'
+          : error instanceof Error && /^provider_/.test(error.message) ? error.message : 'provider_error'
       }
       const usage = provider?.usage ?? {}
       const count = (x:unknown):number|null => typeof x==='number' && Number.isInteger(x) && x>=0 ? x : null
