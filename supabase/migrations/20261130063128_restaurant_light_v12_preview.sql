@@ -86,7 +86,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('restaurant-light-v12:'||p_user::text,0));
   select * into run from private.restaurant_light_v12_runs where user_id=p_user and search_hash=p_hash;
   if found and run.created_at > statement_timestamp() - interval '12 hours' then
-    return jsonb_build_object('state',run.state,'result',run.result);
+    return jsonb_build_object('state',run.state,'result',run.result,'id',run.id);
   end if;
   if (select count(*) from private.restaurant_light_v12_runs
     where user_id=p_user and created_at > statement_timestamp()-interval '1 hour') >= 12 then
@@ -109,10 +109,27 @@ as $$
   ) select exists(select 1 from finished);
 $$;
 
+create table private.restaurant_light_v12_searches (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default statement_timestamp(),
+  search jsonb not null check (jsonb_typeof(search)='object' and octet_length(search::text)<=12000)
+);
+create index restaurant_light_v12_searches_user_age on private.restaurant_light_v12_searches(user_id,created_at desc);
+alter table private.restaurant_light_v12_searches enable row level security;
+revoke all on private.restaurant_light_v12_searches from public, anon, authenticated, service_role;
+
+create function public.restaurant_light_v12_log(p_user uuid,p_search jsonb)
+returns void language sql security definer set search_path=''
+as $$
+  insert into private.restaurant_light_v12_searches(user_id,search) values (p_user,p_search);
+$$;
+
 revoke all on function public.restaurant_light_v12_source(uuid,text), public.restaurant_light_v12_reserve(uuid,text),
-  public.restaurant_light_v12_finish(uuid,jsonb,jsonb) from public, anon, authenticated, service_role;
+  public.restaurant_light_v12_finish(uuid,jsonb,jsonb), public.restaurant_light_v12_log(uuid,jsonb)
+  from public, anon, authenticated, service_role;
 grant execute on function public.restaurant_light_v12_source(uuid,text), public.restaurant_light_v12_reserve(uuid,text),
-  public.restaurant_light_v12_finish(uuid,jsonb,jsonb) to service_role;
+  public.restaurant_light_v12_finish(uuid,jsonb,jsonb), public.restaurant_light_v12_log(uuid,jsonb) to service_role;
 
 notify pgrst,'reload schema';
 commit;

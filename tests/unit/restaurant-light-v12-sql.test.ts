@@ -40,10 +40,12 @@ it('keeps source data and cache server-only and scopes and deduplicates attempts
       await db.exec('set role '+role)
       await expect(call("select public.restaurant_light_v12_source(null,'vi') data")).rejects.toThrow('permission denied')
       await expect(call('select public.restaurant_light_v12_reserve($1,$2) data',[a,hash])).rejects.toThrow('permission denied')
+      await expect(db.query('select public.restaurant_light_v12_log($1,$2)',[a,{candidate_count:1}])).rejects.toThrow('permission denied')
       await db.exec('reset role')
     }
     await db.exec('set role service_role')
     await expect(db.query('select * from private.restaurant_light_v12_runs')).rejects.toThrow('permission denied')
+    await expect(db.query('select * from private.restaurant_light_v12_searches')).rejects.toThrow('permission denied')
     const source=await call("select public.restaurant_light_v12_source(null,'vi') data")
     expect(source.restaurants).toHaveLength(2)
     expect(source.restaurants.find((x:{id:string})=>x.id===one).menu).toEqual([{name:'Bún bò',aliases:['Bún bò Huế']}])
@@ -55,6 +57,10 @@ it('keeps source data and cache server-only and scopes and deduplicates attempts
     expect(await call('select public.restaurant_light_v12_finish($1,$2,$3) data',[owned.id,{choices:[]},{duration_ms:10}])).toBe(true)
     expect((await reserve(a)).state).toBe('ok')
     expect((await reserve(b)).state).toBe('reserved')
+    await db.query('select public.restaurant_light_v12_log($1,$2)',[a,{cache_hit:true,candidate_count:1}])
+    await db.exec('reset role')
+    expect((await db.query('select user_id,search from private.restaurant_light_v12_searches')).rows)
+      .toEqual([{user_id:a,search:{cache_hit:true,candidate_count:1}}])
   } finally {
     await db.close()
   }

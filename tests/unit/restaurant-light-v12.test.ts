@@ -130,6 +130,7 @@ it('authorizes each audience separately, caches one call and suppresses retries 
   let calls=0
   let failed=false
   const tracked:Record<string,unknown>[]=[]
+  const searches:Record<string,unknown>[]=[]
   const handler=restaurantV12Handler({
     authorize:async(req,audience)=>{
       const token=req.headers.get('authorization')
@@ -140,6 +141,7 @@ it('authorizes each audience separately, caches one call and suppresses retries 
     },
     catalogue:async()=>catalogue([venue(1)]),now:()=>now,providerKey:()=> 'unit-fixture-key',
     prices:{input:2,cached:1,output:6},
+    recordSearch:async(user,search)=>{ searches.push({user,...search}) },
     reserve:async(user,hash)=>{
       const key=user+hash
       if (entries.has(key)) return entries.get(key)!
@@ -156,7 +158,8 @@ it('authorizes each audience separately, caches one call and suppresses retries 
       calls++
       if (failed) return new Response('',{status:500})
       return Response.json({status:'completed',model:'gpt-6.1-sol',usage:{input_tokens:120,output_tokens:30,
-        output_tokens_details:{reasoning_tokens:20},input_tokens_details:{cached_tokens:10}},
+        output_tokens_details:{reasoning_tokens:20},input_tokens_details:{cached_tokens:10,cache_write_tokens:10,
+          cache_write_tokens_details:{ttl_30m_tokens:8,ttl_12h_tokens:2}}},
         output:[{content:[{type:'output_text',text:JSON.stringify({choices:[choice('r1','main')]})}]}]})
     },
   })
@@ -167,16 +170,25 @@ it('authorizes each audience separately, caches one call and suppresses retries 
   expect((await run(null)).status).toBe(401)
   expect((await run('userA',{client:'home',organization:id(51)})).status).toBe(403)
   expect((await run('owner',{client:'home',organization:id(52)})).status).toBe(403)
+  expect((await run('userA',{action:'access'})).status).toBe(200)
+  expect(searches).toHaveLength(0)
   expect((await (await run('userA')).json()).source).toBe('ai')
   expect((await (await run('userA')).json()).source).toBe('cache')
   expect(calls).toBe(1)
-  expect(tracked[0]).toMatchObject({estimated_usd:0.00041,candidates:1,results:1,reasoning_tokens:20})
+  expect(tracked[0]).toMatchObject({estimated_usd:0.00042,candidates:1,results:1,reasoning_tokens:20})
+  expect(searches[0]).toMatchObject({user:'userA',sent_to_ai:true,candidate_count:1,
+    candidate_ids:[id(1)],recommended_ids:[id(1)],cache_hit:false,metrics:tracked[0]})
+  expect(searches[1]).toMatchObject({user:'userA',sent_to_ai:false,cache_hit:true,metrics:null})
   expect((await (await run('userB')).json()).source).toBe('ai')
   expect(calls).toBe(2)
   await run('userB',{seen:[id(1)]})
+  await run('userB',{wish:'Máy lạnh bắt buộc'})
   expect(calls).toBe(2)
+  expect(searches.at(-1)).toMatchObject({user:'userB',candidate_count:0,sent_to_ai:false})
   failed=true
   expect((await (await run('owner',{client:'home',organization:id(51)})).json()).source).toBe('fallback')
   expect((await (await run('owner',{client:'home',organization:id(51)})).json()).source).toBe('fallback')
   expect(calls).toBe(3)
+  expect(searches.at(-2)).toMatchObject({error:'provider_http',sent_to_ai:true})
+  expect(searches.at(-1)).toMatchObject({error:'reservation_failed',sent_to_ai:false})
 })

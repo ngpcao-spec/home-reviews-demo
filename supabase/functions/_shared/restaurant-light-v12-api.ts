@@ -7,6 +7,7 @@ type Options = {
   catalogue:(organization:string|null,locale:string)=>Promise<Catalogue>
   reserve?:(user:string,hash:string)=>Promise<{state:string; id?:string; result?:unknown}>
   finish?:(id:string,result:unknown,metrics:Record<string,unknown>)=>Promise<void>
+  recordSearch?:(user:string,search:Record<string,unknown>)=>Promise<void>
   providerKey?:()=>string
   model?:'sol'|'terra'
   prices?:{input:number; cached:number; output:number}
@@ -48,28 +49,53 @@ export function restaurantV12Handler(options: Options) {
     }
     if (request.method === 'OPTIONS') return new Response(null,{status:204,headers})
     if (request.method !== 'POST') return reply({error:'invalidOuting'},405)
+    const startedSearch = performance.now()
+    let audit: {identity:Identity; candidates:string[]; run:string|null; sentToAi:boolean} | null = null
+    const record = async (source:string, returned:string[], error:string|null, metrics?:Record<string,unknown>) => {
+      if (!audit || !options.recordSearch) return
+      const {identity,candidates,run,sentToAi} = audit
+      const event = {version,scope:identity.organization ? 'home' : 'helpeat',source,cache_hit:source==='cache',
+        duration_ms:Math.round(performance.now()-startedSearch),candidate_count:candidates.length,candidate_ids:candidates,
+        recommended_ids:returned,run_id:run,sent_to_ai:sentToAi,error,metrics:metrics??null}
+      try { await options.recordSearch(identity.user,event) }
+      catch { console.error('restaurant_light_v12_search_audit_unavailable', JSON.stringify(event)) }
+    }
     try {
       const raw = await readBody(request)
       if (!raw || !['home','helpeat'].includes(raw?.client)
         || raw.client==='home' && (typeof raw.organization!=='string' || !uuid.test(raw.organization))) throw Error('invalidOuting')
       const identity = await options.authorize(request,raw.client==='home' ? {kind:'home',organization:raw.organization} : {kind:'helpeat'})
+      if (raw.action === 'access') return reply({version})
       if (raw.action === 'zones') {
         const catalog = await options.catalogue(identity.organization,raw.locale==='fr'?'fr':'vi')
         const zones = [...new Set(catalog.restaurants.flatMap(x=>(x.zones ?? []).filter(Boolean)))].sort()
         return reply({version,zones})
       }
+      audit = {identity,candidates:[],run:null,sentToAi:false}
+      if (raw.action !== undefined && raw.action !== 'search') throw Error('invalidOuting')
       const search = readSearch(raw)
       const p = prepare(await options.catalogue(identity.organization,search.locale),search,now())
-      if (!p.candidates.length) return reply(results(p,null,'presel'))
+      audit.candidates = p.candidates.map(c=>c.card.id)
+      const respond = async (choices:ReturnType<typeof validatedChoices>,source:string,error:string|null=null,
+        metrics?:Record<string,unknown>) => {
+        const payload = results(p,choices,source)
+        await record(source,[...payload.main,...payload.alternatives].map(x=>x.id),error,metrics)
+        return reply(payload)
+      }
+      if (!p.candidates.length) return await respond(null,'presel',p.unresolved?'unsupported_mandatory_criterion':null)
       const key = options.providerKey?.()
-      if (!key || !options.reserve || !options.finish) return reply(results(p,null,'presel'))
+      if (!key || !options.reserve || !options.finish) return await respond(null,'presel','ai_disabled')
       const input = providerRequest(p,options.model)
       const attempt = await options.reserve(identity.user,await searchIdentity(p,identity.scope,input))
+      audit.run = attempt.id ?? null
       if (attempt.state === 'ok') {
         const choices = validatedChoices(attempt.result,p)
-        return reply(results(p,choices,choices?'cache':'fallback'))
+        return await respond(choices,choices?'cache':'fallback',choices?null:'invalid_cache')
       }
-      if (attempt.state !== 'reserved' || !attempt.id) return reply(results(p,null,attempt.state==='pending'?'pending':'fallback'))
+      if (attempt.state !== 'reserved' || !attempt.id) {
+        return await respond(null,attempt.state==='pending'?'pending':'fallback','reservation_'+attempt.state)
+      }
+      audit.sentToAi = true
       const started = performance.now()
       let provider
       let choices: ReturnType<typeof validatedChoices> = null
@@ -90,19 +116,31 @@ export function restaurantV12Handler(options: Options) {
       const usage = provider?.usage ?? {}
       const count = (x:unknown):number|null => typeof x==='number' && Number.isInteger(x) && x>=0 ? x : null
       const inputTokens = count(usage.input_tokens), outputTokens = count(usage.output_tokens)
-      const cached = Math.min(inputTokens ?? 0,count(usage.input_tokens_details?.cached_tokens) ?? 0)
+      const details = usage.input_tokens_details
+      const cached = Math.min(inputTokens ?? 0,count(details?.cached_tokens) ?? 0)
+      const writeBreakdown = details?.cache_write_tokens_details
+      const written30m = Math.min((inputTokens ?? 0)-cached,
+        count(writeBreakdown?.ttl_30m_tokens) ?? count(details?.cache_write_tokens) ?? 0)
+      const written12h = Math.min((inputTokens ?? 0)-cached-written30m,count(writeBreakdown?.ttl_12h_tokens) ?? 0)
       const cost = options.prices && inputTokens!==null && outputTokens!==null
-        ? ((inputTokens-cached)*options.prices.input+cached*options.prices.cached+outputTokens*options.prices.output)/1e6 : null
+        ? ((inputTokens-cached-written30m-written12h)*options.prices.input+cached*options.prices.cached
+          +written30m*options.prices.input*1.25+written12h*options.prices.input*2.5+outputTokens*options.prices.output)/1e6 : null
       const metrics = {version,model:input.model,effort:input.reasoning.effort,input_tokens:inputTokens,output_tokens:outputTokens,
-        reasoning_tokens:count(usage.output_tokens_details?.reasoning_tokens),cached_input_tokens:cached,estimated_usd:cost,
+        reasoning_tokens:count(usage.output_tokens_details?.reasoning_tokens),cached_input_tokens:cached,
+        cache_write_30m_tokens:written30m,cache_write_12h_tokens:written12h,estimated_usd:cost,
         duration_ms:Math.round(performance.now()-started),candidates:p.candidates.length,results:choices?.length??0,error:errorCode}
-      try { await options.finish(attempt.id,choices?{choices}:null,metrics) } catch { /* The reservation still suppresses a retry. */ }
-      return reply(results(p,choices,choices?'ai':'fallback'))
+      try { await options.finish(attempt.id,choices?{choices}:null,metrics) }
+      catch { errorCode ??= 'cache_write_failed' }
+      return await respond(choices,choices?'ai':'fallback',errorCode,metrics)
     } catch (error) {
       const code = error instanceof Error ? error.message : ''
       if (code==='UNAUTHORIZED') return reply({error:'signInRequired'},401)
       if (code==='FORBIDDEN') return reply({error:'forbidden'},403)
-      if (errors.has(code)) return reply({error:code==='INVALID_RECOMMENDATION_REQUEST'?'invalidOuting':code},400)
+      if (errors.has(code)) {
+        await record('error',[],code)
+        return reply({error:code==='INVALID_RECOMMENDATION_REQUEST'?'invalidOuting':code},400)
+      }
+      await record('error',[],'outingUnavailable')
       return reply({error:'outingUnavailable'},503)
     }
   }

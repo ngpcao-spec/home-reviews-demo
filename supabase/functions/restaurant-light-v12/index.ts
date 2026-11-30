@@ -28,7 +28,11 @@ Deno.serve(restaurantV12Handler({
     return data
   },
   async finish(id,result,metrics) {
-    const {error} = await adminClient.rpc('restaurant_light_v12_finish',{p_id:id,p_result:result,p_metrics:metrics})
+    const {data,error} = await adminClient.rpc('restaurant_light_v12_finish',{p_id:id,p_result:result,p_metrics:metrics})
+    if (error || !data) throw Error('UNAVAILABLE')
+  },
+  async recordSearch(user,search) {
+    const {error} = await adminClient.rpc('restaurant_light_v12_log',{p_user:user,p_search:search})
     if (error) throw Error('UNAVAILABLE')
   },
   providerKey: () => Deno.env.get('RESTAURANT_LIGHT_V12_AI_ENABLED')==='true' ? Deno.env.get('OPENAI_API_KEY') ?? '' : '',
