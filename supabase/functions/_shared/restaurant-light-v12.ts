@@ -21,6 +21,7 @@ export type RestaurantSource = {
   contact?: string; photo?: string; placeId?: string; type?: string; cuisines?: string[]; specialties?: string[]
   usages?: string[]; categoryLabels?: string[]; features?: Record<string, { value?: unknown } | boolean>
   capacity?: number; dishSpecialty?: string; menu?: Term[]; score?: number; sheet?: SheetRow
+  reportSheets?: { score: number | null; sheet: SheetRow }[]
 }
 export type Catalogue = { restaurants: RestaurantSource[]; dishTerms: Term[] }
 type Group = 'main' | 'alternative'
@@ -191,11 +192,17 @@ function regionValues(r: RestaurantSource) {
 const matchesZone = (r: RestaurantSource, zone: string) => regionValues(r).some(value=>phrase(words(value),words(zone)))
 
 function enrich(r: RestaurantSource) {
-  const lightRow = r.sheet
-  const proposal = lightRow ? shortlistRestaurants([lightRow],lightRow.organization_id,lightRow.language,{
-    geography:'not_requested',preferences:{features:Object.keys(featureLabel)},
-  }).proposals[0] : null
-  const light = lightRow && proposal ? restaurantLightSheet(lightRow,lightRow.language,()=>proposal) : null
+  const reports = r.reportSheets ?? (r.sheet ? [{sheet:r.sheet,score:r.score}] : [])
+  const selected = reports.map(report=>{
+    const sheet = report.sheet
+    const proposal = sheet.establishment_id === r.id ? shortlistRestaurants([sheet],sheet.organization_id,sheet.language,{
+      geography:'not_requested',preferences:{features:Object.keys(featureLabel)},
+    }).proposals[0] : undefined
+    return { ...report, proposal }
+  }).find(report=>report.proposal)
+  const proposal = selected?.proposal
+  const light = selected && proposal
+    ? restaurantLightSheet(selected.sheet,selected.sheet.language,()=>proposal) : null
   const features: Record<string,Fact> = {...light?.google_features}
   for (const [key,data] of Object.entries(r.features ?? {})) {
     const value = typeof data === 'boolean' ? data : data?.value
@@ -214,8 +221,9 @@ function enrich(r: RestaurantSource) {
   const categories = uniq([r.type ?? '', ...list(r.cuisines),...list(r.specialties),...list(r.usages),...list(r.categoryLabels),
     ...list(light?.cuisines),...list(light?.specialties),...list(light?.usages)])
   const capacity = finite(r.capacity) && Number.isInteger(r.capacity) && r.capacity > 0 ? r.capacity : null
-  const score = finite(r.score) && r.score >= 0 && r.score <= 6 ? r.score : null
-  return { ...r, light, features, reported, categories, notes, capacity, score,
+  const savedScore = r.reportSheets ? selected?.score : r.score
+  const score = finite(savedScore) && savedScore >= 0 && savedScore <= 6 ? savedScore : null
+  return { ...r, sheet:selected?.sheet, light, features, reported, categories, notes, capacity, score,
     menuNames: uniq((r.menu ?? []).map(x=>safeText(x.name))), specialties: uniq([r.dishSpecialty ?? '',...list(r.specialties),...list(light?.specialties)]) }
 }
 type Venue = ReturnType<typeof enrich>
@@ -327,6 +335,7 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date()) 
       capacity:r.capacity ?? undefined, group_fit:groupFit===3?'documented':groupFit===0?'too_small':groupFit===2?'groups_reported':'unknown',
       attributes:r.features, reported_features:r.reported, matched_wishes:labels('known'), unknown_wishes:labels('unknown'),
       unmet_wishes:labels('unmet'), report:r.notes ? {
+        ...(r.reportSheets && r.light ? {analyzed_at:r.light.report.date,freshness:r.light.report.freshness} : {}),
         positive:r.notes.positive.filter(point=>point.category!=='price'),
         negative:r.notes.negative.filter(point=>point.category!=='price'),
       } : undefined }
@@ -336,7 +345,10 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date()) 
   return { search, visit, radius, zones, candidates, mainCount, altCount, unresolved:intent.unresolved,
     input:{ engine:version, light_sheet:LIGHT_SHEET_VERSION, language:search.locale, wish:search.wish,
       party:search.party, meal:{mode:search.moment,local:visit.context,timezone:'Asia/Ho_Chi_Minh'},area:localArea,
-      allocation:{main:mainCount,alternative:altCount}, candidates:candidates.map(c=>c.input) } }
+      allocation:{main:mainCount,alternative:altCount},
+      ...(candidates.some(c=>c.input.report?.analyzed_at) ? {
+        review_observations: 'These observations describe reviews analyzed as of each report date. They do not guarantee current conditions.',
+      } : {}), candidates:candidates.map(c=>c.input) } }
 }
 
 export type PreparedV12 = ReturnType<typeof prepare>

@@ -10,6 +10,7 @@ type Options = {
   recordSearch?:(user:string,search:Record<string,unknown>)=>Promise<void>
   providerKey?:()=>string
   model?:'sol'|'terra'
+  channel?:'test'
   prices?:{input:number; cached:number; output:number}
   http?: typeof fetch
   now?:()=>Date
@@ -55,6 +56,7 @@ export function restaurantV12Handler(options: Options) {
       if (!audit || !options.recordSearch) return
       const {identity,candidates,run,sentToAi} = audit
       const event = {version,scope:identity.organization ? 'home' : 'helpeat',source,cache_hit:source==='cache',
+        ...(options.channel ? {channel:options.channel} : {}),
         duration_ms:Math.round(performance.now()-startedSearch),candidate_count:candidates.length,candidate_ids:candidates,
         recommended_ids:returned,run_id:run,sent_to_ai:sentToAi,error,metrics:metrics??null}
       try { await options.recordSearch(identity.user,event) }

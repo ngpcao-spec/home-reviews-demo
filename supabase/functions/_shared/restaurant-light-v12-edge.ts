@@ -1,0 +1,52 @@
+import { assertMembership, requireUser } from './auth.ts'
+import { restaurantV12Handler } from './restaurant-light-v12-api.ts'
+import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
+
+const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
+const adminClient = createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}})
+
+export function createRestaurantLightV12Edge(test = false) {
+  return restaurantV12Handler({
+    async authorize(request,audience) {
+      const context = await requireUser(request)
+      if (!pilotIds.has(context.user.id)) throw Error('FORBIDDEN')
+      if (audience.kind==='home') {
+        if (test) throw Error('FORBIDDEN')
+        await assertMembership(context.client,context.user.id,audience.organization,['owner','admin','manager'])
+        return {user:context.user.id,scope:'home:'+audience.organization,organization:audience.organization}
+      }
+      const {data,error} = await context.client.rpc('helpeat_google_user')
+      if (error || context.user.is_anonymous || data!==context.user.id) throw Error('FORBIDDEN')
+      return {user:context.user.id,scope:test?'helpeat:test:dated-reports-v1':'helpeat',organization:null}
+    },
+    async catalogue(organization,language) {
+      const rpc = test ? 'restaurant_light_v12_test_source' : 'restaurant_light_v12_source'
+      const {data,error} = await adminClient.rpc(rpc,{p_organization:organization,p_language:language})
+      if (error || !data) throw Error('UNAVAILABLE')
+      return data
+    },
+    async reserve(user,hash) {
+      const {data,error} = await adminClient.rpc('restaurant_light_v12_reserve',{p_user:user,p_hash:hash})
+      if (error || !data) throw Error('UNAVAILABLE')
+      return data
+    },
+    async finish(id,result,metrics) {
+      const {data,error} = await adminClient.rpc('restaurant_light_v12_finish',{p_id:id,p_result:result,p_metrics:metrics})
+      if (error || !data) throw Error('UNAVAILABLE')
+    },
+    async recordSearch(user,search) {
+      const {error} = await adminClient.rpc('restaurant_light_v12_log',{p_user:user,p_search:search})
+      if (error) throw Error('UNAVAILABLE')
+    },
+    providerKey: () => Deno.env.get('RESTAURANT_LIGHT_V12_AI_ENABLED')==='true' ? Deno.env.get('OPENAI_API_KEY') ?? '' : '',
+    channel: test ? 'test' : undefined,
+    model: Deno.env.get('RESTAURANT_LIGHT_V12_MODEL')==='terra' ? 'terra' : 'sol',
+    prices: (() => {
+      const [input,cached,output] = ['INPUT','CACHED_INPUT','OUTPUT'].map(field=>{
+        const value = Deno.env.get('RESTAURANT_LIGHT_V12_USD_PER_MTOK_'+field)
+        return value ? Number(value) : NaN
+      })
+      return [input,cached,output].every(value=>Number.isFinite(value) && value>=0) ? {input,cached,output} : undefined
+    })(),
+  })
+}

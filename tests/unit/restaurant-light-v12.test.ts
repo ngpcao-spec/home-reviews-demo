@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { prepare, providerRequest, readSearch, results, searchIdentity, validatedChoices, type Catalogue, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
 import { restaurantV12Handler } from '../../supabase/functions/_shared/restaurant-light-v12-api.ts'
+import { recommendationSheet } from '../fixtures/restaurant-recommendation-catalogue'
 
 const now = new Date('2026-11-30T03:30:00Z')
 const id = (index:number)=>'aaaaaaaa-0000-4000-8000-'+String(index).padStart(12,'0')
@@ -122,6 +123,39 @@ it('builds the cache identity from eligibility, group, language, origin, version
   expect(await keyed({seen:[id(1)]})).not.toBe(normal)
   expect(await keyed({},[venue(1,{hours:fullHours(900,1080)})])).not.toBe(normal)
   expect(await keyed({},[venue(1)],'home:'+id(40))).not.toBe(normal)
+})
+
+it('uses the latest valid report, retains corpus-changed evidence and refreshes the cache for a replacement',async()=>{
+  const dated = recommendationSheet(id(1),{reservation:'Plusieurs avis évoquent un service lent.'})
+  dated.stale = true
+  dated.stale_reason = 'CORPUS_CHANGED'
+  dated.publication!.stale = true
+  dated.publication!.stale_reason = 'CORPUS_CHANGED'
+  const invalid = structuredClone(dated)
+  invalid.publication!.report_id = id(99)
+  const replacement = structuredClone(dated)
+  replacement.report_generated_at = '2026-11-30T01:00:00Z'
+  replacement.publication!.generated_at = replacement.report_generated_at
+  replacement.stale = false
+  replacement.publication!.stale = false
+  const withReports = (reportSheets:RestaurantSource['reportSheets'])=>prepare(catalogue([
+    venue(1,{reportSheets,menu:[{name:'Hải sản'}]}),venue(2,{reportSheets:[]}),
+  ]),search({wish:'Hải sản'}),now)
+  const before = withReports([])
+  const corrected = withReports([{score:6,sheet:invalid},{score:4,sheet:dated}])
+  const current = withReports([{score:4,sheet:replacement},{score:4,sheet:dated}])
+  const input = corrected.candidates[0].input
+  expect(input).toMatchObject({menu:['Hải sản'],report:{analyzed_at:dated.report_generated_at,freshness:'corpus_changed',
+    positive:expect.any(Array),negative:[expect.objectContaining({text:'Plusieurs avis évoquent un service lent.'})]}})
+  expect(input.scores).toMatchObject({global:expect.any(String),quality:expect.any(String),service:expect.any(String),ambiance:expect.any(String)})
+  expect(corrected.candidates[0].card).toMatchObject({score:4,report:{date:dated.report_generated_at}})
+  expect(corrected.candidates[1].card).toMatchObject({score:null,report:null})
+  expect(corrected.input.review_observations).toContain('do not guarantee current conditions')
+  expect(current.candidates[0].input.report).toMatchObject({analyzed_at:replacement.report_generated_at,freshness:'current'})
+  const key = (p:typeof before)=>searchIdentity(p,'helpeat',providerRequest(p,'terra'))
+  expect(await key(before)).not.toBe(await key(corrected))
+  expect(await key(current)).not.toBe(await key(corrected))
+  expect(providerRequest(before,'terra').instructions).toBe(providerRequest(corrected,'terra').instructions)
 })
 
 it('authorizes each audience separately, caches one call and suppresses retries and empty searches',async()=>{
