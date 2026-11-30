@@ -10,6 +10,8 @@ import { Link } from 'react-router-dom'
 import { useJevAccess } from '../lib/use-jev-access'
 import { jevMessages } from '../i18n/jev'
 import { recommendationMessages } from '../i18n/recommendations'
+import { adminMessages } from '../i18n/home-reviews-admin'
+import { useHomeReviewsAdmin } from '../lib/home-reviews-admin'
 import {
   currentPushSubscription,
   disablePushNotifications,
@@ -41,6 +43,7 @@ export function SettingsPage() {
   const { currentUser, establishments, demoMode, pushToast, monitoringIntervalHours, preferredLanguage, updatePreferredLanguage, updateMonitoringInterval: persistMonitoringInterval, signOut } = useApp()
   const { messages, language } = useI18n()
   const jevAccess=useJevAccess(currentUser.id,demoMode)
+  const adminAccess=useHomeReviewsAdmin(currentUser.id,demoMode)
   const [inApp, setInApp] = useState(true)
   const [signingOut, setSigningOut] = useState(false)
   const [pushState, setPushState] = useState<PushUiState>(() => getPushUiState(
@@ -161,6 +164,7 @@ export function SettingsPage() {
   <section className="profile-card card"><div className="profile-avatar">{currentUser.avatarUrl ? <img src={currentUser.avatarUrl} alt="" referrerPolicy="no-referrer" /> : currentUser.initials}</div><div><h2>{currentUser.name}</h2><p>{currentUser.email}</p><span>{messages.settings.googleAccount}</span></div></section>
   {demoMode&&<div className="demo-banner"><Sparkles/><div><strong>{messages.settings.demo}</strong><span>{messages.settings.demoDetail}</span></div></div>}
   {!demoMode&&<SettingsSection title={recommendationMessages[language].title}><Link className="setting-row clickable" to="/plus/recommandations"><div className="setting-icon"><Sparkles/></div><div><strong>{recommendationMessages[language].menu}</strong><span>{recommendationMessages[language].private}</span></div><ChevronRight/></Link></SettingsSection>}
+  {!demoMode&&adminAccess.data===true&&<SettingsSection title={adminMessages[language].title}><Link className="setting-row clickable" to="/plus/administration"><div className="setting-icon"><Shield/></div><div><strong>{adminMessages[language].title}</strong><span>{adminMessages[language].menu}</span></div><ChevronRight/></Link></SettingsSection>}
   {jevAccess.data===true&&<SettingsSection title={jevMessages[language].experimental}><Link className="setting-row clickable" to="/plus/jev-benchmark"><div className="setting-icon"><Sparkles/></div><div><strong>{jevMessages[language].menu}</strong><span>Jev / GPT-6.1 Sol</span></div><ChevronRight/></Link></SettingsSection>}
   <SettingsSection title={messages.settings.account}><SettingLink icon={<User/>} title={messages.settings.profile} detail={messages.settings.profileDetail}/><button className="setting-row"><div className="setting-icon google-setting-icon">G</div><div><strong>{messages.settings.googleLogin}</strong><span>{messages.settings.googleLoginDetail}</span></div></button><button className="setting-row clickable danger" onClick={() => void disconnect()} disabled={signingOut}><div className="setting-icon"><LogOut/></div><div><strong>{signingOut ? '…' : messages.settings.signOut}</strong><span>{messages.settings.signOutDetail}</span></div><ChevronRight/></button></SettingsSection>
   <SettingsSection title={messages.language.settingTitle}><div className="settings-info card"><label htmlFor="preferred-language">{messages.language.settingDetail}</label><select id="preferred-language" className="monitoring-select" value={preferredLanguage ?? 'fr'} disabled={savingLanguage} onChange={(event) => void changeLanguage(event.target.value as PreferredLanguage)}><option value="fr">Français</option><option value="vi">Tiếng Việt</option></select></div></SettingsSection>
