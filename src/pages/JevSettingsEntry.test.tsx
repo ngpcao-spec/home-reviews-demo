@@ -5,6 +5,7 @@ import { SettingsPage } from './SettingsPage'
 import { I18nProvider } from '../i18n'
 const gate=vi.hoisted(()=>({data:false,isPending:false}))
 vi.mock('../lib/use-jev-access',()=>({useJevAccess:()=>gate}))
+vi.mock('../lib/home-reviews-admin',()=>({useHomeReviewsAdmin:()=>({data:false})}))
 vi.mock('../app/AppContext',()=>({useApp:()=>({currentUser:{id:'user',name:'HOME',email:'',initials:'H'},establishments:[],notifications:[],demoMode:false,monitoringIntervalHours:12,preferredLanguage:'fr',pushToast:vi.fn(),updatePreferredLanguage:vi.fn(),updateMonitoringInterval:vi.fn(),signOut:vi.fn()})}))
 vi.mock('../lib/push-notifications',()=>({pushIsSupported:()=>false,getPushUiState:()=> 'unsupported',isIosDevice:()=>false,isStandalonePwa:()=>false,currentPushSubscription:async()=>null,disablePushNotifications:vi.fn(),enablePushNotifications:vi.fn()}))
 afterEach(()=>cleanup())

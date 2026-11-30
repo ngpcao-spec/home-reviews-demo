@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import type { PGlite } from '@electric-sql/pglite'
 import Ajv from 'ajv'
 import { dishDatabase, ORG, ORG2, USER, USER2, savedMenu } from '../fixtures/dish-associations-database'
+import { configureMenus } from '../fixtures/rainminer-menu-database'
 import { advanceMenuDishAi, classifyMenuWithAi, CONTRACT, menuAiRequest, validateMenuClassification, type MenuClassification, type MenuItem, type MenuPacket } from '../../supabase/functions/_shared/menu-dish-ai'
 import type { DishProfile, DishMatch } from '../../src/lib/restaurant-dishes'
 import bun from '../fixtures/bun-bo-huong-giang-menu-saved.json'
@@ -29,6 +30,20 @@ beforeAll(async()=>{
  }
  await db.exec(readFileSync('supabase/migrations/20261128082837_name_based_restaurant_specialty.sql','utf8'))
  await db.exec(readFileSync('supabase/migrations/20261128082838_ai_specialty_choice.sql','utf8'))
+ // Cross-repository dependencies are covered by Helpeat's catalogue tests.
+ // Stub only the two boundary functions needed to exercise the real HOME queue.
+ await db.exec(`
+   create table auth.users(id uuid primary key);
+   insert into auth.users values ('${USER}'),('${USER2}');
+   create table private.home_reviews_platform_admins(user_id uuid primary key);
+   create function private.home_reviews_is_platform_admin() returns boolean
+     language sql stable set search_path='' as $$
+     select exists(select 1 from private.home_reviews_platform_admins where user_id=auth.uid())
+   $$;
+   create function private.helpeat_read_catalog() returns jsonb
+     language sql stable as $$ select '{"restaurants":[]}'::jsonb $$;
+ `)
+ await db.exec(readFileSync('supabase/migrations/20261130004607_home_reviews_admin_dashboard.sql','utf8'))
 },30000)
 afterAll(async()=>{await db?.close()})
 beforeEach(async()=>{await db.exec("begin;update private.menu_dish_ai_settings set enabled=true,enabled_since='1970-01-01'")})
@@ -70,6 +85,83 @@ const workerRpc=async(name:string,args:Record<string,unknown>)=>{
   return {data:name==='claim_menu_dish_ai'?response.rows:response.rows[0].v,error:null}
  } catch(error) { return {data:null,error} }
 }
+
+it('admin operations report menu availability and respect the existing classification circuit', async()=>{
+ const est=await add('Bánh cuốn de test','ChIJAdminFiltered')
+ await add('Sans carte','ChIJAdminMissing')
+ await db.query("update private.menu_dish_ai_settings set enabled=false")
+ await save(est,'ChIJAdminFiltered','admin-current-menu',[{placeId:'ChIJAdminFiltered',name:'Bánh cuốn',category:'Plat'}],[])
+ await db.query("select set_config('request.jwt.claim.sub',$1,true)",[USER])
+ await db.exec('savepoint no_admin')
+ await expect(db.query("select public.home_reviews_admin_snapshot('overview')")).rejects.toThrow('ADMIN_REQUIRED')
+ await db.exec('rollback to savepoint no_admin')
+ await db.query('insert into private.home_reviews_platform_admins values($1)',[USER])
+ const snapshot=async(view:string,search='',missing=false)=>(await db.query<{v:Record<string,unknown>}>(
+   'select public.home_reviews_admin_snapshot($1,$2,0,$3) v',[view,search,missing])).rows[0].v
+ expect(await snapshot('overview')).toMatchObject({active:2,missing:1,rainminerUsd:null})
+ expect(await snapshot('restaurants','banh cuon')).toMatchObject({total:1,rows:[{name:'Bánh cuốn de test',menu_lines:1,has_details:true}]})
+ expect(await snapshot('restaurants','',true)).toMatchObject({total:1,rows:[{name:'Sans carte',menu_lines:null}]})
+ const prepare=async(run:string)=>(await db.query<{v:string}>(
+   "select public.home_reviews_admin_menu_action($1,'prepare_classification',$2) v",[est,run])).rows[0].v
+ expect(await prepare('different-archived-menu')).toBe('stale_menu')
+ expect(await prepare('admin-current-menu')).toBe('classification_disabled')
+ await db.query("update private.menu_dish_ai_settings set enabled=true,enabled_since=clock_timestamp()+interval '1 day'")
+ await db.query('select private.refresh_restaurant_dishes($1)',[est])
+ expect((await db.query('select id from private.menu_dish_ai_runs')).rows).toHaveLength(0)
+ expect(await prepare('admin-current-menu')).toBe('queued')
+ expect(await prepare('admin-current-menu')).toBe('queued')
+ expect((await db.query('select id from private.menu_dish_ai_runs')).rows).toHaveLength(1)
+ expect((await db.query('select id from public.rainminer_menu_jobs')).rows).toHaveLength(1)
+ expect(await snapshot('jobs')).toMatchObject({total:6,rows:expect.arrayContaining([expect.objectContaining({kind:'action',status:'stale_menu'})])})
+})
+
+it('authorizes one paid collection with explicit confirmation and keeps equivalent requests idempotent', async()=>{
+ const venue=await add('Menu demandé','ChIJAdminCollect',ORG2)
+ await add('Hors de la demande','ChIJAdminUnrelated',ORG2)
+ await asUser()
+ const request=crypto.randomUUID()
+ const collect=async(confirmed:boolean)=>(await db.query<{v:string}>(
+   "select public.home_reviews_admin_menu_action($1,'collect_menu',$2,$3) v",[venue,request,confirmed])).rows[0].v
+ await db.exec('savepoint ordinary')
+ await expect(collect(true)).rejects.toThrow('ADMIN_REQUIRED')
+ await db.exec('rollback to savepoint ordinary')
+ await db.query('insert into private.home_reviews_platform_admins values($1)',[USER])
+ expect(await collect(true)).toBe('MENU_LAUNCHES_DISABLED')
+ await db.exec('savepoint not_confirmed')
+ await expect(collect(false)).rejects.toThrow('MENU_PAID_CONFIRMATION_REQUIRED')
+ await db.exec('rollback to savepoint not_confirmed')
+ await configureMenus(db)
+ expect(await collect(true)).toBe('collection_requested')
+ await db.query('update private.rainminer_menu_config set launches_enabled=false')
+ expect(await collect(true)).toBe('collection_requested')
+ expect((await db.query('select establishment_id,trigger_kind,status,run_id from public.rainminer_menu_jobs')).rows)
+  .toEqual([{establishment_id:venue,trigger_kind:'manual',status:'queued',run_id:null}])
+ expect((await db.query('select id from private.menu_dish_ai_runs')).rows).toEqual([])
+})
+
+it('admin cancellation touches only the exact unclaimed, unshared collection', async()=>{
+ const place='ChIJAdminExclusive'
+ const est=await add('Menu à annuler',place), other=await add('Autre fiche',place,ORG2)
+ const runningVenue=await add('Collecte en cours','ChIJAdminRunning')
+ const job=async(status:string,venue=est,jobPlace=place)=>(await db.query<{id:string}>(`
+   insert into public.rainminer_menu_jobs(establishment_id,place_id,request_id,status)
+   values($1,$2,gen_random_uuid(),$3) returning id`,[venue,jobPlace,status])).rows[0].id
+ const queued=await job('queued'), started=await job('running',runningVenue,'ChIJAdminRunning')
+ await db.query("select set_config('request.jwt.claim.sub',$1,true)",[USER])
+ await db.query('insert into private.home_reviews_platform_admins values($1)',[USER])
+ const cancel=async(id:string,venue=est)=>(await db.query<{v:string}>(
+   "select public.home_reviews_admin_menu_action($1,'cancel_collection',$2) v",[venue,id])).rows[0].v
+ expect(await cancel(queued,other)).toBe('unchanged')
+ expect(await cancel(started,runningVenue)).toBe('unchanged')
+ await db.query('insert into private.rainminer_menu_requests(establishment_id,request_id,place_id,job_id) values($1,gen_random_uuid(),$2,$3)',[other,place,queued])
+ expect(await cancel(queued)).toBe('unchanged')
+ await db.query('delete from private.rainminer_menu_requests where job_id=$1',[queued])
+ expect(await cancel(queued)).toBe('cancelled')
+ expect(await cancel(queued)).toBe('unchanged')
+ expect((await db.query('select id,status,error_code from public.rainminer_menu_jobs')).rows).toEqual(expect.arrayContaining([
+   {id:queued,status:'failed',error_code:'MENU_CANCELLED_BY_ADMIN'}, {id:started,status:'running',error_code:null},
+ ]))
+})
 const fakeAi=(result:unknown)=>{
  const call=vi.fn(async(url:RequestInfo|URL,init?:RequestInit)=>{
   expect(String(url)).toBe('https://api.openai.com/v1/responses')
