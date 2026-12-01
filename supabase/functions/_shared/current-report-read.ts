@@ -38,7 +38,7 @@ export async function readCurrentReports(c:AuthContext,input:{establishment_id:s
  }
  const requested=versions.data.find(v=>v.id===request.data?.comparison_id);
  const available=versions.data.find(v=>v.current_source_run_id&&['completed','needs_review'].includes(v.state));
- const chosen=publication.data?undefined:input.comparison_id??(request.data?.engine==='jev_sol_v2'?
+ const chosen=publication.data||(policy.enabled&&['failed','completed'].includes(request_run?.status??''))?undefined:input.comparison_id??(request.data?.engine==='jev_sol_v2'?
   (requested&&['completed','needs_review'].includes(requested.state)?requested.id:available?.id??requested?.id):
   routing.data.engine==='jev_sol_v2'?available?.id:versions.data.find(v=>v.configuration_version!=='jev-multi-review-initial-v1')?.id);
  if(input.comparison_id&&!versions.data.some(v=>v.id===input.comparison_id))throw Error('FORBIDDEN');
@@ -53,7 +53,7 @@ export async function readCurrentReports(c:AuthContext,input:{establishment_id:s
    if(t.error)throw Error('BATCH_READ_FAILED');run=b.data;
    batch_progress={run_id:b.data.id,completed_batches:t.data.filter(x=>x.status==='completed').length,total_batches:t.data.length,
     completed_reviews:t.data.filter(x=>x.status==='completed').reduce((s,x)=>s+x.reviews,0),total_reviews:t.data.reduce((s,x)=>s+x.reviews,0),
-    unknown_batches:t.data.filter(x=>x.status==='unknown').length,can_resume:b.data.status==='running'&&b.data.armed&&Date.parse(b.data.expires_at)>Date.now(),sol_attempts:b.data.sol_request_count};
+    unknown_batches:t.data.filter(x=>x.status==='unknown').length,can_resume:!row.current_source_run_id&&b.data.status==='running'&&b.data.armed&&Date.parse(b.data.expires_at)>Date.now(),sol_attempts:b.data.sol_request_count};
   }
  }else if(request.data?.engine==='jev_sol_v2'){
   const r=await c.admin.from('historical_report_runs').select('id,status,error_code,created_at').eq('id',request.data.source_run_id).eq('organization_id',org).single();if(r.error)throw Error('CURRENT_REPORT_READ_FAILED');run={...r.data,stage:'preparing'};

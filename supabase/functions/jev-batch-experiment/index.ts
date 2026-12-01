@@ -17,8 +17,9 @@ Deno.serve(async request=>{
   const body=await request.json(),admin=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}});
   if(body.action==='resume'){
    if(typeof body.run_id!=='string')throw Error('BATCH_RUN_REQUIRED');
-   const c=await requireUser(request),r=await c.client.from('analysis_jev_batch_runs').select('organization_id').eq('id',body.run_id).single();
+   const c=await requireUser(request),r=await c.client.from('analysis_jev_batch_runs').select('organization_id,current_source_run_id').eq('id',body.run_id).single();
    if(r.error)throw Error('FORBIDDEN');await assertMembership(c.client,c.user.id,r.data.organization_id,['owner','admin','manager']);
+   if(r.data.current_source_run_id)return json({error:'REPORT_MANUAL_RESUME_UNAVAILABLE'},409);
    const wake=await c.admin.rpc('jev_batch_wake',{p_run:body.run_id});if(wake.error)throw Error('BATCH_RESUME_FAILED');return json({accepted:wake.data!==null,new_authorization:false,retries:0});
   }
   const auth=await admin.rpc('verify_review_scheduler_token',{p_token:request.headers.get('x-home-reviews-scheduler')??''});
@@ -61,10 +62,19 @@ Deno.serve(async request=>{
   if(body.action!=='step')throw Error('BATCH_ACTION_INVALID');
   EdgeRuntime.waitUntil(processBatchExperiment(port,body.run_id,{jev:Deno.env.get('TYPESAFE_API_KEY')??'',sol:Deno.env.get('OPENAI_API_KEY')??''},fetch)
    .catch(async e=>{
-    const code=e instanceof Error&&/^[A-Z_0-9]+$/.test(e.message)?e.message:'BATCH_STEP_FAILED_NO_RETRY';
-    const r=await admin.from('analysis_jev_batch_runs').select('stage').eq('id',body.run_id).single();
-    if(['auto_prepare','auto_plan','prepare_evidence','measure_sol'].includes(r.data?.stage)||code==='BATCH_SHARED_SOL_PREVIOUS_FAILED')await rpc('jev_batch_stop',{p_run:body.run_id,p_error:code});
+    const code=e instanceof Error&&/^[A-Z][A-Z_0-9]{0,95}$/.test(e.message)?e.message:'BATCH_STEP_FAILED_NO_RETRY';
+    const r=await admin.from('analysis_jev_batch_runs').select('stage,current_source_run_id').eq('id',body.run_id).maybeSingle();
     console.error('BATCH_STEP_STOPPED_RECEIPTS_RETAINED_NO_RETRY',code);
+    if(r.data?.current_source_run_id){
+     const failed=await admin.rpc('fail_manual_report_attempt',{p_source:r.data.current_source_run_id,p_error:code});
+     if(failed.error){
+      // During deployment or a failed acknowledgement, fall back to the
+      // existing idempotent stop. The deadline is the last recovery path.
+      await rpc('jev_batch_stop',{p_run:body.run_id,p_error:code}).catch(()=>console.error('MANUAL_REPORT_FAILURE_NOT_RECORDED'));
+     }
+    }else if(['auto_prepare','auto_plan','prepare_evidence','measure_sol'].includes(r.data?.stage)||code==='BATCH_SHARED_SOL_PREVIOUS_FAILED'){
+     await rpc('jev_batch_stop',{p_run:body.run_id,p_error:code});
+    }
    }));
   return json({accepted:true,automatic_retry:false},202);
  }catch(e){return json({error:e instanceof Error?e.message:'BATCH_REQUEST_FAILED'},409);}

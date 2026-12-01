@@ -21,14 +21,13 @@ export const activeHistoricalRun = (run: HistoricalRun | null) => !!run && ['que
 export interface GenerationState {
   phase: 'idle' | 'generating' | 'paused' | 'failed'
   run: HistoricalRun | null
-  feedback: 'success' | 'empty' | 'abandoned' | null
+  feedback: 'success' | 'empty' | 'already_running' | null
 }
 interface Dependencies<T> {
   establishmentId: string
   language: string
   readStatus: () => Promise<HistoricalRun | null>
   enqueue: (body: { establishment_id: string; preferred_language: string; force: true;request_id?:string }) => Promise<GenerationReply<T>>
-  abandon?: (requestId:string) => Promise<void>
   intent?:{read:()=>string|null;write:(id:string|null)=>void}
   readReport: () => Promise<void>
   saveReport: (report: T) => void
@@ -81,25 +80,8 @@ export class HistoricalGeneration<T> {
     return this.execute(false)
   }
   start = () => this.execute(true)
-  abandon = async () => {
-    const run=this.state.run
-    if(this.busy||!this.canRun()||run?.status!=='failed'||!run.request_id||!run.can_abandon||!this.deps.abandon)return false
-    this.busy=true;this.clearTimer()
-    try{
-      await this.deps.abandon(run.request_id)
-      if(this.retired)return false
-      this.intent=null;this.deps.intent?.write(null)
-      this.emit({phase:'idle',run:null,feedback:'abandoned'})
-      return true
-    }catch{
-      // A lost acknowledgment is reconciled by read only, never a new report.
-      try{const latest=await this.deps.readStatus();if(latest?.abandoned){await this.observe(latest);return true}}catch{/* Retain the failed request for an explicit later action. */}
-      return false
-    }finally{this.busy=false}
-  }
   private async observe(run: HistoricalRun | null) {
     if (this.retired) return
-    if(run?.abandoned){this.intent=null;this.deps.intent?.write(null);this.emit({phase:'idle',run:null,feedback:'abandoned'});return}
     if(run?.request_id&&run.request_id===this.intent){this.intent=null;this.deps.intent?.write(null)}
     this.emit({ run, phase: run?.status === 'failed' ? 'failed' : activeHistoricalRun(run)
       ? this.canRun() ? 'generating' : 'paused' : 'idle', feedback: run?.status==='failed' && run.error_code==='NO_REVIEWS_AVAILABLE'?'empty':null })
@@ -133,6 +115,9 @@ export class HistoricalGeneration<T> {
         this.emit({ phase: 'idle', run: this.state.run ? { ...this.state.run, status: 'completed', resumable: false } : null, feedback: 'success' })
       } else if (result.error === 'NO_REVIEWS_AVAILABLE') {
         this.emit({ phase: 'idle', run: null, feedback: 'empty' })
+      } else if (result.error === 'REPORT_ALREADY_IN_PROGRESS') {
+        this.intent=null;this.deps.intent?.write(null)
+        this.emit({ phase: run?.status==='failed'?'failed':'idle', run, feedback: 'already_running' })
       } else if (result.run) {
         await this.observe(result.run)
         if(activeHistoricalRun(result.run)) this.later()

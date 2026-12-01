@@ -86,6 +86,15 @@ export const supabase={
       if(localStorage.getItem('server-owned-report-test')==='true')return {data:await (await fetch('/__test/historical-status')).json(),error:null}
       return{data:{run:resumeHarness.run},error:null}
     }
+    if(name==='parallel-reports' && options?.body.action==='read_current'){
+      return {data:{routing:{engine:'sol_legacy'},legacy_report:report(user().id),versions:[],experimental:null,run:null,tasks:[]},error:null}
+    }
+    if(name==='generate-historical-report' && resumeHarness.run?.status==='failed' && typeof options?.body.request_id==='string'){
+      resumeHarness.stepCalls.push(options.body)
+      const run={...resumeHarness.run,request_id:options.body.request_id,generation_id:'fresh-attempt',status:'queued' as const,progress:0,resumable:false,error_code:null}
+      resumeHarness.run=run
+      return {data:{run},error:null}
+    }
     if(name==='generate-historical-report' && resumeHarness.run?.status==='running'){
       resumeHarness.stepCalls.push(options?.body ?? {})
       const run=resumeHarness.run

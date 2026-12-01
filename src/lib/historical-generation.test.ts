@@ -18,26 +18,24 @@ it('a committed reload isolates retired report intents; a cold-boot retry within
  await next.start();expect(f.deps.enqueue).toHaveBeenCalledWith(expect.objectContaining({request_id:newId}))
  next.dispose()
 })
-it('explicit abandonment clears the stale intent and requires another click before a fresh full generation',async()=>{
- const f=setup(),abandon=vi.fn().mockResolvedValue(undefined);let stored:string|null='old-request';
+it('reopening a failed report reads its status and only an explicit restart creates a fresh intent',async()=>{
+ const f=setup();let stored:string|null='old-request';
  const intent={read:()=>stored,write:(id:string|null)=>{stored=id}}
- f.controller.dispose();const c=new HistoricalGeneration({...f.deps,abandon,intent})
- const failed=running({status:'failed',request_id:'old-request',can_abandon:true,unknown_batches:1})
+ f.controller.dispose();const c=new HistoricalGeneration({...f.deps,intent})
+ const failed=running({status:'failed',request_id:'old-request',unknown_batches:1})
  f.deps.readStatus.mockResolvedValue(failed);c.attach();await flush()
- expect(await c.abandon()).toBe(true);expect(abandon).toHaveBeenCalledWith('old-request');expect(stored).toBeNull()
- expect(c.getSnapshot()).toMatchObject({phase:'idle',run:null,feedback:'abandoned'});expect(f.deps.enqueue).not.toHaveBeenCalled()
- f.deps.readStatus.mockResolvedValue({...failed,abandoned:true,can_abandon:false})
+ expect(stored).toBeNull()
+ expect(c.getSnapshot()).toMatchObject({phase:'failed',run:failed});expect(f.deps.enqueue).not.toHaveBeenCalled()
  await c.wake(true);expect(f.deps.enqueue).not.toHaveBeenCalled()
- await c.start();expect(f.deps.enqueue).toHaveBeenCalledOnce()
- expect(f.deps.enqueue).toHaveBeenCalledWith(expect.objectContaining({request_id:expect.not.stringContaining('old-request')}));c.dispose()
+ await Promise.all([c.start(),c.start()]);expect(f.deps.enqueue).toHaveBeenCalledOnce()
+ expect(f.deps.enqueue).toHaveBeenCalledWith(expect.objectContaining({request_id:expect.stringMatching(/^[a-f0-9-]{36}$/)}));c.dispose()
 })
-it('a lost abandonment acknowledgment is reconciled without scheduling or retrying a generation',async()=>{
- const f=setup(),abandon=vi.fn().mockRejectedValue(Error('ACK_LOST'));f.controller.dispose()
- const c=new HistoricalGeneration({...f.deps,abandon}),failed=running({status:'failed',request_id:'old',can_abandon:true})
- f.deps.readStatus.mockResolvedValue(failed);c.attach();await flush()
- f.deps.readStatus.mockResolvedValue({...failed,abandoned:true})
- expect(await c.abandon()).toBe(true);expect(abandon).toHaveBeenCalledOnce();expect(f.deps.enqueue).not.toHaveBeenCalled()
- expect(c.getSnapshot().phase).toBe('idle');c.dispose()
+it('reports an already active attempt without showing an indefinite loading state',async()=>{
+ const f=setup();f.controller.attach();await flush()
+ f.deps.enqueue.mockResolvedValue({error:'REPORT_ALREADY_IN_PROGRESS'})
+ await f.controller.start()
+ expect(f.controller.getSnapshot()).toMatchObject({phase:'idle',feedback:'already_running'})
+ expect(f.deps.enqueue).toHaveBeenCalledOnce();f.controller.dispose()
 })
 function setup(saved?:HistoricalRun){
   const deps={establishmentId:'khouse',language:'vi',visible:vi.fn(()=>true),

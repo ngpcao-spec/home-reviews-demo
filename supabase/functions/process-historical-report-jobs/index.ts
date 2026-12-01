@@ -17,6 +17,12 @@ Deno.serve(async request => {
   })
   if (authError || authorized !== true) return json({error:'UNAUTHORIZED'},401)
   const payload=await request.json().catch(()=>null)
+  if(payload?.mode==='manual_report_cleanup'){
+    if(typeof payload.source_run_id!=='string'||!/^[0-9a-f-]{36}$/i.test(payload.source_run_id))return json({error:'REPORT_SOURCE_REQUIRED'},400)
+    const r=await admin.rpc('cleanup_manual_report_attempt',{p_source:payload.source_run_id})
+    if(r.error){console.warn('MANUAL_REPORT_CLEANUP_FAILED');return json({error:'MANUAL_REPORT_CLEANUP_FAILED'},500)}
+    return json({cleanup:r.data})
+  }
   // Explicit read-only deployment probes return before claiming any job.
   if(payload?.mode==='current_report_capability'){
     const r=await admin.from('report_pipeline_settings').select('engine,jev_transport,evidence_selector_version,updated_at').eq('id',true).single()

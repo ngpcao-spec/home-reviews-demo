@@ -4,8 +4,8 @@ import type { readAppCache,purgeAppCache } from '../../src/lib/app-cache'
 declare global {interface Window {resumeHarness:typeof resumeHarness;readAppCache:typeof readAppCache;purgeAppCache:typeof purgeAppCache}}
 const url='/tests/e2e/fixtures/resume.html'
 const report='/analyses?establishment=place-account-a&mode=historical'
-test.beforeEach(async({page})=>{
-  await page.route(/https:\/\/.*/,route=>route.abort()) // No production/provider/AI requests, ever.
+test.beforeEach(async({context})=>{
+  await context.route(/https:\/\/.*/,route=>route.abort()) // No production/provider/AI requests, even after reopening.
 })
 test('cached cold boot restores report, selection and scroll while offline reads fail; deep-link wins',async({page})=>{
   await page.goto(`${url}#${report}`)
@@ -21,7 +21,7 @@ test('cached cold boot restores report, selection and scroll while offline reads
   await expect(page.getByText('Cached historical summary').first()).toBeAttached()
   await expect(page.locator('.route-loading')).toHaveCount(0)
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(500)
-  expect(await page.evaluate(()=>window.resumeHarness.invocations.filter(name=>name!=='get-historical-report-status'))).toEqual([])
+  expect(await page.evaluate(()=>window.resumeHarness.invocations.filter(name=>!['get-historical-report-status','parallel-reports'].includes(name)))).toEqual([])
   await page.goto('about:blank')
   await page.goto(`${url}#/etablissements/place-account-a`)
   await expect(page).toHaveURL(/#\/etablissements\/place-account-a$/)
@@ -56,7 +56,7 @@ test('foreground events are single-flight/cooldown, token refresh does not reset
   await context.setOffline(false)
   await page.clock.fastForward(2500)
   await expect(page.locator('.offline-banner')).toHaveCount(0)
-  expect(await page.evaluate(()=>window.resumeHarness.invocations.filter(name=>name!=='get-historical-report-status'))).toEqual([])
+  expect(await page.evaluate(()=>window.resumeHarness.invocations.filter(name=>!['get-historical-report-status','parallel-reports'].includes(name)))).toEqual([])
 })
 test('account switch purges persisted account data and ignores stale in-flight responses',async({page})=>{
   await page.goto(`${url}#/etablissements`)
@@ -84,8 +84,8 @@ test('server completes while the app is closed; reopening only reads status',asy
   // The mocked server evolves outside any browser document, like worker checkpoints.
   run={...run,status:'completed',progress:5}
   const reopened=await context.newPage()
-  await reopened.goto(`${url}#/`)
-  await expect(reopened.getByRole('button',{name:'Tạo lại phân tích'})).toBeEnabled()
+  await reopened.goto(`${url}#/`,{waitUntil:'domcontentloaded'})
+  await expect(reopened.getByRole('button',{name:'Cập nhật báo cáo'})).toBeEnabled()
   await expect(reopened.getByText('Cached historical summary').first()).toBeVisible()
   expect(await reopened.evaluate(()=>window.resumeHarness.invocations.filter(n=>n==='generate-historical-report'))).toEqual([])
 })
@@ -109,7 +109,7 @@ test('changing route and backgrounding never steps the run; foreground observes 
   expect(reads).toBe(before)
   run={...run,status:'completed',progress:5}
   await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});document.dispatchEvent(new Event('visibilitychange'));dispatchEvent(new Event('focus'));dispatchEvent(new Event('focus'))})
-  await expect(page.getByRole('button',{name:'Tạo lại phân tích'})).toBeEnabled()
+  await expect(page.getByRole('button',{name:'Cập nhật báo cáo'})).toBeEnabled()
   expect(reads).toBe(before+1)
   await expect(page.locator('.historical-feedback.error')).toHaveCount(0)
   expect(await page.evaluate(()=>window.resumeHarness.stepCalls.length)).toBe(0)
@@ -123,9 +123,20 @@ test('retry server status remains neutral and does not start client generation',
   expect(await page.evaluate(()=>window.resumeHarness.stepCalls.length)).toBe(0)
 })
 
-test('confirmed failed backend run alone displays generation failure',async({page})=>{
-  await page.addInitScript(()=>localStorage.setItem('resume-run',JSON.stringify({establishment_id:'place-account-a',preferred_language:'vi',generation_id:'khouse-existing',status:'failed',progress:3,total_steps:5,resumable:false,error_code:'REPORT_FAILED'})))
+test('a failed report stays failed across a reopening until one explicit restart',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('resume-run',JSON.stringify({establishment_id:'place-account-a',preferred_language:'vi',generation_id:'khouse-existing',request_id:'old-request',status:'failed',progress:3,total_steps:5,resumable:false,error_code:'REPORT_FAILED'})))
   await page.goto(`${url}#${report}`)
   await expect(page.getByText('Không thể tạo báo cáo. Vui lòng thử lại.')).toBeVisible()
-  expect(await page.evaluate(()=>window.resumeHarness.stepCalls.length)).toBe(0)
+  await page.reload()
+  const restart=page.getByRole('button',{name:'Tạo lại báo cáo từ đầu'})
+  await expect(restart).toBeEnabled()
+  await expect(page.locator('#report-restart-cost')).toHaveText('Tạo lại báo cáo có thể phát sinh thêm chi phí.')
+  await expect(page.getByText('Cached historical summary').first()).toBeVisible()
+  expect(await page.evaluate(()=>window.resumeHarness.invocations.filter(name=>name==='generate-historical-report'))).toEqual([])
+  await restart.evaluate(button=>{(button as HTMLButtonElement).click();(button as HTMLButtonElement).click()})
+  await expect(page.getByRole('button',{name:'Đang chuẩn bị phân tích…'})).toBeDisabled()
+  const result=await page.evaluate(()=>({calls:window.resumeHarness.stepCalls,run:window.resumeHarness.run}))
+  expect(result.calls).toEqual([{establishment_id:'place-account-a',preferred_language:'vi',force:true,request_id:expect.any(String)}])
+  expect(result.calls[0].request_id).not.toBe('old-request')
+  expect(result.run).toMatchObject({generation_id:'fresh-attempt',status:'queued',progress:0})
 })

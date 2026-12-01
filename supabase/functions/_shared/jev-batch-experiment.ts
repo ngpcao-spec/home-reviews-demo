@@ -162,7 +162,7 @@ export function batchJevAccounting(tasks:BatchTask[]){
 export async function processBatchExperiment(port:BatchExperimentPort,id:string,keys:{jev:string;sol:string},http:typeof fetch){
  const {run,tasks}=await port.load(id),worker=crypto.randomUUID();let providerCalls=0;
  if(!run.armed||run.status!=='running'){
-  if(run.shared_jev_version===SHARED_JEV_VERSION&&tasks.some(t=>t.status==='received')&&port.sharedClaimSaved){
+  if(!run.current_source_run_id&&run.shared_jev_version===SHARED_JEV_VERSION&&tasks.some(t=>t.status==='received')&&port.sharedClaimSaved){
    const t=await port.sharedClaimSaved(id,worker);
    if(t){
     try{const projection=await validateBatchTask(run,t);check(await port.project(t.id,worker,projection,await directHash(projection)),'BATCH_PROJECTION_SAVE_FAILED');}

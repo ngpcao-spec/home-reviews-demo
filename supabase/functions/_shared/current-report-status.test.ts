@@ -40,6 +40,11 @@ describe('normal button status uses the frozen current request transport',()=>{
   const f=fixture({unknown:true});expect(await currentHistoricalStatus(f.db,source)).toMatchObject({progress:8,total_steps:9,unknown_batches:1});
   expect(f.reads.every(r=>!r.table.includes('provider'))).toBe(true);
  });
+ it.each(['failed','completed'])('reads terminal %s without looking up already-cleaned transport data',async status=>{
+  const f=fixture();
+  expect(await currentHistoricalStatus(f.db,{...source,status})).toMatchObject({status,stage:status,can_resume:false});
+  expect(f.reads.map(r=>r.table)).toEqual(['report_generation_requests','report_generation_abandonments']);
+ });
  it('keeps the individual transport on its existing task tables',async()=>{
   const f=fixture({individual:true});expect(await currentHistoricalStatus(f.db,source)).toMatchObject({progress:1,total_steps:4,progress_unit:'steps'});
   expect(f.reads.some(r=>r.table==='analysis_jev_batch_runs')).toBe(false);

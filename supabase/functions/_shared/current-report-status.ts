@@ -14,6 +14,10 @@ export async function currentHistoricalStatus(admin:SupabaseClient,run:Run){
  const binding={request_id:b.data.id,source_run_id:run.id,engine:b.data.engine,comparison_id:b.data.comparison_id,
   jev_transport:b.data.jev_transport,created_at:b.data.created_at??run.created_at,completed_at:run.completed_at??null};
  if(abandoned.data?.abandoned_at)return {...base,...binding,status:'failed' as const,abandoned:true,can_abandon:false,can_resume:false,resumable:false,error_code:'REPORT_GENERATION_ABANDONED',progress:0,total_steps:null};
+ // Terminal status is durable even after the attempt's transport is removed.
+ if(b.data.jev_transport==='batch_initial_v1'&&(run.status==='failed'||run.status==='completed')){
+  return {...base,...binding,stage:run.status,can_abandon:false,can_resume:false};
+ }
  let stage='preparing',progress=0,total:number|null=null;
  if(b.data.comparison_id){
   const p=await admin.from('analysis_parallel_reports').select('run_id,current_source_run_id,configuration_version,state,error_code').eq('id',b.data.comparison_id).single();if(p.error)throw Error('REPORT_RUN_READ_FAILED');
@@ -36,8 +40,7 @@ export async function currentHistoricalStatus(admin:SupabaseClient,run:Run){
     shared_jev:!!b.data.shared_jev_version,
     completed_reviews:reused?reused.completed_reviews:complete.reduce((sum,t)=>sum+t.reviews,0),total_reviews:reused?reused.total_reviews:t.data.reduce((sum,t)=>sum+t.reviews,0),
     unknown_batches:t.data.filter(t=>t.status==='unknown').length,sol_attempts:r.data.sol_request_count,
-    can_abandon:status==='failed'&&r.data.armed===false,
-    can_resume:status==='running'&&r.data.armed===true&&Date.parse(r.data.expires_at)>Date.now()};
+    can_abandon:false,can_resume:false};
   }
   if(!p.data.run_id)throw Error('REPORT_TRANSPORT_BINDING_CHANGED');
   const [r,t]=await Promise.all([admin.from('analysis_jls_restaurant_runs').select('stage').eq('id',p.data.run_id).single(),admin.from('analysis_jls_restaurant_tasks').select('status').eq('run_id',p.data.run_id).eq('phase','jev')]);

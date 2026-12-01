@@ -7,7 +7,8 @@ for(const language of ['fr','vi'])for(const state of ['none','fresh','new','runn
  if(state!=='none'){
   const summary=page.locator('.report-summary');await expect(summary).toBeVisible()
   expect((await summary.boundingBox())!.y).toBeLessThan(600)
-  await expect(page.getByRole('button',{name:state==='failed'?(language==='fr'?'Réessayer':'Thử lại'):state==='running'?(language==='fr'?'Analyse en cours':'Đang phân tích'):(language==='fr'?'Mettre à jour le rapport':'Cập nhật báo cáo')})).toBeVisible()
+  await expect(page.getByRole('button',{name:state==='failed'?(language==='fr'?'Recommencer le rapport':'Tạo lại báo cáo từ đầu'):state==='running'?(language==='fr'?'Analyse en cours':'Đang phân tích'):(language==='fr'?'Mettre à jour le rapport':'Cập nhật báo cáo')})).toBeVisible()
+  if(state==='failed')await expect(page.locator('#report-restart-cost')).toHaveText(language==='fr'?'Recommencer peut entraîner de nouveaux frais.':'Tạo lại báo cáo có thể phát sinh thêm chi phí.')
  }else await expect(page.getByRole('button',{name:language==='fr'?'Créer un rapport':'Tạo báo cáo'})).toBeVisible()
  await expect(page.locator('.report-details').first()).not.toHaveAttribute('open','')
  await page.addStyleTag({content:'* { scroll-behavior: auto !important; }'})

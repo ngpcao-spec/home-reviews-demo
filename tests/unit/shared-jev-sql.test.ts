@@ -2,7 +2,7 @@
 import {PGlite} from '@electric-sql/pglite';
 import {pgcrypto} from '@electric-sql/pglite/contrib/pgcrypto';
 import {readFileSync} from 'node:fs';
-import {beforeAll,afterAll,beforeEach,afterEach,it,expect,vi} from 'vitest';
+import {beforeAll,afterAll,beforeEach,afterEach,describe,it,expect,vi} from 'vitest';
 import {sharedJevIdentities,sharedMissingIds,sharedBatchPlans,automaticJevSnapshot,SHARED_JEV_VERSION} from '../../supabase/functions/_shared/shared-jev-analysis';
 import {directHash} from '../../supabase/functions/_shared/jev-direct-categories';
 import {analysisTextSha256} from '../../supabase/functions/_shared/analysis-text';
@@ -11,7 +11,8 @@ import {currentBatchManifest} from '../../supabase/functions/_shared/current-bat
 import {prepareHistoricalSnapshot,type HistoricalJob} from '../../supabase/functions/_shared/historical-report-worker';
 import {MIXED_SELECTOR_VERSION,evidenceSelectorBinding} from '../../supabase/functions/_shared/report-evidence-selector';
 import {BatchMemory,mockBatchJevResponse,mockBatchSolResponse} from '../../supabase/functions/_shared/current-batch-probe';
-import {processBatchExperiment,validateBatchTask,type BatchRun,type BatchTask} from '../../supabase/functions/_shared/jev-batch-experiment';
+import {processBatchExperiment,validateBatchTask,type BatchExperimentPort,type BatchRun,type BatchTask} from '../../supabase/functions/_shared/jev-batch-experiment';
+import {saveBatchReceipt} from '../../supabase/functions/_shared/jev-batch-receipt';
 const org='10000000-0000-4000-8000-000000000001',est='20000000-0000-4000-8000-000000000001',actor='30000000-0000-4000-8000-000000000001';
 const schema=JSON.parse(readFileSync('tests/fixtures/shared-jev-schema-before.json','utf8'));
 const definitions=JSON.parse(readFileSync('tests/fixtures/shared-jev-functions-before.json','utf8'));
@@ -112,7 +113,22 @@ async function seedReportWindow(count:number) {
    set local role service_role;`);
 }
 
-async function checkFrozenReport(run:HistoricalJob,count:number,first:number,last:number) {
+const batchSqlPort:BatchExperimentPort={
+ load:async id=>({run:(await q<BatchRun>('select * from public.analysis_jev_batch_runs where id=$1',[id]))[0],
+  tasks:await q<BatchTask>('select * from public.analysis_jev_batch_tasks where run_id=$1 order by number',[id])}),
+ sharedRead:id=>rpc('jev_shared_read',[id]),
+ sharedRefresh:id=>rpc('jev_shared_refresh',[id]),
+ claim:(id,worker)=>rpc('jev_batch_claim',[id,worker]),
+ receive:(id,worker,receipt,sha)=>saveBatchReceipt((name,args)=>rpc(name,Object.values(args)),id,worker,receipt,sha),
+ project:(id,worker,body,sha,error)=>rpc('jev_batch_save_projection',[id,worker,body,sha,error??null]),
+ draft:(id,body,sha)=>rpc('jev_batch_save_draft',[id,body,sha]),
+ envelope:(id,body,sha)=>rpc('jev_batch_save_envelope',[id,body,sha]),
+ claimSol:(id,worker)=>rpc('jev_batch_claim_sol',[id,worker]),
+ receiveSol:(id,worker,body,sha)=>rpc('jev_batch_receive_sol',[id,worker,body,sha]),
+ finish:(id,state,result,usage,error)=>rpc('jev_batch_finish',[id,state,result,usage,error??null]),
+};
+
+async function checkFrozenReport(run:HistoricalJob,count:number,first:number,last:number,throughDatabase=false) {
  const expectedIds=Array.from({length:count},(_,index)=>'window-'+(first+index)).sort();
  const expectedRows=run.snapshot.retention_frozen_rows!;
  const textless=last===220?1:0;
@@ -127,68 +143,84 @@ async function checkFrozenReport(run:HistoricalJob,count:number,first:number,las
   await fresh(1,1);
   await q("update public.reviews set rating=1,requires_attention=true,original_text='MODIFIED_AFTER_FREEZE' where external_review_id='window-220'");
  }
- const noDb=new Proxy({},{get(){throw Error('FROZEN_REPORT_MUST_NOT_READ_LIVE_REVIEWS');}});
- const prepared=await prepareHistoricalSnapshot(noDb as never,run);
+ const {prepared,protocol,shared_jev_version}=await sealReport(run);
  expect(prepared.snapshot.retention).toEqual(previousScope);
  expect(prepared.snapshot.base).toMatchObject({stored_reviews_count:count,customer_rating_statistics:{
   total_reviews:count,overall:{count,average:4},categories:{service:{count,average:5}},
  }});
  expect(prepared.snapshot.reviews.map(r=>r.external_review_id).sort()).toEqual(expectedIds);
  expect(prepared.snapshot.reviews.filter(r=>!r.analysis_text)).toHaveLength(textless);
- await q('update public.historical_report_runs set snapshot=$2 where id=$1',[run.id,prepared.snapshot]);
- const [{id:request_id,shared_jev_version,evidence_selector_version,evidence_selector_sha256}]=await q<{
-   id:string;shared_jev_version:string|null;evidence_selector_version:string;evidence_selector_sha256:string
- }>('select id,shared_jev_version,evidence_selector_version,evidence_selector_sha256 from public.report_generation_requests where source_run_id=$1',[run.id]);
- const protocol=await currentReportProtocol({...run,snapshot:prepared.snapshot as HistoricalJob['snapshot'],
-  engine:'jev_sol_v2',requested_by:actor,request_id,shared_jev_version,evidence_selector_version,evidence_selector_sha256});
  expect(protocol.body.source_snapshot.reviews.map(r=>r.google_review_id).sort()).toEqual(expectedIds);
- await rpc('prepare_current_v2_protocol',[run.id,protocol.body,protocol.sha256]);
  const manifest=await currentBatchManifest(protocol,s=>Math.ceil(s.length/4));
  expect(manifest.body.template.statistics).toMatchObject({
    scope:{source_reviews:count,analysed_text_reviews:count-textless,textless_statistics_only:textless},star_distribution_all:{1:0,4:count},
  });
  const textIds=expectedRows.filter(r=>r.original_text!==null).map(r=>r.id).sort();
  expect(manifest.body.plans.flatMap(p=>p.review_ids).sort()).toEqual(textIds);
- const memory=new BatchMemory(manifest),solInputs:string[]=[];
+ const batch=await queueSealedReport(run.id,protocol,shared_jev_version);
+ const [{report_id}]=await q<{report_id:string}>('select report_id from public.analysis_jev_batch_runs where id=$1',[batch]);
+ if(last===220) {
+  expect((await q<{ok:boolean}>('select private.retention_retire_source($1,$2) ok',[run.id,'CORPUS_CHANGED']))[0].ok).toBe(false);
+  expect(await rpc<boolean>('retention_batch_allowed',[batch])).toBe(true);
+ }
+
+ const memory=new BatchMemory(manifest),port=throughDatabase?batchSqlPort:memory.port;
+ const batchId=throughDatabase?batch:memory.run.id,solInputs:string[]=[];
  const http:typeof fetch=async(url,options)=>{
   const body=String(options?.body);
   expect(body).not.toMatch(/EXCLUDED_OLD_REVIEW|MODIFIED_AFTER_FREEZE/);
   if(String(url)==='https://api.typesafe.ai/v1/systemone')return new Response(JSON.stringify(mockBatchJevResponse(JSON.parse(body))));
   if(String(url)!=='https://api.openai.com/v1/responses')throw Error('UNEXPECTED_MOCK_ENDPOINT');
   solInputs.push(body);
+  const {run:batchRun}=await port.load(batchId);
   return new Response(JSON.stringify({model:'gpt-6.1-sol',status:'completed',usage:{input_tokens:10,output_tokens:20},
-   output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(mockBatchSolResponse(memory.run.envelope!))}]}]}));
+   output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(mockBatchSolResponse(batchRun.envelope!))}]}]}));
  };
- for(let i=0;i<32&&memory.run.armed;i++)await processBatchExperiment(memory.port,memory.run.id,{jev:'MOCK',sol:'MOCK'},http);
+ for(let i=0;i<32&&(await port.load(batchId)).run.armed;i++)await processBatchExperiment(port,batchId,{jev:'MOCK',sol:'MOCK'},http);
  expect(solInputs).toHaveLength(1);
- expect(memory.published?.state).toBe('completed');
- const controls=memory.published?.controls as {evidence:{review_id:string;quote:string}[]};
+
+ if(!throughDatabase) {
+  expect(memory.published?.state).toBe('completed');
+  await q(`update public.analysis_parallel_reports set state='completed',generated_at=clock_timestamp(),
+    controls=$2,derived_report=$3,statistics=$4 where id=$1`,
+   [report_id,memory.published!.controls,memory.published!.derived_report,memory.published!.statistics]);
+ }
+ const [stored]=await q<{state:string;controls:{evidence:{review_id:string;quote:string}[]}}>(
+  'select state,controls from public.analysis_parallel_reports where id=$1',[report_id]);
+ expect(stored.state).toBe('completed');
+ const {controls}=stored;
  expect(controls.evidence.length).toBeGreaterThan(0);
  for(const item of controls.evidence) {
   expect(textIds).toContain(item.review_id);
   expect(expectedRows.find(r=>r.id===item.review_id)?.original_text).toContain(item.quote);
  }
- // Run the actual batch reservation and durable publication with the result
- // from the simulated worker. The existing delivery hook only records wakes.
- const allocation=shared_jev_version?await rpc<{review_id:string;owned:boolean;state:string;task_id:string|null}[]>(
-  'jev_shared_allocate',[run.id,await sharedJevIdentities(protocol.body.source_snapshot.reviews)]):null;
- const persistedManifest=allocation?await currentBatchManifest(protocol,s=>Math.ceil(s.length/4),{missing_ids:sharedMissingIds(allocation)}):manifest;
- const batch=await rpc<string>('jev_batch_create_current',[run.id,persistedManifest.body,persistedManifest.sha256]);
- const [{report_id}]=await q<{report_id:string}>('select report_id from public.analysis_jev_batch_runs where id=$1',[batch]);
- if(last===220) {
-  expect((await q<{ok:boolean}>('select private.retention_retire_source($1,$2) ok',[run.id,'CORPUS_CHANGED']))[0].ok).toBe(false);
-  expect(await rpc<boolean>('retention_batch_allowed',[batch])).toBe(true);
- }
- await q(`update public.analysis_parallel_reports set state='completed',generated_at=clock_timestamp(),
-   controls=$2,derived_report=$3,statistics=$4 where id=$1`,
-  [report_id,memory.published!.controls,memory.published!.derived_report,memory.published!.statistics]);
  const [published]=await q<{source_bindings:{id:string}[];evidence_bindings:{review_id:string}[];stale:boolean}>(
   'select source_bindings,evidence_bindings,stale from public.current_report_publications where source_run_id=$1',[run.id]);
  expect(published.source_bindings.map(r=>r.id).sort()).toEqual(expectedRows.map(r=>r.id).sort());
  expect(published.evidence_bindings.map(r=>r.review_id)).toEqual(controls.evidence.map(r=>r.review_id));
  expect(published.stale).toBe(last===220);
  expect(await q('select * from public.review_corpus_states')).toEqual([]);
- return {report_id,expectedRows};
+ return {report_id,expectedRows,batch};
+}
+
+async function sealReport(run:HistoricalJob) {
+ const noDb=new Proxy({},{get(){throw Error('FROZEN_REPORT_MUST_NOT_READ_LIVE_REVIEWS');}});
+ const prepared=await prepareHistoricalSnapshot(noDb as never,run);
+ await q('update public.historical_report_runs set snapshot=$2 where id=$1',[run.id,prepared.snapshot]);
+ const [{id:request_id,shared_jev_version,evidence_selector_version,evidence_selector_sha256}]=await q<{
+   id:string;shared_jev_version:string|null;evidence_selector_version:string;evidence_selector_sha256:string
+ }>('select id,shared_jev_version,evidence_selector_version,evidence_selector_sha256 from public.report_generation_requests where source_run_id=$1',[run.id]);
+ const protocol=await currentReportProtocol({...run,snapshot:prepared.snapshot as HistoricalJob['snapshot'],
+  engine:'jev_sol_v2',requested_by:actor,request_id,shared_jev_version,evidence_selector_version,evidence_selector_sha256});
+ await rpc('prepare_current_v2_protocol',[run.id,protocol.body,protocol.sha256]);
+ return {prepared,protocol,shared_jev_version};
+}
+
+async function queueSealedReport(id:string,protocol:Awaited<ReturnType<typeof currentReportProtocol>>,sharedVersion:string|null) {
+ const allocation=sharedVersion?await rpc<{review_id:string;owned:boolean;state:string;task_id:string|null}[]>(
+  'jev_shared_allocate',[id,await sharedJevIdentities(protocol.body.source_snapshot.reviews)]):null;
+ const manifest=await currentBatchManifest(protocol,s=>Math.ceil(s.length/4),allocation?{missing_ids:sharedMissingIds(allocation)}:undefined);
+ return rpc<string>('jev_batch_create_current',[id,manifest.body,manifest.sha256]);
 }
 
 it('a manual non-shared report selects only the latest 150 of 220 shuffled reviews and freezes its input',async()=>{
@@ -225,6 +257,238 @@ it('excluded text cannot make an all-textless selection eligible for a narrative
  await seedReportWindow(220);
  await q("update public.reviews set text=null,original_text=null where original_text not like 'EXCLUDED_OLD_REVIEW'");
  await expect(rpc('freeze_recent_review_source',[est,org,'vi',new Date().toISOString()])).rejects.toThrow('NO_TEXT_REVIEWS_AVAILABLE');
+});
+
+
+describe('manual report lifecycle, isolated database and simulated providers',()=>{
+ const launch=(intent=crypto.randomUUID(),language='vi')=>rpc<HistoricalJob>('enqueue_current_report',[est,org,actor,language,intent,'gpt-6.1-sol',8]);
+ const wakeCount=async()=>Number((await q<{n:string}>("select count(*) n from public.test_report_outbox where body='{}'"))[0].n);
+ const asOwner=async(sql:string,args:unknown[]=[])=>{
+  await db.exec('reset role');
+  try {return await q(sql,args);} finally {await db.exec('set local role service_role');}
+ };
+ const expectSqlError=async(action:()=>Promise<unknown>,error:string)=>{
+  await db.exec('savepoint expected_error');
+  try{await expect(action()).rejects.toThrow(error);}
+  finally{await db.exec('rollback to savepoint expected_error; release savepoint expected_error');}
+ };
+ const closeAndRead=async(sourceId:string,code='REPORT_JEV_REFRESH_INTERRUPTED')=>{
+  expect(await rpc('fail_manual_report_attempt',[sourceId,code])).toBe(true);
+  expect(await q('select status,error_code from public.historical_report_runs where id=$1',[sourceId])).toEqual([{status:'failed',error_code:code}]);
+ };
+ const createBatch=async(run:HistoricalJob)=>{
+  const {protocol,shared_jev_version}=await sealReport(run);
+  return queueSealedReport(run.id,protocol,shared_jev_version);
+ };
+ const saveFirstReceipt=async(batch:string)=>{
+  const lot=await rpc<BatchTask>('jev_batch_claim',[batch,'manual-first-worker']);
+  expect(lot.status).toBe('reserved');
+  const raw=JSON.stringify(mockBatchJevResponse(JSON.parse(lot.request_wire)));
+  const receipt={request_sha256:lot.request_sha256,raw_response_text:raw,raw_response_sha256:await analysisTextSha256(raw),
+   http_status:200,error:null,served_model:'jev-1.13.0',usage:{input_tokens:101,output_tokens:202},duration_ms:10};
+  expect(await rpc('jev_batch_receive',[lot.id,'manual-first-worker',receipt,await directHash(receipt)])).toBe(true);
+  return lot;
+ };
+
+ beforeEach(async()=>{
+  await db.exec('reset role');
+  await db.exec(readFileSync('tests/fixtures/manual-report-sql-before-lifecycle.sql','utf8'));
+  const sql=readFileSync('supabase/migrations/20261028133850_google_maps_price_provenance.sql','utf8');
+  const start=sql.indexOf('create or replace function private.recommendation_spend_context_v1(');
+  await db.exec(sql.slice(start,sql.indexOf('$$;',start)+3));
+  await db.exec(readFileSync('supabase/migrations/20261201152425_manual_report_attempt_lifecycle.sql','utf8'));
+  await db.exec("insert into public.report_pipeline_settings(id,engine,jev_transport) values(true,'jev_sol_v2','batch_initial_v1');set local role service_role");
+ });
+
+ it.each([[220,150,71],[80,80,1]])('uses the sealed %i → %i selection throughout publication',async (total,selected,start)=>{
+  await seedReportWindow(total);
+  const run=await launch();
+  const {batch}=await checkFrozenReport(run,selected,start,total,true);
+  expect(await q('select status from public.historical_report_runs where id=$1',[run.id])).toEqual([{status:'completed'}]);
+  expect(await q("select body from public.test_report_outbox where body->>'mode'='manual_report_cleanup'")).toEqual([{
+   body:{mode:'manual_report_cleanup',source_run_id:run.id}
+  }]);
+  const [published]=await q('select document,source_bindings,evidence_bindings from public.current_report_publications where source_run_id=$1',[run.id]);
+  expect(await rpc('cleanup_manual_report_attempt',[run.id])).toBe('cleaned');
+  expect(await rpc('cleanup_manual_report_attempt',[run.id])).toBe('already_cleaned');
+  expect(await q('select document,source_bindings,evidence_bindings from public.current_report_publications where source_run_id=$1',[run.id])).toEqual([published]);
+  expect(await q('select id from public.analysis_jev_batch_tasks where run_id=$1',[batch])).toHaveLength(0);
+  expect(await q('select outcome,input_tokens,output_tokens,attempts from private.provider_attempt_ledger where source_key=$1',[batch])).toMatchObject([{outcome:'completed',input_tokens:10,output_tokens:20,attempts:1}]);
+  expect(await q("select snapshot?'reviews' as working_data from public.historical_report_runs where id=$1",[run.id])).toEqual([{working_data:false}]);
+  expect(await q('select count(*)::int n from public.reviews')).toEqual([{n:total+(total===220?1:0)}]);
+ },90000);
+
+ it('enqueues one attempt for a double click and refuses a simultaneous request in another language',async()=>{
+  await seedReportWindow(80);
+  const id=crypto.randomUUID();
+  const [first,second,extra]=await Promise.all([launch(id),launch(id),launch()]);
+  expect([second.id,extra.id]).toEqual([first.id,first.id]);
+  expect(await wakeCount()).toBe(1);
+  await expectSqlError(()=>launch(crypto.randomUUID(),'fr'),'REPORT_ALREADY_IN_PROGRESS');
+  expect(await q('select * from public.report_generation_requests')).toHaveLength(1);
+  expect(await q('select enabled from private.automatic_report_runtime')).toEqual([{enabled:false}]);
+  expect(await triggerAuto()).toBe('disabled');
+  expect(await q('select * from public.analysis_jev_batch_tasks')).toHaveLength(0);
+ });
+
+ it('keeps distinct organizations from launching over each other on an authorized shared restaurant',async()=>{
+  await seedReportWindow(80);
+  const shared=crypto.randomUUID(),otherOrg=crypto.randomUUID(),otherEst=crypto.randomUUID();
+  await asOwner("update private.shared_restaurant_runtime set enabled=true");
+  await asOwner('insert into private.shared_restaurant_pilot_places values($1)',['ChIJverifiedFixture']);
+  await q('update public.establishments set place_id=$1 where id=$2',['ChIJverifiedFixture',est]);
+  await q('insert into public.organizations(id) values($1)',[otherOrg]);
+  await q("insert into public.establishments(id,organization_id,name,place_id,active) values($1,$2,'Another tenant',$3,true)",[otherEst,otherOrg,'ChIJverifiedFixture']);
+  await q("insert into public.organization_members(organization_id,user_id,role) values($1,$2,'manager')",[otherOrg,actor]);
+  await asOwner("insert into private.shared_restaurant_establishments values($1,$3,$4),($2,$3,$5)",[est,otherEst,shared,org,otherOrg]);
+  await asOwner("insert into private.shared_restaurant_subscriptions values($1,$2,'vi'),($1,$3,'fr')",[shared,org,otherOrg]);
+  await launch();
+  await expectSqlError(()=>rpc('enqueue_current_report',[otherEst,otherOrg,actor,'fr',crypto.randomUUID(),'gpt-6.1-sol',8]),'REPORT_ALREADY_IN_PROGRESS');
+  expect(await q('select * from public.report_generation_requests')).toHaveLength(1);
+ });
+
+ it('closes a paid intermediate receipt, keeps the previous publication, and restarts only on a fresh request',async()=>{
+  await seedReportWindow(80);
+  const previousReport=crypto.randomUUID();
+  await q("insert into public.current_report_publications(establishment_id,organization_id,language,report_id,source_run_id,source_created_at,generated_at,scope,document,source_bindings,evidence_bindings,stale,provenance) values($1,$2,'vi',$3,$4,now()-interval '1 day',now()-interval '1 day','{}','{\"state\":\"completed\"}','[]','[]',false,'{}')",[est,org,previousReport,crypto.randomUUID()]);
+  const oldIntent=crypto.randomUUID(),run=await launch(oldIntent),batch=await createBatch(run),lot=await saveFirstReceipt(batch);
+  await closeAndRead(run.id);
+  expect(await rpc('jev_batch_claim',[batch,'late-projector'])).toBeNull();
+  expect(await rpc('jev_batch_finish',[batch,'completed',{},{}])).toBe(true);
+  expect(await rpc('jev_batch_recover',[])).toBe(0);
+  expect(await launch(oldIntent)).toMatchObject({id:run.id,status:'failed'});
+  expect(await wakeCount()).toBe(1);
+  expect(await q('select report_id from public.current_report_publications')).toEqual([{report_id:previousReport}]);
+  expect(await q('select projection,request_count,status from public.analysis_jev_batch_tasks where id=$1',[lot.id])).toEqual([{projection:null,request_count:1,status:'received'}]);
+
+  await fresh(1);
+  const next=await launch();
+  expect(next.id).not.toBe(run.id);
+  expect(next.cursor).toBe(0);
+  expect(next.snapshot).not.toHaveProperty('reviews');
+  expect(next.snapshot.retention?.review_count).toBe(81);
+  expect(next.snapshot.retention_frozen_rows?.some(r=>r.external_review_id==='new-google-0')).toBe(true);
+  expect(await q('select shared_jev_version from public.report_generation_requests where source_run_id=$1',[next.id])).toEqual([{shared_jev_version:null}]);
+  expect(await wakeCount()).toBe(2);
+  const nextBatch=await createBatch(next);
+  const firstNewLot=await rpc<BatchTask>('jev_batch_claim',[nextBatch,'restart-first-worker']);
+  expect(firstNewLot).toMatchObject({number:1,status:'reserved',request_count:1,receipt:null,projection:null});
+  expect(firstNewLot.id).not.toBe(lot.id);
+  expect(await rpc('cleanup_manual_report_attempt',[run.id])).toBe('cleaned');
+  expect(await rpc('cleanup_manual_report_attempt',[run.id])).toBe('already_cleaned');
+  expect(await q('select outcome,input_tokens,output_tokens,attempts from private.provider_attempt_ledger where source_key=$1',[lot.id])).toMatchObject([{outcome:'received',input_tokens:101,output_tokens:202,attempts:1}]);
+  expect(await q('select report_id from public.current_report_publications')).toEqual([{report_id:previousReport}]);
+  expect(await q('select id from public.analysis_parallel_launch_preparations where current_source_run_id=$1',[run.id])).toHaveLength(0);
+ },30000);
+
+ it('fails an interrupted attempt at the deadline and does not claim another supplier lot',async()=>{
+  await seedReportWindow(80);
+  const run=await launch(),batch=await createBatch(run),lot=await saveFirstReceipt(batch);
+  const [deadline]=await q<{seconds:number}>('select extract(epoch from a.deadline_at-h.created_at)::int seconds from private.manual_report_attempts a join public.historical_report_runs h on h.id=a.source_run_id where a.source_run_id=$1',[run.id]);
+  expect(deadline.seconds).toBe(1200);
+  await asOwner("update private.manual_report_attempts set deadline_at=clock_timestamp()-interval '1 second' where source_run_id=$1",[run.id]);
+  expect(await rpc('jev_batch_claim',[batch,'late-projector'])).toBeNull();
+  expect(await q('select id from public.claim_historical_report_jobs($1,2)',[crypto.randomUUID()])).toEqual([]);
+  expect(await q('select status,error_code from public.historical_report_runs where id=$1',[run.id])).toEqual([{status:'failed',error_code:'REPORT_ATTEMPT_TIMED_OUT'}]);
+  expect(await q('select status,request_count from public.analysis_jev_batch_tasks where id=$1',[lot.id])).toEqual([{status:'received',request_count:1}]);
+  expect(await rpc('jev_batch_recover',[])).toBe(0);
+ },30000);
+
+ it('marks an invalid native projection failed before it can claim another lot',async()=>{
+  await seedReportWindow(80);
+  const run=await launch(),batch=await createBatch(run),lot=await saveFirstReceipt(batch);
+  expect(await rpc('jev_batch_claim',[batch,'invalid-projector'])).toMatchObject({id:lot.id,status:'received'});
+  const problem={error_code:'INVALID_NATIVE_OUTPUT'};
+  expect(await rpc('jev_batch_save_projection',[lot.id,'invalid-projector',problem,await directHash(problem),problem.error_code])).toBe(true);
+  expect(await q('select status,error_code from public.historical_report_runs where id=$1',[run.id])).toEqual([{status:'failed',error_code:problem.error_code}]);
+  expect(await rpc('jev_batch_claim',[batch,'next-lot'])).toBeNull();
+  expect(await rpc('jev_batch_recover',[])).toBe(0);
+  expect(await q('select request_count from public.analysis_jev_batch_tasks where run_id=$1 order by number',[batch])).toEqual([{request_count:1},{request_count:0}]);
+ },30000);
+
+ it('closes the recorded JJ Seafood shape with the prepared targeted script, without stepping the transport',async()=>{
+  await seedReportWindow(123);
+  const intent=crypto.randomUUID(),run=await launch(intent),batch=await createBatch(run),lot=await saveFirstReceipt(batch);
+  await q("update public.historical_report_runs set status='running' where id=$1",[run.id]);
+  const script=readFileSync('scripts/sql/close-jj-seafood-report.sql','utf8');
+  const operation=script.slice(script.indexOf('do $$'),script.lastIndexOf('commit;'))
+   .replace('e9a91e11-0c7a-466f-8a12-3383a4605bb9',run.id)
+   .replace('5c9cdcb7-a217-4965-ab95-85f513a9ab0e',intent)
+   .replace('10763003-1c00-4ef9-9b32-e6be85912eac',batch)
+   .replace('737f98b9-39b1-4351-b77f-9d9c3687762b',lot.id);
+  await asOwner(operation);
+  await asOwner(operation);
+  expect(await q('select status,error_code from public.historical_report_runs where id=$1',[run.id])).toEqual([{status:'failed',error_code:'REPORT_JEV_REFRESH_INTERRUPTED'}]);
+  expect(await q('select number,reviews,request_count from public.analysis_jev_batch_tasks where run_id=$1 order by number',[batch])).toEqual([
+   {number:1,reviews:50,request_count:1},{number:2,reviews:50,request_count:0},{number:3,reviews:23,request_count:0},
+  ]);
+  expect(await rpc('cleanup_manual_report_attempt',[run.id])).toBe('cleaned');
+  expect(await q('select outcome,attempts from private.provider_attempt_ledger where source_key=$1',[lot.id])).toEqual([{outcome:'received',attempts:1}]);
+ },30000);
+
+ it('wakes active JEV work independently of cleanup and refreshes a compatible shared producer for its own consumer',async()=>{
+  await seedReportWindow(4);
+  const consumer=await launch();
+  const {protocol,shared_jev_version}=await sealReport(consumer);
+  const rows=protocol.body.source_snapshot.reviews;
+  const automatic=await seedAutomaticSource(rows);
+  await rpc('jev_shared_allocate',[automatic,await sharedJevIdentities(rows)]);
+  await rpc('jev_shared_plan_auto',[automatic,await sharedBatchPlans(rows.map(r=>({review_id:r.id,text:r.analysis_text!})),()=>100)]);
+  const run=await queueSealedReport(consumer.id,protocol,shared_jev_version);
+  expect(await rpc('jev_shared_refresh',[run])).toBe('shared_wait');
+
+  await asOwner("create or replace function private.cleanup_shared_jev() returns void language plpgsql as $$begin raise exception 'CLEANUP_MUST_RUN_SEPARATELY';end$$");
+  await q('truncate public.test_dispatch');
+  expect(await rpc('jev_batch_recover',[])).toBe(2);
+  expect(await q('select id from public.test_dispatch order by id')).toEqual([automatic,run].sort().map(id=>({id})));
+
+  const lot=await saveFirstReceipt(automatic);
+  const received=await rpc<BatchTask>('jev_batch_claim',[automatic,'shared-projector']);
+  const projection=await validateBatchTask((await batchSqlPort.load(automatic)).run,received);
+  await q('truncate public.test_dispatch');
+  expect(await rpc('jev_batch_save_projection',[lot.id,'shared-projector',projection,await directHash(projection),null])).toBe(true);
+  expect(await q('select stage from public.analysis_jev_batch_runs where id=$1',[run])).toEqual([{stage:'shared_wait'}]);
+  expect(await q('select id from public.test_dispatch order by id')).toEqual([automatic,run].sort().map(id=>({id})));
+  expect(await rpc('jev_shared_refresh',[run])).toBe('prepare_evidence');
+  expect(await rpc('jev_shared_refresh',[automatic])).toBe('completed');
+  expect((await rpc<{state:string}[]>('jev_shared_read',[consumer.id])).every(item=>item.state==='ready')).toBe(true);
+  expect(await q('select sum(request_count)::int n from public.analysis_jev_batch_tasks')).toEqual([{n:1}]);
+ },30000);
+
+ it('a failed cleanup and a failed wake leave the publication accessible and a later targeted cleanup works',async()=>{
+  await seedReportWindow(80);
+  const run=await launch();
+  await q("select set_config('test.fail_report_wake','on',true)");
+  await checkFrozenReport(run,80,1,80,true);
+  const before=await rpc('read_current_report_publication',[est,'vi']);
+  await asOwner("create function private.test_cleanup_failure() returns trigger language plpgsql as $$begin raise exception 'TEST_CLEANUP_FAILURE';end$$");
+  await asOwner("create trigger test_cleanup_failure before delete on public.analysis_jev_batch_tasks for each row execute function private.test_cleanup_failure()");
+  await expectSqlError(()=>rpc('cleanup_manual_report_attempt',[run.id]),'TEST_CLEANUP_FAILURE');
+  expect(await rpc('read_current_report_publication',[est,'vi'])).toEqual(before);
+  expect(await q('select status from public.historical_report_runs where id=$1',[run.id])).toEqual([{status:'completed'}]);
+  const next=await launch();expect(next.id).not.toBe(run.id);
+  await asOwner('drop trigger test_cleanup_failure on public.analysis_jev_batch_tasks');
+  await q("select set_config('test.fail_report_wake','off',true)");
+  expect(await rpc('wake_due_manual_report_cleanup',[])).toBe(1);
+  expect(await rpc('cleanup_manual_report_attempt',[run.id])).toBe('cleaned');
+  expect(await rpc('read_current_report_publication',[est,'vi'])).toEqual(before);
+ },90000);
+
+ it('defers removal while another consumer still relies on a task of this attempt',async()=>{
+  await seedReportWindow(80);
+  const run=await launch(),batch=await createBatch(run),lot=await saveFirstReceipt(batch),other=crypto.randomUUID();
+  const [shared]=await q<{identity_sha256:string;source_review_id:string}>('select identity_sha256,source_review_id from private.shared_jev_analyses where task_id=$1 limit 1',[lot.id]);
+  await q("insert into private.shared_jev_consumers values($1,$2,$3,clock_timestamp()+interval '1 hour')",[other,shared.source_review_id,shared.identity_sha256]);
+  await closeAndRead(run.id);
+  const before=await q('select * from private.shared_jev_consumers where consumer_id=$1',[other]);
+  expect(await rpc('cleanup_manual_report_attempt',[run.id])).toBe('shared_dependency');
+  expect(await q('select * from private.shared_jev_consumers where consumer_id=$1',[other])).toEqual(before);
+  expect(await q('select status,request_count from public.analysis_jev_batch_tasks where id=$1',[lot.id])).toEqual([{status:'received',request_count:1}]);
+  await q('delete from private.shared_jev_consumers where consumer_id=$1',[other]);
+  await asOwner('update private.manual_report_attempts set cleanup_due_at=now() where source_run_id=$1',[run.id]);
+  expect(await rpc('cleanup_manual_report_attempt',[run.id])).toBe('cleaned');
+  expect(await q('select outcome,input_tokens from private.provider_attempt_ledger where source_key=$1',[lot.id])).toMatchObject([{outcome:'received',input_tokens:101}]);
+ },30000);
 });
 
 it('deduplicates Google ids and computes the fingerprint from the frozen as-of selection',async()=>{
@@ -345,6 +609,11 @@ it('does not automatically authorize a report in a departed account language or 
  await q("update public.profiles set preferred_language='vi'");await db.exec('delete from public.organization_members');expect(await triggerAuto()).toBe('not_eligible');
  expect(await q('select * from private.automatic_report_attempts')).toHaveLength(0);
 });
+async function seedAutomaticSource(rows:unknown[],id=crypto.randomUUID()){
+ const snapshot={reviews:rows},hash=await directHash(snapshot);
+ await q("insert into public.analysis_jev_batch_runs(id,organization_id,establishment_id,purpose,shared_jev_version,policy_epoch,sync_job_id,stage,status,armed,expires_at,snapshot,snapshot_sha256,template,manifest,manifest_sha256,source_manifest_sha256,authorization_evidence,max_new_jev_calls) select $1,$2,$3,'new_reviews',$4,epoch,$5,'auto_plan','running',true,clock_timestamp()+interval '24 hours',$6,$7,'{}','{}',$8,$8,'local simulation',0 from public.review_corpus_policy",[id,org,est,SHARED_JEV_VERSION,crypto.randomUUID(),snapshot,hash,await directHash({})]);
+ return id;
+}
 async function source(n=4,mode='manual'){
  const rows=await Promise.all(Array.from({length:n},async(_,i)=>({id:crypto.randomUUID(),google_review_id:'google-'+i,organization_id:org,establishment_id:est,
   analysis_text:'Original '+i,original_text:'Original '+i,original_language:'vi',external_review_id:'google-'+i,rating:i%5+1,review_context:null,review_detailed_rating:null,published_at:null,
@@ -355,9 +624,7 @@ async function source(n=4,mode='manual'){
   await q("insert into public.report_corpus_scopes(source_run_id,organization_id,establishment_id,policy_epoch,review_count,review_ids,fingerprint) select $1,$2,$3,epoch,$4,$5,'fixture' from public.review_corpus_policy",[id,org,est,n,rows.map(r=>r.id)]);
   await q("insert into public.report_generation_requests(id,organization_id,establishment_id,authority_user_id,language,engine,jev_transport,source_run_id) values($1,$2,$3,$4,'vi','jev_sol_v2','batch_initial_v1',$5)",[crypto.randomUUID(),org,est,actor,id]);
   await q('insert into public.analysis_parallel_launch_preparations(id,current_source_run_id,body,sha256) values($1,$2,$3,$4)',[crypto.randomUUID(),id,{source_snapshot:snapshot},hash]);
- }else{
-  await q("insert into public.analysis_jev_batch_runs(id,organization_id,establishment_id,purpose,shared_jev_version,policy_epoch,sync_job_id,stage,status,armed,expires_at,snapshot,snapshot_sha256,template,manifest,manifest_sha256,source_manifest_sha256,authorization_evidence,max_new_jev_calls) select $1,$2,$3,'new_reviews',$4,epoch,$5,'auto_plan','running',true,clock_timestamp()+interval '24 hours',$6,$7,'{}','{}',$8,$8,'local simulation',0 from public.review_corpus_policy",[id,org,est,SHARED_JEV_VERSION,crypto.randomUUID(),snapshot,hash,await directHash({})]);
- }
+ }else await seedAutomaticSource(rows,id);
  return {id,rows,snapshot};
 }
 async function allocate(s:Awaited<ReturnType<typeof source>>){return await rpc<{review_id:string;owned:boolean;state:string;task_id:string|null}[]>('jev_shared_allocate',[s.id,await sharedJevIdentities(s.rows)]);}

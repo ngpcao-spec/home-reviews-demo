@@ -9,7 +9,6 @@ import { ReputationReport } from '../components/ReputationReport'
 import { FindingAuditEntry } from './V9FindingAuditPage'
 import { ConsultantReport } from '../components/ConsultantReport'
 import { CurrentReports } from '../components/CurrentReports'
-import { AbandonFailedGeneration } from '../components/AbandonFailedGeneration'
 import { BrandHeader } from '../components/ui/BrandHeader'
 import { StatisticsPage } from './StatisticsPage'
 import './StatisticsPage.css'
@@ -59,6 +58,7 @@ function ReportPage() {
   const generation = useHistoricalGeneration(cache, currentUser.id ?? currentUser.email, resolvedEstablishmentId, preferredLanguage,
     !demoMode && periodMode === 'historical', establishments.find(item=>item.id===resolvedEstablishmentId)?.reviewReload?.completedAt)
   const historicalGenerating = generation.phase === 'generating' || generation.phase === 'paused'
+  const historicalFailed = generation.phase === 'failed'
   const historicalFeedback = demoMode ? demoFeedback : generation.feedback === 'empty' ? 'empty' : generation.phase === 'failed' ? 'error' : generation.feedback
   const historicalProgress = generation.run?.progress_unit==='jev_batches'
     ? generation.run.shared_jev ? `${generation.run.completed_reviews??0} / ${generation.run.total_reviews??0} ${language==='vi'?'đánh giá đã phân tích':'avis analysés'}` : `JEV: ${generation.run.progress} / ${generation.run.total_steps??'—'} ${language==='vi'?'nhóm':'lots'} · ${generation.run.completed_reviews??0} / ${generation.run.total_reviews??0} ${language==='vi'?'đánh giá':'avis'}`
@@ -158,17 +158,17 @@ function ReportPage() {
 
   const generationStage=language==='vi'?{preparing:'Chuẩn bị dữ liệu',jev:'Phân tích đánh giá mới',shared_wait:'Đang phân tích đánh giá',prepare_evidence:'Chuẩn bị báo cáo',measure_sol:'Chuẩn bị báo cáo',sol:'Soạn báo cáo',validate_sol:'Kiểm tra và lưu báo cáo'}:{preparing:'Préparation du corpus',jev:'Analyse des nouveaux avis',shared_wait:'Analyse des avis en cours',prepare_evidence:'Préparation du rapport',measure_sol:'Préparation du rapport',sol:'Rédaction du rapport',validate_sol:'Contrôles et sauvegarde'};
   const historicalAction=(hasReport=!!visibleHistoricalReport)=>(<div className="historical-report-action" data-generation-request-id={generation.run?.request_id}>
-        <button className={`${hasReport?'secondary-button':'primary-button'} historical-generate-button`} type="button" onClick={() => void generateHistoricalReport()} disabled={historicalGenerating}>
+        <button className={`${hasReport?'secondary-button':'primary-button'} historical-generate-button`} type="button" onClick={() => void generateHistoricalReport()} disabled={historicalGenerating} aria-describedby={historicalFailed?'report-restart-cost':undefined}>
           {historicalGenerating ? <span className="weekly-report-spinner" aria-hidden="true"/> : <Sparkles aria-hidden="true"/>}
-          <span>{historicalGenerating ? (generation.run?.status === 'queued' ? (language === 'vi' ? 'Đang chuẩn bị phân tích…' : 'Analyse en préparation…') : (language === 'vi' ? 'Đang phân tích' : 'Analyse en cours')) : generation.phase === 'failed' ? messages.common.retry : hasReport ? (language==='fr'?'Mettre à jour le rapport':'Cập nhật báo cáo') : (language==='fr'?'Créer un rapport':'Tạo báo cáo')}</span>
+          <span>{historicalGenerating ? (generation.run?.status === 'queued' ? (language === 'vi' ? 'Đang chuẩn bị phân tích…' : 'Analyse en préparation…') : (language === 'vi' ? 'Đang phân tích' : 'Analyse en cours')) : historicalFailed ? (language==='fr'?'Recommencer le rapport':'Tạo lại báo cáo từ đầu') : hasReport ? (language==='fr'?'Mettre à jour le rapport':'Cập nhật báo cáo') : (language==='fr'?'Créer un rapport':'Tạo báo cáo')}</span>
         </button>
-        <AbandonFailedGeneration run={generation.run} abandon={generation.abandon} onAbandoned={()=>{const next=new URLSearchParams(searchParams);next.delete('comparison');setSearchParams(next,{replace:true});setRequestVersion(v=>v+1)}} />
+        {historicalFailed && <small id="report-restart-cost">{language==='fr'?'Recommencer peut entraîner de nouveaux frais.':'Tạo lại báo cáo có thể phát sinh thêm chi phí.'}</small>}
+        {generation.feedback==='already_running' && <p role="status">{language==='fr'?'Un rapport est déjà en cours pour cet établissement.':'Cơ sở này đang có báo cáo được xử lý.'}</p>}
         {historicalGenerating && historicalProgress && <small role="status">{historicalProgress}</small>}
         {historicalGenerating && generation.run?.stage && <small role="status">{generationStage[generation.run.stage as keyof typeof generationStage]}</small>}
         {historicalGenerating && <small role="status">{language === 'vi' ? 'Bạn có thể đóng ứng dụng. Máy chủ sẽ tiếp tục phân tích.' : 'Vous pouvez fermer l’application. L’analyse continue côté serveur.'}</small>}
         {historicalFeedback === 'success' && <p className="historical-feedback success" role="status">{messages.analytics.historicalUpdated}</p>}
         {historicalFeedback === 'empty' && <p className="historical-feedback" role="status">{messages.analytics.historicalNoData}</p>}
-        {historicalFeedback === 'abandoned' && <p className="historical-feedback" role="status">{language==='fr'?'Génération annulée. Vous pouvez créer un nouveau rapport depuis zéro.':'Đã hủy lần tạo báo cáo này. Bạn có thể tạo báo cáo mới từ đầu.'}</p>}
         {historicalFeedback === 'error' && <p className="historical-feedback error" role="alert">{messages.analytics.historicalGenerationFailed}</p>}
       </div>)
 
