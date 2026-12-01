@@ -22,10 +22,12 @@ it('opens a shared dated report in its recorded language using read requests onl
  await waitFor(()=>expect(mock.invoke).toHaveBeenCalledWith('parallel-reports',{body:{action:'read_current',establishment_id:'est',shared_report_id:'shared-vi'}}));
  expect(mock.invoke.mock.calls.every(c=>c[1].body.action==='read_current')).toBe(true);
 });
-it.each(['fr','vi'] as const)('shows refresh counts and localized automatic failure without technical details (%s)',async(language)=>{
- draw(language,'jev_sol_v2','/analyses',{refresh:{enabled:true,reference_usable:true,reference_report_id:'dated',new_reviews:24,negative_reviews:2,threshold_met:false,state:'failed',origin:'automatic_thresholds',request_id:'auto'}});
+it.each(['fr','vi'] as const)('keeps the previous report visible after a failed update and only reads its status (%s)',async(language)=>{
+ const {generate}=draw(language,'jev_sol_v2','/analyses',{refresh:{enabled:false,reference_usable:true,reference_report_id:'dated',new_reviews:24,negative_reviews:2,threshold_met:false,state:'failed',origin:'manual',request_id:'failed-request'}});
  expect(await screen.findByText(language==='fr'?'24 nouveaux avis depuis ce rapport, dont 2 avis de 1 à 3 étoiles.':'24 đánh giá mới kể từ báo cáo này, gồm 2 đánh giá từ 1 đến 3 sao.')).toBeVisible();
- expect(screen.getByText(language==='fr'?/Aucun nouvel essai automatique/:/Không tự động thử lại/)).toBeInTheDocument();
+ expect(screen.getByText(language==='fr'?'Échec de la mise à jour':'Cập nhật thất bại')).toBeVisible();
+ expect(screen.getByText('EXPLICIT UNCHANGED CONCLUSION')).toBeVisible();
+ expect(generate).not.toHaveBeenCalled();
  expect(mock.invoke.mock.calls.every(c=>c[1].body.action==='read_current')).toBe(true);
 });
 function draw(language:'fr'|'vi',engine:'jev_sol_v2'|'sol_legacy'='jev_sol_v2',initial='/analyses',extra:Partial<CurrentReportsView>={}){
