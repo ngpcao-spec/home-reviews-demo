@@ -26,6 +26,9 @@ begin
   then raise exception 'JJ_REPORT_STATE_CHANGED'; end if;
 
   select * into strict batch from public.analysis_jev_batch_runs where id=batch_id and current_source_run_id=source_id for update;
+  if report.lease_until>clock_timestamp() or batch.sol_lease_until>clock_timestamp()
+    or exists(select 1 from public.analysis_jev_batch_tasks t where t.run_id=batch_id and t.lease_until>clock_timestamp())
+  then raise exception 'JJ_REPORT_EXECUTION_ACTIVE'; end if;
   if batch.status<>'running' or batch.stage<>'jev' or not batch.armed or batch.sol_request_count<>0
     or not exists(select 1 from public.analysis_jev_batch_tasks t where t.id=first_lot_id and t.run_id=batch_id
       and t.number=1 and t.reviews=50 and t.status='received' and t.request_count=1

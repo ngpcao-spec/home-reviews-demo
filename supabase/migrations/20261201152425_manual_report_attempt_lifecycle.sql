@@ -526,11 +526,6 @@ $patch$);
   and exists(select 1 from private.manual_report_attempts where source_run_id=p_source) then return false; end if;
 $patch$ || anchor);
 
-  d := pg_get_functiondef('public.maintain_recent_review_corpora()'::regprocedure);
-  block_pattern := ' for s in select old.id source_id[[:space:][:print:]]+?loop perform private.retention_retire_source\(s.source_id,''SUPERSEDED_REPORT''\);end loop;';
-  if d !~ block_pattern then raise exception 'MANUAL_REPORT_RETENTION_SWEEP_DRIFT'; end if;
-  execute regexp_replace(d,block_pattern,'');
-
   -- Keep the existing expiry of non-report review-analysis data. It is run
   -- separately from #36, without the expired-report loop.
   d := pg_get_functiondef('private.cleanup_shared_jev()'::regprocedure);

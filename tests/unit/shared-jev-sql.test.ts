@@ -296,7 +296,10 @@ describe('manual report lifecycle, isolated database and simulated providers',()
   const sql=readFileSync('supabase/migrations/20261028133850_google_maps_price_provenance.sql','utf8');
   const start=sql.indexOf('create or replace function private.recommendation_spend_context_v1(');
   await db.exec(sql.slice(start,sql.indexOf('$$;',start)+3));
+  const readMaintenance=()=>q("select pg_get_functiondef('public.maintain_recent_review_corpora()'::regprocedure) as definition");
+  const maintenance=await readMaintenance();
   await db.exec(readFileSync('supabase/migrations/20261201152425_manual_report_attempt_lifecycle.sql','utf8'));
+  expect(await readMaintenance()).toEqual(maintenance);
   await db.exec("insert into public.report_pipeline_settings(id,engine,jev_transport) values(true,'jev_sol_v2','batch_initial_v1');set local role service_role");
  });
 
@@ -416,6 +419,9 @@ describe('manual report lifecycle, isolated database and simulated providers',()
    .replace('5c9cdcb7-a217-4965-ab95-85f513a9ab0e',intent)
    .replace('10763003-1c00-4ef9-9b32-e6be85912eac',batch)
    .replace('737f98b9-39b1-4351-b77f-9d9c3687762b',lot.id);
+  await q("update public.historical_report_runs set lease_until=clock_timestamp()+interval '1 minute' where id=$1",[run.id]);
+  await expectSqlError(()=>db.exec(operation),'JJ_REPORT_EXECUTION_ACTIVE');
+  await q('update public.historical_report_runs set lease_until=null where id=$1',[run.id]);
   await asOwner(operation);
   await asOwner(operation);
   expect(await q('select status,error_code from public.historical_report_runs where id=$1',[run.id])).toEqual([{status:'failed',error_code:'REPORT_JEV_REFRESH_INTERRUPTED'}]);

@@ -12,7 +12,7 @@ Une erreur de traitement clôt la tentative. La date limite est fixée à 20 min
 | --- | --- |
 | #9 `home-reviews-historical-report-worker-v1`, chaque minute | Traite la file de préparation et marque en échec les tentatives arrivées à échéance. |
 | #36 `home-reviews-jev-batches-recovery-v1`, toutes les 6 minutes | `set role service_role` puis `select public.jev_batch_recover()` réveille les lots encore actifs. Chaque worker actualise uniquement les analyses dont sa tentative dépend. Les projections sont enregistrées avant le réveil de leurs consommateurs. |
-| #37 `home-reviews-recent-text-retention-v1`, minutes 3, 9, …, 57 | Continue la maintenance des avis selon les règles existantes. La boucle explicite de nettoyage des anciens rapports sort de cette commande. |
+| #37 `home-reviews-recent-text-retention-v1`, minutes 3, 9, …, 57 | Conserve sa commande et la définition de `maintain_recent_review_corpora`. Le registre protège les nouvelles tentatives d’un retrait par la maintenance historique. |
 | `home-reviews-manual-report-cleanup-catchup-v1`, minutes 11 et 41 | Rattrape jusqu’à huit nettoyages échus en déclenchant un traitement distinct pour chaque tentative. Le déclenchement principal intervient dès la fin de la tentative. |
 | `home-reviews-shared-review-jev-expiry-v1`, minutes 2, 8, …, 56 | Conserve l’expiration des travaux JEV propres aux nouveaux avis, séparément des rapports. Les données encore référencées par un autre consommateur restent protégées. |
 
