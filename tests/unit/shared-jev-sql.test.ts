@@ -8,10 +8,10 @@ import {directHash} from '../../supabase/functions/_shared/jev-direct-categories
 import {analysisTextSha256} from '../../supabase/functions/_shared/analysis-text';
 import {currentReportProtocol} from '../../supabase/functions/_shared/current-report-v2';
 import {currentBatchManifest} from '../../supabase/functions/_shared/current-batch-report';
-import type {HistoricalJob} from '../../supabase/functions/_shared/historical-report-worker';
+import {prepareHistoricalSnapshot,type HistoricalJob} from '../../supabase/functions/_shared/historical-report-worker';
 import {MIXED_SELECTOR_VERSION,evidenceSelectorBinding} from '../../supabase/functions/_shared/report-evidence-selector';
-import {mockBatchJevResponse} from '../../supabase/functions/_shared/current-batch-probe';
-import {validateBatchTask,type BatchRun,type BatchTask} from '../../supabase/functions/_shared/jev-batch-experiment';
+import {BatchMemory,mockBatchJevResponse,mockBatchSolResponse} from '../../supabase/functions/_shared/current-batch-probe';
+import {processBatchExperiment,validateBatchTask,type BatchRun,type BatchTask} from '../../supabase/functions/_shared/jev-batch-experiment';
 const org='10000000-0000-4000-8000-000000000001',est='20000000-0000-4000-8000-000000000001',actor='30000000-0000-4000-8000-000000000001';
 const schema=JSON.parse(readFileSync('tests/fixtures/shared-jev-schema-before.json','utf8'));
 const definitions=JSON.parse(readFileSync('tests/fixtures/shared-jev-functions-before.json','utf8'));
@@ -56,6 +56,9 @@ beforeAll(async()=>{
  await db.exec(autoDefinitions['public.enqueue_current_report']);
  await db.exec(readFileSync('supabase/migrations/20261029081147_automatic_report_refresh.sql','utf8'));
  await db.exec(readFileSync('supabase/migrations/20261029084010_retire_obsolete_report_refresh_checks.sql','utf8'));
+ await db.exec('create table public.review_corpus_states(establishment_id uuid primary key,fingerprint text);');
+ await db.exec(readFileSync('tests/fixtures/current-report-sql-before-review-window.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261201134753_freeze_latest_report_reviews_without_retention.sql','utf8'));
  await db.exec('create trigger batch_frozen before update on public.analysis_jev_batch_runs for each row execute function public.guard_batch_frozen_data();create trigger task_frozen before update on public.analysis_jev_batch_tasks for each row execute function public.guard_batch_frozen_data();');
  const guards=JSON.parse(readFileSync('tests/fixtures/report-selector-functions-before.json','utf8'));
  await db.exec(guards.definitions.find((f:{name:string})=>f.name==='guard_report_request').definition);
@@ -84,6 +87,162 @@ async function autoReference(n=100){
 async function fresh(n:number,negative=0){
  const ids=[];for(let i=0;i<n;i++){const id=crypto.randomUUID();ids.push(id);await q("insert into public.reviews(id,organization_id,establishment_id,external_review_id,rating,requires_attention,historical_import,original_text,published_at) values($1,$2,$3,$4,$5::smallint,$5::smallint<=3,true,null,clock_timestamp()-interval '1 hour'+$6*interval '1 second')",[id,org,est,'new-google-'+i,i<negative?3:5,i]);}return ids;
 }
+
+async function seedReportWindow(count:number) {
+ // Exercise an overfull source directly. Live admission and Cron are absent
+ // here so selection must succeed while all older rows are still present.
+ await q(`insert into public.reviews(organization_id,establishment_id,external_review_id,rating,original_text,
+   original_language,published_at,created_at,review_detailed_rating,requires_attention,historical_import)
+   select $1,$2,'window-'||g,case when $3::int=220 and g<=70 then 1 else 4 end,
+    case when $3=220 and g=$3 then '   ' when $3=220 and g<=70 then 'EXCLUDED_OLD_REVIEW'
+      else 'Món ăn ngon, nhân viên thân thiện, không gian đẹp. Avis '||g end,
+    'vi',case when $3=80 and g<=40 then '2020-01-01'::timestamptz+g*interval '1 day'
+      else now()-interval '2 months'+g*interval '1 hour' end,
+    now()-g*interval '1 minute',
+    jsonb_build_object('Dịch vụ',case when $3=220 and g<=70 then 1 else 5 end),($3=220 and g<=70),true
+   from generate_series(1,$3::int) g order by (g*101)%221`,[org,est,count]);
+ // A call to the former launch-time cleanup fails the test. The read-time
+ // freshness check must also function without a row written by the sweep.
+ await db.exec(`reset role;
+   create or replace function private.apply_recent_review_retention(uuid,timestamptz) returns void
+     language plpgsql as $$begin raise exception 'RETENTION_MUST_NOT_RUN_AT_REPORT_LAUNCH';end$$;
+   create trigger recent_text_bind_scope after insert on public.report_generation_requests
+     for each row execute function private.retention_bind_scope();
+   alter trigger pin_shared_jev_after on public.report_generation_requests rename to recent_text_pin_shared_jev_after_scope;
+   set local role service_role;`);
+}
+
+async function checkFrozenReport(run:HistoricalJob,count:number,first:number,last:number) {
+ const expectedIds=Array.from({length:count},(_,index)=>'window-'+(first+index)).sort();
+ const expectedRows=run.snapshot.retention_frozen_rows!;
+ const textless=last===220?1:0;
+ expect(expectedRows.map(r=>r.external_review_id).sort()).toEqual(expectedIds);
+ expect(run.snapshot.retention).toMatchObject({selection:'latest_published_reviews_v1',review_count:count,cutoff:null});
+ const currentHash=await rpc<string>('review_corpus_fingerprint',[est]);
+ expect(run.snapshot.retention!.fingerprint).toBe(currentHash);
+ expect(run.snapshot.retention_establishment).toMatchObject({total_reviews:count,rating:4});
+ const previousScope=structuredClone(run.snapshot.retention);
+ if(last===220) {
+  // A new arrival and a text/score edit after launch cannot enter this report.
+  await fresh(1,1);
+  await q("update public.reviews set rating=1,requires_attention=true,original_text='MODIFIED_AFTER_FREEZE' where external_review_id='window-220'");
+ }
+ const noDb=new Proxy({},{get(){throw Error('FROZEN_REPORT_MUST_NOT_READ_LIVE_REVIEWS');}});
+ const prepared=await prepareHistoricalSnapshot(noDb as never,run);
+ expect(prepared.snapshot.retention).toEqual(previousScope);
+ expect(prepared.snapshot.base).toMatchObject({stored_reviews_count:count,customer_rating_statistics:{
+  total_reviews:count,overall:{count,average:4},categories:{service:{count,average:5}},
+ }});
+ expect(prepared.snapshot.reviews.map(r=>r.external_review_id).sort()).toEqual(expectedIds);
+ expect(prepared.snapshot.reviews.filter(r=>!r.analysis_text)).toHaveLength(textless);
+ await q('update public.historical_report_runs set snapshot=$2 where id=$1',[run.id,prepared.snapshot]);
+ const [{id:request_id,shared_jev_version,evidence_selector_version,evidence_selector_sha256}]=await q<{
+   id:string;shared_jev_version:string|null;evidence_selector_version:string;evidence_selector_sha256:string
+ }>('select id,shared_jev_version,evidence_selector_version,evidence_selector_sha256 from public.report_generation_requests where source_run_id=$1',[run.id]);
+ const protocol=await currentReportProtocol({...run,snapshot:prepared.snapshot as HistoricalJob['snapshot'],
+  engine:'jev_sol_v2',requested_by:actor,request_id,shared_jev_version,evidence_selector_version,evidence_selector_sha256});
+ expect(protocol.body.source_snapshot.reviews.map(r=>r.google_review_id).sort()).toEqual(expectedIds);
+ await rpc('prepare_current_v2_protocol',[run.id,protocol.body,protocol.sha256]);
+ const manifest=await currentBatchManifest(protocol,s=>Math.ceil(s.length/4));
+ expect(manifest.body.template.statistics).toMatchObject({
+   scope:{source_reviews:count,analysed_text_reviews:count-textless,textless_statistics_only:textless},star_distribution_all:{1:0,4:count},
+ });
+ const textIds=expectedRows.filter(r=>r.original_text!==null).map(r=>r.id).sort();
+ expect(manifest.body.plans.flatMap(p=>p.review_ids).sort()).toEqual(textIds);
+ const memory=new BatchMemory(manifest),solInputs:string[]=[];
+ const http:typeof fetch=async(url,options)=>{
+  const body=String(options?.body);
+  expect(body).not.toMatch(/EXCLUDED_OLD_REVIEW|MODIFIED_AFTER_FREEZE/);
+  if(String(url)==='https://api.typesafe.ai/v1/systemone')return new Response(JSON.stringify(mockBatchJevResponse(JSON.parse(body))));
+  if(String(url)!=='https://api.openai.com/v1/responses')throw Error('UNEXPECTED_MOCK_ENDPOINT');
+  solInputs.push(body);
+  return new Response(JSON.stringify({model:'gpt-6.1-sol',status:'completed',usage:{input_tokens:10,output_tokens:20},
+   output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(mockBatchSolResponse(memory.run.envelope!))}]}]}));
+ };
+ for(let i=0;i<32&&memory.run.armed;i++)await processBatchExperiment(memory.port,memory.run.id,{jev:'MOCK',sol:'MOCK'},http);
+ expect(solInputs).toHaveLength(1);
+ expect(memory.published?.state).toBe('completed');
+ const controls=memory.published?.controls as {evidence:{review_id:string;quote:string}[]};
+ expect(controls.evidence.length).toBeGreaterThan(0);
+ for(const item of controls.evidence) {
+  expect(textIds).toContain(item.review_id);
+  expect(expectedRows.find(r=>r.id===item.review_id)?.original_text).toContain(item.quote);
+ }
+ // Run the actual batch reservation and durable publication with the result
+ // from the simulated worker. The existing delivery hook only records wakes.
+ const allocation=shared_jev_version?await rpc<{review_id:string;owned:boolean;state:string;task_id:string|null}[]>(
+  'jev_shared_allocate',[run.id,await sharedJevIdentities(protocol.body.source_snapshot.reviews)]):null;
+ const persistedManifest=allocation?await currentBatchManifest(protocol,s=>Math.ceil(s.length/4),{missing_ids:sharedMissingIds(allocation)}):manifest;
+ const batch=await rpc<string>('jev_batch_create_current',[run.id,persistedManifest.body,persistedManifest.sha256]);
+ const [{report_id}]=await q<{report_id:string}>('select report_id from public.analysis_jev_batch_runs where id=$1',[batch]);
+ if(last===220) {
+  expect((await q<{ok:boolean}>('select private.retention_retire_source($1,$2) ok',[run.id,'CORPUS_CHANGED']))[0].ok).toBe(false);
+  expect(await rpc<boolean>('retention_batch_allowed',[batch])).toBe(true);
+ }
+ await q(`update public.analysis_parallel_reports set state='completed',generated_at=clock_timestamp(),
+   controls=$2,derived_report=$3,statistics=$4 where id=$1`,
+  [report_id,memory.published!.controls,memory.published!.derived_report,memory.published!.statistics]);
+ const [published]=await q<{source_bindings:{id:string}[];evidence_bindings:{review_id:string}[];stale:boolean}>(
+  'select source_bindings,evidence_bindings,stale from public.current_report_publications where source_run_id=$1',[run.id]);
+ expect(published.source_bindings.map(r=>r.id).sort()).toEqual(expectedRows.map(r=>r.id).sort());
+ expect(published.evidence_bindings.map(r=>r.review_id)).toEqual(controls.evidence.map(r=>r.review_id));
+ expect(published.stale).toBe(last===220);
+ expect(await q('select * from public.review_corpus_states')).toEqual([]);
+ return {report_id,expectedRows};
+}
+
+it('a manual non-shared report selects only the latest 150 of 220 shuffled reviews and freezes its input',async()=>{
+ await seedReportWindow(220);
+ await db.exec('update private.shared_jev_runtime set enabled=false;');
+ await db.exec("insert into public.report_pipeline_settings(id,engine,jev_transport) values(true,'jev_sol_v2','batch_initial_v1')");
+ const run=await rpc<HistoricalJob>('enqueue_current_report',[est,org,actor,'vi',crypto.randomUUID(),'gpt-6.1-sol',8]);
+ await checkFrozenReport(run,150,71,220);
+ expect(await q('select count(*)::int n from public.reviews')).toEqual([{n:221}]);
+},90000);
+
+it('an automatic report also excludes all 70 older reviews and uses the same frozen source at publication',async()=>{
+ await autoReference(2);
+ await db.exec('delete from public.reviews;');
+ await seedReportWindow(220);
+ expect(await triggerAuto()).toBe('enqueued');
+ const [run]=await q<HistoricalJob>("select * from public.historical_report_runs where status='queued'");
+ await checkFrozenReport(run,150,71,220);
+ expect(await q('select count(*)::int n from public.reviews')).toEqual([{n:221}]);
+},90000);
+
+it('includes all 80 reviews when half are older than six months',async()=>{
+ await seedReportWindow(80);
+ await db.exec("insert into public.report_pipeline_settings(id,engine,jev_transport) values(true,'jev_sol_v2','batch_initial_v1')");
+ const run=await rpc<HistoricalJob>('enqueue_current_report',[est,org,actor,'vi',crypto.randomUUID(),'gpt-6.1-sol',8]);
+ expect(run.snapshot.retention!.period_start.slice(0,10)).toBe('2020-01-02');
+ await checkFrozenReport(run,80,1,80);
+ const view=await rpc<{scope:{stale:boolean}}>('read_current_report_publication',[est,'vi']);
+ expect(view.scope.stale).toBe(false);
+ expect(await q('select count(*)::int n from public.reviews')).toEqual([{n:80}]);
+},90000);
+
+it('excluded text cannot make an all-textless selection eligible for a narrative',async()=>{
+ await seedReportWindow(220);
+ await q("update public.reviews set text=null,original_text=null where original_text not like 'EXCLUDED_OLD_REVIEW'");
+ await expect(rpc('freeze_recent_review_source',[est,org,'vi',new Date().toISOString()])).rejects.toThrow('NO_TEXT_REVIEWS_AVAILABLE');
+});
+
+it('deduplicates Google ids and computes the fingerprint from the frozen as-of selection',async()=>{
+ await seedReportWindow(80);
+ await q(`insert into public.reviews(organization_id,establishment_id,external_review_id,rating,original_text,
+   original_language,published_at,updated_at)
+   values($1,$2,'window-1 ',4,'Une version corrigée du même avis','fr','2020-01-02',now()+interval '1 minute')`,[org,est]);
+ const current=await rpc<HistoricalJob['snapshot']>('freeze_recent_review_source',[est,org,'fr',new Date().toISOString()]);
+ expect(current.retention?.review_count).toBe(80);
+ expect(current.retention_frozen_rows?.filter(r=>r.external_review_id?.trim()==='window-1').map(r=>r.original_text))
+  .toEqual(['Une version corrigée du même avis']);
+ expect(current.retention?.fingerprint).toBe(await rpc('review_corpus_fingerprint',[est]));
+ const past=await rpc<HistoricalJob['snapshot']>('freeze_recent_review_source',[est,org,'fr','2020-03-01T00:00:00Z']);
+ expect(past.retention?.review_count).toBe(40);
+ expect(past.retention?.period_end.slice(0,10)).toBe('2020-02-10');
+ await q("delete from public.reviews where published_at>'2020-03-01T00:00:00Z'");
+ expect(past.retention?.fingerprint).toBe(await rpc('review_corpus_fingerprint',[est]));
+},20000);
 const counts=async()=> (await q<{v:{new_reviews:number;negative_reviews:number;threshold_met:boolean;reference_usable:boolean}}>("select private.report_refresh_counts($1,'vi') v",[est]))[0].v;
 const triggerAuto=async()=> (await q<{v:string}>("select private.maybe_refresh_report($1,'vi') v",[est]))[0].v;
 it.each([[2,2,false],[3,3,true],[24,2,false],[25,1,true],[25,0,true],[25,3,true],[8,3,true]])('automatic thresholds: %i new / %i low-star, including textless',async(n,neg,met)=>{

@@ -22,7 +22,7 @@ export interface HistoricalJob {
   id:string; generation_id:string; establishment_id:string; organization_id:string; language:'fr'|'vi'; status:string; model:string;
   cursor:number; ai_calls:number; input_tokens:number; output_tokens:number; attempt_count:number;
   findings:ConsultantFinding[]; classifications:Classification[]; rejected_findings_count:number;
-  snapshot:{retention?:{epoch:string;version:string;as_of:string;cutoff:string;review_count:number;period_start:string;period_end:string;review_ids:string[];fingerprint:string};retention_frozen_rows?:InputReview[];retention_english_overrides?:EnglishTranslationOverride[];retention_establishment?:{id:string;organization_id:string;name:string;rating:number;total_reviews:number;created_at:string};english_translation_override_policy?:string;analysis_text_policy?:string;analysis_version?:3|4|5|6|7|8|9|10|11;reviews?:ReputationReview[];base?:Record<string,unknown>;publication?:Record<string,unknown>};
+  snapshot:{retention?:{epoch:string;version:string;selection?:'latest_published_reviews_v1';as_of:string;cutoff:string;review_count:number;period_start:string;period_end:string;review_ids:string[];fingerprint:string};retention_frozen_rows?:InputReview[];retention_english_overrides?:EnglishTranslationOverride[];retention_establishment?:{id:string;organization_id:string;name:string;rating:number;total_reviews:number;created_at:string};english_translation_override_policy?:string;analysis_text_policy?:string;analysis_version?:3|4|5|6|7|8|9|10|11;reviews?:ReputationReview[];base?:Record<string,unknown>;publication?:Record<string,unknown>};
   token_usage_complete:boolean; created_at:string; last_error:string|null; error_code?:string|null;
 }
 const languageOf = (v?: string) => v?.toLowerCase().replace('_','-').split('-')[0]
@@ -41,6 +41,7 @@ export async function prepareHistoricalSnapshot(admin:SupabaseClient, run:Histor
   const ANALYSIS_VERSION=historicalNarrativeVersion(run)
   const id=run.establishment_id, language=run.language, end=run.created_at
   const frozen=run.snapshot.retention_frozen_rows,scope=run.snapshot.retention;
+  const includeGoogleIdentity=Boolean(run.shared_jev_version)||scope?.selection==='latest_published_reviews_v1';
   if(scope&&(!frozen||frozen.length!==scope.review_count||frozen.length>(scope.version==='latest_reviews_150_v1'?150:100)||new Set(frozen.map(r=>r.id)).size!==frozen.length||frozen.some(r=>!scope.review_ids.includes(r.id))))throw Error('RETAINED_SOURCE_INVALID');
   const {data:e,error} = scope?{data:run.snapshot.retention_establishment,error:null}:await admin.from('establishments').select('id,organization_id,name,rating,total_reviews,created_at').eq('id',id).eq('organization_id',run.organization_id).single()
   check(error,'REPORT_ESTABLISHMENT_READ_FAILED')
@@ -58,7 +59,7 @@ export async function prepareHistoricalSnapshot(admin:SupabaseClient, run:Histor
           const hasDraft = r.reply_draft_text !== null && r.reply_draft_text !== undefined
           const ready = localized ? localized.ai_status === 'completed' && Boolean((localized.draft_text ?? localized.ai_suggested_reply)?.trim())
             : r.ai_status === 'completed' && languageOf(hasDraft ? r.reply_draft_language : r.ai_suggested_reply_language) === language && Boolean((hasDraft ? r.reply_draft_text : r.ai_suggested_reply)?.trim())
-          reviews.push({id:r.id,...(run.shared_jev_version?{external_review_id:r.external_review_id}:{}),rating:r.rating,original_text:r.original_text,text:r.text,published_at:r.published_at,historical_import:r.historical_import,has_negative_feedback:r.has_negative_feedback,status:r.status,review_detailed_rating:r.review_detailed_rating,review_context:r.review_context,ready,...(ANALYSIS_VERSION>=7?{original_language:r.original_language,...(resolved?.[index]??analysisTextForReview(r))}:{}),...(ANALYSIS_VERSION===8?{normalized_category_ratings:normalizeCategoryRatings(r.review_detailed_rating)}:{})})
+          reviews.push({id:r.id,...(includeGoogleIdentity?{external_review_id:r.external_review_id}:{}),rating:r.rating,original_text:r.original_text,text:r.text,published_at:r.published_at,historical_import:r.historical_import,has_negative_feedback:r.has_negative_feedback,status:r.status,review_detailed_rating:r.review_detailed_rating,review_context:r.review_context,ready,...(ANALYSIS_VERSION>=7?{original_language:r.original_language,...(resolved?.[index]??analysisTextForReview(r))}:{}),...(ANALYSIS_VERSION===8?{normalized_category_ratings:normalizeCategoryRatings(r.review_detailed_rating)}:{})})
         }
         if ((data?.length ?? 0)<500) break
       }
