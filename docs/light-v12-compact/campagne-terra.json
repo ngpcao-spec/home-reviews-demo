@@ -1,0 +1,3234 @@
+{
+  "protocol_version": 1,
+  "engine": "recommendation-ai-light-v12",
+  "frozen_catalogue": {
+    "observed_at": "2026-11-30T17:02:47.297326+07:00",
+    "file_sha256": "5539934047524d6ffac088ceb738c89e704e105a6de6d9503a590b97fd2f7647",
+    "restaurants": 77,
+    "dish_terms": 1665
+  },
+  "production_baseline": {
+    "edge_version": 5,
+    "package_sha256": "98601395aab377c9331dbf84b0f1390d6b132c62d7a71469ff088bd39cfd08d0"
+  },
+  "system_prompt_sha256": "cd0dd10274065a624166322f0d661cd9b4dd851ecd77b66c409e8a35d6c61eb5",
+  "output_schema_sha256": "f275b03436f500e525ebd7de828e713d03306f8109a9298dfebe22b22e78c8da",
+  "planned_calls": 12,
+  "submitted_calls": 12,
+  "automatic_retries": 0,
+  "budget_usd": 1,
+  "worst_case_estimated_usd": 0.731695,
+  "execution_order": [
+    "A1",
+    "A2",
+    "A3",
+    "B1",
+    "C1",
+    "D1",
+    "C2",
+    "D2",
+    "B2",
+    "D3",
+    "B3",
+    "C3"
+  ],
+  "prices_usd_per_million": {
+    "input": 1,
+    "cached_input": 0.05,
+    "cache_write_30m": 1.25,
+    "cache_write_12h": 2.5,
+    "output": 5
+  },
+  "pricing_url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+  "output_token_limit": 6000,
+  "aggregates": {
+    "campaign": {
+      "label": "Campagne",
+      "calls": 12,
+      "completed": 12,
+      "full_lists": 12,
+      "mean_ai_ms": 39727.1,
+      "mean_total_server_ms": 40222.5,
+      "input_tokens": 276883,
+      "cached_input_tokens": 0,
+      "output_tokens": 18223,
+      "reasoning_tokens": 7993,
+      "estimated_cost_usd": 0.43720975,
+      "mean_estimated_cost_usd": 0.03643415,
+      "restaurants_with_cautions": 86,
+      "cautions": 95
+    },
+    "by_configuration": {
+      "A": {
+        "label": "V5 · High",
+        "calls": 3,
+        "completed": 3,
+        "full_lists": 3,
+        "mean_ai_ms": 51360.7,
+        "mean_total_server_ms": 51671.7,
+        "input_tokens": 85309,
+        "cached_input_tokens": 0,
+        "output_tokens": 6017,
+        "reasoning_tokens": 3235,
+        "estimated_cost_usd": 0.136719,
+        "mean_estimated_cost_usd": 0.045573,
+        "restaurants_with_cautions": 20,
+        "cautions": 23
+      },
+      "B": {
+        "label": "Compact · High",
+        "calls": 3,
+        "completed": 3,
+        "full_lists": 3,
+        "mean_ai_ms": 57581.3,
+        "mean_total_server_ms": 58385.7,
+        "input_tokens": 63858,
+        "cached_input_tokens": 0,
+        "output_tokens": 6541,
+        "reasoning_tokens": 3774,
+        "estimated_cost_usd": 0.11252525,
+        "mean_estimated_cost_usd": 0.03750842,
+        "restaurants_with_cautions": 21,
+        "cautions": 23
+      },
+      "C": {
+        "label": "Compact · Medium",
+        "calls": 3,
+        "completed": 3,
+        "full_lists": 3,
+        "mean_ai_ms": 28650.7,
+        "mean_total_server_ms": 28983.7,
+        "input_tokens": 63858,
+        "cached_input_tokens": 0,
+        "output_tokens": 3303,
+        "reasoning_tokens": 808,
+        "estimated_cost_usd": 0.09633525,
+        "mean_estimated_cost_usd": 0.03211175,
+        "restaurants_with_cautions": 24,
+        "cautions": 28
+      },
+      "D": {
+        "label": "Compact · Low",
+        "calls": 3,
+        "completed": 3,
+        "full_lists": 3,
+        "mean_ai_ms": 21315.7,
+        "mean_total_server_ms": 21849,
+        "input_tokens": 63858,
+        "cached_input_tokens": 0,
+        "output_tokens": 2362,
+        "reasoning_tokens": 176,
+        "estimated_cost_usd": 0.09163025,
+        "mean_estimated_cost_usd": 0.03054342,
+        "restaurants_with_cautions": 21,
+        "cautions": 21
+      }
+    },
+    "changes_vs_A": {
+      "B": {
+        "input_reduction_pct": 25.15,
+        "output_reduction_pct": -8.71,
+        "reasoning_reduction_pct": -16.66,
+        "ai_time_reduction_pct": -12.11,
+        "server_time_reduction_pct": -12.99,
+        "cost_reduction_pct": 17.7
+      },
+      "C": {
+        "input_reduction_pct": 25.15,
+        "output_reduction_pct": 45.11,
+        "reasoning_reduction_pct": 75.02,
+        "ai_time_reduction_pct": 44.22,
+        "server_time_reduction_pct": 43.91,
+        "cost_reduction_pct": 29.54
+      },
+      "D": {
+        "input_reduction_pct": 25.15,
+        "output_reduction_pct": 60.74,
+        "reasoning_reduction_pct": 94.56,
+        "ai_time_reduction_pct": 58.5,
+        "server_time_reduction_pct": 57.72,
+        "cost_reduction_pct": 32.98
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "name": "Hải sản tươi",
+      "scenario": 1,
+      "criteria": {
+        "language": "vi",
+        "people": 2,
+        "location": "Nha Trang, point de test fixe",
+        "moment": "now",
+        "time": "2026-12-02T12:29:23.444Z",
+        "radius_km": 5
+      },
+      "local_preparation_ms": 333.3,
+      "candidate_count": 20,
+      "report_count": 18,
+      "expected": {
+        "main": 7,
+        "alternative": 3
+      },
+      "candidates": [
+        {
+          "id": "r1",
+          "name": "K.HOUSE Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 1.633,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:15:34.709276+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r2",
+          "name": "Shabu Ssam BBQ Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 0.722,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T14:19:00.179273+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r3",
+          "name": "TITO restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.3,
+          "distance_km": 0.676,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:02:22.424538+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 4
+        },
+        {
+          "id": "r4",
+          "name": "Mai Hương Restaurant - Nha Trang",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 1.226,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:48:29.159323+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r5",
+          "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.11,
+          "distance_km": 0.56,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:20:30.580527+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 2,
+          "negative_observations": 3
+        },
+        {
+          "id": "r6",
+          "name": "I Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 0.594,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:02:51.530008+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        },
+        {
+          "id": "r7",
+          "name": "Little Corner Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.69,
+          "distance_km": 0.79,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:55:03.857393+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r8",
+          "name": "Nhà hàng Green Home",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.56,
+          "distance_km": 0.498,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-15T17:34:36.158654+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r9",
+          "name": "MaXi's",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.55,
+          "distance_km": 1.229,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:07:37.371369+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 2
+        },
+        {
+          "id": "r10",
+          "name": "Barrique Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.54,
+          "distance_km": 0.661,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T13:41:21.029755+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r11",
+          "name": "A Phát Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.55,
+          "distance_km": 3.551,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:06:18.766517+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 4
+        },
+        {
+          "id": "r12",
+          "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": null,
+          "distance_km": 0.705,
+          "opening": "scheduled_open",
+          "report_date": null,
+          "report_freshness": null,
+          "positive_observations": 0,
+          "negative_observations": 0
+        },
+        {
+          "id": "r13",
+          "name": "Bún chả phố cổ Hà Nội",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": null,
+          "distance_km": 0.248,
+          "opening": "scheduled_open",
+          "report_date": null,
+          "report_freshness": null,
+          "positive_observations": 0,
+          "negative_observations": 0
+        },
+        {
+          "id": "r14",
+          "name": "Goen Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.45,
+          "distance_km": 0.591,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:17:42.524268+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r15",
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.39,
+          "distance_km": 0.323,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:37:54.719427+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 2
+        },
+        {
+          "id": "r16",
+          "name": "OPTIMIST Casual Cafe",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 0.461,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:07:56.487889+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r17",
+          "name": "Norden Steakhouse",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.25,
+          "distance_km": 0.414,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T14:44:10.426803+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 3,
+          "negative_observations": 4
+        },
+        {
+          "id": "r18",
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.01,
+          "distance_km": 0.459,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:46:04.424679+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r19",
+          "name": "CƠM [person redacted] 👌 NGON",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5,
+          "distance_km": 0.575,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-29T22:53:47.113251+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r20",
+          "name": "Nhà hàng Nha Trang xưa",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 4.043,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:55:18.380998+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        }
+      ],
+      "calls": [
+        {
+          "id": "A1",
+          "configuration": "A",
+          "format": "full_v5",
+          "effort": "high",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "high",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:05:09.961Z",
+          "request_sha256": "f2488d930d39607e09f6e84371dbd32e39ae369d33e683615922412c2bbab8fd",
+          "estimated_input_tokens_local": 28091,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 60772,
+          "total_server_ms": 61118,
+          "server_before_storage_ms": 60900,
+          "input_tokens": 28053,
+          "output_tokens": 2322,
+          "reasoning_tokens": 1451,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 28050,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.0466755,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 7,
+          "count_alternative": 3,
+          "count_cautions": 8,
+          "restaurants_with_cautions": 8,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r4",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Mai Hương Restaurant - Nha Trang chuyên hải sản; khách khen hải sản tươi và tôm sú. Cách khoảng 1,23 km, lịch ghi đang mở.",
+              "cautions": [
+                "Một khách cho rằng sashimi dùng cá hồi đông lạnh."
+              ],
+              "unknown": [
+                "Độ tươi và các món có sẵn tối nay chưa được xác nhận."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Shabu Ssam BBQ Restaurant có combo thịt và hải sản; khách khen set tươi ngon. Cách khoảng 0,72 km, phù hợp đổi vị với đồ nướng.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen."
+              ],
+              "unknown": [
+                "Độ tươi và món có sẵn tối nay chưa được xác nhận."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r1",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "K.HOUSE Restaurant có bít tết cá ngừ, bạch tuộc và tôm hùm đút lò; cá ngừ được khách khen. Quán cách khoảng 1,63 km và có cảnh biển.",
+              "cautions": [
+                "Một khách phản ánh nhiều món bị giao sai hoặc không được mang ra."
+              ],
+              "unknown": [
+                "Chưa có xác nhận về độ tươi của hải sản hiện tại."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r6",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "I Restaurant chuyên hải sản, cách khoảng 0,59 km; một khách khen hàu tươi, mập.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh mực chưa làm sạch; cũng có phản ánh cá hồi chưa chín kỹ và trai còn sống."
+              ],
+              "unknown": [
+                "Độ tươi và tình trạng món tối nay chưa được xác nhận."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r12",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Tiệm Phở Khói - Steamy Pho Restaurant có hàu nướng, mực hấp và mực nướng trong thực đơn, cách khoảng 0,71 km; lịch ghi đang mở.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews được cung cấp; độ tươi của hải sản chưa được xác nhận."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r3",
+              "restaurant": "TITO restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "TITO restaurant cách khoảng 0,68 km, có mì Ý hải sản và cá chiên khoai tây; khách khen hương vị món ăn.",
+              "cautions": [
+                "Một khách cho biết mì Ý cua mang về không có cua."
+              ],
+              "unknown": [
+                "Chưa có nhận xét xác nhận độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r11",
+              "restaurant": "A Phát Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "A Phát Restaurant có lẩu cá mú sống và nhiều món cá trong thực đơn; khách khen hương vị món ăn. Quán cách khoảng 3,55 km.",
+              "cautions": [
+                "Có nhiều phản ánh riêng biệt về việc chờ món lâu."
+              ],
+              "unknown": [
+                "Chưa xác nhận được độ tươi và tình trạng món cá hiện tại."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Nhà hàng Green Home là lựa chọn bổ sung cho bữa tối hai người với không gian ấm cúng, sân thượng và phục vụ được khen chu đáo; cách khoảng 0,50 km.",
+              "cautions": [],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r14",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Goen Restaurant là phương án đổi vị Nhật–Hàn, được khen về trình bày và không gian sạch, riêng tư; cách khoảng 0,59 km.",
+              "cautions": [
+                "Hai khách nhận xét xiên nướng mặn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r9",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "MaXi's bổ sung lựa chọn món Âu với pizza và bít tết, không gian ấm cúng và phục vụ chu đáo; cách khoảng 1,23 km.",
+              "cautions": [
+                "Một khách thấy T-bone tái hơn mức đã gọi, dù người ăn vẫn hài lòng."
+              ],
+              "unknown": [],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "B1",
+          "configuration": "B",
+          "format": "compact_v1",
+          "effort": "high",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "high",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:07:45.609Z",
+          "request_sha256": "a6cb2cb583746c1e631785b5f3b3e11a1033cf717786bc0eea8fad4eec19b45d",
+          "estimated_input_tokens_local": 21021,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 63523,
+          "total_server_ms": 63787,
+          "server_before_storage_ms": 63650,
+          "input_tokens": 20983,
+          "output_tokens": 2222,
+          "reasoning_tokens": 1295,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 20980,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.037338,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 7,
+          "count_alternative": 3,
+          "count_cautions": 9,
+          "restaurants_with_cautions": 8,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r4",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên hải sản, có nhiều lựa chọn cho hai người; khách khen hải sản tươi và tôm sú mọng nước. Cách khoảng 1,2 km.",
+              "cautions": [
+                "Có khách không hài lòng với hải sản; một khách cho rằng sashimi dùng cá hồi đông lạnh."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Lựa chọn nướng gần nhất trong nhóm chính, cách khoảng 0,7 km; khách khen set thịt và hải sản tươi ngon.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen; đây là phản ánh riêng lẻ."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r1",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bít tết cá ngừ, bạch tuộc và tôm hùm; bít tết cá ngừ được khách khen. Quán cách khoảng 1,6 km.",
+              "cautions": [
+                "Một khách không khuyên dùng món mì bò kèm sò được bán như súp hải sản; cũng có phản ánh giao sai hoặc thiếu món."
+              ],
+              "unknown": [
+                "Chưa có nhận xét cụ thể xác nhận độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r12",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có hàu nướng, mực hấp và nhiều món tôm, phù hợp nếu hai người muốn chọn nhiều loại hải sản; cách khoảng 0,7 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm HOME Reviews hoặc quan sát đánh giá về độ tươi."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r3",
+              "restaurant": "TITO restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có cá chiên khoai tây, mì Ý hải sản và các món cá hồi; cá chiên khoai tây được khách khen. Cách khoảng 0,7 km.",
+              "cautions": [
+                "Một khách phản ánh phần mì Ý cua mang về không có cua; có thêm ý kiến về bàn ghế bất tiện và phòng nóng."
+              ],
+              "unknown": [
+                "Chưa có nhận xét cụ thể xác nhận độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r11",
+              "restaurant": "A Phát Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có lẩu cá mú sống và nhiều món cá, tôm kiểu Việt; khách nhìn chung khen hương vị món ăn.",
+              "cautions": [
+                "Xa hơn các lựa chọn trên, khoảng 3,6 km; có nhiều phản ánh chờ món lâu và một khách báo món thịt chưa chín."
+              ],
+              "unknown": [
+                "Chưa có nhận xét cụ thể xác nhận độ tươi của hải sản khi phục vụ."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r6",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên hải sản, cách khoảng 0,6 km; một khách khen hàu nướng tươi và mập.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh mực chưa làm sạch; một khách khác báo trai còn sống. Các phản ánh này cần được kiểm tra.",
+                "Một khách cho rằng gỏi cá ngừ dùng cá hộp nhưng thực đơn không nói rõ."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung với thực đơn đa dạng, không gian ấm cúng và phục vụ được khen; cách khoảng 0,5 km.",
+              "cautions": [
+                "Một khách chê cá ngừ khô; khách khác thấy phần hải sản trong mì pesto nhạt và thiếu mọng nước."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r14",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi trải nghiệm sang món Nhật–Hàn, với không gian sạch và có cảm giác riêng tư cho hai người; cách khoảng 0,6 km.",
+              "cautions": [
+                "Một khách không khuyên gọi sashimi thập cẩm; có khách nhận xét xiên nướng mặn."
+              ],
+              "unknown": [
+                "Chưa có nhận xét cụ thể xác nhận độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r10",
+              "restaurant": "Barrique Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung cho bữa tối kiểu Pháp: món ăn được khen chỉn chu, không gian ấm cúng và thuận tiện trò chuyện; cách khoảng 0,7 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có nhận xét cụ thể xác nhận độ tươi của hải sản."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "C1",
+          "configuration": "C",
+          "format": "compact_v1",
+          "effort": "medium",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "medium",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:08:49.682Z",
+          "request_sha256": "e5e9be1c8faf769695d20cbe2d8c9ec1ef15ca275b01da1936bd8226573d537e",
+          "estimated_input_tokens_local": 21021,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 29003,
+          "total_server_ms": 29305,
+          "server_before_storage_ms": 29139,
+          "input_tokens": 20983,
+          "output_tokens": 1125,
+          "reasoning_tokens": 307,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 20980,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.031853,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 7,
+          "count_alternative": 3,
+          "count_cautions": 8,
+          "restaurants_with_cautions": 8,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r4",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên hải sản, thực đơn phong phú và có khách khen hải sản tươi; cách khoảng 1,2 km.",
+              "cautions": [
+                "Một số khách không hài lòng với hải sản hoặc sashimi; một khách thấy nhạc quá lớn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Gần khoảng 0,7 km; có combo thịt và hải sản, được khách khen tươi ngon và phục vụ chu đáo.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen; đây là phản ánh riêng lẻ."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r1",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có nhiều món hải sản, trong đó bít tết cá ngừ được khách khen; không gian sát biển phù hợp bữa ăn hai người.",
+              "cautions": [
+                "Có phản ánh riêng về chờ hoặc thiếu món và nhạc lớn."
+              ],
+              "unknown": [
+                "Chưa có đủ nhận xét cụ thể về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r6",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên hải sản, cách khoảng 0,6 km; một khách khen hàu tươi và mập.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh mực chưa làm sạch; cũng có phản ánh cá hồi chưa chín kỹ và trai còn sống. Các phản ánh này cần được xác minh."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r3",
+              "restaurant": "TITO restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Gần khoảng 0,7 km, có nhiều lựa chọn cá, tôm và mì Ý hải sản; cá chiên khoai tây được khách khen.",
+              "cautions": [
+                "Một khách phản ánh mì Ý cua mang về không có cua; cũng có phản ánh chờ món và bàn ghế bất tiện."
+              ],
+              "unknown": [
+                "Chưa có đủ nhận xét cụ thể về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r12",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Gần khoảng 0,7 km; ngoài phở, thực đơn có hàu nướng, mực hấp và các món tôm.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm HOME Reviews hoặc nhận xét về độ tươi trong dữ liệu cung cấp."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r5",
+              "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Cách khoảng 0,6 km, phù hợp nếu hai bạn muốn món Việt với lựa chọn như gỏi cá và mì xào hải sản.",
+              "cautions": [
+                "Có khách phản ánh chờ lâu hoặc sót món; chất lượng và khẩu vị được nhận xét không đồng đều."
+              ],
+              "unknown": [
+                "Chưa có đủ nhận xét cụ thể về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung với thực đơn đa dạng, cách khoảng 0,5 km; khách khen món ăn trình bày đẹp và phục vụ chu đáo.",
+              "cautions": [
+                "Có phản ánh riêng lẻ về mùi thuốc lá và việc nhân viên hỏi dọn bàn khi khách còn ăn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r14",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án đổi vị Nhật–Hàn, gần khoảng 0,6 km; khách khen không gian sạch, riêng tư và món ăn trình bày đẹp.",
+              "cautions": [
+                "Một số khách thấy món mặn; một khách phản ánh phải chờ và nhắc lại yêu cầu."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r10",
+              "restaurant": "Barrique Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung cho bữa tối kiểu Pháp, cách khoảng 0,7 km; món ăn và không gian thanh lịch được khách đánh giá cao.",
+              "cautions": [],
+              "unknown": [],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "configuration": "D",
+          "format": "compact_v1",
+          "effort": "low",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "low",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:09:19.190Z",
+          "request_sha256": "3d96165efd379c757e3c1f9f3cac5d6c9f6a289ec85739c75ac93219b8d16e5f",
+          "estimated_input_tokens_local": 21021,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 23898,
+          "total_server_ms": 24522,
+          "server_before_storage_ms": 24016,
+          "input_tokens": 20983,
+          "output_tokens": 835,
+          "reasoning_tokens": 114,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 20980,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.030403,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 7,
+          "count_alternative": 3,
+          "count_cautions": 7,
+          "restaurants_with_cautions": 7,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r4",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên hải sản, thực đơn đa dạng và có khách khen hải sản tươi; cách khoảng 1,2 km.",
+              "cautions": [
+                "Một số khách chưa hài lòng với hải sản hoặc sashimi cá hồi."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Gần khoảng 0,7 km, có combo thịt và hải sản được khách khen tươi ngon; phục vụ nhìn chung được đánh giá cao.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong món ramen."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r1",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có nhiều món hải sản, từ bít tết cá ngừ đến tôm hùm; cá ngừ được khách khen.",
+              "cautions": [
+                "Có khách phản ánh giao sai hoặc thiếu món."
+              ],
+              "unknown": [
+                "Chưa có nhận xét rõ về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r6",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên hải sản, gần khoảng 0,6 km; một khách khen hàu tươi và mập.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh mực chưa được làm sạch; cũng có phản ánh riêng về cá hồi và trai chưa chín kỹ."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r12",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Gần khoảng 0,7 km, có hàu nướng, mực hấp và nhiều món tôm cho bữa tối hai người.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm HOME Reviews hoặc nhận xét về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r3",
+              "restaurant": "TITO restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Gần khoảng 0,7 km, có tôm dừa, cá và mì Ý hải sản; chất lượng món ăn đạt 5,52/6.",
+              "cautions": [
+                "Một khách phản ánh mì Ý cua mang về không có cua."
+              ],
+              "unknown": [
+                "Chưa có nhận xét rõ về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r11",
+              "restaurant": "A Phát Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có nhiều món cá và tôm, không gian được khen rộng và sạch; cách khoảng 3,6 km.",
+              "cautions": [
+                "Có nhiều phản ánh riêng biệt về thời gian chờ món."
+              ],
+              "unknown": [
+                "Chưa có nhận xét rõ về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung gần khoảng 0,5 km, với không gian ấm cúng và các món như bít tết, gà áp chảo; phục vụ được khen chu đáo.",
+              "cautions": [],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r14",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi vị với món Nhật–Hàn trong không gian được khen sạch và riêng tư, cách khoảng 0,6 km.",
+              "cautions": [
+                "Có khách nhận xét xiên nướng mặn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r10",
+              "restaurant": "Barrique Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Một lựa chọn bổ sung theo phong cách Pháp, được khen chế biến chỉn chu và có không gian thanh lịch để trò chuyện; cách khoảng 0,7 km.",
+              "cautions": [],
+              "unknown": [],
+              "unmet": []
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "compared_to": "A",
+          "configuration": "B",
+          "input_reduction_pct": 25.2,
+          "output_reduction_pct": 4.31,
+          "reasoning_reduction_pct": 10.75,
+          "ai_time_reduction_pct": -4.53,
+          "server_time_reduction_pct": -4.37,
+          "cost_reduction_pct": 20.01,
+          "common_restaurants": 9,
+          "common_main": 7,
+          "common_alternatives": 2,
+          "same_first_restaurant": true
+        },
+        {
+          "compared_to": "A",
+          "configuration": "C",
+          "input_reduction_pct": 25.2,
+          "output_reduction_pct": 51.55,
+          "reasoning_reduction_pct": 78.84,
+          "ai_time_reduction_pct": 52.28,
+          "server_time_reduction_pct": 52.05,
+          "cost_reduction_pct": 31.76,
+          "common_restaurants": 8,
+          "common_main": 6,
+          "common_alternatives": 2,
+          "same_first_restaurant": true
+        },
+        {
+          "compared_to": "A",
+          "configuration": "D",
+          "input_reduction_pct": 25.2,
+          "output_reduction_pct": 64.04,
+          "reasoning_reduction_pct": 92.14,
+          "ai_time_reduction_pct": 60.68,
+          "server_time_reduction_pct": 59.88,
+          "cost_reduction_pct": 34.86,
+          "common_restaurants": 9,
+          "common_main": 7,
+          "common_alternatives": 2,
+          "same_first_restaurant": true
+        }
+      ]
+    },
+    {
+      "name": "Bánh mì",
+      "scenario": 2,
+      "criteria": {
+        "language": "vi",
+        "people": 2,
+        "location": "Nha Trang, point de test fixe",
+        "moment": "now",
+        "time": "2026-12-02T12:29:23.444Z",
+        "radius_km": 20
+      },
+      "local_preparation_ms": 232.4,
+      "candidate_count": 20,
+      "report_count": 17,
+      "expected": {
+        "main": 6,
+        "alternative": 4
+      },
+      "candidates": [
+        {
+          "id": "r1",
+          "name": "I Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 0.594,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:02:51.530008+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        },
+        {
+          "id": "r2",
+          "name": "Little Corner Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.69,
+          "distance_km": 0.79,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:55:03.857393+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r3",
+          "name": "Phuc An Hill - Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.5,
+          "distance_km": 4.12,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:20:49.84012+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 4
+        },
+        {
+          "id": "r4",
+          "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": null,
+          "distance_km": 0.705,
+          "opening": "scheduled_open",
+          "report_date": null,
+          "report_freshness": null,
+          "positive_observations": 0,
+          "negative_observations": 0
+        },
+        {
+          "id": "r5",
+          "name": "Bún Cá Nguyên Loan",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": null,
+          "distance_km": 0.597,
+          "opening": "scheduled_open",
+          "report_date": null,
+          "report_freshness": null,
+          "positive_observations": 0,
+          "negative_observations": 0
+        },
+        {
+          "id": "r6",
+          "name": "Bún Chả Cô [person redacted]",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": null,
+          "distance_km": 1.625,
+          "opening": "scheduled_open",
+          "report_date": null,
+          "report_freshness": null,
+          "positive_observations": 0,
+          "negative_observations": 0
+        },
+        {
+          "id": "r7",
+          "name": "Nhà hàng Green Home",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.56,
+          "distance_km": 0.498,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-15T17:34:36.158654+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r8",
+          "name": "MaXi's",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.55,
+          "distance_km": 1.229,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:07:37.371369+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 2
+        },
+        {
+          "id": "r9",
+          "name": "Barrique Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.54,
+          "distance_km": 0.661,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T13:41:21.029755+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r10",
+          "name": "Goen Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.45,
+          "distance_km": 0.591,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:17:42.524268+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r11",
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.39,
+          "distance_km": 0.323,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:37:54.719427+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 2
+        },
+        {
+          "id": "r12",
+          "name": "K.HOUSE Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 1.633,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:15:34.709276+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r13",
+          "name": "Shabu Ssam BBQ Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 0.722,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T14:19:00.179273+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r14",
+          "name": "TITO restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.3,
+          "distance_km": 0.676,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:02:22.424538+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 4
+        },
+        {
+          "id": "r15",
+          "name": "OPTIMIST Casual Cafe",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 0.461,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:07:56.487889+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r16",
+          "name": "Mai Hương Restaurant - Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 1.226,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:48:29.159323+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r17",
+          "name": "Norden Steakhouse",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.25,
+          "distance_km": 0.414,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T14:44:10.426803+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 3,
+          "negative_observations": 4
+        },
+        {
+          "id": "r18",
+          "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.11,
+          "distance_km": 0.56,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:20:30.580527+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 2,
+          "negative_observations": 3
+        },
+        {
+          "id": "r19",
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.01,
+          "distance_km": 0.459,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:46:04.424679+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r20",
+          "name": "CƠM [person redacted] 👌 NGON",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5,
+          "distance_km": 0.575,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-29T22:53:47.113251+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        }
+      ],
+      "calls": [
+        {
+          "id": "A2",
+          "configuration": "A",
+          "format": "full_v5",
+          "effort": "high",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "high",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:06:11.253Z",
+          "request_sha256": "f55670a6d9974c8bb1c59fdaa6dca82a088767a46e9123e22834f249a4b15a73",
+          "estimated_input_tokens_local": 26862,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 59916,
+          "total_server_ms": 60218,
+          "server_before_storage_ms": 60047,
+          "input_tokens": 26824,
+          "output_tokens": 2375,
+          "reasoning_tokens": 1268,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 26821,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.04540425,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 6,
+          "count_alternative": 4,
+          "count_cautions": 7,
+          "restaurants_with_cautions": 4,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r2",
+              "restaurant": "Little Corner Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Little Corner Restaurant có bánh mì heo hoặc gà nướng, gần khoảng 0,79 km; món ăn nhìn chung được đánh giá tích cực.",
+              "cautions": [
+                "Nhiều khách phản ánh chờ món lâu.",
+                "Một khách báo vợ bị sốt và triệu chứng tiêu hóa sau cơm tôm; chưa xác định nguyên nhân."
+              ],
+              "unknown": [
+                "Chưa rõ món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r6",
+              "restaurant": "Bún Chả Cô [person redacted]",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Bún Chả Cô [person redacted] có bánh mì bò tái, bánh mì chảo và bánh mì ốp la–pate; cách khoảng 1,63 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có đánh giá HOME Reviews hoặc thông tin chỗ ngồi.",
+                "Chưa rõ món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r5",
+              "restaurant": "Bún Cá Nguyên Loan",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Bún Cá Nguyên Loan có bánh mì xíu mại và chỉ cách khoảng 0,60 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có đánh giá HOME Reviews hoặc thông tin chỗ ngồi.",
+                "Chưa rõ món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r3",
+              "restaurant": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Phuc An Hill - Restaurant có gân hầm tiêu xanh ăn kèm bánh mì, phù hợp nếu hai bạn muốn một bữa đầy đặn hơn.",
+              "cautions": [
+                "Nhiều khách phản ánh đợi món lâu; một khách báo có kiến trong món ăn."
+              ],
+              "unknown": [
+                "Chưa rõ món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r4",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Tiệm Phở Khói - Steamy Pho Restaurant có bánh mì bơ tỏi, cách khoảng 0,71 km; đây là lựa chọn bánh mì ăn kèm tại quán phở.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews được cung cấp.",
+                "Chưa rõ món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r1",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "I Restaurant có bánh mì trong thực đơn và nhiều món hải sản cho hai bạn gọi thêm; cách khoảng 0,59 km.",
+              "cautions": [
+                "Một khách phản ánh bánh mì không tươi.",
+                "Hai khách phản ánh mực chưa làm sạch; cũng có phản ánh riêng về hải sản chưa chín cần kiểm tra."
+              ],
+              "unknown": [
+                "Chưa rõ món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r8",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "MaXi's là lựa chọn đổi vị với steak sandwich hoặc tuna sandwich; món Âu và phục vụ được khách khen.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận có bánh mì Việt Nam hoặc món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r15",
+              "restaurant": "OPTIMIST Casual Cafe",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "OPTIMIST Casual Cafe là phương án sandwich kiểu Âu, với lựa chọn gà, cá ngừ hoặc thịt trâu; cách khoảng 0,46 km.",
+              "cautions": [
+                "Một khách báo có tóc trong thức ăn và mảnh nhựa trong cà phê.",
+                "Một khách khác phản ánh sandwich thịt trâu rất nguội."
+              ],
+              "unknown": [
+                "Chưa xác nhận có bánh mì Việt Nam hoặc món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r11",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Kerala Palace Authentic Indian Restaurant là lựa chọn đổi sang món Ấn: hai bạn có thể thử naan cùng cà ri; quán cách khoảng 0,32 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận có bánh mì Việt Nam hoặc món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r7",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Nhà hàng Green Home là phương án đổi vị với tartine tỏi cà chua và các món hải sản; khách khen phục vụ và không gian ấm cúng.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận có bánh mì Việt Nam hoặc món còn tại thời điểm đến."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "B2",
+          "configuration": "B",
+          "format": "compact_v1",
+          "effort": "high",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "high",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:10:31.514Z",
+          "request_sha256": "6efc723cbe1fadb85cac44e731fadd538f445cb7a9a62a1c10fe728ce8aee7b6",
+          "estimated_input_tokens_local": 19934,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 54937,
+          "total_server_ms": 55508,
+          "server_before_storage_ms": 55071,
+          "input_tokens": 19896,
+          "output_tokens": 2214,
+          "reasoning_tokens": 1199,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 19893,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.03593925,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 6,
+          "count_alternative": 4,
+          "count_cautions": 6,
+          "restaurants_with_cautions": 5,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r6",
+              "restaurant": "Bún Chả Cô [person redacted]",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì bò tái, bánh mì chảo và bánh mì ốp la - pate; cách khoảng 1,6 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm HOME Reviews và thông tin về chỗ ngồi cho hai người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r5",
+              "restaurant": "Bún Cá Nguyên Loan",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì xíu mại, gần bạn khoảng 0,6 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm HOME Reviews và thông tin về chỗ ngồi cho hai người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r2",
+              "restaurant": "Little Corner Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì heo hoặc gà nướng, cách khoảng 0,8 km; điểm chất lượng HOME Reviews là 5,11/6.",
+              "cautions": [
+                "Nhiều khách phản ánh chờ món lâu.",
+                "Một khách báo vợ có triệu chứng tiêu hóa và sốt sau bữa ăn; chưa xác định được nguyên nhân."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r3",
+              "restaurant": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có gân hầm tiêu xanh ăn kèm bánh mì, phù hợp nếu hai bạn muốn một món ăn no hơn; cách khoảng 4,1 km.",
+              "cautions": [
+                "Nhiều khách phản ánh chờ món lâu; một khách báo có kiến trong món ăn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r4",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì bơ tỏi bên cạnh các món phở; cách khoảng 0,7 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews trong dữ liệu."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r1",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Thực đơn có bánh mì; nhà hàng cách khoảng 0,6 km và có điểm tổng thể 4,96/6.",
+              "cautions": [
+                "Một khách phản ánh bánh mì không tươi. Có các phản ánh riêng về mực chưa làm sạch và hải sản chưa chín, cần được xác minh."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r15",
+              "restaurant": "OPTIMIST Casual Cafe",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Một lựa chọn bổ sung gần gũi với sở thích dùng bánh: quán chuyên sandwich, có nhân gà, vịt và cá ngừ; cách khoảng 0,5 km.",
+              "cautions": [
+                "Một khách báo có tóc trong thức ăn và mảnh nhựa trong cà phê."
+              ],
+              "unknown": [
+                "Chưa rõ có bánh mì kẹp kiểu Việt Nam."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung kiểu Âu với steak sandwich, club sandwich và pizza; điểm tổng thể 5,55/6, cách khoảng 1,2 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa rõ có bánh mì kẹp kiểu Việt Nam."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r7",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung với tartine tỏi cà chua hoặc cá hồi hun khói, cùng các món hải sản; điểm tổng thể 5,56/6, cách khoảng 0,5 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa rõ có bánh mì kẹp kiểu Việt Nam."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r11",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi vị với bánh naan ăn cùng cà ri Ấn Độ; cách khoảng 0,3 km và có điểm chất lượng 5,75/6.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [
+                "Chưa rõ có bánh mì kẹp kiểu Việt Nam."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "configuration": "C",
+          "format": "compact_v1",
+          "effort": "medium",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "medium",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:09:43.925Z",
+          "request_sha256": "f88207525e4d53473d11243ac988f4c8801be0c0c1debe6dc610cb5704917ea9",
+          "estimated_input_tokens_local": 19934,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 27041,
+          "total_server_ms": 27414,
+          "server_before_storage_ms": 27170,
+          "input_tokens": 19896,
+          "output_tokens": 1046,
+          "reasoning_tokens": 248,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 19893,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.03009925,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 6,
+          "count_alternative": 4,
+          "count_cautions": 11,
+          "restaurants_with_cautions": 7,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r6",
+              "restaurant": "Bún Chả Cô [person redacted]",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì bò tái, bánh mì chảo và bánh mì ốp la–pate; cách khoảng 1,6 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r5",
+              "restaurant": "Bún Cá Nguyên Loan",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì xíu mại, cách khoảng 0,6 km; quán còn chuyên bún cá nếu hai bạn muốn gọi thêm món khác.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r2",
+              "restaurant": "Little Corner Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì heo hoặc gà nướng; cách khoảng 0,8 km. Điểm chất lượng HOME Reviews đạt 5,11/6.",
+              "cautions": [
+                "Nhiều khách phản ánh chờ món lâu; một khách từng thấy giờ mở cửa không khớp thông tin công bố.",
+                "Một khách báo triệu chứng tiêu hóa kèm sốt sau khi ăn cơm tôm; báo cáo chưa xác định được nguyên nhân."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r1",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Thực đơn ghi bánh mì, cách khoảng 0,6 km; nhà hàng được khách ghi nhận có phục vụ nhóm.",
+              "cautions": [
+                "Thực đơn chỉ ghi bánh mì, không cho biết có nhân; một khách từng phản ánh bánh mì không tươi.",
+                "Báo cáo ghi nhận phản ánh riêng về mực chưa làm sạch và hải sản chưa chín kỹ."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r3",
+              "restaurant": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có gân hầm tiêu xanh ăn kèm bánh mì, phù hợp nếu hai bạn muốn một món ăn kèm thay vì bánh mì có nhân.",
+              "cautions": [
+                "Nhiều khách phản ánh chờ món lâu; một khách báo có kiến trong đồ ăn.",
+                "Cách khoảng 4,1 km."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r4",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì bơ tỏi và phở, là lựa chọn gần khoảng 0,7 km nếu hai bạn muốn ăn bánh mì kèm món khác.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r8",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Trải nghiệm bổ sung với sandwich kiểu Âu, gồm steak sandwich và club sandwich; điểm chất lượng 5,67/6, cách khoảng 1,2 km.",
+              "cautions": [
+                "Một khách phản ánh bít tết T-bone tái hơn mức đã gọi."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r15",
+              "restaurant": "OPTIMIST Casual Cafe",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Quán chuyên sandwich kiểu Âu với lựa chọn gà, cá ngừ hoặc vịt; cách khoảng 0,5 km.",
+              "cautions": [
+                "Một khách báo có tóc trong thức ăn và mảnh nhựa trong cà phê; đây là phản ánh riêng lẻ cần lưu ý.",
+                "Có khách phản ánh bánh mì thịt trâu rất nguội."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r19",
+              "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Một trải nghiệm khác với croissant sandwich và các món kiểu Âu, cách khoảng 0,5 km.",
+              "cautions": [
+                "Một số khách phản ánh chờ lâu hoặc hai món cùng bàn ra cách nhau đáng kể."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r11",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi vị sang món Ấn với naan và cà ri; điểm chất lượng 5,75/6, cách khoảng 0,3 km.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "configuration": "D",
+          "format": "compact_v1",
+          "effort": "low",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "low",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:10:11.685Z",
+          "request_sha256": "6bb814a32907b6793e793e735c1d0f660a9ec1d9e162b216d1e70f07a90ed4d0",
+          "estimated_input_tokens_local": 19934,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 19378,
+          "total_server_ms": 19754,
+          "server_before_storage_ms": 19609,
+          "input_tokens": 19896,
+          "output_tokens": 795,
+          "reasoning_tokens": 62,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 19893,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.02884425,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 6,
+          "count_alternative": 4,
+          "count_cautions": 6,
+          "restaurants_with_cautions": 6,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r6",
+              "restaurant": "Bún Chả Cô [person redacted]",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có nhiều lựa chọn bánh mì như bò tái, bánh mì chảo và ốp la–pate; cách 1,63 km và đang trong giờ mở cửa theo lịch.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r5",
+              "restaurant": "Bún Cá Nguyên Loan",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì xíu mại, gần khoảng 0,6 km và đang trong giờ mở cửa theo lịch.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r2",
+              "restaurant": "Little Corner Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì heo hoặc gà nướng và bánh mì bơ tỏi; cách 0,79 km, điểm chất lượng 5,11/6.",
+              "cautions": [
+                "Nhiều khách phản ánh chờ món lâu; một khách báo có triệu chứng tiêu hóa sau cơm tôm, chưa xác định được nguyên nhân."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r4",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bánh mì bơ tỏi, cách khoảng 0,7 km và đang trong giờ mở cửa theo lịch.",
+              "cautions": [
+                "Quán chuyên phở; bánh mì bơ tỏi là lựa chọn khác với bánh mì nhân."
+              ],
+              "unknown": [
+                "Chưa có điểm hoặc nhận xét HOME Reviews."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r3",
+              "restaurant": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có gân hầm tiêu xanh ăn kèm bánh mì; cách 4,12 km và đang trong giờ mở cửa theo lịch.",
+              "cautions": [
+                "Nhiều khách phản ánh chờ món lâu; một khách báo có kiến trong thức ăn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r1",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Thực đơn có bánh mì, nhà hàng cách khoảng 0,59 km và đang trong giờ mở cửa theo lịch.",
+              "cautions": [
+                "Một khách chê bánh mì không tươi; có các phản ánh riêng về hải sản chưa làm sạch hoặc chưa chín kỹ."
+              ],
+              "unknown": [
+                "Chưa rõ bánh mì được phục vụ theo kiểu nào."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r15",
+              "restaurant": "OPTIMIST Casual Cafe",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung gần đó với các loại sandwich kiểu Âu, phù hợp nếu hai bạn muốn đổi trải nghiệm; điểm chất lượng 5,48/6.",
+              "cautions": [
+                "Một khách báo có tóc trong thức ăn và mảnh nhựa trong cà phê; đây là phản ánh riêng lẻ."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Thay đổi sang bữa Âu với sandwich, pizza hoặc bít tết; điểm tổng thể 5,55/6, cách 1,23 km.",
+              "cautions": [],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r11",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi vị với món Ấn, có naan và cà ri; cách 0,32 km, điểm chất lượng 5,75/6.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r7",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung cho bữa tối với hải sản và món Âu, cách khoảng 0,5 km; điểm phục vụ 5,74/6.",
+              "cautions": [],
+              "unknown": [],
+              "unmet": []
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "compared_to": "A",
+          "configuration": "B",
+          "input_reduction_pct": 25.83,
+          "output_reduction_pct": 6.78,
+          "reasoning_reduction_pct": 5.44,
+          "ai_time_reduction_pct": 8.31,
+          "server_time_reduction_pct": 7.82,
+          "cost_reduction_pct": 20.85,
+          "common_restaurants": 10,
+          "common_main": 6,
+          "common_alternatives": 4,
+          "same_first_restaurant": false
+        },
+        {
+          "compared_to": "A",
+          "configuration": "C",
+          "input_reduction_pct": 25.83,
+          "output_reduction_pct": 55.96,
+          "reasoning_reduction_pct": 80.44,
+          "ai_time_reduction_pct": 54.87,
+          "server_time_reduction_pct": 54.48,
+          "cost_reduction_pct": 33.71,
+          "common_restaurants": 9,
+          "common_main": 6,
+          "common_alternatives": 3,
+          "same_first_restaurant": false
+        },
+        {
+          "compared_to": "A",
+          "configuration": "D",
+          "input_reduction_pct": 25.83,
+          "output_reduction_pct": 66.53,
+          "reasoning_reduction_pct": 95.11,
+          "ai_time_reduction_pct": 67.66,
+          "server_time_reduction_pct": 67.2,
+          "cost_reduction_pct": 36.47,
+          "common_restaurants": 10,
+          "common_main": 6,
+          "common_alternatives": 4,
+          "same_first_restaurant": false
+        }
+      ]
+    },
+    {
+      "name": "Pizza",
+      "scenario": 3,
+      "criteria": {
+        "language": "vi",
+        "people": 2,
+        "location": "Nha Trang, point de test fixe",
+        "moment": "now",
+        "time": "2026-12-02T12:29:23.444Z",
+        "radius_km": 20
+      },
+      "local_preparation_ms": 222.2,
+      "candidate_count": 20,
+      "report_count": 20,
+      "expected": {
+        "main": 3,
+        "alternative": 7
+      },
+      "candidates": [
+        {
+          "id": "r1",
+          "name": "MaXi's",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.55,
+          "distance_km": 1.229,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:07:37.371369+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 2
+        },
+        {
+          "id": "r2",
+          "name": "K.HOUSE Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 1.633,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:15:34.709276+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r3",
+          "name": "Bottega 26",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.89,
+          "distance_km": 0.567,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:13:08.741504+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r4",
+          "name": "Nhà hàng Green Home",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.56,
+          "distance_km": 0.498,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-15T17:34:36.158654+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r5",
+          "name": "Barrique Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.54,
+          "distance_km": 0.661,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T13:41:21.029755+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r6",
+          "name": "Goen Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.45,
+          "distance_km": 0.591,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:17:42.524268+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r7",
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.39,
+          "distance_km": 0.323,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:37:54.719427+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 2
+        },
+        {
+          "id": "r8",
+          "name": "Shabu Ssam BBQ Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 0.722,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T14:19:00.179273+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r9",
+          "name": "TITO restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.3,
+          "distance_km": 0.676,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:02:22.424538+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 4
+        },
+        {
+          "id": "r10",
+          "name": "OPTIMIST Casual Cafe",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 0.461,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:07:56.487889+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r11",
+          "name": "Mai Hương Restaurant - Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 1.226,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:48:29.159323+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r12",
+          "name": "Norden Steakhouse",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.25,
+          "distance_km": 0.414,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T14:44:10.426803+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 3,
+          "negative_observations": 4
+        },
+        {
+          "id": "r13",
+          "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.11,
+          "distance_km": 0.56,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:20:30.580527+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 2,
+          "negative_observations": 3
+        },
+        {
+          "id": "r14",
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.01,
+          "distance_km": 0.459,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:46:04.424679+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r15",
+          "name": "CƠM [person redacted] 👌 NGON",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5,
+          "distance_km": 0.575,
+          "opening": "scheduled_open",
+          "report_date": "2026-11-29T22:53:47.113251+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r16",
+          "name": "Nhà hàng Nha Trang xưa",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 4.043,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:55:18.380998+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r17",
+          "name": "I Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 0.594,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:02:51.530008+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        },
+        {
+          "id": "r18",
+          "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.7,
+          "distance_km": 1.118,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:52:17.047231+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        },
+        {
+          "id": "r19",
+          "name": "Little Corner Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.69,
+          "distance_km": 0.79,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:55:03.857393+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r20",
+          "name": "A Phát Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.55,
+          "distance_km": 3.551,
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:06:18.766517+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 4
+        }
+      ],
+      "calls": [
+        {
+          "id": "A3",
+          "configuration": "A",
+          "format": "full_v5",
+          "effort": "high",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "high",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:07:11.746Z",
+          "request_sha256": "56bbc2184fe423f0e1b49aabfaa0539aea890475bea294bfc94416bf787f64cf",
+          "estimated_input_tokens_local": 30470,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 33394,
+          "total_server_ms": 33679,
+          "server_before_storage_ms": 33542,
+          "input_tokens": 30432,
+          "output_tokens": 1320,
+          "reasoning_tokens": 516,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 30429,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.04463925,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 3,
+          "count_alternative": 7,
+          "count_cautions": 8,
+          "restaurants_with_cautions": 8,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r1",
+              "restaurant": "MaXi's",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "MaXi's — Chuyên pizza, có nhiều lựa chọn như Pepperoni và Quattro Formaggi; cách khoảng 1,2 km và đang mở theo lịch.",
+              "cautions": [
+                "Một khách thấy pizza hơi mặn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r3",
+              "restaurant": "Bottega 26",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Bottega 26 — Nhà hàng Ý chuyên pizza, cách khoảng 0,6 km và đang mở theo lịch; không gian được nhận xét ấm cúng.",
+              "cautions": [
+                "Có khách thấy pizza Margherita ít sốt hơn hình."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r2",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "K.HOUSE Restaurant — Có pizza Margherita, hải sản và bò bulgogi; cách khoảng 1,6 km và đang mở theo lịch.",
+              "cautions": [
+                "Một khách phản ánh bàn bị giao sai hoặc thiếu món; có phản ánh riêng về không gian nóng."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r4",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Nhà hàng Green Home — Phương án đổi vị với hải sản và món Âu; khách khen phục vụ chu đáo, cách khoảng 0,5 km và đang mở theo lịch.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r5",
+              "restaurant": "Barrique Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Barrique Nha Trang — Phương án ẩm thực Pháp với bò tartare và các món ốc sên được khen; cách khoảng 0,7 km và đang mở theo lịch.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r9",
+              "restaurant": "TITO restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "TITO restaurant — Phương án món Âu với mì Ý và bít tết, có không khí kiểu bar; cách khoảng 0,7 km và đang mở theo lịch.",
+              "cautions": [
+                "Có phản ánh riêng về bàn ghế không thoải mái và phòng nóng."
+              ],
+              "unknown": [
+                "Chưa xác nhận có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r7",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Kerala Palace Authentic Indian Restaurant — Phương án đổi sang món Ấn với cà ri và naan; cách khoảng 0,3 km và đang mở theo lịch.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [
+                "Chưa xác nhận có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r6",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Goen Restaurant — Phương án món Nhật–Hàn, với sashimi và suất Hamburg được khen; cách khoảng 0,6 km và đang mở theo lịch.",
+              "cautions": [
+                "Hai khách nhận xét xiên nướng mặn."
+              ],
+              "unknown": [
+                "Chưa xác nhận có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r8",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Shabu Ssam BBQ Restaurant — Phương án thịt nướng và shabu cho hai người; khách khen thịt, hải sản và phục vụ. Quán cách khoảng 0,7 km và đang mở theo lịch.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen; đây là báo cáo riêng lẻ."
+              ],
+              "unknown": [
+                "Chưa xác nhận có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r11",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Mai Hương Restaurant - Nha Trang — Phương án hải sản với tôm và các món lẩu; cách khoảng 1,2 km và đang mở theo lịch.",
+              "cautions": [
+                "Phản hồi về hải sản không đồng đều; một khách phản ánh món cừu còn sống."
+              ],
+              "unknown": [
+                "Chưa xác nhận có pizza."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "B3",
+          "configuration": "B",
+          "format": "compact_v1",
+          "effort": "high",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "high",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:11:48.799Z",
+          "request_sha256": "401dd90340d9b31cbe148f3db2b9b6e1d67207de62d16c57baa5c85e1c1dce7e",
+          "estimated_input_tokens_local": 23017,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 54284,
+          "total_server_ms": 55862,
+          "server_before_storage_ms": 54465,
+          "input_tokens": 22979,
+          "output_tokens": 2105,
+          "reasoning_tokens": 1280,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 22976,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.039248,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 3,
+          "count_alternative": 7,
+          "count_cautions": 8,
+          "restaurants_with_cautions": 8,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r1",
+              "restaurant": "MaXi's",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có nhiều loại pizza trong thực đơn, điểm HOME Reviews 5,55/6 và cách khoảng 1,2 km. Không gian ấm cúng phù hợp bữa tối hai người.",
+              "cautions": [
+                "Một khách nhận xét pizza hơi mặn, dù khen đế mỏng và nhiều phô mai."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Thực đơn có pizza Margherita, hải sản, bò Bulgogi và pepperoni; điểm HOME Reviews 5,36/6, cách khoảng 1,6 km.",
+              "cautions": [
+                "Một khách phản ánh nhiều món bị giao sai hoặc không được mang ra."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r3",
+              "restaurant": "Bottega 26",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên pizza và món Ý, rất gần ở khoảng 0,6 km; điểm HOME Reviews 4,89/6.",
+              "cautions": [
+                "Có khách nhận xét pizza nhiều dầu hoặc thiếu sốt; một khách khác phản ánh chờ món lâu."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r4",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án thay thế với các món Âu và hải sản, cách khoảng 0,5 km. Điểm HOME Reviews 5,56/6; khách khen phục vụ chu đáo.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác minh có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r5",
+              "restaurant": "Barrique Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án thay thế cho bữa tối kiểu Pháp, có gnocchi và các món bò; cách khoảng 0,7 km, điểm HOME Reviews 5,54/6.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác minh có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r9",
+              "restaurant": "TITO restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án thay thế với mì Ý và bít tết, cách khoảng 0,7 km; khách khen hương vị và không khí quán bar.",
+              "cautions": [
+                "Có khách phản ánh sườn nguội hoặc dai; một khách cho biết mì cua mang về không có cua."
+              ],
+              "unknown": [
+                "Chưa xác minh có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r6",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án thay thế với món Nhật–Hàn và mì kiểu Âu, cách khoảng 0,6 km; không gian được khách nhận xét sạch và riêng tư.",
+              "cautions": [
+                "Một số khách thấy xiên nướng mặn; một gia đình nhận xét hai phần mì Ý đều cay."
+              ],
+              "unknown": [
+                "Chưa xác minh có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r7",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án thay thế bằng món Ấn, có naan, cà ri và lựa chọn chay; cách khoảng 0,3 km, điểm HOME Reviews 5,39/6.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [
+                "Chưa xác minh có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r8",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án thay thế với thịt và hải sản nướng, cách khoảng 0,7 km; khách khen nhân viên chu đáo và món ăn tươi ngon.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong mì ramen; đây là phản ánh riêng lẻ."
+              ],
+              "unknown": [
+                "Chưa xác minh có pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r10",
+              "restaurant": "OPTIMIST Casual Cafe",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án thay thế nhẹ nhàng với sandwich và các món kiểu Âu, cách khoảng 0,5 km; khách khen không gian ấm cúng.",
+              "cautions": [
+                "Một khách báo có tóc trong thức ăn và mảnh nhựa trong cà phê; đây là phản ánh riêng lẻ cần lưu ý."
+              ],
+              "unknown": [
+                "Chưa xác minh có pizza."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "configuration": "C",
+          "format": "compact_v1",
+          "effort": "medium",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "medium",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:12:44.933Z",
+          "request_sha256": "b017f7264e74dd70199147120ff87cb2ed095cdaa9d6f8b2c35b823b6bf8285e",
+          "estimated_input_tokens_local": 23017,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 29908,
+          "total_server_ms": 30232,
+          "server_before_storage_ms": 30093,
+          "input_tokens": 22979,
+          "output_tokens": 1132,
+          "reasoning_tokens": 253,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 22976,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.034383,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 3,
+          "count_alternative": 7,
+          "count_cautions": 9,
+          "restaurants_with_cautions": 9,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r1",
+              "restaurant": "MaXi's",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên pizza và có nhiều lựa chọn như Napoli, Pepperoni, Quattro Formaggi; cách khoảng 1,2 km. Điểm HOME Reviews tổng thể 5,55/6.",
+              "cautions": [
+                "Một khách nhận xét pizza hơi mặn, dù khen đế mỏng và nhiều phô mai."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Thực đơn có pizza Margherita, hải sản và Bulgogi; cách khoảng 1,6 km. Quán có không gian sát biển và được khen phục vụ chu đáo.",
+              "cautions": [
+                "Có khách phản ánh món lên chậm hoặc bị sót; một ý kiến riêng thấy nhạc lớn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r3",
+              "restaurant": "Bottega 26",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên pizza kiểu Ý, cách khoảng 0,6 km và mở cửa theo lịch vào lúc 19:15.",
+              "cautions": [
+                "Có khách chê pizza nhiều dầu hoặc Margherita ít sốt; một khách khác phản ánh chờ món lâu."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r5",
+              "restaurant": "Barrique Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án đổi vị sang món Âu: có gnocchi và bò tartare, trong không gian được khen ấm cúng, thuận tiện trò chuyện; cách khoảng 0,7 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có thông tin xác nhận pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r9",
+              "restaurant": "TITO restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Nếu muốn đổi pizza lấy mì Ý, quán có mì cua, mì hải sản và bít tết; cách khoảng 0,7 km.",
+              "cautions": [
+                "Một khách mua mang về phản ánh mì cua không có cua; cũng có phản ánh chờ món và bàn ghế chưa thoải mái."
+              ],
+              "unknown": [
+                "Chưa có thông tin xác nhận pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r4",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Một lựa chọn khác cho hai người thích hải sản và món Âu, chỉ cách khoảng 0,5 km; khách khen món trình bày đẹp và phục vụ chu đáo.",
+              "cautions": [
+                "Một khách chê cá ngừ khô; khách khác thấy hải sản trong mì pesto chưa mọng nước."
+              ],
+              "unknown": [
+                "Chưa có thông tin xác nhận pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r6",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi vị với món Nhật–Hàn như sashimi, udon và xiên nướng; cách khoảng 0,6 km. Khách khen không gian sạch và riêng tư.",
+              "cautions": [
+                "Hai khách nhận xét xiên nướng mặn; một người trong số đó còn thấy thịt dai."
+              ],
+              "unknown": [
+                "Chưa có thông tin xác nhận pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r7",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án món Ấn gần nhất, khoảng 0,3 km, với naan, cà ri và lựa chọn chay; nhân viên được khen hỗ trợ chọn món.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [
+                "Chưa có thông tin xác nhận pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r8",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Nếu muốn đổi sang bữa thịt nướng và shabu, quán cách khoảng 0,7 km; khách khen thịt, hải sản và sự chu đáo của nhân viên.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen; kết quả xử lý yêu cầu bỏ món khỏi hóa đơn không được xác nhận."
+              ],
+              "unknown": [
+                "Chưa có thông tin xác nhận pizza."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r11",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn đổi vị sang hải sản, cách khoảng 1,2 km; tôm sú và nem chiên được khách khen.",
+              "cautions": [
+                "Một khách phản ánh thịt cừu còn sống; phản hồi về hải sản cũng có ý kiến trái chiều."
+              ],
+              "unknown": [
+                "Chưa có thông tin xác nhận pizza."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "configuration": "D",
+          "format": "compact_v1",
+          "effort": "low",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "low",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:11:27.305Z",
+          "request_sha256": "96eda9d9115556dbe6b62f68dd3147dccf345bcc772b0ae9ee0152d7a03973e5",
+          "estimated_input_tokens_local": 23017,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 20671,
+          "total_server_ms": 21271,
+          "server_before_storage_ms": 20846,
+          "input_tokens": 22979,
+          "output_tokens": 732,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 22976,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.032383,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 3,
+          "count_alternative": 7,
+          "count_cautions": 8,
+          "restaurants_with_cautions": 8,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r1",
+              "restaurant": "MaXi's",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có nhiều lựa chọn pizza như Pepperoni, Napoli và Quattro Formaggi; cách 1,23 km, điểm HOME Reviews 5,55/6.",
+              "cautions": [
+                "Một khách nhận xét pizza hơi mặn, dù khen đế mỏng và nhiều phô mai."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có pizza Margherita, hải sản và bò Bulgogi; cách 1,63 km, điểm 5,36/6.",
+              "cautions": [
+                "Có khách phản ánh giao sai hoặc thiếu món; một phản ánh khác nhắc đến nhạc lớn."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r3",
+              "restaurant": "Bottega 26",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên pizza và món Ý, gần nhất trong nhóm chính ở 0,57 km; điểm 4,89/6.",
+              "cautions": [
+                "Có phản hồi pizza nhiều dầu hoặc thiếu sốt; một khách phản ánh chờ món lâu."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r4",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn thay đổi với hải sản, bít tết và món Âu; cách 0,50 km, điểm 5,56/6.",
+              "cautions": [],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r5",
+              "restaurant": "Barrique Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi sang bữa tối kiểu Pháp với gnocchi, bò và phô mai; cách 0,66 km, điểm 5,54/6.",
+              "cautions": [],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r9",
+              "restaurant": "TITO restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Thay pizza bằng mì Ý hải sản hoặc bít tết trong không khí quán bar; cách 0,68 km, điểm 5,30/6.",
+              "cautions": [
+                "Có phản ánh về bàn ghế bất tiện và chờ món; một khách cho biết mì cua mang về không có cua."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r6",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi vị với món Nhật–Hàn như sashimi và xiên nướng; cách 0,59 km, điểm 5,45/6.",
+              "cautions": [
+                "Hai khách nhận xét xiên nướng mặn; một người còn thấy dai."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r7",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Bữa Ấn với cà ri, naan và nhiều món chay là một lựa chọn khác; cách 0,32 km, điểm 5,39/6.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r11",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Đổi sang hải sản, với tôm và các món ốc trong thực đơn; cách 1,23 km, điểm 5,28/6.",
+              "cautions": [
+                "Một khách phản ánh phần thịt cừu còn sống; có ý kiến không hài lòng về hải sản."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r8",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Một bữa thịt và hải sản kiểu shabu, BBQ để đổi vị; cách 0,72 km, điểm 5,36/6.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen; kết quả xử lý khiếu nại không rõ."
+              ],
+              "unknown": [],
+              "unmet": []
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "compared_to": "A",
+          "configuration": "B",
+          "input_reduction_pct": 24.49,
+          "output_reduction_pct": -59.47,
+          "reasoning_reduction_pct": -148.06,
+          "ai_time_reduction_pct": -62.56,
+          "server_time_reduction_pct": -65.87,
+          "cost_reduction_pct": 12.08,
+          "common_restaurants": 9,
+          "common_main": 3,
+          "common_alternatives": 6,
+          "same_first_restaurant": true
+        },
+        {
+          "compared_to": "A",
+          "configuration": "C",
+          "input_reduction_pct": 24.49,
+          "output_reduction_pct": 14.24,
+          "reasoning_reduction_pct": 50.97,
+          "ai_time_reduction_pct": 10.44,
+          "server_time_reduction_pct": 10.23,
+          "cost_reduction_pct": 22.98,
+          "common_restaurants": 10,
+          "common_main": 3,
+          "common_alternatives": 7,
+          "same_first_restaurant": true
+        },
+        {
+          "compared_to": "A",
+          "configuration": "D",
+          "input_reduction_pct": 24.49,
+          "output_reduction_pct": 44.55,
+          "reasoning_reduction_pct": 100,
+          "ai_time_reduction_pct": 38.1,
+          "server_time_reduction_pct": 36.84,
+          "cost_reduction_pct": 27.46,
+          "common_restaurants": 10,
+          "common_main": 3,
+          "common_alternatives": 7,
+          "same_first_restaurant": true
+        }
+      ]
+    }
+  ],
+  "interpretation": {
+    "summary": [
+      "Les 12 sorties passent la validation du moteur. Les listes contiennent 10 restaurants distincts chacune et suivent les répartitions préparées de 7 + 3, 6 + 4 et 3 + 7. Les trois premières adresses sont les mêmes par scénario, avec des changements d’ordre sur Bánh mì et Pizza. Les alternatives varient davantage.",
+      "À niveau High, le format compact réduit les tokens entrants de 25,15 % et le coût estimé de 17,70 %. La durée IA moyenne augmente de 12,11 %. Le résultat Pizza contribue fortement à cette hausse, avec 1 280 tokens de raisonnement en Compact High et 516 en V5 High.",
+      "Parmi les trois variantes compactes, Medium produit des réserves pour 24 restaurants sur 30 et Low pour 21 sur 30. Medium distingue souvent mieux les observations, le caractère isolé ou récurrent et l’absence d’information. Low conserve plusieurs alertes importantes avec des justifications plus brèves. Les chiffres mesurent le texte renvoyé. Le poids de chaque observation dans le classement reste inconnu.",
+      "Le cache OpenAI ne rapporte aucune lecture sur la campagne. Les différences de coût observées proviennent du volume en entrée et en sortie. La durée serveur moyenne de Medium est de 28,98 s et celle de Low de 21,85 s. La couverture des réserves et la vitesse éclairent deux aspects de la décision.",
+      "La vérification automatique contrôle les identifiants, les doublons, l’appartenance au bon groupe et la répartition. L’évaluation qualitative compare les premières places, les alternatives, les exemples de menus et des réserves avec les données figées. Une simple mention dans un avis reste une observation attribuée.",
+      "Les explications contiennent souvent des distances, scores ou horaires calculés qui seraient déjà visibles dans l’interface. Leur répétition varie selon la réponse. Le prompt est commun aux quatre configurations et cette campagne n’isole aucune modification de style.",
+      "Une seule mesure par cellule et trois demandes courtes ne permettent pas d’isoler la variance des classements ni de conclure pour des demandes complexes. Les cas d’horaires inconnus et de critères obligatoires n’étaient pas représentés dans ces trois listes."
+    ],
+    "scenarios": {
+      "Hải sản tươi": [
+        "Les quatre variantes mettent Mai Hương, Shabu Ssam et K.HOUSE en tête, dans cet ordre. Les raisons citent des éléments concrets du catalogue. Du point de vue du besoin exprimé, le choix de Mai Hương a un appui direct dans des remarques sur la fraîcheur des fruits de mer. L’IA présente la remarque sur le saumon congelé comme un témoignage dans A1 et B1.",
+        "Le format compact garde les signaux sensibles. Les quatre réponses attribuent l’incident du ramen à un client et distinguent les signalements liés aux calamars de I Restaurant. A1 place I Restaurant 4e, B1 le place 7e et formule les réserves avec davantage de contexte. C1 et D1 le placent 4e. Ce changement de rang ne suffit pas à établir le poids donné à ces réserves.",
+        "C1 remplace A Phát par Mắm et indique que la fraîcheur des plats de ce dernier reste inconnue. Les trois sorties compactes remplacent MaXi’s par Barrique dans les alternatives, en présentant clairement cette adresse comme une expérience française distincte. B1 et C1 conservent des réserves pour Green Home que A1 et D1 omettent. La formulation B1 selon laquelle Shabu Ssam serait l’option grillée la plus proche dépend d’une catégorie de comparaison non définie dans les données."
+      ],
+      "Bánh mì": [
+        "Les trois variantes compactes placent Bún Chả Cô et Bún Cá Nguyên Loan aux deux premiers rangs, devant Little Corner. Leur justification cite des variantes précises de bánh mì, dont bò tái, bánh mì chảo et xíu mại. A2 privilégie Little Corner. Les quatre réponses gardent les mêmes six principaux.",
+        "Le moteur classe aussi comme principales des adresses qui documentent du pain d’accompagnement, comme I Restaurant, Tiệm Phở Khói et Phuc An Hill. Medium et Low distinguent explicitement le pain servi en accompagnement d’un bánh mì garni dans au moins une des sorties. Cette nuance concerne le sens de la demande et la qualification de la présélection commune, et dépasse le seul format compact.",
+        "A2, B2 et D2 retiennent les mêmes quatre alternatives, avec des ordres différents. C2 remplace Green Home par Stockholm Bistro et précise la présence de croissant sandwich. OPTIMIST et MaXi’s sont des alternatives proches du besoin, tandis que Kerala propose un changement de cuisine clairement indiqué.",
+        "Le signal isolé de symptômes après un repas à Little Corner est attribué et nuancé dans les quatre versions. Les réserves de C2 sur OPTIMIST distinguent l’incident rapporté et la température du sandwich. D2 ne reprend que le premier incident. L’observation sur les heures de Little Corner dans C2 est décrite au passé et ne doit pas devenir un statut d’ouverture en temps réel."
+      ],
+      "Pizza": [
+        "Les quatre réponses sélectionnent exactement les trois adresses documentées et placent MaXi’s en tête, avec des références de pizzas présentes à la carte. V5 classe Bottega 26 deuxième. Les variantes compactes classent K.HOUSE deuxième et Bottega 26 troisième. K.HOUSE a une carte pizza documentée et une meilleure note globale, tandis que Bottega 26 est spécialisé et plus proche. Les justifications éclairent les deux choix.",
+        "V5, Medium et Low proposent les mêmes sept alternatives dans un ordre différent. Compact High remplace Mai Hương par OPTIMIST. Ce dernier propose des sandwichs attestés par son menu, avec une réserve isolée correctement attribuée. High et Medium indiquent explicitement que l’offre de pizza est inconnue dans les alternatives. Low propose en alternatives des cuisines différentes, comme l’indien, le français et le japonais-coréen.",
+        "Les quatre réponses reprennent correctement l’avis isolé sur la pizza un peu salée de MaXi’s. B3, C3 et D3 signalent aussi les avis sur la pizza grasse ou peu garnie de sauce et l’attente chez Bottega. Medium conserve des réserves pour 9 restaurants sur 10. Son indication d’ouverture à 19 h 15 vient du créneau de 15 minutes encodé par le moteur. L’heure de référence de la campagne était 19 h 29 et Bottega était éligible à ces deux heures."
+      ]
+    }
+  },
+  "local_checks": {
+    "test_files": 2,
+    "tests_passed": 18
+  },
+  "test_environment_cleanup": {
+    "private_storage_purged": true,
+    "test_original_source_restored": true,
+    "test_jwt_configuration_restored": true,
+    "test_version_after": 3,
+    "production_unchanged": true,
+    "verified_at": "2026-12-02T13:13:37.8958263Z"
+  }
+}
