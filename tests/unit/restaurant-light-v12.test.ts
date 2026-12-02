@@ -111,6 +111,82 @@ describe('Light V12 presélection',()=>{
 
 const choice = (id:string,group:string)=>({id,group,reason:'Une adresse adaptée.',cautions:[],unknown:[],unmet:[]})
 
+it('compacts repeated menu names and visit windows without changing the shortlist, cards or exact scores',()=>{
+  const hours = fullHours(18*60, 26*60)
+  const frozen = catalogue([
+    venue(1,{score:4.498376, hours, menu:[{name:'Bánh mì đặc biệt'},{name:'Bánh mì bò nướng'}],
+      specialties:['Bánh mì đặc biệt'],features:{air_conditioning:false}}),
+    venue(2,{menu:[{name:'Bánh mì đặc biệt'}]}),
+  ])
+  const p=prepare(frozen,search({wish:'Bánh mì có máy lạnh',moment:'custom',dateTime:'2026-12-01T01:20'}),now)
+  const before=providerRequest(p,'terra')
+  const compact=providerRequest(p,'terra','compact_v1')
+  const body=JSON.parse(compact.input)
+  expect(compact).toEqual({...before,input:compact.input})
+  expect(body.d).toEqual(['Bánh mì đặc biệt'])
+  expect(body.fd).toEqual(['air_conditioning'])
+  const open = p.candidates.findIndex(candidate=>candidate.card.id===id(1))
+  const unknown = p.candidates.findIndex(candidate=>candidate.card.id===id(2))
+  expect(body.candidates[open]).toMatchObject({i:p.candidates[open].id,m:[0,'Bánh mì bò nướng'],s:[0],sc:{g:4.5},
+    o:'o',w:[[-360,120]],f:{n:[0]},x:['máy lạnh']})
+  expect(body.candidates[unknown]).toMatchObject({i:p.candidates[unknown].id,m:[0],o:'u'})
+  expect(body.candidates[unknown]).not.toHaveProperty('w')
+  expect(body.candidates.every((row: object)=>!('scheduled_hours' in row))).toBe(true)
+  expect(p.candidates[open].card.score).toBe(4.498376)
+  expect(p.candidates[open].card.hours).toHaveLength(7)
+  expect(providerRequest(p,'terra')).toEqual(before)
+})
+
+it('keeps the original time and compatibility guards in the compact cache',async()=>{
+  const at=new Date('2026-12-02T12:17:00Z')
+  const fixed=search({wish:'Pizza',moment:'now'})
+  const list=catalogue([venue(1,{menu:[{name:'Pizza'}],hours:fullHours(0,1440),score:4.501})])
+  const key=async(data:Catalogue, time:Date, fields=fixed)=>{
+    const prepared=prepare(data,fields,time)
+    return searchIdentity(prepared,'helpeat:test:dated-reports-v3:compact_v1',providerRequest(prepared,'terra','compact_v1'),'compact_v1')
+  }
+  expect(await key(list,at)).toEqual(await key(list,new Date('2026-12-02T12:25:00Z')))
+  expect(await key(list,at)).not.toEqual(await key(list,new Date('2026-12-02T12:32:00Z')))
+  expect(await key(list,at)).not.toEqual(await key(list,at,search({wish:'Bánh mì',moment:'now'})))
+  expect(await key(list,at)).not.toEqual(await key(list,at,search({wish:'Pizza',moment:'now',party:6})))
+  const scored=structuredClone(list)
+  scored.restaurants[0].score=4.504
+  expect(await key(list,at)).not.toEqual(await key(scored,at))
+  const moved=structuredClone(list)
+  moved.restaurants[0].hours!.weekly[3].intervals[0].end=22*60
+  expect(await key(list,at)).not.toEqual(await key(moved,at))
+  moved.restaurants[0].hours!.weekly[3].intervals[0].end=18*60
+  expect(prepare(moved,fixed,at).candidates).toHaveLength(0)
+})
+
+it('uses the compact variant and its namespace only on the test channel',async()=>{
+  const data = catalogue([venue(1)])
+  const body = JSON.stringify({client:'helpeat',...search()})
+  const prepared = prepare(data,search(),now)
+  for (const channel of [undefined,'test'] as const) {
+    const compact = channel==='test'
+    const format=compact?'compact_v1':'full_v5'
+    const version=compact?'dated-reports-v3:compact_v1':'dated-reports-v3'
+    const provider = providerRequest(prepared,'terra',format,compact)
+    const before = await searchIdentity(prepared,'helpeat:'+version,provider,format)
+    const handler = restaurantV12Handler({
+      authorize:async()=>({user:'owner',scope:'helpeat',organization:null}), catalogue:async()=>data,
+      now:()=>now,model:'terra',channel,cacheVersion:'dated-reports-v3',testInputFormat:'compact_v1',testConciseReason:true,
+      providerKey:()=> 'unit-fixture-key', reserve:async(_user,key)=>{
+        expect(key).toBe(before)
+        return {state:'reserved',id:'test-run'}
+      },finish:async()=>{},http:async(_url,options)=>{
+        expect(JSON.parse(options?.body as string)).toEqual(provider)
+        return Response.json({status:'completed',model:'gpt-6.1-terra',
+          output:[{content:[{type:'output_text',text:JSON.stringify({choices:[choice('r1','main')]})}]}]})
+      },
+    })
+    const response=await handler(new Request('https://preview.example.test',{method:'POST',body}))
+    expect(response.headers.get('X-Helpeat-Cache-Version')).toBe(version)
+    expect(await response.json()).toMatchObject({source:'ai',main:[{reason:'Une adresse adaptée.'}]})
+  }
+})
+
 it('checks IDs and their groups and rejects duplicate or oversized provider results',()=>{
   const p=prepare(catalogue([venue(1,{menu:[{name:'Bún bò'}]}),venue(2)]),search({wish:'Bún bò'}),now)
   expect(validatedChoices({choices:[choice('r1','main'),choice('r2','alternative')]},p)).toHaveLength(2)

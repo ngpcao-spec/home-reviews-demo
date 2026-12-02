@@ -1,0 +1,293 @@
+{
+  "data": {
+    "catalogue_observed_at": "2026-11-30T17:02:47.297326+07:00",
+    "sha256": "5539934047524d6ffac088ceb738c89e704e105a6de6d9503a590b97fd2f7647",
+    "restaurant_count": 77,
+    "dish_terms": 1665,
+    "visit_at": "2026-12-02T12:29:23.444Z",
+    "criteria": {
+      "party": 2,
+      "locale": "vi",
+      "mode": "gps",
+      "origin": "fixed benchmark point",
+      "moment": "now"
+    },
+    "production_overlap_hai_san": 15
+  },
+  "model": "gpt-6.1-terra",
+  "reasoning": "high",
+  "tokenizer": "o200k_base via js-tiktoken 1.0.21",
+  "token_source": "local measurements; provider framing is excluded",
+  "scenarios": [
+    {
+      "wish": "Hải sản tươi",
+      "candidate_count": 20,
+      "report_count": 18,
+      "allocation": {
+        "main": 7,
+        "alternatives": 3
+      },
+      "radius_km": 5,
+      "observations": {
+        "positives": 79,
+        "negatives": 60,
+        "with_count": 109,
+        "unknown_count": 30
+      },
+      "menu_entries": 751,
+      "distinct_menu_names": 727,
+      "dictionary_entries": 37,
+      "literal_menu_filter_study": {
+        "would_keep": 0,
+        "would_drop": 751,
+        "applied": false
+      },
+      "candidates_with_visit_window": 20,
+      "full": {
+        "prompt": 363,
+        "menus": 8096,
+        "hours": 3370,
+        "scores": 864,
+        "characteristics": 5102,
+        "positives": 5343,
+        "negatives": 3342,
+        "metadata": 1400,
+        "schema": 211,
+        "total": 28091,
+        "json_bytes": 97906,
+        "request_bytes": 108804
+      },
+      "compact": {
+        "prompt": 363,
+        "menus": 7738,
+        "hours": 261,
+        "scores": 466,
+        "characteristics": 2313,
+        "positives": 4930,
+        "negatives": 3024,
+        "metadata": 1715,
+        "schema": 211,
+        "total": 21021,
+        "json_bytes": 67870,
+        "request_bytes": 74470
+      },
+      "saved_tokens": 7070,
+      "reduction_percent": 25.17,
+      "concise_prompt_extra_tokens": 38
+    },
+    {
+      "wish": "Bánh mì",
+      "candidate_count": 20,
+      "report_count": 17,
+      "allocation": {
+        "main": 6,
+        "alternatives": 4
+      },
+      "radius_km": 20,
+      "observations": {
+        "positives": 74,
+        "negatives": 57,
+        "with_count": 104,
+        "unknown_count": 27
+      },
+      "menu_entries": 723,
+      "distinct_menu_names": 706,
+      "dictionary_entries": 37,
+      "literal_menu_filter_study": {
+        "would_keep": 9,
+        "would_drop": 714,
+        "applied": false
+      },
+      "candidates_with_visit_window": 20,
+      "full": {
+        "prompt": 363,
+        "menus": 7483,
+        "hours": 3433,
+        "scores": 816,
+        "characteristics": 4980,
+        "positives": 5081,
+        "negatives": 3124,
+        "metadata": 1371,
+        "schema": 211,
+        "total": 26862,
+        "json_bytes": 94409,
+        "request_bytes": 105121
+      },
+      "compact": {
+        "prompt": 363,
+        "menus": 7184,
+        "hours": 262,
+        "scores": 440,
+        "characteristics": 2278,
+        "positives": 4694,
+        "negatives": 2822,
+        "metadata": 1680,
+        "schema": 211,
+        "total": 19934,
+        "json_bytes": 65061,
+        "request_bytes": 71567
+      },
+      "saved_tokens": 6928,
+      "reduction_percent": 25.79,
+      "concise_prompt_extra_tokens": 38
+    },
+    {
+      "wish": "Pizza",
+      "candidate_count": 20,
+      "report_count": 20,
+      "allocation": {
+        "main": 3,
+        "alternatives": 7
+      },
+      "radius_km": 20,
+      "observations": {
+        "positives": 87,
+        "negatives": 68,
+        "with_count": 121,
+        "unknown_count": 34
+      },
+      "menu_entries": 801,
+      "distinct_menu_names": 788,
+      "dictionary_entries": 36,
+      "literal_menu_filter_study": {
+        "would_keep": 11,
+        "would_drop": 790,
+        "applied": false
+      },
+      "candidates_with_visit_window": 20,
+      "full": {
+        "prompt": 363,
+        "menus": 8686,
+        "hours": 3370,
+        "scores": 960,
+        "characteristics": 5717,
+        "positives": 5859,
+        "negatives": 3838,
+        "metadata": 1466,
+        "schema": 211,
+        "total": 30470,
+        "json_bytes": 106663,
+        "request_bytes": 118121
+      },
+      "compact": {
+        "prompt": 363,
+        "menus": 8472,
+        "hours": 261,
+        "scores": 518,
+        "characteristics": 2577,
+        "positives": 5404,
+        "negatives": 3478,
+        "metadata": 1733,
+        "schema": 211,
+        "total": 23017,
+        "json_bytes": 74512,
+        "request_bytes": 81382
+      },
+      "saved_tokens": 7453,
+      "reduction_percent": 24.46,
+      "concise_prompt_extra_tokens": 38
+    }
+  ],
+  "cache_replay": {
+    "simulated": "now",
+    "first_bucket": "2026-12-02:17:45",
+    "same_bucket": "2026-12-02:17:45",
+    "second_bucket": "2026-12-02:19:15",
+    "key_unchanged_within_bucket": true,
+    "key_changes_between_buckets": true
+  },
+  "real_test_budget": {
+    "calls": 6,
+    "prices_per_million_usd": {
+      "input": 1,
+      "write_30m": 1.25,
+      "cached": 0.05,
+      "output": 5
+    },
+    "expected_output_tokens_per_call": 2170,
+    "expected_usd": 0.25184,
+    "conservative_usd": 0.37235,
+    "output_cap_per_call": 6000,
+    "input_headroom_percent": 3,
+    "cache_write_assumption": "every input token billed as a 30-minute cache write"
+  },
+  "baseline": {
+    "edge_function": "restaurant-light-v12",
+    "deployed_version": 5,
+    "package_sha256": "98601395aab377c9331dbf84b0f1390d6b132c62d7a71469ff088bd39cfd08d0",
+    "git_commit": "3451407264fcbbd5ec197c0b1e1d61f8b5e7c812",
+    "edge_files_compared": 4
+  },
+  "production_cache": {
+    "same_account": true,
+    "same_ordered_candidate_ids": true,
+    "same_recommended_set": true,
+    "same_recommended_order": false,
+    "same_cache_hash": false,
+    "result_cache_ttl_hours": 12,
+    "provider_cache_reads": 0,
+    "source_payload_archived": false,
+    "original_fields_unavailable": [
+      "wish",
+      "GPS origin",
+      "zone",
+      "seen",
+      "visit mode and time",
+      "source fields"
+    ],
+    "runs": [
+      {
+        "started_at": "2026-12-02 10:50:07.850599+00",
+        "cache_namespace": "dated-reports-v3",
+        "state": "ok",
+        "result_source": "ai",
+        "report_count": 18,
+        "total_ms": 62217,
+        "error": null,
+        "model": "gpt-6.1-terra",
+        "effort": "high",
+        "results": 10,
+        "version": "recommendation-ai-light-v12",
+        "candidates": 20,
+        "duration_ms": 59412,
+        "input_tokens": 25800,
+        "estimated_usd": 0.04309925,
+        "output_tokens": 2170,
+        "reasoning_tokens": 1346,
+        "cached_input_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "cache_write_30m_tokens": 25797
+      },
+      {
+        "started_at": "2026-12-02 12:29:23.444908+00",
+        "cache_namespace": "dated-reports-v3",
+        "state": "ok",
+        "result_source": "ai",
+        "report_count": 18,
+        "total_ms": 55845,
+        "error": null,
+        "model": "gpt-6.1-terra",
+        "effort": "high",
+        "results": 10,
+        "version": "recommendation-ai-light-v12",
+        "candidates": 20,
+        "duration_ms": 52352,
+        "input_tokens": 25800,
+        "estimated_usd": 0.04297425,
+        "output_tokens": 2145,
+        "reasoning_tokens": 972,
+        "cached_input_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "cache_write_30m_tokens": 25797
+      }
+    ]
+  },
+  "validation": {
+    "focused_tests_passed": 18,
+    "focused_tests_failed": 0,
+    "build_passed": true,
+    "edge_deno_check_passed": true,
+    "provider_calls_made": 0,
+    "production_deploy": false
+  }
+}

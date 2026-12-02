@@ -1,4 +1,4 @@
-import { prepare, providerRequest, readSearch, results, searchIdentity, validatedChoices, version, type Catalogue } from './restaurant-light-v12.ts'
+import { prepare, providerRequest, readSearch, results, searchIdentity, validatedChoices, version, type Catalogue, type V12InputFormat } from './restaurant-light-v12.ts'
 
 type Audience = {kind:'home'; organization:string} | {kind:'helpeat'}
 type Identity = {user:string; scope:string; organization:string | null}
@@ -12,6 +12,8 @@ type Options = {
   model?:'sol'|'terra'
   channel?:'test'
   cacheVersion?:string
+  testInputFormat?:V12InputFormat
+  testConciseReason?:boolean
   prices?:{input:number; cached:number; output:number}
   http?: typeof fetch
   now?:()=>Date
@@ -40,10 +42,13 @@ async function readBody(request:Request) {
 export function restaurantV12Handler(options: Options) {
   const http = options.http ?? fetch
   const now = options.now ?? (()=>new Date())
+  const format = options.channel === 'test' ? options.testInputFormat : undefined
+  const conciseReason = options.channel === 'test' && options.testConciseReason === true
+  const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null].filter(Boolean).join(':')
   const headers = {'Access-Control-Allow-Origin':options.origin ?? 'https://ngpcao-spec.github.io',
     'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization,apikey,x-client-info,content-type',
     'Cache-Control':'no-store','Vary':'Origin',
-    ...(options.cacheVersion ? {'X-Helpeat-Cache-Version':options.cacheVersion} : {})}
+    ...(cacheVersion ? {'X-Helpeat-Cache-Version':cacheVersion} : {})}
   const reply = (data:unknown,status=200)=>Response.json(data,{status,headers})
 
   return async (request:Request) => {
@@ -59,7 +64,7 @@ export function restaurantV12Handler(options: Options) {
       const {identity,candidates,reportCount,run,sentToAi} = audit
       const event = {version,scope:identity.organization ? 'home' : 'helpeat',source,cache_hit:source==='cache',
         ...(options.channel ? {channel:options.channel} : {}),
-        ...(!identity.organization && options.cacheVersion ? {cache_version:options.cacheVersion} : {}),
+        ...(!identity.organization && cacheVersion ? {cache_version:cacheVersion} : {}),
         duration_ms:Math.round(performance.now()-startedSearch),candidate_count:candidates.length,candidate_ids:candidates,
         report_count:reportCount,recommended_ids:returned,run_id:run,sent_to_ai:sentToAi,error,metrics:metrics??null}
       try { await options.recordSearch(identity.user,event) }
@@ -91,10 +96,10 @@ export function restaurantV12Handler(options: Options) {
       if (!p.candidates.length) return await respond(null,'presel',p.unresolved?'unsupported_mandatory_criterion':null)
       const key = options.providerKey?.()
       if (!key || !options.reserve || !options.finish) return await respond(null,'presel','ai_disabled')
-      const input = providerRequest(p,options.model)
-      const cacheScope = !identity.organization && options.cacheVersion
-        ? identity.scope+':'+options.cacheVersion : identity.scope
-      const attempt = await options.reserve(identity.user,await searchIdentity(p,cacheScope,input))
+      const input = providerRequest(p,options.model,format,conciseReason)
+      const cacheScope = !identity.organization && cacheVersion
+        ? identity.scope+':'+cacheVersion : identity.scope
+      const attempt = await options.reserve(identity.user,await searchIdentity(p,cacheScope,input,format))
       audit.run = attempt.id ?? null
       if (attempt.state === 'ok') {
         const choices = validatedChoices(attempt.result,p)

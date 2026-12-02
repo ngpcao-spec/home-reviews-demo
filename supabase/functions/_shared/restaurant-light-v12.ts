@@ -5,6 +5,7 @@ import { scheduledOpening, type PlaceProfile } from './google-place-profile.ts'
 import { taxonomyValue } from './google-place-taxonomy.ts'
 import { shortlistPreferences } from './shortlist-preferences.ts'
 import { privateReportText } from './recommendation-report-facts.ts'
+import { compactProviderInput } from './restaurant-light-v12-compact.ts'
 
 export const version = 'recommendation-ai-light-v12'
 const recommendationLimits = {
@@ -347,7 +348,8 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(), 
         positive:r.notes.positive.filter(point=>point.category!=='price'),
         negative:r.notes.negative.filter(point=>point.category!=='price'),
       } : undefined }
-    return { id:ids.get(r.id)!, group, card, input, limitations: {unknown:labels('unknown'),unmet:labels('unmet')} }
+    return { id:ids.get(r.id)!, group, card, input, hoursTimezone:r.hours?.timezone,
+      limitations: {unknown:labels('unknown'),unmet:labels('unmet')} }
   })
   const localArea = search.mode === 'gps' ? {mode:'around_me',radius_km:radius} : {mode:'area',zone:search.zone}
   return { search, visit, radius, zones, candidates, mainCount, altCount, limits, unresolved:intent.unresolved,
@@ -361,11 +363,16 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(), 
 }
 
 export type PreparedV12 = ReturnType<typeof prepare>
+export type V12InputFormat = 'full_v5' | 'compact_v1'
 const arrayOfText = {type:'array',items:{type:'string'}}
-export function providerRequest(p: PreparedV12, variant: 'sol' | 'terra' = 'sol') {
+export function providerRequest(p: PreparedV12, variant: 'sol' | 'terra' = 'sol',
+  format: V12InputFormat = 'full_v5', conciseReason = false) {
+  const instructions = recommendationPrompt(p.limits.countText) + (conciseReason ?
+    '\nGive one concise sentence explaining why this restaurant fits this request. Avoid repeating the score, distance or hours unless essential to the fit. Keep relevant cautions and material uncertainty in their dedicated fields.' : '')
   return {
     model:variant==='terra'?'gpt-6.1-terra':RECOMMENDATION_AI_MODEL, reasoning:{effort:variant==='terra'?'high':'low'},
-    store:false,max_output_tokens:p.limits.outputTokens,instructions:recommendationPrompt(p.limits.countText),input:JSON.stringify(p.input),
+    store:false,max_output_tokens:p.limits.outputTokens,instructions,
+    input:JSON.stringify(format==='compact_v1' ? compactProviderInput(p) : p.input),
     text:{format:{type:'json_schema',name:'restaurant_selection_v12',strict:true,schema:{
       type:'object',additionalProperties:false,required:['choices'],properties:{choices:{type:'array',maxItems:p.limits.total,items:{
         type:'object',additionalProperties:false,required:['id','group','reason','cautions','unknown','unmet'],
@@ -411,7 +418,8 @@ export function results(p: PreparedV12, choices: Choice[] | null, source: string
     more:p.eligibleCount > visible.length }
 }
 
-export async function searchIdentity(p: PreparedV12, scope: string, request: ReturnType<typeof providerRequest>) {
+export async function searchIdentity(p: PreparedV12, scope: string, request: ReturnType<typeof providerRequest>, format: V12InputFormat = 'full_v5') {
   return aiHash({scope, request, zone:words(p.search.zone), origin:p.search.origin, seen:p.search.seen,
-    candidateIds:p.candidates.map(c=>c.card.id)})
+    candidateIds:p.candidates.map(c=>c.card.id),
+    ...(format==='compact_v1' ? {exactScores:p.candidates.map(c=>c.input.scores ?? null)} : {})})
 }
