@@ -1,0 +1,4394 @@
+{
+  "protocol_version": 1,
+  "engine": "recommendation-ai-light-v12",
+  "frozen_catalogue": {
+    "observed_at": "2026-11-30T17:02:47.297326+07:00",
+    "file_sha256": "5539934047524d6ffac088ceb738c89e704e105a6de6d9503a590b97fd2f7647",
+    "restaurants": 77,
+    "dish_terms": 1665
+  },
+  "production_baseline": {
+    "edge_version": 5,
+    "package_sha256": "98601395aab377c9331dbf84b0f1390d6b132c62d7a71469ff088bd39cfd08d0"
+  },
+  "system_prompt_sha256": "cd0dd10274065a624166322f0d661cd9b4dd851ecd77b66c409e8a35d6c61eb5",
+  "output_schema_sha256_by_scenario": [
+    "f275b03436f500e525ebd7de828e713d03306f8109a9298dfebe22b22e78c8da",
+    "f275b03436f500e525ebd7de828e713d03306f8109a9298dfebe22b22e78c8da",
+    "f275b03436f500e525ebd7de828e713d03306f8109a9298dfebe22b22e78c8da"
+  ],
+  "feature_evidence_tuple": [
+    "venue_facts",
+    "review_reported"
+  ],
+  "planned_calls": 6,
+  "submitted_calls": 6,
+  "automatic_retries": 0,
+  "budget_usd": 0.5,
+  "worst_case_estimated_usd": 0.364195,
+  "execution_order": [
+    "M1",
+    "L1",
+    "L2",
+    "M2",
+    "M3",
+    "L3"
+  ],
+  "prices_usd_per_million": {
+    "input": 1,
+    "cached_input": 0.05,
+    "cache_write_30m": 1.25,
+    "cache_write_12h": 2.5,
+    "output": 5
+  },
+  "pricing_url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+  "output_token_limit": 6000,
+  "aggregates": {
+    "campaign": {
+      "label": "Campagne",
+      "calls": 6,
+      "completed": 6,
+      "full_lists": 6,
+      "mean_ai_ms": 29730.3,
+      "mean_internal_ms": 361,
+      "mean_total_server_ms": 30091.3,
+      "input_tokens": 137184,
+      "cached_input_tokens": 0,
+      "output_tokens": 7179,
+      "reasoning_tokens": 1696,
+      "estimated_cost_usd": 0.2073705,
+      "mean_estimated_cost_usd": 0.03456175,
+      "restaurants_with_cautions": 49,
+      "cautions": 60
+    },
+    "by_configuration": {
+      "M": {
+        "label": "Compact · Medium",
+        "calls": 3,
+        "completed": 3,
+        "full_lists": 3,
+        "mean_ai_ms": 37629.7,
+        "mean_internal_ms": 390.3,
+        "mean_total_server_ms": 38020,
+        "input_tokens": 68592,
+        "cached_input_tokens": 0,
+        "output_tokens": 4327,
+        "reasoning_tokens": 1464,
+        "estimated_cost_usd": 0.10737275,
+        "mean_estimated_cost_usd": 0.03579092,
+        "restaurants_with_cautions": 24,
+        "cautions": 33
+      },
+      "L": {
+        "label": "Compact · Low",
+        "calls": 3,
+        "completed": 3,
+        "full_lists": 3,
+        "mean_ai_ms": 21831,
+        "mean_internal_ms": 331.7,
+        "mean_total_server_ms": 22162.7,
+        "input_tokens": 68592,
+        "cached_input_tokens": 0,
+        "output_tokens": 2852,
+        "reasoning_tokens": 232,
+        "estimated_cost_usd": 0.09999775,
+        "mean_estimated_cost_usd": 0.03333258,
+        "restaurants_with_cautions": 25,
+        "cautions": 27
+      }
+    },
+    "changes_vs_medium": {
+      "L": {
+        "input_reduction_pct": 0,
+        "output_reduction_pct": 34.09,
+        "reasoning_reduction_pct": 84.15,
+        "ai_time_reduction_pct": 41.98,
+        "server_time_reduction_pct": 41.71,
+        "cost_reduction_pct": 6.87
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "name": "Hải sản tươi, không gian yên tĩnh, phù hợp gia đình.",
+      "scenario": 1,
+      "original_wish": "Hải sản tươi, không gian yên tĩnh, phù hợp gia đình.",
+      "criteria": {
+        "language": "vi",
+        "people": 4,
+        "location": "Nha Trang, point de test fixe",
+        "moment": "now",
+        "time": "2026-12-02T12:29:23.444Z",
+        "radius_km": 5
+      },
+      "local_preparation_ms": 324.7,
+      "candidate_count": 20,
+      "report_count": 18,
+      "expected": {
+        "main": 7,
+        "alternative": 3
+      },
+      "criteria_mappings": {
+        "matched": [
+          "yên tĩnh",
+          "bữa ăn gia đình"
+        ],
+        "unknown": [
+          "yên tĩnh",
+          "bữa ăn gia đình"
+        ]
+      },
+      "candidates": [
+        {
+          "id": "r1",
+          "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.11,
+          "distance_km": 0.56,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:20:30.580527+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 2,
+          "negative_observations": 3
+        },
+        {
+          "id": "r2",
+          "name": "I Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 0.594,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:02:51.530008+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        },
+        {
+          "id": "r3",
+          "name": "Shabu Ssam BBQ Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 0.722,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "bữa ăn gia đình"
+            ],
+            "unknown": [
+              "yên tĩnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T14:19:00.179273+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r4",
+          "name": "TITO restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.3,
+          "distance_km": 0.676,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "bữa ăn gia đình"
+            ],
+            "unknown": [
+              "yên tĩnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:02:22.424538+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 4
+        },
+        {
+          "id": "r5",
+          "name": "Little Corner Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.69,
+          "distance_km": 0.79,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh"
+            ],
+            "unknown": [
+              "bữa ăn gia đình"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:55:03.857393+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r6",
+          "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": null,
+          "distance_km": 0.705,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "bữa ăn gia đình"
+            ],
+            "unknown": [
+              "yên tĩnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": null,
+          "report_freshness": null,
+          "positive_observations": 0,
+          "negative_observations": 0
+        },
+        {
+          "id": "r7",
+          "name": "K.HOUSE Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 1.633,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              true
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:15:34.709276+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r8",
+          "name": "MaXi's",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.55,
+          "distance_km": 1.229,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              true
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:07:37.371369+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 2
+        },
+        {
+          "id": "r9",
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.39,
+          "distance_km": 0.323,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:37:54.719427+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 2
+        },
+        {
+          "id": "r10",
+          "name": "OPTIMIST Casual Cafe",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 0.461,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:07:56.487889+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r11",
+          "name": "Mai Hương Restaurant - Nha Trang",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 1.226,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:48:29.159323+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r12",
+          "name": "A Phát Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.55,
+          "distance_km": 3.551,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:06:18.766517+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 4
+        },
+        {
+          "id": "r13",
+          "name": "Bún chả phố cổ Hà Nội",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": null,
+          "distance_km": 0.248,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "unknown",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": null,
+          "report_freshness": null,
+          "positive_observations": 0,
+          "negative_observations": 0
+        },
+        {
+          "id": "r14",
+          "name": "Norden Steakhouse",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.25,
+          "distance_km": 0.414,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "unknown",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T14:44:10.426803+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 3,
+          "negative_observations": 4
+        },
+        {
+          "id": "r15",
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.01,
+          "distance_km": 0.459,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:46:04.424679+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r16",
+          "name": "Phuc An Hill - Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.5,
+          "distance_km": 4.12,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:20:49.84012+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 4
+        },
+        {
+          "id": "r17",
+          "name": "Nhà hàng Green Home",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.56,
+          "distance_km": 0.498,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "bữa ăn gia đình"
+            ],
+            "unknown": [
+              "yên tĩnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-15T17:34:36.158654+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r18",
+          "name": "Nhà hàng Nha Trang xưa",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 4.043,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "bữa ăn gia đình"
+            ],
+            "unknown": [
+              "yên tĩnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:55:18.380998+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r19",
+          "name": "Bottega 26",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.89,
+          "distance_km": 0.567,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "bữa ăn gia đình"
+            ],
+            "unknown": [
+              "yên tĩnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:13:08.741504+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r20",
+          "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.7,
+          "distance_km": 1.118,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "bữa ăn gia đình"
+            ],
+            "unknown": [
+              "yên tĩnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:52:17.047231+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        }
+      ],
+      "calls": [
+        {
+          "id": "M1",
+          "configuration": "M",
+          "format": "compact_v1",
+          "effort": "medium",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "medium",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:26:10.665Z",
+          "request_sha256": "790e04eb55238333121606a0e366c1fe9ec526e3a1150db65cf4528356dd56b4",
+          "estimated_input_tokens_local": 22339,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 42748,
+          "internal_ms": 392,
+          "total_server_ms": 43140,
+          "server_before_storage_ms": 43004,
+          "input_tokens": 22301,
+          "output_tokens": 1564,
+          "reasoning_tokens": 434,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 22298,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.0356955,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 7,
+          "count_alternative": 3,
+          "count_cautions": 15,
+          "restaurants_with_cautions": 9,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r2",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "I Restaurant chuyên hải sản, có thực đơn đa dạng và phù hợp bữa ăn gia đình; một khách khen hàu tươi và không gian yên tĩnh. Cách 0,59 km.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh mực chưa làm sạch; cũng có phản ánh riêng về cá hồi chưa chín kỹ và trai còn sống. Nên kiểm tra món trước khi dùng.",
+                "Có khách phản ánh chờ lâu hoặc yêu cầu chưa được theo dõi."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r3",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Shabu Ssam BBQ Restaurant có set thịt và hải sản được khách khen tươi, phục vụ quan tâm trẻ nhỏ và có phòng riêng theo đánh giá. Cách 0,72 km.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen; đây là phản ánh riêng lẻ cần lưu ý.",
+                "Một khách thấy nhạc không phù hợp."
+              ],
+              "unknown": [
+                "Chưa rõ mức độ yên tĩnh lúc dùng bữa."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r11",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Mai Hương Restaurant - Nha Trang chuyên hải sản; khách khen hải sản tươi và không gian phù hợp gia đình. Cách 1,23 km.",
+              "cautions": [
+                "Một khách thấy nhạc quá lớn; có đánh giá khác ghi nhận nhà hàng đáp ứng yêu cầu giảm nhạc.",
+                "Có phản hồi không hài lòng về hải sản và sashimi cá hồi."
+              ],
+              "unknown": [
+                "Độ yên tĩnh tại thời điểm dùng bữa."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r1",
+              "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Mắm Restaurant - Hidden Vietnamese Flavors có nhiều món cá, tôm và mì xào hải sản; được ghi nhận phù hợp gia đình và yên tĩnh. Cách 0,56 km.",
+              "cautions": [
+                "Nhà hàng có nhạc sống, nên hỏi trước nếu gia đình cần không gian thật yên tĩnh.",
+                "Một số khách phản ánh chờ lâu hoặc bị sót món."
+              ],
+              "unknown": [
+                "Chưa có nhận xét cụ thể về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r6",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Tiệm Phở Khói - Steamy Pho Restaurant có hàu, mực, tôm và các món cơm, phở cho gia đình lựa chọn. Cách 0,71 km.",
+              "cautions": [],
+              "unknown": [
+                "Độ tươi của hải sản và mức độ yên tĩnh chưa được xác nhận.",
+                "Không có điểm HOME Reviews hoặc báo cáo đánh giá trong dữ liệu cung cấp."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r7",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "K.HOUSE Restaurant có tôm hùm, bạch tuộc và cá ngừ; khách khen bít tết cá ngừ và không khí phù hợp gặp gỡ gia đình. Cách 1,63 km.",
+              "cautions": [
+                "Một khách phản ánh nhạc to hơn tiếng biển; khách khác thấy nóng vì không có điều hòa.",
+                "Có khách phản ánh món bị giao sai hoặc không được mang ra."
+              ],
+              "unknown": [
+                "Chưa có xác nhận cụ thể về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r5",
+              "restaurant": "Little Corner Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Little Corner Restaurant có các món tôm và súp hải sản, đồng thời được ghi nhận là yên tĩnh. Cách 0,79 km.",
+              "cautions": [
+                "Một khách báo người thân bị triệu chứng tiêu hóa kèm sốt sau bữa cơm tôm; nguyên nhân chưa được xác định.",
+                "Có phản ánh chờ món lâu, cũng như ý kiến về kiến, độ sạch bàn và không gian chật."
+              ],
+              "unknown": [
+                "Độ tươi của hải sản và mức độ phù hợp cho gia đình chưa được xác nhận."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung theo phong cách Ý với pizza và bít tết; MaXi's được ghi nhận ấm cúng, phù hợp gia đình và yên tĩnh. Cách 1,23 km.",
+              "cautions": [
+                "Nhận xét yên tĩnh cụ thể được ghi nhận khi quán chỉ có một nhóm khách, nên có thể khác vào giờ đông."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r9",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung với ẩm thực Ấn Độ: Kerala Palace Authentic Indian Restaurant có món chay, lựa chọn không cay và nhân viên hỗ trợ chọn món. Không gian được ghi nhận thư thái, phù hợp gia đình. Cách 0,32 km.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r17",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung với thực đơn đa dạng cho gia đình; Nhà hàng Green Home được khen phục vụ nhanh, không gian sạch và ấm cúng. Cách 0,50 km.",
+              "cautions": [
+                "Có phản ánh riêng lẻ về mùi thuốc lá và nhạc chưa phù hợp với không khí thư giãn."
+              ],
+              "unknown": [
+                "Mức độ yên tĩnh lúc dùng bữa."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "configuration": "L",
+          "format": "compact_v1",
+          "effort": "low",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "low",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:26:53.858Z",
+          "request_sha256": "680874f8f7b1fefed159e5810256ec5388b008cb8ed2216f1c598c2e88cbffa0",
+          "estimated_input_tokens_local": 22339,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 24799,
+          "internal_ms": 399,
+          "total_server_ms": 25198,
+          "server_before_storage_ms": 24933,
+          "input_tokens": 22301,
+          "output_tokens": 1046,
+          "reasoning_tokens": 94,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 22298,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.0331055,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 7,
+          "count_alternative": 3,
+          "count_cautions": 11,
+          "restaurants_with_cautions": 9,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r2",
+              "restaurant": "I Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Chuyên hải sản, có nhiều món cho gia đình; khách khen hàu tươi và ghi nhận không gian yên tĩnh. Cách khoảng 0,6 km.",
+              "cautions": [
+                "Có khách phản ánh mực chưa sạch, cá hồi chưa chín kỹ hoặc trai còn sống; nên kiểm tra món khi nhận.",
+                "Một số khách phản ánh chờ phục vụ lâu."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r11",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Thực đơn hải sản đa dạng, được khách khen tươi; không gian cũng được nhận xét phù hợp bữa ăn gia đình. Cách khoảng 1,2 km.",
+              "cautions": [
+                "Một khách thấy nhạc quá lớn; có khách khác ghi nhận quán đáp ứng yêu cầu giảm nhạc."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r3",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Set thịt và hải sản được khách khen tươi, nhân viên quan tâm trẻ nhỏ; có phản hồi tốt về phòng riêng. Cách khoảng 0,7 km.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen."
+              ],
+              "unknown": [
+                "Mức độ yên tĩnh chưa được xác nhận."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r1",
+              "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Không gian được ghi nhận yên tĩnh, thân thiện với gia đình; thực đơn có gỏi cá và mì xào hải sản. Cách khoảng 0,6 km.",
+              "cautions": [
+                "Có phản ánh chờ lâu hoặc bị sót món."
+              ],
+              "unknown": [
+                "Chưa có nhận xét cụ thể về độ tươi của hải sản."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r6",
+              "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Nhà hàng gia đình gần khoảng 0,7 km, có hàu, mực, tôm và cơm chiên hải sản bên cạnh món phở.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận mức độ yên tĩnh, độ tươi hải sản hoặc điểm HOME Reviews."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r7",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có bít tết cá ngừ, tôm hùm và các món hải sản khác; khách khen cá ngừ và không khí gặp gỡ gia đình. Cách khoảng 1,6 km.",
+              "cautions": [
+                "Một khách phản ánh nhạc lớn; cũng có phản ánh món ra thiếu hoặc sai."
+              ],
+              "unknown": [
+                "Chưa có nhận xét cụ thể về độ tươi hải sản."
+              ],
+              "unmet": [
+                "Có phản ánh nhạc lớn, có thể không phù hợp mong muốn yên tĩnh."
+              ]
+            },
+            {
+              "position": 7,
+              "id": "r5",
+              "restaurant": "Little Corner Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Có ghi nhận không gian yên tĩnh, thực đơn gồm súp hải sản và nhiều món tôm; cách khoảng 0,8 km.",
+              "cautions": [
+                "Một khách báo người nhà có triệu chứng tiêu hóa và sốt sau khi ăn cơm tôm; nguyên nhân chưa được xác định.",
+                "Có phản ánh chờ món lâu và không gian chật."
+              ],
+              "unknown": [
+                "Độ tươi hải sản và mức độ phù hợp cho gia đình chưa được xác nhận."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung cho gia đình muốn đổi sang pizza và bít tết; không gian ấm cúng, được ghi nhận yên tĩnh. Cách khoảng 1,2 km.",
+              "cautions": [
+                "Nhận xét yên tĩnh cụ thể được ghi nhận lúc quán chỉ có một nhóm khách."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r9",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung để đổi vị với món Ấn, không gian thư thái và phù hợp gia đình; nhân viên được khen hỗ trợ điều chỉnh độ cay. Cách khoảng 0,3 km.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi đông."
+              ],
+              "unknown": [],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r17",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung với thực đơn Việt–Âu đa dạng cho gia đình, không gian ấm cúng và phục vụ được khen chu đáo. Cách khoảng 0,5 km.",
+              "cautions": [
+                "Có phản ánh riêng lẻ về mùi thuốc lá và lựa chọn nhạc chưa phù hợp không khí thư giãn."
+              ],
+              "unknown": [
+                "Mức độ yên tĩnh chưa được xác nhận."
+              ],
+              "unmet": []
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "compared_to": "M",
+          "configuration": "L",
+          "input_reduction_pct": 0,
+          "output_reduction_pct": 33.12,
+          "reasoning_reduction_pct": 78.34,
+          "ai_time_reduction_pct": 41.99,
+          "server_time_reduction_pct": 41.59,
+          "internal_time_reduction_pct": -1.79,
+          "cost_reduction_pct": 7.26,
+          "common_restaurants": 10,
+          "common_main": 7,
+          "common_alternatives": 3,
+          "same_first_restaurant": true
+        }
+      ]
+    },
+    {
+      "name": "Nhà hàng Việt Nam, có máy lạnh, không chờ món lâu.",
+      "scenario": 2,
+      "original_wish": "Nhà hàng Việt Nam, có máy lạnh, không phải chờ món lâu.",
+      "criteria": {
+        "language": "vi",
+        "people": 2,
+        "location": "Nha Trang, point de test fixe",
+        "moment": "now",
+        "time": "2026-12-02T12:29:23.444Z",
+        "radius_km": 20
+      },
+      "local_preparation_ms": 212.6,
+      "candidate_count": 20,
+      "report_count": 20,
+      "expected": {
+        "main": 4,
+        "alternative": 6
+      },
+      "criteria_mappings": {
+        "matched": [
+          "máy lạnh"
+        ],
+        "unknown": [
+          "máy lạnh"
+        ]
+      },
+      "candidates": [
+        {
+          "id": "r1",
+          "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 5.11,
+          "distance_km": 0.56,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:20:30.580527+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 2,
+          "negative_observations": 3
+        },
+        {
+          "id": "r2",
+          "name": "Nhà hàng Nha Trang xưa",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 4.043,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:55:18.380998+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r3",
+          "name": "A Phát Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.55,
+          "distance_km": 3.551,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:06:18.766517+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 4
+        },
+        {
+          "id": "r4",
+          "name": "Phuc An Hill - Restaurant",
+          "group": "main",
+          "match": "documented",
+          "score_home_reviews": 4.5,
+          "distance_km": 4.12,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:20:49.84012+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 4
+        },
+        {
+          "id": "r5",
+          "name": "MaXi's",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.55,
+          "distance_km": 1.229,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              true
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "máy lạnh"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:07:37.371369+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 2
+        },
+        {
+          "id": "r6",
+          "name": "Nhà hàng Green Home",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.53,
+          "distance_km": 0.498,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              true
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "máy lạnh"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T18:47:14.004881+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r7",
+          "name": "TITO restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 0.676,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              true
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [
+              "máy lạnh"
+            ],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-19T20:17:37.537652+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 3,
+          "negative_observations": 4
+        },
+        {
+          "id": "r8",
+          "name": "Barrique Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.54,
+          "distance_km": 0.661,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "unknown",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T13:41:21.029755+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r9",
+          "name": "Goen Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.45,
+          "distance_km": 0.591,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:17:42.524268+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r10",
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.39,
+          "distance_km": 0.323,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:37:54.719427+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 2
+        },
+        {
+          "id": "r11",
+          "name": "K.HOUSE Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 1.633,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              true
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:15:34.709276+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r12",
+          "name": "Shabu Ssam BBQ Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 0.722,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T14:19:00.179273+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r13",
+          "name": "OPTIMIST Casual Cafe",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 0.461,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:07:56.487889+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r14",
+          "name": "Mai Hương Restaurant - Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 1.226,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:48:29.159323+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r15",
+          "name": "Norden Steakhouse",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.25,
+          "distance_km": 0.414,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "unknown",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T14:44:10.426803+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 3,
+          "negative_observations": 4
+        },
+        {
+          "id": "r16",
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.01,
+          "distance_km": 0.459,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:46:04.424679+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r17",
+          "name": "CƠM [person redacted] 👌 NGON",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5,
+          "distance_km": 0.575,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "unknown",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-29T22:53:47.113251+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r18",
+          "name": "I Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 0.594,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:02:51.530008+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        },
+        {
+          "id": "r19",
+          "name": "Bottega 26",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.89,
+          "distance_km": 0.567,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:13:08.741504+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r20",
+          "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.7,
+          "distance_km": 1.118,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [
+              "máy lạnh"
+            ],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:52:17.047231+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        }
+      ],
+      "calls": [
+        {
+          "id": "M2",
+          "configuration": "M",
+          "format": "compact_v1",
+          "effort": "medium",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "medium",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:27:39.037Z",
+          "request_sha256": "d03096b5528dd2724887e41f9f2a8ca896f95b6e025d2566caa49d75d3c50916",
+          "estimated_input_tokens_local": 23335,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 34585,
+          "internal_ms": 461,
+          "total_server_ms": 35046,
+          "server_before_storage_ms": 34704,
+          "input_tokens": 23297,
+          "output_tokens": 1383,
+          "reasoning_tokens": 514,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 23294,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.0360355,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 4,
+          "count_alternative": 6,
+          "count_cautions": 11,
+          "restaurants_with_cautions": 8,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r1",
+              "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Nhà hàng Việt gần nhất trong nhóm chính, cách 0,56 km; HOME Reviews 5,11/6.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh chờ món lâu và bị sót món; một khách thấy không gian hơi nóng."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r3",
+              "restaurant": "A Phát Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Thực đơn Việt đa dạng, cách 3,55 km; món ăn và một số trải nghiệm lên món nhanh được khách khen.",
+              "cautions": [
+                "Nhiều phản ánh riêng biệt về chờ món lâu, có trường hợp gần một giờ.",
+                "Một khách phản ánh thịt chưa chín."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r2",
+              "restaurant": "Nhà hàng Nha Trang xưa",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Nhà hàng Việt với không gian làng quê, cách 4,04 km; HOME Reviews 4,96/6.",
+              "cautions": [
+                "Có khách phản ánh phục vụ chậm.",
+                "Hai nhận xét riêng kể bị đau bụng, đi ngoài sau bữa ăn; báo cáo chưa xác định được nguyên nhân."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r4",
+              "restaurant": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Nhà hàng Việt cách 4,12 km, được khen có không gian rộng và mát mẻ.",
+              "cautions": [
+                "Nhiều khách phản ánh lên món chậm; có người kể chờ một tiếng rưỡi chưa có món.",
+                "Một khách báo có kiến trong đồ ăn."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r6",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung với thực đơn kết hợp và hải sản, cách 0,50 km; khách ghi nhận có khu vực máy lạnh và khen nhân viên chu đáo.",
+              "cautions": [
+                "Một khách phản ánh nhân viên dùng tay xé rau cho vào súp."
+              ],
+              "unknown": [
+                "Chưa có thông tin rõ về thời gian lên món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r14",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung thiên về hải sản, cách 1,23 km; nhiều khách khen hải sản tươi và nhân viên thân thiện.",
+              "cautions": [
+                "Một khách phản ánh một phần thịt cừu còn sống."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh.",
+                "Chưa có thông tin rõ về thời gian lên món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r5",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án món Âu, pizza và bít tết, cách 1,23 km; khách khen máy lạnh dễ chịu và phục vụ chu đáo.",
+              "cautions": [],
+              "unknown": [
+                "Chưa có thông tin rõ về thời gian lên món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r8",
+              "restaurant": "Barrique Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án ẩm thực Pháp cách 0,66 km; món ăn được khen chỉn chu, HOME Reviews 5,54/6.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh.",
+                "Chưa có thông tin rõ về thời gian lên món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r10",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án món Ấn cách 0,32 km; nhân viên được khen hỗ trợ chọn món và điều chỉnh độ cay.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh.",
+                "Chưa có thông tin rõ về thời gian lên món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r12",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án shabu và BBQ cách 0,72 km; khách khen thịt, hải sản và sự chu đáo của nhân viên.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong mì ramen; kết quả xử lý khiếu nại chưa rõ."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh.",
+                "Chưa có thông tin rõ về thời gian lên món."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "L2",
+          "configuration": "L",
+          "format": "compact_v1",
+          "effort": "low",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "low",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:27:19.352Z",
+          "request_sha256": "4d9f2ee59660d968ebf2227a307d031c3450ec8bc114334efbce99fcb2884cd2",
+          "estimated_input_tokens_local": 23335,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 19249,
+          "internal_ms": 292,
+          "total_server_ms": 19541,
+          "server_before_storage_ms": 19399,
+          "input_tokens": 23297,
+          "output_tokens": 909,
+          "reasoning_tokens": 71,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 23294,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.0336655,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 4,
+          "count_alternative": 6,
+          "count_cautions": 9,
+          "restaurants_with_cautions": 9,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r3",
+              "restaurant": "A Phát Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Nhà hàng Việt với thực đơn đa dạng; có khách khen món đậm vị và lên món nhanh. Cách khoảng 3,6 km.",
+              "cautions": [
+                "Nhiều khách khác phản ánh chờ món lâu; một khách báo thịt chưa chín."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r1",
+              "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Nhà hàng Việt gần nhất trong nhóm chính, cách khoảng 0,6 km, có nhiều món địa phương.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh chờ lâu và bị sót món; một khách thấy không gian hơi nóng."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r2",
+              "restaurant": "Nhà hàng Nha Trang xưa",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Nhà hàng Việt cách khoảng 4 km, có không gian làng quê và nhân viên được khen thân thiện.",
+              "cautions": [
+                "Có khách phản ánh phục vụ chậm. Hai nhận xét riêng kể bị đau bụng, đi ngoài sau bữa ăn; nguyên nhân chưa được xác định."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r4",
+              "restaurant": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "source_match": "documented",
+              "reason": "Nhà hàng Việt cách khoảng 4,1 km, có thực đơn nhiều món gà, bò và hải sản; không gian được khen thoáng mát.",
+              "cautions": [
+                "Nhiều khách phản ánh chờ món lâu, có trường hợp chờ tới một tiếng rưỡi; một khách báo có kiến trong món ăn."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r6",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn bổ sung gần khoảng 0,5 km, có cả món Việt và phương Tây; khách khen các khu vực máy lạnh và sự chu đáo của nhân viên.",
+              "cautions": [
+                "Một khách phản ánh nhân viên dùng tay xé rau cho vào súp."
+              ],
+              "unknown": [
+                "Chưa rõ thời gian chờ món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r5",
+              "restaurant": "MaXi's",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án đổi vị với pizza, bít tết và món Ý, cách khoảng 1,2 km; khách khen máy lạnh dễ chịu và phục vụ chu đáo.",
+              "cautions": [],
+              "unknown": [
+                "Chưa rõ thời gian chờ món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r14",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án hải sản cách khoảng 1,2 km, có rau muống xào và chả giò; khách khen nhân viên thân thiện.",
+              "cautions": [
+                "Một khách phản ánh thịt cừu còn sống."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh hoặc thời gian chờ món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r10",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án đổi sang món Ấn, cách khoảng 0,3 km; nhân viên được khen hỗ trợ chọn món và điều chỉnh độ cay.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh hoặc thời gian chờ món."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r9",
+              "restaurant": "Goen Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án món Nhật cách khoảng 0,6 km, được khen sạch sẽ và có cảm giác riêng tư cho hai người.",
+              "cautions": [
+                "Một khách phản ánh phải chờ lâu khi xin thêm cơm."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r12",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án nướng và shabu cách khoảng 0,7 km; nhân viên được khen chu đáo, thịt và hải sản được đánh giá tốt.",
+              "cautions": [
+                "Một khách báo có tóc trong mì ramen."
+              ],
+              "unknown": [
+                "Chưa xác nhận có máy lạnh hoặc thời gian chờ món."
+              ],
+              "unmet": []
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "compared_to": "M",
+          "configuration": "L",
+          "input_reduction_pct": 0,
+          "output_reduction_pct": 34.27,
+          "reasoning_reduction_pct": 86.19,
+          "ai_time_reduction_pct": 44.34,
+          "server_time_reduction_pct": 44.24,
+          "internal_time_reduction_pct": 36.66,
+          "cost_reduction_pct": 6.58,
+          "common_restaurants": 9,
+          "common_main": 4,
+          "common_alternatives": 5,
+          "same_first_restaurant": false
+        }
+      ]
+    },
+    {
+      "name": "Nhà hàng cho 6 người, có sân thượng và nhìn ra biển.",
+      "scenario": 3,
+      "original_wish": "Nhà hàng cho 6 người, có sân thượng và nhìn ra biển.",
+      "criteria": {
+        "language": "vi",
+        "people": 6,
+        "location": "Nha Trang, point de test fixe",
+        "moment": "now",
+        "time": "2026-12-02T12:29:23.444Z",
+        "radius_km": 5
+      },
+      "local_preparation_ms": 214.8,
+      "candidate_count": 20,
+      "report_count": 20,
+      "expected": {
+        "main": 7,
+        "alternative": 3
+      },
+      "criteria_mappings": {
+        "matched": [],
+        "unknown": []
+      },
+      "candidates": [
+        {
+          "id": "r1",
+          "name": "Nhà hàng Green Home",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.56,
+          "distance_km": 0.498,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-15T17:34:36.158654+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r2",
+          "name": "MaXi's",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.55,
+          "distance_km": 1.229,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              true
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:07:37.371369+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 2
+        },
+        {
+          "id": "r3",
+          "name": "Barrique Nha Trang",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.54,
+          "distance_km": 0.661,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "unknown",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T13:41:21.029755+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r4",
+          "name": "Goen Restaurant",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.45,
+          "distance_km": 0.591,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:17:42.524268+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r5",
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.39,
+          "distance_km": 0.323,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:37:54.719427+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 2
+        },
+        {
+          "id": "r6",
+          "name": "K.HOUSE Restaurant",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 1.633,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              true
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:15:34.709276+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r7",
+          "name": "Shabu Ssam BBQ Restaurant",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.36,
+          "distance_km": 0.722,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T14:19:00.179273+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 3
+        },
+        {
+          "id": "r8",
+          "name": "OPTIMIST Casual Cafe",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 0.461,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:07:56.487889+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 3
+        },
+        {
+          "id": "r9",
+          "name": "Mai Hương Restaurant - Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.28,
+          "distance_km": 1.226,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:48:29.159323+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r10",
+          "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.11,
+          "distance_km": 0.56,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:20:30.580527+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 2,
+          "negative_observations": 3
+        },
+        {
+          "id": "r11",
+          "name": "TITO restaurant",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.3,
+          "distance_km": 0.676,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:02:22.424538+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 5,
+          "negative_observations": 4
+        },
+        {
+          "id": "r12",
+          "name": "Norden Steakhouse",
+          "group": "main",
+          "match": "not_documented",
+          "score_home_reviews": 5.25,
+          "distance_km": 0.414,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "unknown",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-08T14:44:10.426803+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 3,
+          "negative_observations": 4
+        },
+        {
+          "id": "r13",
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5.01,
+          "distance_km": 0.459,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:46:04.424679+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 4
+        },
+        {
+          "id": "r14",
+          "name": "CƠM [person redacted] 👌 NGON",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 5,
+          "distance_km": 0.575,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              null,
+              null
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "unknown",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-11-29T22:53:47.113251+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r15",
+          "name": "Nhà hàng Nha Trang xưa",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 4.043,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:55:18.380998+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r16",
+          "name": "I Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.96,
+          "distance_km": 0.594,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              true
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T21:02:51.530008+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        },
+        {
+          "id": "r17",
+          "name": "Bottega 26",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.89,
+          "distance_km": 0.567,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              true,
+              true
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T11:13:08.741504+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r18",
+          "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.7,
+          "distance_km": 1.118,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              true,
+              true
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              true,
+              true
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T19:52:17.047231+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 5
+        },
+        {
+          "id": "r19",
+          "name": "Little Corner Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.69,
+          "distance_km": 0.79,
+          "criterion_evidence": {
+            "quiet": [
+              true,
+              true
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:55:03.857393+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 4,
+          "negative_observations": 3
+        },
+        {
+          "id": "r20",
+          "name": "A Phát Restaurant",
+          "group": "alternative",
+          "match": "not_documented",
+          "score_home_reviews": 4.55,
+          "distance_km": 3.551,
+          "criterion_evidence": {
+            "quiet": [
+              null,
+              null
+            ],
+            "family_friendly": [
+              null,
+              null
+            ],
+            "live_music": [
+              null,
+              null
+            ],
+            "air_conditioning": [
+              null,
+              null
+            ],
+            "rooftop": [
+              null,
+              null
+            ],
+            "outdoor_seating": [
+              true,
+              true
+            ],
+            "sea_view": [
+              null,
+              null
+            ],
+            "group_fit": "groups_reported",
+            "capacity": null,
+            "matched": [],
+            "unknown": [],
+            "unmet": []
+          },
+          "opening": "scheduled_open",
+          "report_date": "2026-10-28T20:06:18.766517+07:00",
+          "report_freshness": "corpus_changed",
+          "positive_observations": 6,
+          "negative_observations": 4
+        }
+      ],
+      "calls": [
+        {
+          "id": "M3",
+          "configuration": "M",
+          "format": "compact_v1",
+          "effort": "medium",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "medium",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:28:14.248Z",
+          "request_sha256": "d7149b37f653ab177d52363b1fe4fab1768e39a1a7dd1a316e43cf24f48b0272",
+          "estimated_input_tokens_local": 23032,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 35556,
+          "internal_ms": 318,
+          "total_server_ms": 35874,
+          "server_before_storage_ms": 35680,
+          "input_tokens": 22994,
+          "output_tokens": 1380,
+          "reasoning_tokens": 516,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 22991,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.03564175,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 7,
+          "count_alternative": 3,
+          "count_cautions": 7,
+          "restaurants_with_cautions": 7,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r1",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Nhà hàng Green Home có sân thượng, từng đón các nhóm và được khen về hải sản; cách khoảng 0,5 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận tầm nhìn ra biển.",
+                "Chưa xác nhận chỗ cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "MaXi's",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "MaXi's có sân thượng, từng đón các nhóm và được khen về món Âu cùng phục vụ; cách khoảng 1,2 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận tầm nhìn ra biển.",
+                "Chưa xác nhận chỗ cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r6",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "K.HOUSE Restaurant được khách ghi nhận có cảnh biển đẹp, phù hợp gặp gỡ gia đình; cách khoảng 1,6 km.",
+              "cautions": [
+                "Có khách phản ánh thiếu hoặc giao sai món; một ý kiến thấy nhạc lớn."
+              ],
+              "unknown": [
+                "Chưa xác nhận có sân thượng.",
+                "Chưa xác nhận chỗ cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r4",
+              "restaurant": "Goen Restaurant",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Goen Restaurant là lựa chọn món Nhật–Hàn gần nhóm, cách khoảng 0,6 km; không gian được khen sạch và riêng tư.",
+              "cautions": [
+                "Một số khách nhận xét xiên nướng mặn."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và chỗ cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r5",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Kerala Palace Authentic Indian Restaurant cách khoảng 0,3 km, có món Ấn đa dạng và từng đón các nhóm.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và chỗ cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r3",
+              "restaurant": "Barrique Nha Trang",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Barrique Nha Trang cách khoảng 0,7 km, được khen về ẩm thực Pháp và không gian thuận tiện trò chuyện.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và khả năng tiếp nhận 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r7",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Shabu Ssam BBQ Restaurant có các set thịt và hải sản, từng đón nhóm và được khen có phòng riêng.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen; đây là phản ánh riêng lẻ cần kiểm tra."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và chỗ cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r16",
+              "restaurant": "I Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "I Restaurant là lựa chọn bổ sung thiên về hải sản, có sân thượng và từng đón nhóm; cách khoảng 0,6 km.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh mực chưa được làm sạch; cũng có phản ánh hải sản chưa chín cần kiểm tra."
+              ],
+              "unknown": [
+                "Chưa xác nhận tầm nhìn ra biển và chỗ cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r17",
+              "restaurant": "Bottega 26",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Bottega 26 bổ sung trải nghiệm món Ý, có sân thượng và từng đón nhóm; cách khoảng 0,6 km.",
+              "cautions": [
+                "Một số khách nhận xét món mì thiếu hương vị."
+              ],
+              "unknown": [
+                "Chưa xác nhận tầm nhìn ra biển và chỗ cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r9",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Mai Hương Restaurant - Nha Trang bổ sung lựa chọn hải sản cho bữa gia đình, với nhiều lời khen về độ tươi; cách khoảng 1,2 km.",
+              "cautions": [
+                "Một khách phản ánh nhạc quá lớn."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và chỗ cho 6 người."
+              ],
+              "unmet": []
+            }
+          ]
+        },
+        {
+          "id": "L3",
+          "configuration": "L",
+          "format": "compact_v1",
+          "effort": "low",
+          "requested_model": "gpt-6.1-terra",
+          "actual_model": "gpt-6.1-terra",
+          "actual_effort": "low",
+          "service_tier": "default",
+          "started_at": "2026-12-02T13:28:50.388Z",
+          "request_sha256": "bdc7f72201c698e3cffb4e3d8cb77235590633c8814c3f2277d146d05eb46aa5",
+          "estimated_input_tokens_local": 23032,
+          "provider_http": 200,
+          "provider_status": "completed",
+          "error": null,
+          "ai_ms": 21445,
+          "internal_ms": 304,
+          "total_server_ms": 21749,
+          "server_before_storage_ms": 21601,
+          "input_tokens": 22994,
+          "output_tokens": 897,
+          "reasoning_tokens": 67,
+          "cached_input_tokens": 0,
+          "cache_write_30m_tokens": 22991,
+          "cache_write_12h_tokens": 0,
+          "estimated_cost_usd": 0.03322675,
+          "billed_cost_usd": null,
+          "accepted": true,
+          "complete_allocation": true,
+          "count_main": 7,
+          "count_alternative": 3,
+          "count_cautions": 7,
+          "restaurants_with_cautions": 7,
+          "recommendations": [
+            {
+              "position": 1,
+              "id": "r1",
+              "restaurant": "Nhà hàng Green Home",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Có sân thượng, từng được khách đi theo nhóm ghé và chỉ cách 0,5 km; hải sản và phục vụ được khen.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận tầm nhìn ra biển và bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 2,
+              "id": "r2",
+              "restaurant": "MaXi's",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Có sân thượng, phục vụ nhóm; món Ý, pizza và bít tết phù hợp bữa ăn chung. Cách 1,2 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận tầm nhìn ra biển và bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 3,
+              "id": "r6",
+              "restaurant": "K.HOUSE Restaurant",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Khách nhận xét quán sát biển, cảnh đẹp và phù hợp gặp gỡ gia đình; cách 1,6 km.",
+              "cautions": [
+                "Có khách phản ánh giao sai hoặc thiếu món; một khách khác thấy nhạc to."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng và bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 4,
+              "id": "r4",
+              "restaurant": "Goen Restaurant",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Món Nhật–Hàn, không gian được khen sạch và riêng tư; có ghi nhận phục vụ nhóm, cách 0,6 km.",
+              "cautions": [
+                "Hai khách nhận xét xiên nướng mặn."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 5,
+              "id": "r7",
+              "restaurant": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Lẩu và các combo thịt, hải sản thuận tiện để ăn chung; có ghi nhận phục vụ nhóm và phòng riêng.",
+              "cautions": [
+                "Một khách phản ánh có tóc trong ramen; kết quả xử lý khiếu nại chưa rõ."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 6,
+              "id": "r5",
+              "restaurant": "Kerala Palace Authentic Indian Restaurant",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Nhà hàng Ấn gần nhất trong danh sách, cách 0,3 km; có lựa chọn chay và được ghi nhận phục vụ nhóm.",
+              "cautions": [
+                "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 7,
+              "id": "r3",
+              "restaurant": "Barrique Nha Trang",
+              "group": "main",
+              "source_match": "not_documented",
+              "reason": "Lựa chọn món Pháp cho bữa tối thư thái, được khen về chế biến và không gian; cách 0,7 km.",
+              "cautions": [],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và khả năng xếp bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 8,
+              "id": "r16",
+              "restaurant": "I Restaurant",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung với thực đơn hải sản và sân thượng, cách 0,6 km; có ghi nhận phục vụ nhóm.",
+              "cautions": [
+                "Hai khách riêng biệt phản ánh mực chưa được làm sạch; cũng có phản ánh riêng về hải sản chưa chín kỹ."
+              ],
+              "unknown": [
+                "Chưa xác nhận tầm nhìn ra biển và bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 9,
+              "id": "r17",
+              "restaurant": "Bottega 26",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung kiểu Ý với pizza và sân thượng; có ghi nhận phục vụ nhóm, cách 0,6 km.",
+              "cautions": [
+                "Một số khách nhận xét món mì thiếu hương vị."
+              ],
+              "unknown": [
+                "Chưa xác nhận tầm nhìn ra biển và bàn cho 6 người."
+              ],
+              "unmet": []
+            },
+            {
+              "position": 10,
+              "id": "r9",
+              "restaurant": "Mai Hương Restaurant - Nha Trang",
+              "group": "alternative",
+              "source_match": "not_documented",
+              "reason": "Phương án bổ sung cho nhóm thích hải sản; khách khen nhiều món tươi và quán có ghi nhận phục vụ nhóm.",
+              "cautions": [
+                "Một khách phản ánh nhạc quá lớn."
+              ],
+              "unknown": [
+                "Chưa xác nhận sân thượng, tầm nhìn ra biển và bàn cho 6 người."
+              ],
+              "unmet": []
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "compared_to": "M",
+          "configuration": "L",
+          "input_reduction_pct": 0,
+          "output_reduction_pct": 35,
+          "reasoning_reduction_pct": 87.02,
+          "ai_time_reduction_pct": 39.69,
+          "server_time_reduction_pct": 39.37,
+          "internal_time_reduction_pct": 4.4,
+          "cost_reduction_pct": 6.78,
+          "common_restaurants": 10,
+          "common_main": 7,
+          "common_alternatives": 3,
+          "same_first_restaurant": true
+        }
+      ]
+    }
+  ],
+  "interpretation": {
+    "summary": [
+      "Les six réponses sont valides. Chaque liste contient dix restaurants distincts connus du moteur. Les paires gardent les mêmes trois premières adresses dans chacun des scénarios. L’ordre change pour les fruits de mer et la cuisine vietnamienne. Les deux variantes partagent 29 choix sur 30, en comparant chaque paire séparément.",
+      "Low réduit le temps IA moyen de 41,98 % et le coût estimé de 6,87 % par rapport à Medium. Les tokens entrants sont identiques. Le cache OpenAI rapporte zéro token relu. Les sorties Low sont inférieures de 34,09 % en tokens et le raisonnement de 84,15 %.",
+      "Medium exprime 33 réserves portant sur 24 restaurants. Low en exprime 27 sur 25 restaurants. Le nombre de réserves et leur couverture ne disent pas si le classement a tenu compte de chacune. Les exemples ci-dessous comparent leur précision et leur rapport à la demande.",
+      "L’audit distingue un champ positif de la fiche, un témoignage daté, une contradiction et une information absente. Le qualificatif « documenté » s’applique aux données du test. Pour l’attente, le calme, la fraîcheur et la disponibilité, un signal historique ne confirme pas la situation du jour.",
+      "Les trois paires ne suffisent pas à isoler la variation d’un appel à l’autre. Le test permet de comparer des réponses précises, avec la même présélection et le même contexte par paire."
+    ],
+    "scenarios": {
+      "Hải sản tươi, không gian yên tĩnh, phù hợp gia đình.": [
+        "Les deux modèles placent I Restaurant en tête. Un avis cite le calme lors d’un anniversaire et un autre décrit les huîtres comme fraîches. Le caractère familial est documenté. Les deux mentionnent les problèmes de préparation des produits de la mer et l’attente. Medium précise que deux avis distincts concernent les calamars et sépare ce signal des autres problèmes.",
+        "Medium place Shabu Ssam devant Mai Hương. Low fait l’inverse. Shabu Ssam a des témoignages positifs sur les fruits de mer et l’accueil des enfants, avec un calme non confirmé dans les deux sorties. Mai Hương est un véritable spécialiste et a reçu des avis favorables sur la fraîcheur. Les deux signalent un avis sur la musique forte. Medium rappelle aussi les retours défavorables sur les fruits de mer et le niveau sonore inconnu au moment du repas.",
+        "Pour Mắm, les données donnent à la fois un signal de calme et la présence de musique live. Medium indique cette tension et recommande de vérifier. Low cite le calme sans mentionner la musique. Chez K.HOUSE, Low relie le témoignage sur la musique forte au souhait de calme. Le témoignage décrit une expérience particulière.",
+        "MaXi’s, Kerala et Green Home sont les trois alternatives des deux modèles. Elles complètent la demande familiale par des expériences différentes. Les deux relativisent le calme de MaXi’s en rappelant que l’avis cité a été écrit à un moment où il n’y avait qu’un groupe. Ils déclarent le calme de Green Home inconnu."
+      ],
+      "Nhà hàng Việt Nam, có máy lạnh, không chờ món lâu.": [
+        "La formulation originale bloque en présélection avec zéro candidat. Le mot « phải » est interprété comme un marqueur d’obligation à l’intérieur de la négation. La formulation utilisée pour M2 et L2 est « Nhà hàng Việt Nam, có máy lạnh, không chờ món lâu. ». Ce résultat s’applique à la comparaison avec cette formulation.",
+        "Les trois premiers sont Mắm, A Phát et Nha Trang xưa dans Medium, et A Phát, Mắm et Nha Trang xưa dans Low. Mắm est le plus proche, avec des retours d’attente et un avis sur la chaleur. A Phát a des retours positifs et plusieurs retours d’attente prolongée. Medium précise qu’un cas approche une heure. Les deux exposent ces réserves. Une appréciation positive du service ne vérifie pas l’absence d’attente.",
+        "Les quatre restaurants vietnamiens du groupe principal ont une climatisation inconnue dans les données. Les deux modèles l’indiquent sur les quatre cartes et signalent des retours d’attente ou de lenteur. Les deux réservent les signalements de symptômes à des témoignages dont la cause reste indéterminée.",
+        "Les deux modèles retiennent Green Home et MaXi’s en alternatives et attribuent la climatisation à des avis sur ces établissements. Le temps d’attente reste inconnu. Medium sélectionne aussi Barrique, un changement de cuisine avec les deux critères pratiques inconnus. Low sélectionne Goen à la place et donne un exemple d’attente pour du riz. Cette réserve est vérifiable dans le rapport."
+      ],
+      "Nhà hàng cho 6 người, có sân thượng và nhìn ra biển.": [
+        "Les deux modèles placent Green Home, MaXi’s et K.HOUSE dans le même ordre. Green Home et MaXi’s ont un toit-terrasse documenté et une vue sur mer inconnue. K.HOUSE a des témoignages sur son emplacement et sa vue sur mer. Son toit-terrasse reste inconnu. Aucun des vingt candidats n’a de capacité chiffrée ni de combinaison documentée toit-terrasse et vue sur mer.",
+        "Les deux modèles signalent la disponibilité d’une table pour six comme inconnue sur les dix résultats. La mention groupes indique que l’établissement est signalé comme adapté aux groupes. Certaines formulations vont plus loin. Medium dit que plusieurs restaurants ont déjà accueilli des groupes et Low écrit que Green Home a déjà reçu des clients venus en groupe. Pour Green Home, les données transmises établissent l’indication groupes mais ne documentent aucun accueil daté.",
+        "La présélection n’a reporté ni le toit-terrasse ni la vue sur mer dans ses champs de souhaits reconnus avec cette formulation. Les caractéristiques restent visibles dans le payload compact. I Restaurant et Bottega 26 ont un toit-terrasse documenté et restent dans les alternatives imposées par la présélection. Les deux sorties les citent comme des alternatives partielles et signalent ce qui manque. Mai Hương est leur troisième alternative, avec les deux caractéristiques et la capacité inconnues.",
+        "La justification Low pour Shabu Ssam mentionne un lẩu. La fiche contient « Premium Beef Shabu Ssam », mais le menu et les observations transmis ne confirment pas explicitement un plat présenté comme lẩu. C’est une précision non vérifiée dans la sortie. Aucun restaurant n’a été ajouté hors des candidats."
+      ]
+    },
+    "offline_original_scenario_2": {
+      "wish": "Nhà hàng Việt Nam, có máy lạnh, không phải chờ món lâu.",
+      "unresolved": true,
+      "candidate_count": 0,
+      "provider_calls": 0
+    }
+  },
+  "local_checks": {
+    "test_files": 2,
+    "tests_passed": 18
+  },
+  "test_environment_cleanup": {
+    "private_storage_purged": true,
+    "test_original_source_restored": true,
+    "test_jwt_configuration_restored": true,
+    "test_version_after": 5,
+    "production_unchanged": true,
+    "verified_at": "2026-12-02T13:29:36.4798709Z"
+  }
+}
