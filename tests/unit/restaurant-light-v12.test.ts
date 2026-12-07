@@ -19,8 +19,8 @@ const fullHours = (start:number,end:number)=>({
 describe('Light V12 presélection',()=>{
   it('ranks a documented alias or dish variant ahead of a closer higher score',()=>{
     const p=prepare(catalogue([
-      venue(1,{score:5.9,menu:[{name:'Cơm tấm'}]}),
-      venue(2,{score:1,point:{latitude:12.26,longitude:109.19},menu:[{name:'Bún bò đặc biệt'}]}),
+      venue(1,{homeScore:4.9,homeReviewCount:120,menu:[{name:'Cơm tấm'}]}),
+      venue(2,{homeScore:1,homeReviewCount:1,point:{latitude:12.26,longitude:109.19},menu:[{name:'Bún bò đặc biệt'}]}),
       venue(3,{name:'Quán Bún bò Huế'}),
     ]),search({wish:'Bún bò Huế'}),now)
     const r=results(p,null,'presel')
@@ -103,7 +103,7 @@ describe('Light V12 presélection',()=>{
   })
 
   it('does not return the same Google establishment via two organization records or a later page',()=>{
-    const data=catalogue([venue(1,{placeId:'same'}),venue(2,{placeId:'same',score:2}),venue(3)])
+    const data=catalogue([venue(1,{placeId:'same'}),venue(2,{placeId:'same',homeScore:2,homeReviewCount:1}),venue(3)])
     expect(prepare(data,search(),now).candidates.map(r=>r.card.id)).toEqual([id(2),id(3)])
     expect(prepare(data,search({seen:[id(2)]}),now).candidates.map(r=>r.card.id)).toEqual([id(3)])
   })
@@ -114,7 +114,7 @@ const choice = (id:string,group:string)=>({id,group,reason:'Une adresse adaptée
 it('compacts repeated menu names and visit windows without changing the shortlist, cards or exact scores',()=>{
   const hours = fullHours(18*60, 26*60)
   const frozen = catalogue([
-    venue(1,{score:4.498376, hours, menu:[{name:'Bánh mì đặc biệt'},{name:'Bánh mì bò nướng'}],
+    venue(1,{homeScore:4.498376,homeReviewCount:150, hours, menu:[{name:'Bánh mì đặc biệt'},{name:'Bánh mì bò nướng'}],
       specialties:['Bánh mì đặc biệt'],features:{air_conditioning:false}}),
     venue(2,{menu:[{name:'Bánh mì đặc biệt'}]}),
   ])
@@ -127,7 +127,7 @@ it('compacts repeated menu names and visit windows without changing the shortlis
   expect(body.fd).toEqual(['air_conditioning'])
   const open = p.candidates.findIndex(candidate=>candidate.card.id===id(1))
   const unknown = p.candidates.findIndex(candidate=>candidate.card.id===id(2))
-  expect(body.candidates[open]).toMatchObject({i:p.candidates[open].id,m:[0,'Bánh mì bò nướng'],s:[0],sc:{g:4.5},
+  expect(body.candidates[open]).toMatchObject({i:p.candidates[open].id,m:[0,'Bánh mì bò nướng'],s:[0],rv:[4.498376,150],
     o:'o',w:[[-360,120]],f:{n:[0]},x:['máy lạnh']})
   expect(body.candidates[unknown]).toMatchObject({i:p.candidates[unknown].id,m:[0],o:'u'})
   expect(body.candidates[unknown]).not.toHaveProperty('w')
@@ -140,7 +140,7 @@ it('compacts repeated menu names and visit windows without changing the shortlis
 it('keeps the original time and compatibility guards in the compact cache',async()=>{
   const at=new Date('2026-12-02T12:17:00Z')
   const fixed=search({wish:'Pizza',moment:'now'})
-  const list=catalogue([venue(1,{menu:[{name:'Pizza'}],hours:fullHours(0,1440),score:4.501})])
+  const list=catalogue([venue(1,{menu:[{name:'Pizza'}],hours:fullHours(0,1440),homeScore:4.501,homeReviewCount:150})])
   const key=async(data:Catalogue, time:Date, fields=fixed)=>{
     const prepared=prepare(data,fields,time)
     return searchIdentity(prepared,'helpeat:test:dated-reports-v3:compact_v1',providerRequest(prepared,'terra','compact_v1'),'compact_v1')
@@ -150,7 +150,7 @@ it('keeps the original time and compatibility guards in the compact cache',async
   expect(await key(list,at)).not.toEqual(await key(list,at,search({wish:'Bánh mì',moment:'now'})))
   expect(await key(list,at)).not.toEqual(await key(list,at,search({wish:'Pizza',moment:'now',party:6})))
   const scored=structuredClone(list)
-  scored.restaurants[0].score=4.504
+  scored.restaurants[0].homeScore=4.504
   expect(await key(list,at)).not.toEqual(await key(scored,at))
   const moved=structuredClone(list)
   moved.restaurants[0].hours!.weekly[3].intervals[0].end=22*60
@@ -244,7 +244,8 @@ it('uses the latest valid report, retains corpus-changed evidence and refreshes 
   replacement.stale = false
   replacement.publication!.stale = false
   const withReports = (reportSheets:RestaurantSource['reportSheets'])=>prepare(catalogue([
-    venue(1,{reportSheets,menu:[{name:'Hải sản'}]}),venue(2,{reportSheets:[]}),
+    venue(1,{reportSheets,homeScore:4.746666666666667,homeReviewCount:150,menu:[{name:'Hải sản'}]}),
+    venue(2,{reportSheets:[],score:5.9}),
   ]),search({wish:'Hải sản'}),now)
   const before = withReports([])
   const corrected = withReports([{score:6,sheet:invalid},{score:4,sheet:dated}])
@@ -252,8 +253,10 @@ it('uses the latest valid report, retains corpus-changed evidence and refreshes 
   const input = corrected.candidates[0].input
   expect(input).toMatchObject({menu:['Hải sản'],report:{analyzed_at:dated.report_generated_at,freshness:'corpus_changed',
     positive:expect.any(Array),negative:[expect.objectContaining({text:'Plusieurs avis évoquent un service lent.'})]}})
-  expect(input.scores).toMatchObject({global:expect.any(String),quality:expect.any(String),service:expect.any(String),ambiance:expect.any(String)})
-  expect(corrected.candidates[0].card).toMatchObject({score:4,report:{date:dated.report_generated_at}})
+  expect(input.scores).toBeUndefined()
+  expect(input.review_rating).toEqual({average:4.746666666666667,scale_max:5,review_count:150})
+  expect(corrected.candidates[0].card).toMatchObject({score:4.746666666666667,scoreMax:5,reviewCount:150,
+    report:{date:dated.report_generated_at,scores:{quality:expect.any(String),service:expect.any(String),ambiance:expect.any(String)}}})
   expect(corrected.candidates[1].card).toMatchObject({score:null,report:null})
   expect(corrected.input.review_observations).toContain('do not guarantee current conditions')
   expect(current.candidates[0].input.report).toMatchObject({analyzed_at:replacement.report_generated_at,freshness:'current'})
@@ -261,6 +264,21 @@ it('uses the latest valid report, retains corpus-changed evidence and refreshes 
   expect(await key(before)).not.toBe(await key(corrected))
   expect(await key(current)).not.toBe(await key(corrected))
   expect(providerRequest(before,'terra').instructions).toBe(providerRequest(corrected,'terra').instructions)
+})
+
+it('uses only retained review ratings for Helpeat ranking and keeps organisation scores',()=>{
+  const data = catalogue([
+    venue(1,{score:5.9,homeScore:4.1,homeReviewCount:150}),
+    venue(2,{score:3,homeScore:4.75,homeReviewCount:100}),
+    venue(3,{score:6}),
+  ])
+  const helpeat = prepare(data,search(),now)
+  expect(helpeat.candidates.map(c=>c.card.id)).toEqual([id(2),id(1),id(3)])
+  expect(helpeat.candidates[2].card).toMatchObject({score:null,scoreMax:5,reviewCount:0})
+  const home = prepare(data,search(),now,'home')
+  expect(home.candidates.map(c=>c.card.id)).toEqual([id(3),id(1),id(2)])
+  expect(home.candidates[0].input).toMatchObject({scores:{global:6}})
+  expect(home.candidates[0].card.scoreMax).toBe(6)
 })
 
 it('rolls the production cache namespace even when the selected venues have no reports',async()=>{

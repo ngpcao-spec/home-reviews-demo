@@ -20,8 +20,9 @@ export function createRestaurantLightV12Edge(test = false) {
       return {user:context.user.id,scope:test?'helpeat:test':'helpeat',organization:null}
     },
     async catalogue(organization,language) {
-      const rpc = organization === null ? 'restaurant_light_v12_test_source' : 'restaurant_light_v12_source'
-      const {data,error} = await adminClient.rpc(rpc,{p_organization:organization,p_language:language})
+      const {data,error} = organization === null
+        ? await adminClient.rpc('restaurant_light_v12_helpeat_source',{p_language:language})
+        : await adminClient.rpc('restaurant_light_v12_source',{p_organization:organization,p_language:language})
       if (error || !data) throw Error('UNAVAILABLE')
       return data
     },
@@ -40,7 +41,7 @@ export function createRestaurantLightV12Edge(test = false) {
     },
     providerKey: () => Deno.env.get('RESTAURANT_LIGHT_V12_AI_ENABLED')==='true' ? Deno.env.get('OPENAI_API_KEY') ?? '' : '',
     channel: test ? 'test' : undefined,
-    cacheVersion: 'dated-reports-v3',
+    cacheVersion: 'retained-review-ratings-v1',
     testInputFormat: test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_INPUT_FORMAT') === 'compact_v1' ? 'compact_v1' : undefined,
     testConciseReason: test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CONCISE_REASON') === 'true',
     model: Deno.env.get('RESTAURANT_LIGHT_V12_MODEL')==='terra' ? 'terra' : 'sol',

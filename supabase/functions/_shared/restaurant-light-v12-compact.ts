@@ -51,7 +51,10 @@ export function compactProviderInput(p: PreparedV12) {
     return {y:nonempty(bits.y),n:nonempty(bits.n),x:nonempty(bits.x)}
   }
   const { candidates: _fullCandidates, ...context } = p.input
-  return { ...context, keys: compactV12Legend, d: nonempty(dictionary), fd:nonempty(featureNames), candidates: p.candidates.map(candidate => {
+  const legend = p.candidates.some(c=>c.input.review_rating)
+    ? compactV12Legend + ' rv HOME Reviews retained review rating [average out of 5, count].'
+    : compactV12Legend
+  return { ...context, keys: legend, d: nonempty(dictionary), fd:nonempty(featureNames), candidates: p.candidates.map(candidate => {
     const input = candidate.input
     const report = input.report
     const scores = input.scores && Object.fromEntries(Object.entries(input.scores).map(([name, score]) => {
@@ -62,7 +65,8 @@ export function compactProviderInput(p: PreparedV12) {
       i: candidate.id, g: candidate.group === 'main' ? 'm' : 'a', n: input.name, t: input.type,
       c: names(input.categories), s: names(input.specialties), m: names(input.menu),
       q: input.culinary_match === 'documented' ? 'd' : input.culinary_match === 'name_hint' ? 'h' : 'u',
-      sc: scores, km: input.distance_km, o: input.opening === 'scheduled_open' ? 'o' : 'u',
+      sc: scores, rv: input.review_rating && [input.review_rating.average, input.review_rating.review_count],
+      km: input.distance_km, o: input.opening === 'scheduled_open' ? 'o' : 'u',
       w: visitWindows(candidate, p.visit.instant), cap: input.capacity, gf: groupFit[input.group_fit],
       f: features(input.attributes), rf: features(input.reported_features), y: nonempty(input.matched_wishes),
       u: nonempty(input.unknown_wishes), x: nonempty(input.unmet_wishes),

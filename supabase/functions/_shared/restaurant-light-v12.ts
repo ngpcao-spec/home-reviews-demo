@@ -27,6 +27,7 @@ export type RestaurantSource = {
   usages?: string[]; categoryLabels?: string[]; features?: Record<string, { value?: unknown } | boolean>
   capacity?: number; dishSpecialty?: string; menu?: Term[]; score?: number; sheet?: SheetRow
   reportSheets?: { score: number | null; sheet: SheetRow }[]
+  homeScore?: number | null; homeReviewCount?: number
 }
 export type Catalogue = { restaurants: RestaurantSource[]; dishTerms: Term[] }
 type Group = 'main' | 'alternative'
@@ -196,7 +197,7 @@ function regionValues(r: RestaurantSource) {
 }
 const matchesZone = (r: RestaurantSource, zone: string) => regionValues(r).some(value=>phrase(words(value),words(zone)))
 
-function enrich(r: RestaurantSource) {
+function enrich(r: RestaurantSource, useReviewRatings: boolean) {
   const reports = r.reportSheets ?? (r.sheet ? [{sheet:r.sheet,score:r.score}] : [])
   const selected = reports.map(report=>{
     const sheet = report.sheet
@@ -227,8 +228,12 @@ function enrich(r: RestaurantSource) {
     ...list(light?.cuisines),...list(light?.specialties),...list(light?.usages)])
   const capacity = finite(r.capacity) && Number.isInteger(r.capacity) && r.capacity > 0 ? r.capacity : null
   const savedScore = r.reportSheets ? selected?.score : r.score
-  const score = finite(savedScore) && savedScore >= 0 && savedScore <= 6 ? savedScore : null
-  return { ...r, sheet:selected?.sheet, light, features, reported, categories, notes, capacity, score,
+  const reviewRating = finite(r.homeScore) && r.homeScore >= 1 && r.homeScore <= 5
+    && finite(r.homeReviewCount) && Number.isSafeInteger(r.homeReviewCount) && r.homeReviewCount > 0
+    ? { average:r.homeScore, scale_max:5, review_count:r.homeReviewCount } : undefined
+  const score = useReviewRatings ? reviewRating?.average ?? null
+    : finite(savedScore) && savedScore >= 0 && savedScore <= 6 ? savedScore : null
+  return { ...r, sheet:selected?.sheet, light, features, reported, categories, notes, capacity, score, reviewRating,
     menuNames: uniq((r.menu ?? []).map(x=>safeText(x.name))), specialties: uniq([r.dishSpecialty ?? '',...list(r.specialties),...list(light?.specialties)]) }
 }
 type Venue = ReturnType<typeof enrich>
@@ -279,7 +284,7 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(), 
     if (hours === 'scheduled_closed') return []
     const distance = search.origin && raw.point ? Math.round(distanceMetres(search.origin,raw.point)) : null
     if (distance !== null && distance > 20_000) return []
-    const r = enrich(raw)
+    const r = enrich(raw,audience==='helpeat')
     if (intent.requirements.some(req=>req.food ? foodMatch(r,req.food) < 2 : req.feature
       ? featureState(r,req.feature,true) !== 'known' : r.capacity === null || r.capacity < req.capacity!)) return []
     const match = foodMatch(r,intent.soft)
@@ -334,12 +339,15 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(), 
     const phone = /^\+?[\d ().-]{7,24}$/.test(r.contact ?? '') ? r.contact : null
     const card = { id:r.id, name:safeText(r.name), address:r.address ?? '', photo:httpsPhoto(r.photo), phone,
       coordinates:r.point && validPoint(r.point) ? r.point : null, placeId:r.placeId ?? null, venueType:r.type ?? null,
-      score:r.score, scoreMax:6, distanceKm:distance===null?null:distance/1000, specialties:r.specialties,
+      score:r.score, scoreMax:audience==='helpeat'?5:6, distanceKm:distance===null?null:distance/1000, specialties:r.specialties,
+      ...(audience==='helpeat' ? {reviewCount:r.reviewRating?.review_count ?? 0} : {}),
       hours:hoursView(r.hours), opening:hours, capacity:r.capacity, report:visibleReport(r) }
     const input = { id:ids.get(r.id), group, name:card.name, type:r.type ?? undefined,
       categories:uniq(r.categories.map(safeText)),
       specialties:r.specialties, menu:r.menuNames, culinary_match:match===2?'documented':match===1?'name_hint':'not_documented',
-      scores:r.light?.scores ?? (r.score===null?undefined:{global:r.score}), distance_km:card.distanceKm ?? undefined,
+      ...(audience==='helpeat' ? {review_rating:r.reviewRating}
+        : {scores:r.light?.scores ?? (r.score===null?undefined:{global:r.score})}),
+      distance_km:card.distanceKm ?? undefined,
       opening:hours, scheduled_hours:card.hours.length ? card.hours : undefined,
       capacity:r.capacity ?? undefined, group_fit:groupFit===3?'documented':groupFit===0?'too_small':groupFit===2?'groups_reported':'unknown',
       attributes:r.features, reported_features:r.reported, matched_wishes:labels('known'), unknown_wishes:labels('unknown'),
