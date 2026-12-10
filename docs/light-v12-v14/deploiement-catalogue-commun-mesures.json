@@ -1,0 +1,228 @@
+{
+  "environment": "production",
+  "decision": "cutover_blocked_daily_catalogue_mismatch",
+  "migrations": [
+    {
+      "version": "20261210140553",
+      "name": "helpeat_common_catalog_shadow_install",
+      "sha256": "22397474508bef3e22263d28e077c8c99a721c379c354040043c4844cfd96815"
+    },
+    {
+      "version": "20261210140654",
+      "name": "helpeat_common_catalog_shadow_cron"
+    }
+  ],
+  "paid_ai_test_calls": 0,
+  "edge_deployments": 0,
+  "dropped_tables": 0,
+  "production_checks": {
+    "baseline": {
+      "jobs": [
+        {
+          "runs": 8,
+          "active": true,
+          "avg_ms": 8219.3,
+          "failed": 0,
+          "max_ms": 22512.3,
+          "jobname": "helpeat-catalog-projection",
+          "schedule": "*/2 * * * *",
+          "username": "postgres"
+        }
+      ],
+      "time": "2026-12-10T14:04:56.278108+00:00",
+      "superuser": false,
+      "legacy_pending": 1,
+      "cron_background": "off"
+    },
+    "cron": {
+      "worker_statement_timeout_s": 45,
+      "runs": [
+        {
+          "result": "CALL",
+          "status": "succeeded",
+          "start_time": "2026-12-10T14:07:00.448413+00:00",
+          "duration_ms": 19849.8
+        },
+        {
+          "result": "CALL",
+          "status": "succeeded",
+          "start_time": "2026-12-10T14:09:00.491282+00:00",
+          "duration_ms": 3221.5
+        },
+        {
+          "result": "CALL",
+          "status": "succeeded",
+          "start_time": "2026-12-10T14:11:03.73723+00:00",
+          "duration_ms": 6915.6
+        },
+        {
+          "result": "CALL",
+          "status": "succeeded",
+          "start_time": "2026-12-10T14:13:00.386224+00:00",
+          "duration_ms": 5001.4
+        }
+      ],
+      "initial_published_restaurants": 117,
+      "core_visible_with_report_phase_running": true
+    },
+    "cpu_observation": {
+      "source": "Supabase Studio project overview",
+      "cpu_percent": 16,
+      "disk_percent": 35,
+      "ram_percent": 74,
+      "connections": 20,
+      "max_connections": 60,
+      "initial_construction_cpu_peak": null,
+      "kind": "point_sample",
+      "historical_chart_available": false
+    },
+    "daily": {
+      "parity": {
+        "same_legacy": false,
+        "same_live": false,
+        "common_count": 65,
+        "legacy_count": 65,
+        "live_count": 65,
+        "legacy_queue": 0,
+        "common_daily_queue": 0
+      },
+      "field_diff": {
+        "restaurants_with_differences": 65,
+        "unmatched": 0,
+        "differences": [
+          {
+            "k": "specialtyImageSource",
+            "n": 65,
+            "added": 0,
+            "missing": 65
+          },
+          {
+            "k": "specialtyImageUrl",
+            "n": 65,
+            "added": 0,
+            "missing": 65
+          },
+          {
+            "k": "dishes",
+            "n": 19,
+            "added": 0,
+            "missing": 0
+          }
+        ],
+        "daily_pending": 1,
+        "legacy_pending": 0
+      },
+      "details": {
+        "legacy_specialty_images": 48,
+        "unmatched_dishes": 19,
+        "differing_dish_fields": {
+          "id": 19,
+          "name": 19,
+          "source": 19,
+          "enabled": 19,
+          "imageUrl": 19,
+          "priceVnd": 19,
+          "imageSource": 19,
+          "maxPriceVnd": 19,
+          "specialtyFallback": 19
+        },
+        "live_builder_lists_specialty_image": true,
+        "common_builder_lists_specialty_image": false
+      }
+    },
+    "light_v12": {
+      "comparison_while_queue_pending": [
+        {
+          "lang": "vi",
+          "equal": false,
+          "projected_count": 119,
+          "direct_count": 120,
+          "same_dish_terms": false,
+          "pending": 19
+        },
+        {
+          "lang": "fr",
+          "equal": false,
+          "projected_count": 119,
+          "direct_count": 120,
+          "same_dish_terms": false,
+          "pending": 19
+        }
+      ],
+      "comparison_after_drain": [
+        {
+          "lang": "fr",
+          "projected": true,
+          "revision": 5,
+          "equal": true,
+          "common_count": 120,
+          "direct_count": 120,
+          "same_terms": true,
+          "pending": 0,
+          "differing_restaurants": 0
+        },
+        {
+          "lang": "vi",
+          "projected": true,
+          "revision": 5,
+          "equal": true,
+          "common_count": 120,
+          "direct_count": 120,
+          "same_terms": true,
+          "pending": 0,
+          "differing_restaurants": 0
+        }
+      ]
+    },
+    "rollback_rehearsals": {
+      "scope": "production SQL transactions explicitly rolled back",
+      "daily": {
+        "daily_rollback": true,
+        "outing_untouched": true,
+        "legacy_token_restored": true
+      },
+      "light_v12": {
+        "daily_untouched": true,
+        "outing_rollback": true,
+        "daily_token_untouched": true
+      }
+    },
+    "existing_reader_report_failure_test": "fault injection passed on isolated database only"
+  },
+  "final_state": {
+    "observed_at": "2026-12-10 14:14:42.894701+00",
+    "daily_active": false,
+    "outing_active": false,
+    "active_daily_uses_legacy_token": true,
+    "active_daily_uses_legacy_payload": true,
+    "shadow_storage_bytes": "2654208",
+    "shadow_restaurants": 120,
+    "shadow_daily": 65,
+    "shadow_queue": 0,
+    "failed_report_queue": 0,
+    "jobs": [
+      {
+        "active": true,
+        "avg_ms": 4629.6,
+        "cycles": 4,
+        "failed": 0,
+        "max_ms": 8925.8,
+        "jobname": "helpeat-catalog-projection",
+        "schedule": "*/2 * * * *",
+        "succeeded": 4
+      },
+      {
+        "active": false,
+        "avg_ms": 8747.1,
+        "cycles": 4,
+        "failed": 0,
+        "max_ms": 19849.8,
+        "jobname": "helpeat-common-catalog-shadow",
+        "schedule": "1-59/2 * * * *",
+        "succeeded": 4
+      }
+    ],
+    "authenticated_outing_rpc": false,
+    "service_outing_rpc": true
+  }
+}
