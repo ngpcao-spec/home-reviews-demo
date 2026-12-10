@@ -47,8 +47,12 @@ function hasFamilyDish(text: string, key: string) {
 export const hasVegetarianDish = (menu: string[]) => menu.some(label=>
   v14CategoryKey(label) !== 'vegetarian' && hasFamilyDish(label,'vegetarian'))
 
-function reviewedVegetarian(label: string) {
+function reviewedVegetarian(label: string, recognizeVeg = false) {
   const plain = culinaryWords(label)
+  const explicitOption = /^(?:mix(?:ed)? )?(?:veg|veggie|plant based)\s+\p{L}/u.test(plain) || /\bvege\b/.test(plain)
+  if (recognizeVeg && explicitOption
+    && !/\b(?:non veg|meat|pork|beef|bacon|chicken|fish|seafood|shrimp|crab|ga|thit|heo|tom|cua)\b/.test(plain)
+    && !/^(?:veg|veggie|plant based|vege) (?:menu|section|options|category)\b/.test(plain)) return true
   if (!hasFamilyDish(plain,'vegetarian')) return false
   // Flattening the tones would also match cháy (toasted/burnt) and chảy (melted).
   return /(?:^|[^\p{L}\p{M}])chay(?=$|[^\p{L}\p{M}])/iu.test(label.normalize('NFC'))
@@ -65,8 +69,8 @@ function reviewedSteak(label: string) {
     || /\b(?:beef|ribeye|rib eye|striploin|t bone|picanha|angus|tomahawk)\b/.test(plain)
 }
 
-export const hasReviewedVegetarianDish = (menu: string[]) => menu.some(label=>
-  v14CategoryKey(label) !== 'vegetarian' && reviewedVegetarian(label))
+export const hasReviewedVegetarianDish = (menu: string[], recognizeVeg = false) => menu.some(label=>
+  v14CategoryKey(label) !== 'vegetarian' && reviewedVegetarian(label,recognizeVeg))
 
 const weight = String.raw`\d+(?:[.,]\d+)?\s*(?:kg|grams?|gr|g)\b`
 const weightRange = String.raw`${weight}(?:\s*[/–-]\s*${weight})*`
@@ -150,7 +154,7 @@ export const foodTiers = ['category','specialty','menu'] as const
 export type FoodTier = typeof foodTiers[number]
 type TieredVenue = Pick<RestaurantSource,'type'|'cuisines'|'categoryLabels'|'dishSpecialty'|'specialties'>
 export function foodEvidence(venue: TieredVenue, menu: string[], query: CulinaryQuery,
-  categoryKey: (label: string)=>string, reviewedMenu?: string[]) {
+  categoryKey: (label: string)=>string, reviewedMenu?: string[], recognizeVeg = false) {
   // A more specific documented dish takes precedence over broad family mentions in the same phrase.
   const specific = query.dish.filter(dish=>!v14CategoryKey(dish.label) && !query.categories.includes(categoryKey(dish.label)))
   const hasSpecific = (value: string) => specific.some(dish=>hasPhrase(value,dish.key) || hasPhrase(value,dish.label))
@@ -162,7 +166,7 @@ export function foodEvidence(venue: TieredVenue, menu: string[], query: Culinary
   const matchesKey = (label: string,key: string, isMenu: boolean) => {
     const value = culinaryWords(label)
     if (reviewedMenu && key === 'vegetarian') {
-      return reviewedVegetarian(label) && (!isMenu || v14CategoryKey(label) !== 'vegetarian')
+      return reviewedVegetarian(label,recognizeVeg && isMenu) && (!isMenu || v14CategoryKey(label) !== 'vegetarian')
     }
     if (reviewedMenu && key === 'steak') {
       const heading = ['steak','steakhouse','steak house'].includes(value)

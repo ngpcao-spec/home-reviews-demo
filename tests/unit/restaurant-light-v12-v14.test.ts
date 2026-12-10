@@ -3,6 +3,7 @@ import { placeProfile } from '../../supabase/functions/_shared/google-place-prof
 import { restaurantV12Handler } from '../../supabase/functions/_shared/restaurant-light-v12-api.ts'
 import { prepare, providerRequest, readSearch, results, validatedChoices, type Catalogue, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
 import { cleanMenuLabel } from '../../supabase/functions/_shared/restaurant-light-v12-v14-menu.ts'
+import { relevantCautions } from '../../supabase/functions/_shared/restaurant-light-v12-v14-refined.ts'
 
 const now = new Date('2026-12-10T09:00:00.000Z')
 const request = { wish:'Hải sản',party:2,locale:'vi',mode:'zone',zone:'Nha Trang',moment:'dinner' }
@@ -129,6 +130,77 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
     ]),readSearch({...request,wish:'Món chay'}),now,'helpeat','menu_v14',{verifyCulinaryEvidence:true})
     expect(p.foodEvidence?.menu).toEqual(['Translated','Vietnamese'])
     expect(p.candidates.find(c=>c.card.name==='Cheese')?.input.matched_wishes).toEqual([])
+  })
+
+  it('gives multicriteria coverage to lower culinary tiers and restitutes linked cautions without relying on the model',()=>{
+    const restaurants = [
+      ...Array.from({length:8},(_,i)=>venue('Category '+i,{categoryLabels:['Nhà hàng hải sản'],
+        features:i===0 ? {quiet:true,live_music:true} : {}})),
+      ...['Menu A','Menu B'].map(name=>venue(name,{menu:terms('Tôm sốt tiêu','Cơm chiên'),
+        features:{air_conditioning:true,family_friendly:true}})),
+      ...Array.from({length:3},(_,i)=>venue('Unrelated '+i,{menu:terms('Hamburger')})),
+    ]
+    const search=readSearch({...request,wish:'Hải sản, yên tĩnh, phù hợp gia đình, có máy lạnh'})
+    const b=prepare(sheet(restaurants),search,now,'helpeat','menu_v14',{adaptive:true,verifyCulinaryEvidence:true})
+    const c=prepare(sheet(restaurants),search,now,'helpeat','menu_v14',{refined:true})
+    expect(b.candidates.some(x=>x.card.name==='Menu A')).toBe(false)
+    expect(c.candidates.filter(x=>x.wishCoverage).map(x=>[x.card.name,x.foodTier,x.group])).toEqual([
+      ['Menu A','menu','main'],['Menu B','menu','main'],
+    ])
+    expect(c.altCount).toBe(0)
+    const music=c.candidates.find(x=>x.card.name==='Category 0')!
+    const wire=JSON.parse(providerRequest(c).input)
+    expect(wire.candidates.find((x:{i:string})=>x.i===music.id).wc).toEqual({l:true})
+    const choice={id:music.id,group:'main',reason:'Réponse simulée',cautions:[],unknown:[],unmet:[],dish_refs:[]}
+    const checked=validatedChoices({choices:[choice]},c)
+    expect(results(c,checked,'simulation').main[0].cautions).toContain(
+      'Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.')
+  })
+
+  it('recognizes explicitly vegetarian dishes without promoting headings or ambiguous labels',()=>{
+    const p=prepare(sheet([
+      venue('Kerala',{menu:terms('Veg Korma','Veg Malai Tikka','Veg Samoosa')}),
+      venue('Vegetarian',{menu:terms('Vegetarian cannelloni')}),
+      venue('False heading',{menu:terms('Veg Menu','Veg Chicken Curry','Salade de légumes')}),
+      venue('False match',{menu:terms('Cua xanh cháy tỏi','Burger phô mai chảy')}),
+      venue('Known options without a menu',{features:{vegetarian_options:true}}),
+    ]),readSearch({...request,wish:'Món chay'}),now,'helpeat','menu_v14',{refined:true})
+    expect(p.candidates.map(x=>x.card.name)).toEqual(['Kerala','Vegetarian'])
+    expect(p.altCount).toBe(0)
+  })
+
+  it('only forwards relevant alternatives and keeps Japanese preparation ahead of regional alternatives',()=>{
+    const p=prepare(sheet([
+      venue('Japanese',{cuisines:['japanese'],menu:terms('Sushi')}),
+      venue('Japanese-style',{menu:terms('Teriyaki Seabass','Bò lúc lắc')}),
+      venue('Korean',{menu:terms('Beef Bulgogi with Rice'),homeScore:5,homeReviewCount:90}),
+      venue('Garnish',{menu:terms('Kimchi','Veg soup')}),
+      venue('Instant',{menu:terms('Tokbokki ăn liền')}),
+      venue('Unrelated',{menu:terms('Bún riêu')}),
+    ]),readSearch({...request,wish:'Món Nhật'}),now,'helpeat','menu_v14',{refined:true})
+    expect(p.candidates.map(x=>[x.card.name,x.group])).toEqual([
+      ['Japanese','main'],['Japanese-style','alternative'],['Korean','alternative'],
+    ])
+    expect(p.altCount).toBe(2)
+  })
+
+  it('uses the discovery shortlist for distinct documented cuisines before adding similar choices',()=>{
+    const restaurants = [
+      ...Array.from({length:12},(_,i)=>venue('Vietnamese '+i,{cuisines:['vietnamese'],
+        homeScore:5,homeReviewCount:20,menu:terms('Bánh canh')})),
+      ...['japanese','italian','indian','scandinavian','french'].map(cuisine=>venue(cuisine,{cuisines:[cuisine]})),
+    ]
+    const p=prepare(sheet(restaurants),readSearch({...request,wish:''}),now,'helpeat','menu_v14',{refined:true})
+    expect(p.candidates).toHaveLength(11)
+    expect(new Set(p.candidates.flatMap(c=>c.cuisines)).size).toBe(6)
+    expect([p.mainCount,p.altCount]).toEqual([7,3])
+  })
+
+  it('keeps negative music observations separate from requests to leave a review or reminders',()=>{
+    const negatives=['Một khách phản ánh bị nhắc viết đánh giá','Một khách thấy lựa chọn nhạc khó chịu.',
+      'Một khách phải nhắc nhân viên mang món.','Nhiều khách phản ánh máy lạnh không hoạt động.'].map(text=>({text}))
+    expect(relevantCautions([{feature:'quiet',expected:true},{feature:'air_conditioning',expected:true}],
+      {live_music:true},negatives)).toEqual({liveMusic:true,reviewIndices:[1,3]})
   })
 
   it('resolves validated dish references only against the chosen restaurant',()=>{

@@ -51,9 +51,9 @@ export function compactProviderInput(p: PreparedV12) {
     return {y:nonempty(bits.y),n:nonempty(bits.n),x:nonempty(bits.x)}
   }
   const { candidates: _fullCandidates, ...context } = p.input
-  const legend = p.candidates.some(c=>c.input.review_rating)
-    ? compactV12Legend + ' rv HOME Reviews retained review rating [average out of 5, count].'
-    : compactV12Legend
+  const legend = compactV12Legend
+    + (p.candidates.some(c=>c.input.review_rating) ? ' rv HOME Reviews retained review rating [average out of 5, count].' : '')
+    + (p.candidates.some(c=>c.input.wish_cautions) ? ' wc marks wish-related cautions. l means the venue lists live music. n gives zero-based positions in r.n.' : '')
   return { ...context, keys: legend, d: nonempty(dictionary), fd:nonempty(featureNames), candidates: p.candidates.map(candidate => {
     const input = candidate.input
     const report = input.report
@@ -73,6 +73,7 @@ export function compactProviderInput(p: PreparedV12) {
       r: report && { at: report.analyzed_at, fr: report.freshness,
         p: nonempty(report.positive.map(({category,text,reviews}) => [category,text,reviews])),
         n: nonempty(report.negative.map(({category,text,reviews}) => [category,text,reviews])) },
+      wc: input.wish_cautions && {l:input.wish_cautions.liveMusic || undefined,n:nonempty(input.wish_cautions.reviewIndices)},
     }
   }) }
 }
