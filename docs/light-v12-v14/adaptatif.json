@@ -1,0 +1,5594 @@
+{
+  "snapshot": {
+    "observed_at": "2026-12-10 09:22:37.70473+00",
+    "sha256": "84f459d6b9418a6c1540ae61d1fbb28033f7319b99eb3ae1dbff46c8136be637",
+    "restaurants": 103,
+    "normalized_menus": 87,
+    "dish_terms": 2159,
+    "read_only": "on"
+  },
+  "tokenizer": "js-tiktoken 1.0.21, o200k_base. Local input, instructions and JSON schema, excluding provider framing.",
+  "criteria": {
+    "party": 2,
+    "locale": "vi",
+    "mode": "gps",
+    "origin": {
+      "latitude": 12.244,
+      "longitude": 109.193
+    },
+    "moment": "dinner"
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "format": "compact_v1",
+  "paid_calls": 0,
+  "total": {
+    "candidates_a": 140,
+    "candidates_b": 79,
+    "tokens_a": 108697,
+    "tokens_b": 62689,
+    "tokens_evidence_only": 106018,
+    "tokens_sizing_only": 66245
+  },
+  "cases": [
+    {
+      "name": "Hải sản",
+      "wish": "Hải sản",
+      "party": 2,
+      "visit": "2026-12-10T19:00",
+      "a": {
+        "radius_km": 5,
+        "candidate_count": 20,
+        "direct_matches": 45,
+        "reports": 13,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 559,
+        "tokens": 14806,
+        "candidates": [
+          {
+            "name": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 25,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Luong Son Cang Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 38,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 23,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "I Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 40,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 8,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] T&N",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 3,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] Ân",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Barrique Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 15,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 98,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng Green Home",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 42,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Goen Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "The Home Pizza Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 34,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "b": {
+        "radius_km": 5,
+        "candidate_count": 12,
+        "direct_matches": 45,
+        "reports": 6,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 261,
+        "tokens": 7423,
+        "candidates": [
+          {
+            "name": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 25,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Luong Son Cang Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 38,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 23,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "I Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 40,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 8,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] T&N",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 3,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] Ân",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "comparisons": {
+        "evidence_only": {
+          "radius_km": 5,
+          "candidate_count": 20,
+          "direct_matches": 45,
+          "reports": 13,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 559,
+          "tokens": 14806,
+          "candidates": [
+            {
+              "name": "NHÀ HÀNG CẢM [person redacted]",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng hải sản JJ Seafood",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 25,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Luong Son Cang Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 38,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 23,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "I Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 40,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 8,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] T&N",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 3,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] Ân",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Barrique Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 15,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 98,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng Green Home",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 42,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Goen Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "The Home Pizza Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 34,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        },
+        "sizing_only": {
+          "radius_km": 5,
+          "candidate_count": 12,
+          "direct_matches": 45,
+          "reports": 6,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 261,
+          "tokens": 7423,
+          "candidates": [
+            {
+              "name": "NHÀ HÀNG CẢM [person redacted]",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng hải sản JJ Seafood",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 25,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Luong Son Cang Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 38,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 23,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "I Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 40,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 8,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] T&N",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 3,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] Ân",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "name": "Barrique Nha Trang",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 46,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Bún Riêu Cô [person redacted]",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 1,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Shabu Ssam BBQ Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 15,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 98,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Nhà hàng Green Home",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 42,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Goen Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 44,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "The Home Pizza Nha Trang",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 18,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 34,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        }
+      ],
+      "added": [],
+      "evidence_losses": [],
+      "saved_tokens": 7383,
+      "reduction_percent": 49.86
+    },
+    {
+      "name": "Pizza",
+      "wish": "Pizza",
+      "party": 2,
+      "visit": "2026-12-10T19:00",
+      "a": {
+        "radius_km": 5,
+        "candidate_count": 20,
+        "direct_matches": 7,
+        "reports": 13,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 550,
+        "tokens": 14618,
+        "candidates": [
+          {
+            "name": "MaXi's",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 51,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bottega 26",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "The Home Pizza Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Pinsa De Roma",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 17,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "K.HOUSE Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 16,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Johnny Steak House 1",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 50,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Barrique Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 98,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh cuốn Quỳnh Hoa",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 4,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng Green Home",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 42,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Goen Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 34,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Hủ Tiếu Khô Chay",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 5,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Le Petit Chef - Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 0,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "b": {
+        "radius_km": 5,
+        "candidate_count": 10,
+        "direct_matches": 7,
+        "reports": 7,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 278,
+        "tokens": 8397,
+        "candidates": [
+          {
+            "name": "MaXi's",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 51,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bottega 26",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "The Home Pizza Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Pinsa De Roma",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 17,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "K.HOUSE Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 16,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Johnny Steak House 1",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 50,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Barrique Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "comparisons": {
+        "evidence_only": {
+          "radius_km": 5,
+          "candidate_count": 20,
+          "direct_matches": 7,
+          "reports": 13,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 550,
+          "tokens": 14618,
+          "candidates": [
+            {
+              "name": "MaXi's",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 51,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bottega 26",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "The Home Pizza Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Pinsa De Roma",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 17,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "K.HOUSE Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 16,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Johnny Steak House 1",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 50,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Barrique Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 98,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh cuốn Quỳnh Hoa",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 4,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng Green Home",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 42,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Goen Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 34,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "NHÀ HÀNG CẢM [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Hủ Tiếu Khô Chay",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 5,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Le Petit Chef - Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 0,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        },
+        "sizing_only": {
+          "radius_km": 5,
+          "candidate_count": 10,
+          "direct_matches": 7,
+          "reports": 7,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 278,
+          "tokens": 8397,
+          "candidates": [
+            {
+              "name": "MaXi's",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 51,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bottega 26",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "The Home Pizza Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Pinsa De Roma",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 17,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "K.HOUSE Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 16,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Johnny Steak House 1",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 50,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Barrique Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "name": "Cơm Gà Xối Mắm B-Food",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 12,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Shabu Ssam BBQ Restaurant",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 15,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 98,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Bánh cuốn Quỳnh Hoa",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 4,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Nhà hàng Green Home",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 42,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Goen Restaurant",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 44,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 34,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "NHÀ HÀNG CẢM [person redacted]",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 18,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Hủ Tiếu Khô Chay",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 5,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Le Petit Chef - Nha Trang",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 0,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        }
+      ],
+      "added": [],
+      "evidence_losses": [],
+      "saved_tokens": 6221,
+      "reduction_percent": 42.56
+    },
+    {
+      "name": "Steak",
+      "wish": "Steak",
+      "party": 2,
+      "visit": "2026-12-10T19:00",
+      "a": {
+        "radius_km": 5,
+        "candidate_count": 20,
+        "direct_matches": 15,
+        "reports": 13,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 714,
+        "tokens": 17020,
+        "candidates": [
+          {
+            "name": "MaXi's",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 51,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Norden Steakhouse",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 8,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 57,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Barrique Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng Green Home",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 42,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Goen Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 34,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "TITO restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 32,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh mì Út Thương",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 45,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "K.HOUSE Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 16,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phở Thìn",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 26,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Johnny Steak House 1",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 50,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phuc An Hill - Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 78,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phở Lý Quốc Sư - Mai Xuân Thưởng",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 10,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 98,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "b": {
+        "radius_km": 5,
+        "candidate_count": 15,
+        "direct_matches": 12,
+        "reports": 11,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 482,
+        "tokens": 14064,
+        "candidates": [
+          {
+            "name": "MaXi's",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 51,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Norden Steakhouse",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 8,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 57,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Barrique Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng Green Home",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 42,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 34,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "TITO restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 32,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "K.HOUSE Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 16,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Johnny Steak House 1",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 50,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phuc An Hill - Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 78,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phở Lý Quốc Sư - Mai Xuân Thưởng",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 10,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "comparisons": {
+        "evidence_only": {
+          "radius_km": 5,
+          "candidate_count": 20,
+          "direct_matches": 12,
+          "reports": 15,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 665,
+          "tokens": 17495,
+          "candidates": [
+            {
+              "name": "MaXi's",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 51,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Norden Steakhouse",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 8,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 57,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Barrique Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng Green Home",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 42,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 34,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "TITO restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 32,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "K.HOUSE Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 16,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Johnny Steak House 1",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 50,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 78,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phở Lý Quốc Sư - Mai Xuân Thưởng",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 10,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 98,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh cuốn Quỳnh Hoa",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 4,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Goen Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "The Home Pizza Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        },
+        "sizing_only": {
+          "radius_km": 5,
+          "candidate_count": 18,
+          "direct_matches": 15,
+          "reports": 12,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 597,
+          "tokens": 15793,
+          "candidates": [
+            {
+              "name": "MaXi's",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 51,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Norden Steakhouse",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 8,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 57,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Barrique Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng Green Home",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 42,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Goen Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 34,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "TITO restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 32,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh mì Út Thương",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 45,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "K.HOUSE Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 16,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phở Thìn",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 26,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Johnny Steak House 1",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 50,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 78,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phở Lý Quốc Sư - Mai Xuân Thưởng",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 10,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "name": "Goen Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 44,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Bánh mì Út Thương",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 45,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "culinary_evidence_rejected"
+        },
+        {
+          "name": "Phở Thìn",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 26,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "culinary_evidence_rejected"
+        },
+        {
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 98,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Bếp Nhà Thu",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 19,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        }
+      ],
+      "added": [],
+      "evidence_losses": [
+        {
+          "name": "Goen Restaurant",
+          "tier_before": "menu",
+          "in_a": true,
+          "in_b": null,
+          "published_evidence": [
+            "Hamburger Steak"
+          ],
+          "alternate_lexical_evidence": []
+        },
+        {
+          "name": "Bánh mì Út Thương",
+          "tier_before": "menu",
+          "in_a": true,
+          "in_b": null,
+          "published_evidence": [
+            "B.8 Steak & Cheese Mozzarella",
+            "Steak & Cheese",
+            "Steak & Cheese + Cocacola",
+            "Steak & Cheese + Tiger/S",
+            "Steak & Cheese + Tiger/Saigon Lager",
+            "Steak & Cheese Mozarella",
+            "Steak & Cheese Mozzarella"
+          ],
+          "alternate_lexical_evidence": []
+        },
+        {
+          "name": "Phở Thìn",
+          "tier_before": "menu",
+          "in_a": true,
+          "in_b": null,
+          "published_evidence": [
+            "Phở Steak + Đuôi"
+          ],
+          "alternate_lexical_evidence": []
+        }
+      ],
+      "saved_tokens": 2956,
+      "reduction_percent": 17.37
+    },
+    {
+      "name": "Món Nhật",
+      "wish": "Món Nhật",
+      "party": 2,
+      "visit": "2026-12-10T19:00",
+      "a": {
+        "radius_km": 20,
+        "candidate_count": 20,
+        "direct_matches": 2,
+        "reports": 11,
+        "main": 2,
+        "alternatives": 8,
+        "menu_count": 509,
+        "tokens": 13378,
+        "candidates": [
+          {
+            "name": "Goen Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Barrique Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mì Hoành Thánh Phúc Ký",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 0,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 98,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh cuốn Quỳnh Hoa",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 4,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng Green Home",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 42,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "The Home Pizza Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 34,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "MaXi's",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 51,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Hủ Tiếu Khô Chay",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 5,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Le Petit Chef - Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 0,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 27,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cilantro Restaurant 2",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "b": {
+        "radius_km": 20,
+        "candidate_count": 10,
+        "direct_matches": 2,
+        "reports": 5,
+        "main": 2,
+        "alternatives": 8,
+        "menu_count": 309,
+        "tokens": 7535,
+        "candidates": [
+          {
+            "name": "Goen Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Barrique Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mì Hoành Thánh Phúc Ký",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 0,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 98,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "comparisons": {
+        "evidence_only": {
+          "radius_km": 20,
+          "candidate_count": 20,
+          "direct_matches": 2,
+          "reports": 11,
+          "main": 2,
+          "alternatives": 8,
+          "menu_count": 509,
+          "tokens": 13378,
+          "candidates": [
+            {
+              "name": "Goen Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Barrique Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mì Hoành Thánh Phúc Ký",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 0,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 98,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh cuốn Quỳnh Hoa",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 4,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng Green Home",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 42,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "The Home Pizza Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 34,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "MaXi's",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 51,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "NHÀ HÀNG CẢM [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Hủ Tiếu Khô Chay",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 5,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Le Petit Chef - Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 0,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 27,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cilantro Restaurant 2",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        },
+        "sizing_only": {
+          "radius_km": 20,
+          "candidate_count": 10,
+          "direct_matches": 2,
+          "reports": 5,
+          "main": 2,
+          "alternatives": 8,
+          "menu_count": 309,
+          "tokens": 7535,
+          "candidates": [
+            {
+              "name": "Goen Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Barrique Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mì Hoành Thánh Phúc Ký",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 0,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 98,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "name": "Bánh cuốn Quỳnh Hoa",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 4,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Nhà hàng Green Home",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 42,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "The Home Pizza Nha Trang",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 18,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 34,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "MaXi's",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 51,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "NHÀ HÀNG CẢM [person redacted]",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 18,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Hủ Tiếu Khô Chay",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 5,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Le Petit Chef - Nha Trang",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 0,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 27,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Cilantro Restaurant 2",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 1,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        }
+      ],
+      "added": [],
+      "evidence_losses": [],
+      "saved_tokens": 5843,
+      "reduction_percent": 43.68
+    },
+    {
+      "name": "Món chay",
+      "wish": "Món chay",
+      "party": 2,
+      "visit": "2026-12-10T19:00",
+      "a": {
+        "radius_km": 5,
+        "candidate_count": 20,
+        "direct_matches": 8,
+        "reports": 15,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 870,
+        "tokens": 20403,
+        "candidates": [
+          {
+            "name": "Hủ Tiếu Khô Chay",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 5,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng Nha Trang xưa",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 97,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 31,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh mì Út Thương",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 45,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Luong Son Cang Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 38,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bottega 26",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 30,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Johnny Steak House 1",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 50,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 98,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "MaXi's",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 51,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phuc An Hill - Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 78,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 27,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "OPTIMIST Casual Cafe",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 61,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Norden Steakhouse",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 8,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Little Corner Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 76,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phở Thìn",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 26,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 57,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Barrique Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "món chay"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "món chay"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "món chay"
+            ],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "b": {
+        "radius_km": 20,
+        "candidate_count": 10,
+        "direct_matches": 4,
+        "reports": 8,
+        "main": 4,
+        "alternatives": 6,
+        "menu_count": 371,
+        "tokens": 9833,
+        "candidates": [
+          {
+            "name": "Hủ Tiếu Khô Chay",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 5,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 31,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh mì Út Thương",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 45,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bottega 26",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 30,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 98,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "MaXi's",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 51,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 27,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "OPTIMIST Casual Cafe",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 61,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Norden Steakhouse",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 8,
+            "matched_wishes": [
+              "món chay"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "comparisons": {
+        "evidence_only": {
+          "radius_km": 20,
+          "candidate_count": 20,
+          "direct_matches": 4,
+          "reports": 12,
+          "main": 4,
+          "alternatives": 6,
+          "menu_count": 716,
+          "tokens": 17249,
+          "candidates": [
+            {
+              "name": "Hủ Tiếu Khô Chay",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 5,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 31,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh mì Út Thương",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 45,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bottega 26",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 30,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 98,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "MaXi's",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 51,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 27,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "OPTIMIST Casual Cafe",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 61,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Norden Steakhouse",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 8,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Little Corner Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 76,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phở Thìn",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 26,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phuc An Hill - Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 78,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 57,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Barrique Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "món chay"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "món chay"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "món chay"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mì Hoành Thánh Phúc Ký",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 0,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "món chay"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "món chay"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "món chay"
+              ],
+              "unmet_wishes": []
+            }
+          ]
+        },
+        "sizing_only": {
+          "radius_km": 5,
+          "candidate_count": 11,
+          "direct_matches": 8,
+          "reports": 9,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 538,
+          "tokens": 11660,
+          "candidates": [
+            {
+              "name": "Hủ Tiếu Khô Chay",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 5,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng Nha Trang xưa",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 97,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 31,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh mì Út Thương",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 45,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Luong Son Cang Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 38,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bottega 26",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 30,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Johnny Steak House 1",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 50,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 98,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "MaXi's",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 51,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phuc An Hill - Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 78,
+              "matched_wishes": [
+                "món chay"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "name": "Nhà hàng Nha Trang xưa",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 97,
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "culinary_evidence_rejected"
+        },
+        {
+          "name": "Luong Son Cang Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 38,
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "culinary_evidence_rejected"
+        },
+        {
+          "name": "Johnny Steak House 1",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 50,
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "culinary_evidence_rejected"
+        },
+        {
+          "name": "Phuc An Hill - Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 78,
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Little Corner Restaurant",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 76,
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Phở Thìn",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 26,
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 57,
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Barrique Nha Trang",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 46,
+          "matched_wishes": [],
+          "unknown_wishes": [
+            "món chay"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "HỦ TIẾU CHÂU LINH",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 30,
+          "matched_wishes": [],
+          "unknown_wishes": [
+            "món chay"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Bún Riêu Cô [person redacted]",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 1,
+          "matched_wishes": [],
+          "unknown_wishes": [
+            "món chay"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        }
+      ],
+      "added": [],
+      "evidence_losses": [
+        {
+          "name": "Nhà hàng Nha Trang xưa",
+          "tier_before": "menu",
+          "in_a": true,
+          "in_b": null,
+          "published_evidence": [
+            "BA CHỈ RANG CHÁY CẠNH"
+          ],
+          "alternate_lexical_evidence": []
+        },
+        {
+          "name": "Luong Son Cang Restaurant",
+          "tier_before": "menu",
+          "in_a": true,
+          "in_b": null,
+          "published_evidence": [
+            "Cua xanh [person redacted] cháy tỏi"
+          ],
+          "alternate_lexical_evidence": []
+        },
+        {
+          "name": "Johnny Steak House 1",
+          "tier_before": "menu",
+          "in_a": true,
+          "in_b": null,
+          "published_evidence": [
+            "Ham-Bơ-Gơ Bít Tết Mỹ Cỡ Lớn Phô Mai Chảy"
+          ],
+          "alternate_lexical_evidence": []
+        },
+        {
+          "name": "Phuc An Hill - Restaurant",
+          "tier_before": "menu",
+          "in_a": true,
+          "in_b": null,
+          "published_evidence": [
+            "Cơm Cháy Mỡ Hành/Cơm Xanh"
+          ],
+          "alternate_lexical_evidence": []
+        }
+      ],
+      "saved_tokens": 10570,
+      "reduction_percent": 51.81
+    },
+    {
+      "name": "Sans catégorie précise",
+      "wish": "",
+      "party": 2,
+      "visit": "2026-12-10T19:00",
+      "a": {
+        "radius_km": 5,
+        "candidate_count": 20,
+        "direct_matches": 0,
+        "reports": 10,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 473,
+        "tokens": 12537,
+        "candidates": [
+          {
+            "name": "Barrique Nha Trang",
+            "group": "main",
+            "tier": null,
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "main",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "main",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "main",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "main",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main",
+            "tier": null,
+            "menu_count": 98,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "main",
+            "tier": null,
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh cuốn Quỳnh Hoa",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 4,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Goen Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 34,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng Green Home",
+            "group": "main",
+            "tier": null,
+            "menu_count": 42,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "The Home Pizza Nha Trang",
+            "group": "main",
+            "tier": null,
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "MaXi's",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 51,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Hủ Tiếu Khô Chay",
+            "group": "main",
+            "tier": null,
+            "menu_count": 5,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Le Petit Chef - Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 0,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 27,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cilantro Restaurant 2",
+            "group": "main",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phở Hát Giang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh xèo Cô [person redacted]",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 7,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "b": {
+        "radius_km": 5,
+        "candidate_count": 10,
+        "direct_matches": 0,
+        "reports": 6,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 303,
+        "tokens": 7904,
+        "candidates": [
+          {
+            "name": "Barrique Nha Trang",
+            "group": "main",
+            "tier": null,
+            "menu_count": 46,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "main",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bún Riêu Cô [person redacted]",
+            "group": "main",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "main",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "main",
+            "tier": null,
+            "menu_count": 15,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main",
+            "tier": null,
+            "menu_count": 98,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bếp Nhà Thu",
+            "group": "main",
+            "tier": null,
+            "menu_count": 19,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh cuốn Quỳnh Hoa",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 4,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Goen Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 34,
+            "matched_wishes": [],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "comparisons": {
+        "evidence_only": {
+          "radius_km": 5,
+          "candidate_count": 20,
+          "direct_matches": 0,
+          "reports": 10,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 473,
+          "tokens": 12537,
+          "candidates": [
+            {
+              "name": "Barrique Nha Trang",
+              "group": "main",
+              "tier": null,
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "main",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "main",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "main",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "main",
+              "tier": null,
+              "menu_count": 98,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "main",
+              "tier": null,
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh cuốn Quỳnh Hoa",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 4,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Goen Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 34,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng Green Home",
+              "group": "main",
+              "tier": null,
+              "menu_count": 42,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "The Home Pizza Nha Trang",
+              "group": "main",
+              "tier": null,
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "MaXi's",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 51,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "NHÀ HÀNG CẢM [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Hủ Tiếu Khô Chay",
+              "group": "main",
+              "tier": null,
+              "menu_count": 5,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Le Petit Chef - Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 0,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 27,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cilantro Restaurant 2",
+              "group": "main",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phở Hát Giang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh xèo Cô [person redacted]",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 7,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        },
+        "sizing_only": {
+          "radius_km": 5,
+          "candidate_count": 10,
+          "direct_matches": 0,
+          "reports": 6,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 303,
+          "tokens": 7904,
+          "candidates": [
+            {
+              "name": "Barrique Nha Trang",
+              "group": "main",
+              "tier": null,
+              "menu_count": 46,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "main",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bún Riêu Cô [person redacted]",
+              "group": "main",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "main",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Shabu Ssam BBQ Restaurant",
+              "group": "main",
+              "tier": null,
+              "menu_count": 15,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "main",
+              "tier": null,
+              "menu_count": 98,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bếp Nhà Thu",
+              "group": "main",
+              "tier": null,
+              "menu_count": 19,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh cuốn Quỳnh Hoa",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 4,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Goen Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 34,
+              "matched_wishes": [],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "name": "Nhà hàng Green Home",
+          "group": "main",
+          "tier": null,
+          "menu_count": 42,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "The Home Pizza Nha Trang",
+          "group": "main",
+          "tier": null,
+          "menu_count": 18,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "MaXi's",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 51,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "NHÀ HÀNG CẢM [person redacted]",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 18,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Hủ Tiếu Khô Chay",
+          "group": "main",
+          "tier": null,
+          "menu_count": 5,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Le Petit Chef - Nha Trang",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 0,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 27,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Cilantro Restaurant 2",
+          "group": "main",
+          "tier": null,
+          "menu_count": 1,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Phở Hát Giang",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 1,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Bánh xèo Cô [person redacted]",
+          "group": "alternative",
+          "tier": null,
+          "menu_count": 7,
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        }
+      ],
+      "added": [],
+      "evidence_losses": [],
+      "saved_tokens": 4633,
+      "reduction_percent": 36.95
+    },
+    {
+      "name": "Multicritère",
+      "wish": "Hải sản tươi, yên tĩnh, phù hợp gia đình, có máy lạnh",
+      "party": 6,
+      "visit": "2026-12-10T19:00",
+      "a": {
+        "radius_km": 5,
+        "candidate_count": 20,
+        "direct_matches": 45,
+        "reports": 14,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 595,
+        "tokens": 15935,
+        "candidates": [
+          {
+            "name": "I Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 40,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 25,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Luong Son Cang Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 38,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 23,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 8,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phở Hát Giang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] T&N",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 3,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] Ân",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "MaXi's",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 51,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unknown_wishes": [],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 98,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng Green Home",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 42,
+            "matched_wishes": [
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unknown_wishes": [
+              "yên tĩnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 34,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 27,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "OPTIMIST Casual Cafe",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 61,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Norden Steakhouse",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 8,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main",
+            "tier": "menu",
+            "menu_count": 31,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "b": {
+        "radius_km": 5,
+        "candidate_count": 12,
+        "direct_matches": 45,
+        "reports": 6,
+        "main": 7,
+        "alternatives": 3,
+        "menu_count": 243,
+        "tokens": 7533,
+        "candidates": [
+          {
+            "name": "I Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 40,
+            "matched_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 18,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 44,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 25,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Luong Son Cang Restaurant",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 38,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "tier": "category",
+            "menu_count": 23,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 8,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Phở Hát Giang",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 1,
+            "matched_wishes": [
+              "bữa ăn gia đình"
+            ],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 30,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Cơm Gà Xối Mắm B-Food",
+            "group": "alternative",
+            "tier": null,
+            "menu_count": 12,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] T&N",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 3,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          },
+          {
+            "name": "Bánh Canh [person redacted] Ân",
+            "group": "main",
+            "tier": "specialty",
+            "menu_count": 1,
+            "matched_wishes": [],
+            "unknown_wishes": [
+              "yên tĩnh",
+              "bữa ăn gia đình",
+              "máy lạnh"
+            ],
+            "unmet_wishes": []
+          }
+        ]
+      },
+      "comparisons": {
+        "evidence_only": {
+          "radius_km": 5,
+          "candidate_count": 20,
+          "direct_matches": 45,
+          "reports": 14,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 595,
+          "tokens": 15935,
+          "candidates": [
+            {
+              "name": "I Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 40,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "NHÀ HÀNG CẢM [person redacted]",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng hải sản JJ Seafood",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 25,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Luong Son Cang Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 38,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 23,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 8,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phở Hát Giang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] T&N",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 3,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] Ân",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "MaXi's",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 51,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unknown_wishes": [],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Kerala Palace Authentic Indian Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 98,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng Green Home",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 42,
+              "matched_wishes": [
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unknown_wishes": [
+                "yên tĩnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 34,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 27,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "OPTIMIST Casual Cafe",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 61,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Norden Steakhouse",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 8,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+              "group": "main",
+              "tier": "menu",
+              "menu_count": 31,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            }
+          ]
+        },
+        "sizing_only": {
+          "radius_km": 5,
+          "candidate_count": 12,
+          "direct_matches": 45,
+          "reports": 6,
+          "main": 7,
+          "alternatives": 3,
+          "menu_count": 243,
+          "tokens": 7533,
+          "candidates": [
+            {
+              "name": "I Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 40,
+              "matched_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "NHÀ HÀNG CẢM [person redacted]",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 18,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Mai Hương Restaurant - Nha Trang",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 44,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Nhà hàng hải sản JJ Seafood",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 25,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Luong Son Cang Restaurant",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 38,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+              "group": "main",
+              "tier": "category",
+              "menu_count": 23,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 8,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Phở Hát Giang",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 1,
+              "matched_wishes": [
+                "bữa ăn gia đình"
+              ],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "HỦ TIẾU CHÂU LINH",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 30,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Cơm Gà Xối Mắm B-Food",
+              "group": "alternative",
+              "tier": null,
+              "menu_count": 12,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] T&N",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 3,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            },
+            {
+              "name": "Bánh Canh [person redacted] Ân",
+              "group": "main",
+              "tier": "specialty",
+              "menu_count": 1,
+              "matched_wishes": [],
+              "unknown_wishes": [
+                "yên tĩnh",
+                "bữa ăn gia đình",
+                "máy lạnh"
+              ],
+              "unmet_wishes": []
+            }
+          ]
+        }
+      },
+      "excluded": [
+        {
+          "name": "MaXi's",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 51,
+          "matched_wishes": [
+            "yên tĩnh",
+            "bữa ăn gia đình",
+            "máy lạnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 98,
+          "matched_wishes": [
+            "yên tĩnh",
+            "bữa ăn gia đình"
+          ],
+          "unknown_wishes": [
+            "máy lạnh"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Nhà hàng Green Home",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 42,
+          "matched_wishes": [
+            "bữa ăn gia đình",
+            "máy lạnh"
+          ],
+          "unknown_wishes": [
+            "yên tĩnh"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 34,
+          "matched_wishes": [
+            "yên tĩnh",
+            "bữa ăn gia đình"
+          ],
+          "unknown_wishes": [
+            "máy lạnh"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 27,
+          "matched_wishes": [
+            "yên tĩnh",
+            "bữa ăn gia đình"
+          ],
+          "unknown_wishes": [
+            "máy lạnh"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "OPTIMIST Casual Cafe",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 61,
+          "matched_wishes": [
+            "yên tĩnh",
+            "bữa ăn gia đình"
+          ],
+          "unknown_wishes": [
+            "máy lạnh"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Norden Steakhouse",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 8,
+          "matched_wishes": [
+            "yên tĩnh",
+            "bữa ăn gia đình"
+          ],
+          "unknown_wishes": [
+            "máy lạnh"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        },
+        {
+          "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "tier": "menu",
+          "menu_count": 31,
+          "matched_wishes": [
+            "yên tĩnh",
+            "bữa ăn gia đình"
+          ],
+          "unknown_wishes": [
+            "máy lạnh"
+          ],
+          "unmet_wishes": [],
+          "reason": "adaptive_size"
+        }
+      ],
+      "added": [],
+      "evidence_losses": [],
+      "saved_tokens": 8402,
+      "reduction_percent": 52.73
+    }
+  ]
+}

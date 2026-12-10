@@ -6,7 +6,7 @@ import { taxonomyValue } from './google-place-taxonomy.ts'
 import { shortlistPreferences } from './shortlist-preferences.ts'
 import { privateReportText } from './recommendation-report-facts.ts'
 import { compactProviderInput } from './restaurant-light-v12-compact.ts'
-import { culinaryWords, foodEvidence, foodTiers, hasVegetarianDish, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
+import { culinaryWords, foodEvidence, foodTiers, hasReviewedVegetarianDish, hasVegetarianDish, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
 
 export const version = 'recommendation-ai-light-v12'
 const recommendationLimits = {
@@ -275,7 +275,8 @@ function hoursView(hours: Hours | undefined) {
 }
 
 export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
-  audience: keyof typeof recommendationLimits = 'helpeat', format: 'legacy'|'menu_v14' = 'legacy') {
+  audience: keyof typeof recommendationLimits = 'helpeat', format: 'legacy'|'menu_v14' = 'legacy',
+  simulation: { adaptive?:boolean; verifyCulinaryEvidence?:boolean } = {}) {
   const limits = recommendationLimits[audience]
   const visit = visitTime(search,now)
   const menus = audience === 'helpeat' && format === 'menu_v14'
@@ -295,8 +296,10 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
     if (distance !== null && distance > 20_000) return []
     const r = enrich(raw,audience==='helpeat')
     const menu = menus?.get(r.id)
-    const evidence = (query: typeof intent.soft) => foodEvidence(r,menu?.lookup ?? [],query,v14Category)
-    const documentedVegetarian = menu && hasVegetarianDish(menu.menu.map(words))
+    const reviewedMenu = simulation.verifyCulinaryEvidence ? menu?.published : undefined
+    const evidence = (query: typeof intent.soft) => foodEvidence(r,menu?.lookup ?? [],query,v14Category,reviewedMenu)
+    const documentedVegetarian = menu && (reviewedMenu
+      ? hasReviewedVegetarianDish(menu.menu) : hasVegetarianDish(menu.menu.map(words)))
     const wishState = (wish: Wish, strict = false) => {
       const state = featureState(r,wish,strict)
       const declared = r.features[wish.feature]
@@ -306,10 +309,10 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
       return state
     }
     if (intent.requirements.some(req=>req.food ? (menu
-      ? !Object.values(evidence(req.food)).some(Boolean) : foodMatch(r,req.food) < 2) : req.feature
+      ? !Object.values(evidence(req.food)).some(matches=>matches.length) : foodMatch(r,req.food) < 2) : req.feature
       ? wishState(req.feature,true) !== 'known' : r.capacity === null || r.capacity < req.capacity!)) return []
     const proof = menu ? evidence(intent.soft) : null
-    const evidenceIndex = proof ? foodTiers.findIndex(key=>proof[key]) : -1
+    const evidenceIndex = proof ? foodTiers.findIndex(key=>proof[key].length > 0) : -1
     const match = proof ? (evidenceIndex < 0 ? 0 : foodTiers.length - evidenceIndex) : foodMatch(r,intent.soft)
     const statuses = intent.desires.map(need=>({feature:need.feature,state:wishState(need)}))
     const confirmed = statuses.filter(f=>f.state==='known').length
@@ -353,7 +356,13 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
   const altCount = Math.min(alternatives.length,limits.total-Math.min(limits.main,main.length))
   const mainCount = Math.min(main.length,limits.total-altCount)
   const essential = new Set([...main.slice(0,mainCount),...alternatives.slice(0,altCount)])
-  const shortlist = [...new Set([...available.filter(c=>essential.has(c)),...available])].slice(0,20)
+  const selected = available.filter(c=>essential.has(c))
+  const floor = main[mainCount-1]
+  // Give Terra more choices with comparable evidence, without padding the pool with alternatives.
+  const adaptive = menus && simulation.adaptive
+  const comparable = adaptive && floor && (sought || intent.desires.length) ? main.slice(mainCount).filter(c=>
+    c.match===floor.match && c.confirmed>=floor.confirmed && c.contradicted<=floor.contradicted) : []
+  const shortlist = [...new Set([...selected,...(adaptive ? comparable : available)])].slice(0,20)
   const ids = new Map(shortlist.map((candidate,index)=>[candidate.r.id,'r'+(index+1)]))
   const mainIds = new Set(main.map(c=>c.r.id))
   const candidates = shortlist.map(c=>{
@@ -388,8 +397,13 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
       limitations: {unknown:labels('unknown'),unmet:labels('unmet')} }
   })
   const localArea = search.mode === 'gps' ? {mode:'around_me',radius_km:radius} : {mode:'area',zone:search.zone}
+  const foodEvidenceByTier = menus ? Object.fromEntries(foodTiers.map(key=>[key,available
+    .filter(c=>c.proof?.[key].length).map(c=>safeText(c.r.name))])) : undefined
+  const foodMatches = menus ? available.flatMap(c=>c.proof && c.foodTier ? [{
+    id:c.r.id,name:safeText(c.r.name),tier:c.foodTier,evidence:c.proof,
+  }] : []) : undefined
   return { search, visit, radius, zones, candidates, mainCount, altCount, limits, unresolved:intent.unresolved,
-    foodEvidence:menus ? Object.fromEntries(foodTiers.map(key=>[key,available.filter(c=>c.proof?.[key]).map(c=>safeText(c.r.name))])) : undefined,
+    foodEvidence:foodEvidenceByTier, foodMatches,
     eligibleCount:audience==='helpeat'?uniqueRanked.length:candidates.length,
     input:{ engine:version, light_sheet:LIGHT_SHEET_VERSION, language:search.locale, wish:search.wish,
       party:search.party, meal:{mode:search.moment,local:visit.context,timezone:'Asia/Ho_Chi_Minh'},area:localArea,

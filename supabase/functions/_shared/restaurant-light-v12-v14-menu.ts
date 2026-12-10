@@ -47,6 +47,27 @@ function hasFamilyDish(text: string, key: string) {
 export const hasVegetarianDish = (menu: string[]) => menu.some(label=>
   v14CategoryKey(label) !== 'vegetarian' && hasFamilyDish(label,'vegetarian'))
 
+function reviewedVegetarian(label: string) {
+  const plain = culinaryWords(label)
+  if (!hasFamilyDish(plain,'vegetarian')) return false
+  // Flattening the tones would also match cháy (toasted/burnt) and chảy (melted).
+  return /(?:^|[^\p{L}\p{M}])chay(?=$|[^\p{L}\p{M}])/iu.test(label.normalize('NFC'))
+    || /\b(?:vegetarian|vegetarien(?:ne)?|vegan(?:e)?|vegetalien(?:ne)?)\b/.test(plain)
+}
+
+function reviewedSteak(label: string) {
+  const plain = culinaryWords(label)
+  if (!families.steak.menu.some(term=>hasPhrase(plain,culinaryWords(term))) || reviewedVegetarian(label)) return false
+  if (/^(?:pho|bun|mien|mi|hu tieu|salad|carpaccio|tartare)\b/.test(plain)
+    || /\b(?:banh mi|sandwich|burger|hamburger|ham bo go|steak (?:carpaccio|tartare|salad|(?:and )?cheese))\b/.test(plain)) return false
+  const fish = /\b(?:ca hoi|ca ngu|ca chem|fish|salmon|tuna|sea bass|saumon|thon|poisson)\b/.test(plain)
+  return !fish || /(?:^|[^\p{L}\p{M}])bò(?=$|[^\p{L}\p{M}])/iu.test(label.normalize('NFC'))
+    || /\b(?:beef|ribeye|rib eye|striploin|t bone|picanha|angus|tomahawk)\b/.test(plain)
+}
+
+export const hasReviewedVegetarianDish = (menu: string[]) => menu.some(label=>
+  v14CategoryKey(label) !== 'vegetarian' && reviewedVegetarian(label))
+
 const weight = String.raw`\d+(?:[.,]\d+)?\s*(?:kg|grams?|gr|g)\b`
 const weightRange = String.raw`${weight}(?:\s*[/–-]\s*${weight})*`
 const weights = new RegExp(String.raw`(?:\(\s*${weightRange}\s*\)|\b${weightRange})`, 'giu')
@@ -99,10 +120,15 @@ export function v14Menu(venue: RestaurantSource, locale: Locale, safeText: (labe
   }
   const menu = [...terms.values()]
   const lookup = new Set<string>(menu.map(culinaryWords))
+  const published = new Set(menu)
   const primaryNames = new Set(lookup)
   if (normalized) for (const label of [...labels(normalized.vi),...labels(normalized.fr)]) {
-    const key = culinaryWords(cleanMenuLabel(label))
-    if (key) primaryNames.add(key)
+    const clean = safeText(cleanMenuLabel(label))
+    const key = culinaryWords(clean)
+    if (key) {
+      primaryNames.add(key)
+      published.add(clean)
+    }
   }
   for (const term of venue.menu ?? []) {
     const key = culinaryWords(cleanMenuLabel(term.name))
@@ -114,7 +140,8 @@ export function v14Menu(venue: RestaurantSource, locale: Locale, safeText: (labe
       }
     }
   }
-  return { menu, lookup:[...new Set([...primaryNames,...lookup])], before:input.length, dropped, changes,
+  return { menu, lookup:[...new Set([...primaryNames,...lookup])], published:[...published],
+    before:input.length, dropped, changes,
     source:normalized ? 'v14' as const : 'active_legacy' as const }
 }
 
@@ -122,16 +149,33 @@ type CulinaryQuery = { dish:{key:string;label:string}[]; categories:string[] }
 export const foodTiers = ['category','specialty','menu'] as const
 export type FoodTier = typeof foodTiers[number]
 type TieredVenue = Pick<RestaurantSource,'type'|'cuisines'|'categoryLabels'|'dishSpecialty'|'specialties'>
-export function foodEvidence(venue: TieredVenue, menu: string[], query: CulinaryQuery, categoryKey: (label: string)=>string) {
+export function foodEvidence(venue: TieredVenue, menu: string[], query: CulinaryQuery,
+  categoryKey: (label: string)=>string, reviewedMenu?: string[]) {
   // A more specific documented dish takes precedence over broad family mentions in the same phrase.
   const specific = query.dish.filter(dish=>!v14CategoryKey(dish.label) && !query.categories.includes(categoryKey(dish.label)))
   const hasSpecific = (value: string) => specific.some(dish=>hasPhrase(value,dish.key) || hasPhrase(value,dish.label))
-  const matchesCategory = (label: string) => specific.length
-    ? specific.some(dish=>[dish.key,dish.label].includes(culinaryWords(label)))
-    : query.categories.includes(categoryKey(label))
-  const matchesDish = (value: string) => specific.length ? hasSpecific(value) : query.categories.some(key=>
-    categoryKey(value)===key || (Object.hasOwn(families,key) ? hasFamilyDish(value,key) : hasPhrase(value,key)))
-  const category = [venue.type ?? '',...(venue.cuisines ?? []),...(venue.categoryLabels ?? [])].some(matchesCategory)
-  const specialty = [venue.dishSpecialty ?? '',...(venue.specialties ?? [])].map(culinaryWords).some(matchesDish)
-  return {category,specialty,menu:menu.some(matchesDish)}
+  const matchesCategory = (label: string) => {
+    if (specific.length) return specific.some(dish=>[dish.key,dish.label].includes(culinaryWords(label)))
+    const key = categoryKey(label)
+    return query.categories.includes(key) && (!reviewedMenu || key !== 'vegetarian' || reviewedVegetarian(label))
+  }
+  const matchesKey = (label: string,key: string, isMenu: boolean) => {
+    const value = culinaryWords(label)
+    if (reviewedMenu && key === 'vegetarian') {
+      return reviewedVegetarian(label) && (!isMenu || v14CategoryKey(label) !== 'vegetarian')
+    }
+    if (reviewedMenu && key === 'steak') {
+      const heading = ['steak','steakhouse','steak house'].includes(value)
+        || (label.includes('|') && hasPhrase(value,'steak') && hasPhrase(value,'bit tet'))
+      return reviewedSteak(label) && (!isMenu || !heading)
+    }
+    return categoryKey(value)===key || (Object.hasOwn(families,key) ? hasFamilyDish(value,key) : hasPhrase(value,key))
+  }
+  const category = [venue.type ?? '',...(venue.cuisines ?? []),...(venue.categoryLabels ?? [])].filter(matchesCategory)
+  const specialty = [venue.dishSpecialty ?? '',...(venue.specialties ?? [])].filter(label=>specific.length
+    ? hasSpecific(culinaryWords(label)) : query.categories.some(key=>matchesKey(label,key,false)))
+  const menuMatches = specific.length ? menu.filter(hasSpecific) : query.categories.flatMap(key=>
+    (reviewedMenu && (key === 'steak' || key === 'vegetarian') ? reviewedMenu : menu)
+      .filter(label=>matchesKey(label,key,true)))
+  return {category,specialty,menu:[...new Set(menuMatches)]}
 }

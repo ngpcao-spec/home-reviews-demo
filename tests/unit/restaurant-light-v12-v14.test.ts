@@ -85,6 +85,52 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
     expect(p.candidates.find(c=>c.group==='main')?.input.menu).toHaveLength(145)
   })
 
+  it('keeps the allocation and adds only comparably evidenced restaurants in the adaptive shortlist',()=>{
+    const restaurants = [
+      ...Array.from({length:10},(_,i)=>venue('Pizza category '+i,{categoryLabels:['Nhà hàng pizza'],
+        menu:terms('Pizza hải sản','Pizza phô mai')})),
+      ...Array.from({length:6},(_,i)=>venue('Pizza menu '+i,{menu:terms('Pizza nấm')})),
+      ...Array.from({length:6},(_,i)=>venue('Other '+i)),
+    ]
+    const search = readSearch({...request,wish:'Pizza'})
+    const a = prepare(sheet(restaurants),search,now,'helpeat','menu_v14')
+    const b = prepare(sheet(restaurants),search,now,'helpeat','menu_v14',{adaptive:true,verifyCulinaryEvidence:true})
+    expect(a.candidates).toHaveLength(20)
+    expect(b.candidates).toHaveLength(13)
+    expect([b.mainCount,b.altCount]).toEqual([7,3])
+    expect(b.candidates.filter(c=>c.group==='main').every(c=>c.foodTier==='category')).toBe(true)
+    expect(b.candidates.find(c=>c.group==='main')?.input.menu).toEqual(['Pizza hải sản','Pizza phô mai'])
+    const generic = prepare(sheet(restaurants),readSearch({...request,wish:''}),now,'helpeat','menu_v14',{adaptive:true})
+    expect(generic.candidates).toHaveLength(10)
+  })
+
+  it('does not treat noodles, sandwiches, burgers, fish or a section heading as documented beef steak',()=>{
+    const p = prepare(sheet([
+      venue('Noodles',{menu:terms('Phở Steak + Đuôi')}),
+      venue('Sandwiches',{menu:terms('Steak & Cheese Mozzarella')}),
+      venue('Burgers',{menu:terms('Hamburger Steak')}),
+      venue('Fish',{menu:terms('Bít tết cá ngừ sốt bơ','Salmon Tataki Steak')}),
+      venue('Heading',{menu:terms('STEAK | СТЕЙКИ | 스테이크 | BÍT TẾT')}),
+      venue('Beef',{menu:terms('Bò Bít Tết','Beef Flank Steak','Steak with salad')}),
+      venue('Beef and fish',{menu:terms('Bít tết bò với cá hồi')}),
+    ]),readSearch({...request,wish:'Steak'}),now,'helpeat','menu_v14',{verifyCulinaryEvidence:true})
+    expect(p.foodEvidence?.menu).toEqual(['Beef','Beef and fish'])
+    expect(p.candidates.find(c=>c.card.name==='Noodles')?.input.menu).toEqual(['Phở Steak + Đuôi'])
+  })
+
+  it('distinguishes chay from cháy and chảy without losing real vegetarian dishes',()=>{
+    const p = prepare(sheet([
+      venue('Pork',{menu:terms('Ba chỉ rang cháy cạnh')}),
+      venue('Crab',{menu:terms('Cua xanh Cà Mau cháy tỏi')}),
+      venue('Cheese',{menu:terms('Burger phô mai chảy')}),
+      venue('Crispy rice',{menu:terms('Cơm cháy mỡ hành')}),
+      venue('Vietnamese',{menu:terms('HỦ TIẾU KHÔ CHAY')}),
+      venue('Translated',{menu:terms('Vegetarian cannelloni')}),
+    ]),readSearch({...request,wish:'Món chay'}),now,'helpeat','menu_v14',{verifyCulinaryEvidence:true})
+    expect(p.foodEvidence?.menu).toEqual(['Translated','Vietnamese'])
+    expect(p.candidates.find(c=>c.card.name==='Cheese')?.input.matched_wishes).toEqual([])
+  })
+
   it('resolves validated dish references only against the chosen restaurant',()=>{
     const p = configure([venue('First',{menu:terms('Tôm sốt tiêu','Cua sốt bơ')}),venue('Second',{menu:terms('Mực nướng')})])
     const [first,second] = p.candidates
