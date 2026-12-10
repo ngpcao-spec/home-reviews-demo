@@ -110,3 +110,37 @@ export function relevantCautions(wishes: Wish[], facts: Record<string, Fact>, ne
   })
   return liveMusic || reviewIndices.length ? {liveMusic,reviewIndices} : undefined
 }
+
+export function mergeCautions(documented: string[], generated: string[]) {
+  const key = (text: string) => culinaryWords(text)
+    .replace(/^(?:danh gia home reviews|avis home reviews) /,'')
+  const covered = documented.map(key)
+  // Match complete paraphrases only. Keep any new timing, frequency, attribution
+  // or distinct observation, even when it is about the same general topic.
+  const paraphrases: [RegExp,RegExp][] = [
+    [/^(?:nha hang|quan|dia diem) co nhac song (?:nhung )?chua ro lich bieu dien$/,
+      /\bco thong tin ve nhac song can xac nhan lich bieu dien\b/],
+    [/^(?:musique en direct (?:signalee )?horaire (?:inconnu|a confirmer)|le restaurant propose de la musique en direct (?:mais )?les horaires sont inconnus)$/,
+      /\bmusique en direct signalee sur la fiche horaire a confirmer\b/],
+    [/^mot so khach phan anh cho lau hoac yeu cau chua duoc theo doi$/,
+      /\bco nhung phan anh rieng biet ve cho lau va thieu theo doi yeu cau\b/],
+    [/^mot khach thich khong gian nhung thay nhac chua hop voi bua an thu gian$/,
+      /\bmot khach cho rang lua chon nhac chua phu hop khong gian thu gian du van thich khong gian\b/],
+    [/^mot khach phan anh nhac qua lon$/,
+      /\bmot khach cho rang am luong nhac qua lon\b/],
+  ]
+  const output = [...new Map(documented.map(text=>[key(text),text])).values()]
+  for (const text of generated) {
+    const parts = text.split(/\s*;\s*/).filter(Boolean)
+    const remaining = parts.filter(part=>{
+      const plain = key(part)
+      return !covered.includes(plain)
+        && !paraphrases.some(([summary,source])=>summary.test(plain) && covered.some(item=>source.test(item)))
+    })
+    if (!remaining.length) continue
+    output.push(remaining.length===parts.length ? text : remaining.join('; ')
+      .replace(/^\p{Ll}/u,letter=>letter.toUpperCase()))
+    covered.push(...remaining.map(key))
+  }
+  return output
+}

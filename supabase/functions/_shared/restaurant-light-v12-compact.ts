@@ -54,6 +54,7 @@ export function compactProviderInput(p: PreparedV12) {
   const legend = compactV12Legend
     + (p.candidates.some(c=>c.input.review_rating) ? ' rv HOME Reviews retained review rating [average out of 5, count].' : '')
     + (p.candidates.some(c=>c.input.wish_cautions) ? ' wc marks wish-related cautions. l means the venue lists live music. n gives zero-based positions in r.n.' : '')
+    + (p.candidates.some(c=>c.preferredDishes.length) ? ' dm gives the one-based positions in this candidate’s m list of dishes that match the wish or document its link as an alternative.' : '')
   return { ...context, keys: legend, d: nonempty(dictionary), fd:nonempty(featureNames), candidates: p.candidates.map(candidate => {
     const input = candidate.input
     const report = input.report
@@ -64,6 +65,7 @@ export function compactProviderInput(p: PreparedV12) {
     return {
       i: candidate.id, g: candidate.group === 'main' ? 'm' : 'a', n: input.name, t: input.type,
       c: names(input.categories), s: names(input.specialties), m: names(input.menu),
+      dm: nonempty(candidate.preferredDishes),
       q: input.culinary_match === 'documented' ? 'd' : input.culinary_match === 'name_hint' ? 'h' : 'u',
       sc: scores, rv: input.review_rating && [input.review_rating.average, input.review_rating.review_count],
       km: input.distance_km, o: input.opening === 'scheduled_open' ? 'o' : 'u',

@@ -1,11 +1,14 @@
 import { assertMembership, requireUser } from './auth.ts'
 import { restaurantV12Handler } from './restaurant-light-v12-api.ts'
+import type { Catalogue } from './restaurant-light-v12.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 
 const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
 const adminClient = createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}})
 
 export function createRestaurantLightV12Edge(test = false) {
+  const v14 = test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true'
+  const projection = v14 && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_PROJECTION') === 'true'
   return restaurantV12Handler({
     async authorize(request,audience) {
       const context = await requireUser(request)
@@ -20,6 +23,12 @@ export function createRestaurantLightV12Edge(test = false) {
       return {user:context.user.id,scope:test?'helpeat:test':'helpeat',organization:null}
     },
     async catalogue(organization,language) {
+      if (projection && organization === null) {
+        const {data,error} = await adminClient.rpc('restaurant_light_v12_test_projected_source',{p_language:language}).single()
+        const catalogue = (data as {catalogue:Catalogue} | null)?.catalogue
+        if (error || !catalogue) throw Error('UNAVAILABLE')
+        return catalogue
+      }
       const {data,error} = organization === null
         ? await adminClient.rpc('restaurant_light_v12_helpeat_source',{p_language:language})
         : await adminClient.rpc('restaurant_light_v12_source',{p_organization:organization,p_language:language})
@@ -44,7 +53,7 @@ export function createRestaurantLightV12Edge(test = false) {
     cacheVersion: 'retained-review-ratings-v1',
     testInputFormat: test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_INPUT_FORMAT') === 'compact_v1' ? 'compact_v1' : undefined,
     testConciseReason: test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CONCISE_REASON') === 'true',
-    testCatalogueV14: test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true',
+    testCatalogueV14: v14,
     model: Deno.env.get('RESTAURANT_LIGHT_V12_MODEL')==='terra' ? 'terra' : 'sol',
     prices: (() => {
       const [input,cached,output] = ['INPUT','CACHED_INPUT','OUTPUT'].map(field=>{

@@ -3,7 +3,7 @@ import { placeProfile } from '../../supabase/functions/_shared/google-place-prof
 import { restaurantV12Handler } from '../../supabase/functions/_shared/restaurant-light-v12-api.ts'
 import { prepare, providerRequest, readSearch, results, validatedChoices, type Catalogue, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
 import { cleanMenuLabel } from '../../supabase/functions/_shared/restaurant-light-v12-v14-menu.ts'
-import { relevantCautions } from '../../supabase/functions/_shared/restaurant-light-v12-v14-refined.ts'
+import { mergeCautions, relevantCautions } from '../../supabase/functions/_shared/restaurant-light-v12-v14-refined.ts'
 
 const now = new Date('2026-12-10T09:00:00.000Z')
 const request = { wish:'Hải sản',party:2,locale:'vi',mode:'zone',zone:'Nha Trang',moment:'dinner' }
@@ -173,7 +173,7 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
     const p=prepare(sheet([
       venue('Japanese',{cuisines:['japanese'],menu:terms('Sushi')}),
       venue('Japanese-style',{menu:terms('Teriyaki Seabass','Bò lúc lắc')}),
-      venue('Korean',{menu:terms('Beef Bulgogi with Rice'),homeScore:5,homeReviewCount:90}),
+      venue('Korean',{menu:terms('Ribeye Steak','Beef Bulgogi with Rice','Spaghetti Bolognese'),homeScore:5,homeReviewCount:90}),
       venue('Garnish',{menu:terms('Kimchi','Veg soup')}),
       venue('Instant',{menu:terms('Tokbokki ăn liền')}),
       venue('Unrelated',{menu:terms('Bún riêu')}),
@@ -182,6 +182,37 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
       ['Japanese','main'],['Japanese-style','alternative'],['Korean','alternative'],
     ])
     expect(p.altCount).toBe(2)
+    const korean=p.candidates.find(c=>c.card.name==='Korean')!
+    const wire=JSON.parse(providerRequest(p).input)
+    expect(wire.candidates.find((c:{i:string})=>c.i===korean.id).dm).toEqual([2])
+    expect(korean.input.menu).toEqual(['Ribeye Steak','Beef Bulgogi with Rice','Spaghetti Bolognese'])
+    const choices=validatedChoices({choices:[{id:korean.id,group:'alternative',reason:'Une alternative régionale.',
+      cautions:[],unknown:[],unmet:[],dish_refs:[1,3]}]},p)
+    expect(choices).not.toBeNull()
+    expect(results(p,choices,'cache').alternatives[0].suggestedDishes).toEqual(['Beef Bulgogi with Rice'])
+  })
+
+  it('deduplicates grounded review paraphrases while retaining new concerns and qualifiers',()=>{
+    const documented=[
+      'Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.',
+      'Đánh giá HOME Reviews · Có những phản ánh riêng biệt về chờ lâu và thiếu theo dõi yêu cầu: khó lấy thực đơn, thanh toán.',
+    ]
+    const repeated='Nhà hàng có nhạc sống nhưng chưa rõ lịch biểu diễn; một số khách phản ánh chờ lâu hoặc yêu cầu chưa được theo dõi.'
+    const novel='Hai khách riêng biệt phản ánh mực chưa làm sạch.'
+    const qualified='Một khách ghi nhận nhạc sống rất lớn lúc 20 giờ.'
+    expect(mergeCautions(documented,[repeated,novel,qualified])).toEqual([...documented,novel,qualified])
+    expect(mergeCautions(documented,[`${repeated}; ${novel}`])).toEqual([...documented,novel])
+  })
+
+  it('preserves relevant model choices whose translated menu name is not in the culinary lookup',()=>{
+    const p=prepare(sheet([venue('Seafood restaurant',{
+      categoryLabels:['Nhà hàng hải sản'],menu:terms('Cua hấp','Seafood Fried Rice'),
+    })]),readSearch({...request,wish:'Hải sản'}),now,'helpeat','menu_v14',{refined:true})
+    const candidate=p.candidates[0]
+    expect(candidate.preferredDishes).toEqual([1])
+    const checked=validatedChoices({choices:[{id:candidate.id,group:'main',reason:'Un plat de fruits de mer.',
+      cautions:[],unknown:[],unmet:[],dish_refs:[2]}]},p)
+    expect(results(p,checked,'cache').main[0].suggestedDishes).toEqual(['Seafood Fried Rice'])
   })
 
   it('uses the discovery shortlist for distinct documented cuisines before adding similar choices',()=>{
@@ -237,7 +268,7 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
     })
     const send = () => new Request('https://helpeat.example.test',{method:'POST',body:JSON.stringify({client:'helpeat',...request})})
     const test = await handler('test')(send())
-    expect(test.headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14')
+    expect(test.headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-2')
     expect((await test.json()).main[0].suggestedDishes).toEqual(['Cua sốt bơ'])
     const current = await handler()(send())
     expect((await current.json()).main[0].suggestedDishes).toBeUndefined()

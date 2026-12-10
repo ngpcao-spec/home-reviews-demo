@@ -6,8 +6,8 @@ import { taxonomyValue } from './google-place-taxonomy.ts'
 import { shortlistPreferences } from './shortlist-preferences.ts'
 import { privateReportText } from './recommendation-report-facts.ts'
 import { compactProviderInput } from './restaurant-light-v12-compact.ts'
-import { culinaryWords, foodEvidence, foodTiers, hasReviewedVegetarianDish, hasVegetarianDish, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
-import { candidatesWithDocumentedWishes, compareRelatedMenus, cuisineGroups, relatedMenuLabels, relevantCautions, variedDiscovery } from './restaurant-light-v12-v14-refined.ts'
+import { cleanMenuLabel, culinaryWords, foodEvidence, foodTiers, hasReviewedVegetarianDish, hasVegetarianDish, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
+import { candidatesWithDocumentedWishes, compareRelatedMenus, cuisineGroups, mergeCautions, relatedMenuLabels, relevantCautions, variedDiscovery } from './restaurant-light-v12-v14-refined.ts'
 
 export const version = 'recommendation-ai-light-v12'
 const recommendationLimits = {
@@ -415,8 +415,16 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
         positive:r.notes.positive.filter(point=>point.category!=='price'),
         negative:negatives,
       } : undefined }
+    const evidenceDishes = new Set((group==='alternative' ? c.related : c.proof?.menu ?? []).map(culinaryWords))
+    if (refined && group==='main' && evidenceDishes.size) for (const term of r.menu ?? []) {
+      if (term.aliases?.some(alias=>evidenceDishes.has(culinaryWords(cleanMenuLabel(alias))))) {
+        evidenceDishes.add(culinaryWords(cleanMenuLabel(term.name)))
+      }
+    }
+    const preferredDishes = refined && evidenceDishes.size
+      ? input.menu.flatMap((label,index)=>evidenceDishes.has(culinaryWords(label)) ? [index+1] : []) : []
     return { id:ids.get(r.id)!, group, card, input, hoursTimezone:r.hours?.timezone, foodTier:c.foodTier, menuStats:c.menu,
-      alternativeEvidence:c.related,cuisines:c.cuisines,wishCoverage:coverage.includes(c),
+      alternativeEvidence:c.related,cuisines:c.cuisines,wishCoverage:coverage.includes(c),preferredDishes,
       limitations: {unknown:labels('unknown'),unmet:labels('unmet')} }
   })
   const localArea = search.mode === 'gps' ? {mode:'around_me',radius_km:radius} : {mode:'area',zone:search.zone}
@@ -446,7 +454,7 @@ export function providerRequest(p: PreparedV12, variant: 'sol' | 'terra' = 'sol'
   const instructions = recommendationPrompt(p.limits.countText) + (conciseReason ?
     '\nGive one concise sentence explaining why this restaurant fits this request. Avoid repeating the score, distance or hours unless essential to the fit. Keep relevant cautions and material uncertainty in their dedicated fields.' : '')
     + (v14 ? '\nSuggest dishes using dish_refs: each is the one-based position in the selected restaurant’s m list, regardless of whether its value is a dictionary index or a literal label. Use only positions from that restaurant, without duplicates. Return [] if no suitable documented dish is available. A general menu label or category does not establish a dish. Include dish suggestions only through these references and never infer ingredients or availability.' : '')
-    + (p.refined ? '\nExplain the documented link of each alternative to the request. Include wish-related cautions marked by wc for selected restaurants. Attribute review observations and treat listed live music as a venue feature with an unknown schedule.' : '')
+    + (p.refined ? '\nExplain the documented link of each alternative to the request. Prefer the menu positions marked by dm and other dishes with a clear link to the wish. For an alternative with dm, start with a marked dish and explain the connection without treating a related cuisine as the requested cuisine. Include wish-related cautions marked by wc without repeating the same observation. Attribute review observations and treat listed live music as a venue feature with an unknown schedule.' : '')
   return {
     model:v14||variant==='terra'?'gpt-6.1-terra':RECOMMENDATION_AI_MODEL,
     reasoning:{effort:v14?'medium':variant==='terra'?'high':'low'},
@@ -495,16 +503,30 @@ export function results(p: PreparedV12, choices: Choice[] | null, source: string
     const c = p.candidates.find(c=>c.id===pick.id)!
     const detail = pick as Partial<Choice>
     const related = c.input.wish_cautions
-    const cautions = related ? uniq([
+    const documentedCautions = related ? [
       ...(related.liveMusic ? [p.search.locale === 'fr'
         ? 'Musique en direct signalée sur la fiche. Horaire à confirmer.'
         : 'Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.'] : []),
       ...related.reviewIndices.map(index=>c.input.report!.negative[index].text)
         .map(text=>(p.search.locale === 'fr' ? 'Avis HOME Reviews · ' : 'Đánh giá HOME Reviews · ')+text),
-      ...(detail.cautions ?? []),
-    ]) : detail.cautions ?? []
-    return { ...c.card, group:c.group, match:c.input.culinary_match, reason:detail.reason ?? null,
-      ...(p.foodEvidence ? {suggestedDishes:detail.dish_refs?.map(ref=>c.input.menu[ref-1]) ?? []} : {}),
+    ] : []
+    const cautions = p.refined ? mergeCautions(documentedCautions,detail.cautions ?? []) : detail.cautions ?? []
+    const selectedDishes = detail.dish_refs ?? []
+    const preferAlternative = c.group==='alternative' && c.preferredDishes.length > 0 && selectedDishes.length > 0
+    const relevantDishes = preferAlternative ? selectedDishes.filter(ref=>c.preferredDishes.includes(ref)) : []
+    const replaced = preferAlternative && !relevantDishes.length
+    const dishRefs = replaced ? c.preferredDishes.slice(0,1) : preferAlternative
+      ? [...relevantDishes,...selectedDishes.filter(ref=>!c.preferredDishes.includes(ref))]
+      : selectedDishes
+    const suggestedDishes = dishRefs.map(ref=>c.input.menu[ref-1])
+    let reason = detail.reason ?? null
+    if (replaced) {
+      const [dish] = suggestedDishes
+      reason = p.search.locale==='fr' ? `Une autre piste avec ${dish}, qui figure sur la carte.`
+        : `Một lựa chọn khác với ${dish} có trong thực đơn.`
+    }
+    return { ...c.card, group:c.group, match:c.input.culinary_match, reason,
+      ...(p.foodEvidence ? {suggestedDishes} : {}),
       cautions,unknown:uniq([...c.limitations.unknown,...(detail.unknown ?? [])]),
       unmet:uniq([...c.limitations.unmet,...(detail.unmet ?? [])]) }
   })

@@ -46,7 +46,7 @@ export function restaurantV12Handler(options: Options) {
   const v14 = options.channel === 'test' && options.testCatalogueV14 === true
   const format = v14 ? 'compact_v1' : options.channel === 'test' ? options.testInputFormat : undefined
   const conciseReason = options.channel === 'test' && options.testConciseReason === true
-  const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null, v14 ? 'menu-v14' : null].filter(Boolean).join(':')
+  const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null, v14 ? 'menu-v14-c-2' : null].filter(Boolean).join(':')
   const headers = {'Access-Control-Allow-Origin':options.origin ?? 'https://ngpcao-spec.github.io',
     'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization,apikey,x-client-info,content-type',
     'Cache-Control':'no-store','Vary':'Origin',
@@ -86,7 +86,8 @@ export function restaurantV12Handler(options: Options) {
       audit = {identity,candidates:[],reportCount:0,run:null,sentToAi:false}
       if (raw.action !== undefined && raw.action !== 'search') throw Error('invalidOuting')
       const search = readSearch(raw)
-      const p = prepare(await options.catalogue(identity.organization,search.locale),search,now(),raw.client,v14?'menu_v14':'legacy')
+      const p = prepare(await options.catalogue(identity.organization,search.locale),search,now(),raw.client,v14?'menu_v14':'legacy',
+        {refined:v14})
       audit.candidates = p.candidates.map(c=>c.card.id)
       audit.reportCount = p.candidates.filter(c=>c.input.report).length
       const respond = async (choices:ReturnType<typeof validatedChoices>,source:string,error:string|null=null,

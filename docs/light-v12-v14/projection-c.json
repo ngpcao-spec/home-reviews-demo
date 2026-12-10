@@ -1,0 +1,570 @@
+{
+  "snapshot": {
+    "observed_at": "2026-12-10 09:22:37.70473+00",
+    "sha256": "84f459d6b9418a6c1540ae61d1fbb28033f7319b99eb3ae1dbff46c8136be637",
+    "restaurants": 103,
+    "normalized_menus": 87,
+    "dish_terms": 2159
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "paid_calls": 0,
+  "catalogue": {
+    "restaurant_count": 103,
+    "term_count": 2159,
+    "json_bytes": 3229458,
+    "identical_vi": true,
+    "identical_fr": true
+  },
+  "isolated": {
+    "sql": {
+      "before": {
+        "samples_ms": [
+          558.179,
+          412.059,
+          400.988,
+          386.538,
+          426.354,
+          407.38,
+          383.966
+        ],
+        "min_ms": 383.966,
+        "max_ms": 558.179,
+        "mean_ms": 425.066,
+        "median_ms": 407.38
+      },
+      "after": {
+        "samples_ms": [
+          30.971,
+          28.837,
+          21.192,
+          21.794,
+          23.671,
+          22.783,
+          23.736
+        ],
+        "min_ms": 21.192,
+        "max_ms": 30.971,
+        "mean_ms": 24.712,
+        "median_ms": 23.671
+      }
+    },
+    "http": {
+      "before": {
+        "samples_ms": [
+          1131.242,
+          1202.772,
+          993.522,
+          1109.063,
+          989.784,
+          1075.875,
+          1087.586
+        ],
+        "min_ms": 989.784,
+        "max_ms": 1202.772,
+        "mean_ms": 1084.263,
+        "median_ms": 1087.586
+      },
+      "after": {
+        "samples_ms": [
+          817.964,
+          696.443,
+          672.122,
+          679.334,
+          635.915,
+          583.996,
+          749.226
+        ],
+        "min_ms": 583.996,
+        "max_ms": 817.964,
+        "mean_ms": 690.714,
+        "median_ms": 679.334
+      }
+    },
+    "build_ms": 496.482,
+    "unit_refresh_ms": 28.011,
+    "unit_refresh_count": 1
+  },
+  "checks": {
+    "same_source_snapshot": true,
+    "exact_sql_before_after": true,
+    "provider_payload": true,
+    "cached_api": true,
+    "role_access": true,
+    "incremental_updates": true,
+    "dirty_fallback": true,
+    "stable_revision": true,
+    "retention_changed_report": true,
+    "invalidated_report_removed": true,
+    "restaurant_removed": true,
+    "terms_rebuilt": true,
+    "bulk_truncate_rebuilt": true
+  },
+  "replays": [
+    {
+      "id": "C1",
+      "name": "Hải sản",
+      "candidate_count": 9,
+      "result_count": 7,
+      "shortlist": [
+        [
+          "NHÀ HÀNG CẢM [person redacted]",
+          "main"
+        ],
+        [
+          "Mai Hương Restaurant - Nha Trang",
+          "main"
+        ],
+        [
+          "Nhà hàng hải sản JJ Seafood",
+          "main"
+        ],
+        [
+          "Luong Son Cang Restaurant",
+          "main"
+        ],
+        [
+          "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+          "main"
+        ],
+        [
+          "I Restaurant",
+          "main"
+        ],
+        [
+          "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+          "main"
+        ],
+        [
+          "Bánh Canh [person redacted] T&N",
+          "main"
+        ],
+        [
+          "Bánh Canh [person redacted] Ân",
+          "main"
+        ]
+      ],
+      "same_preselection": true,
+      "same_model_payload": true,
+      "request_sha256": "9e35de84e8e994b049f318787b3c6c85c0cd8dc744a04e2f6229fe4eb710cb27",
+      "changes": []
+    },
+    {
+      "id": "C2",
+      "name": "Pizza",
+      "candidate_count": 9,
+      "result_count": 9,
+      "shortlist": [
+        [
+          "MaXi's",
+          "main"
+        ],
+        [
+          "Bottega 26",
+          "main"
+        ],
+        [
+          "Bếp Nhà Thu",
+          "main"
+        ],
+        [
+          "The Home Pizza Nha Trang",
+          "main"
+        ],
+        [
+          "Pinsa De Roma",
+          "main"
+        ],
+        [
+          "K.HOUSE Restaurant",
+          "main"
+        ],
+        [
+          "Johnny Steak House 1",
+          "main"
+        ],
+        [
+          "Barrique Nha Trang",
+          "alternative"
+        ],
+        [
+          "TITO restaurant",
+          "alternative"
+        ]
+      ],
+      "same_preselection": true,
+      "same_model_payload": true,
+      "request_sha256": "92e868a6fba86b6f35593074213a4131058f7e92074dedf4205ce7aef3f0fde4",
+      "changes": []
+    },
+    {
+      "id": "C3",
+      "name": "Steak",
+      "candidate_count": 15,
+      "result_count": 10,
+      "shortlist": [
+        [
+          "MaXi's",
+          "main"
+        ],
+        [
+          "Norden Steakhouse",
+          "main"
+        ],
+        [
+          "Smoky Pit_Meat Restaurant Texas BBQ",
+          "main"
+        ],
+        [
+          "Barrique Nha Trang",
+          "main"
+        ],
+        [
+          "HỦ TIẾU CHÂU LINH",
+          "main"
+        ],
+        [
+          "Nhà hàng Green Home",
+          "main"
+        ],
+        [
+          "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "main"
+        ],
+        [
+          "Shabu Ssam BBQ Restaurant",
+          "alternative"
+        ],
+        [
+          "Goen Restaurant",
+          "alternative"
+        ],
+        [
+          "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "alternative"
+        ],
+        [
+          "TITO restaurant",
+          "main"
+        ],
+        [
+          "K.HOUSE Restaurant",
+          "main"
+        ],
+        [
+          "Johnny Steak House 1",
+          "main"
+        ],
+        [
+          "Phuc An Hill - Restaurant",
+          "main"
+        ],
+        [
+          "Phở Lý Quốc Sư - Mai Xuân Thưởng",
+          "main"
+        ]
+      ],
+      "same_preselection": true,
+      "same_model_payload": true,
+      "request_sha256": "9e326a03dc3cb8a0b8b360565b137b1e793f9311e3ca4853f0621a3059677ecc",
+      "changes": []
+    },
+    {
+      "id": "C4",
+      "name": "Món Nhật",
+      "candidate_count": 8,
+      "result_count": 8,
+      "shortlist": [
+        [
+          "Goen Restaurant",
+          "main"
+        ],
+        [
+          "Mai Hương Restaurant - Nha Trang",
+          "main"
+        ],
+        [
+          "Nhà hàng Green Home",
+          "alternative"
+        ],
+        [
+          "TITO restaurant",
+          "alternative"
+        ],
+        [
+          "Little Corner Restaurant",
+          "alternative"
+        ],
+        [
+          "Bếp Nhà Thu",
+          "alternative"
+        ],
+        [
+          "MaXi's",
+          "alternative"
+        ],
+        [
+          "K.HOUSE Restaurant",
+          "alternative"
+        ]
+      ],
+      "same_preselection": true,
+      "same_model_payload": true,
+      "request_sha256": "7b64f23164dc9dc65611d63f53046e0ea4ea436ec89e3225c1accc39c6d778e7",
+      "changes": [
+        {
+          "restaurant": "MaXi's",
+          "dishes_before": [
+            "Ribeye Steak",
+            "Spaghetti Bolognese"
+          ],
+          "dishes_after": [
+            "Beef Bulgogi with Rice"
+          ],
+          "cautions_before": [],
+          "cautions_after": []
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "Món chay",
+      "candidate_count": 5,
+      "result_count": 5,
+      "shortlist": [
+        [
+          "Hủ Tiếu Khô Chay",
+          "main"
+        ],
+        [
+          "Kerala Palace Authentic Indian Restaurant",
+          "main"
+        ],
+        [
+          "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "main"
+        ],
+        [
+          "Bánh mì Út Thương",
+          "main"
+        ],
+        [
+          "Bottega 26",
+          "main"
+        ]
+      ],
+      "same_preselection": true,
+      "same_model_payload": true,
+      "request_sha256": "6be4bd234aefcda5e8c880452d0af4bad75e4ce687d3efe04ff5b61a2bdae837",
+      "changes": []
+    },
+    {
+      "id": "C6",
+      "name": "Sans catégorie précise",
+      "candidate_count": 11,
+      "result_count": 10,
+      "shortlist": [
+        [
+          "Barrique Nha Trang",
+          "main"
+        ],
+        [
+          "HỦ TIẾU CHÂU LINH",
+          "main"
+        ],
+        [
+          "Bún Riêu Cô [person redacted]",
+          "main"
+        ],
+        [
+          "Kerala Palace Authentic Indian Restaurant",
+          "main"
+        ],
+        [
+          "Goen Restaurant",
+          "main"
+        ],
+        [
+          "MaXi's",
+          "main"
+        ],
+        [
+          "NHÀ HÀNG CẢM [person redacted]",
+          "main"
+        ],
+        [
+          "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "alternative"
+        ],
+        [
+          "Bếp Nhà Thu",
+          "alternative"
+        ],
+        [
+          "Norden Steakhouse",
+          "alternative"
+        ],
+        [
+          "Mai Hương Restaurant - Nha Trang",
+          "alternative"
+        ]
+      ],
+      "same_preselection": true,
+      "same_model_payload": true,
+      "request_sha256": "77fe6e9741c59cf5fe97b084e720ef3083ad6059e632bc2df0f19d38fa087527",
+      "changes": []
+    },
+    {
+      "id": "C7",
+      "name": "Multicritère",
+      "candidate_count": 12,
+      "result_count": 8,
+      "shortlist": [
+        [
+          "I Restaurant",
+          "main"
+        ],
+        [
+          "NHÀ HÀNG CẢM [person redacted]",
+          "main"
+        ],
+        [
+          "Mai Hương Restaurant - Nha Trang",
+          "main"
+        ],
+        [
+          "Nhà hàng hải sản JJ Seafood",
+          "main"
+        ],
+        [
+          "Luong Son Cang Restaurant",
+          "main"
+        ],
+        [
+          "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+          "main"
+        ],
+        [
+          "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+          "main"
+        ],
+        [
+          "Phở Hát Giang",
+          "alternative"
+        ],
+        [
+          "MaXi's",
+          "main"
+        ],
+        [
+          "Nhà hàng Green Home",
+          "main"
+        ],
+        [
+          "Bánh Canh [person redacted] T&N",
+          "main"
+        ],
+        [
+          "Bánh Canh [person redacted] Ân",
+          "main"
+        ]
+      ],
+      "same_preselection": true,
+      "same_model_payload": true,
+      "request_sha256": "db3a5c9206e55e9ef95d14ba74e121bc97a7c061c6b8f23483d601334bdfce93",
+      "changes": [
+        {
+          "restaurant": "Nhà hàng Green Home",
+          "dishes_before": [
+            "GRILLED PRAWNS",
+            "SEAFOOD SPRING ROLLS"
+          ],
+          "dishes_after": [
+            "GRILLED PRAWNS",
+            "SEAFOOD SPRING ROLLS"
+          ],
+          "cautions_before": [
+            "Đánh giá HOME Reviews · Một khách cho rằng lựa chọn nhạc chưa phù hợp không gian thư giãn, dù vẫn thích không gian và chấm tổng thể 5 sao.",
+            "Một khách thích không gian nhưng thấy nhạc chưa hợp với bữa ăn thư giãn."
+          ],
+          "cautions_after": [
+            "Đánh giá HOME Reviews · Một khách cho rằng lựa chọn nhạc chưa phù hợp không gian thư giãn, dù vẫn thích không gian và chấm tổng thể 5 sao."
+          ]
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dishes_before": [
+            "LẨU GHẸ",
+            "MỰC TƯƠI CHIÊN GIÒN"
+          ],
+          "dishes_after": [
+            "LẨU GHẸ",
+            "MỰC TƯƠI CHIÊN GIÒN"
+          ],
+          "cautions_before": [
+            "Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.",
+            "Đánh giá HOME Reviews · Một khách cho rằng âm lượng nhạc quá lớn làm giảm rõ rệt chất lượng bữa ăn.",
+            "Nhà hàng có nhạc sống nhưng chưa rõ lịch biểu diễn; một khách phản ánh nhạc quá lớn."
+          ],
+          "cautions_after": [
+            "Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.",
+            "Đánh giá HOME Reviews · Một khách cho rằng âm lượng nhạc quá lớn làm giảm rõ rệt chất lượng bữa ăn."
+          ]
+        },
+        {
+          "restaurant": "I Restaurant",
+          "dishes_before": [
+            "Cua gạch sốt bơ tỏi",
+            "Nghêu hấp sả"
+          ],
+          "dishes_after": [
+            "Cua gạch sốt bơ tỏi",
+            "Nghêu hấp sả"
+          ],
+          "cautions_before": [
+            "Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.",
+            "Đánh giá HOME Reviews · Có những phản ánh riêng biệt về chờ lâu và thiếu theo dõi yêu cầu: khó lấy thực đơn, thanh toán; yêu cầu muối không được đáp ứng; một gia đình chờ kéo dài dù đã xin chuyển sang mang về.",
+            "Nhà hàng có nhạc sống nhưng chưa rõ lịch biểu diễn; một số khách phản ánh chờ lâu hoặc yêu cầu chưa được theo dõi.",
+            "Hai khách riêng biệt phản ánh mực chưa làm sạch; cũng có phản ánh về cá hồi chưa chín kỹ và trai còn sống, cần kiểm tra thêm."
+          ],
+          "cautions_after": [
+            "Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.",
+            "Đánh giá HOME Reviews · Có những phản ánh riêng biệt về chờ lâu và thiếu theo dõi yêu cầu: khó lấy thực đơn, thanh toán; yêu cầu muối không được đáp ứng; một gia đình chờ kéo dài dù đã xin chuyển sang mang về.",
+            "Hai khách riêng biệt phản ánh mực chưa làm sạch; cũng có phản ánh về cá hồi chưa chín kỹ và trai còn sống, cần kiểm tra thêm."
+          ]
+        }
+      ]
+    }
+  ],
+  "production_read_only": {
+    "original_rpc": "restaurant_light_v12_helpeat_source",
+    "sql_ms": 6003.686,
+    "temp_read_blocks": 3174,
+    "temp_written_blocks": 3182,
+    "observed_postgrest": {
+      "calls": 10,
+      "min_ms": 1439.825361,
+      "max_ms": 7638.85206,
+      "mean_ms": 3999.3139179
+    },
+    "source_query_parity": {
+      "vi": {
+        "identical": true,
+        "restaurants": 103,
+        "dish_terms": 2159,
+        "bytes": 3381685,
+        "observed_at": "2026-12-10 12:34:17.503059+00",
+        "read_only": "on"
+      },
+      "fr": {
+        "identical": true,
+        "restaurants": 103,
+        "dish_terms": 2159,
+        "bytes": 3381685,
+        "observed_at": "2026-12-10 12:38:28.683934+00",
+        "read_only": "on"
+      }
+    },
+    "projected_rpc_timing_in_production": null
+  }
+}
