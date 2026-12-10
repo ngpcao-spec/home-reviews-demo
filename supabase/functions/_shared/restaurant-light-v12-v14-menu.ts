@@ -2,6 +2,9 @@ import type { RestaurantSource } from './restaurant-light-v12.ts'
 
 export const culinaryWords = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd')
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+export const culinaryKey = (text: string) => text.normalize('NFC').toLowerCase()
+  .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()
+export const ambiguousPlainCulinaryWords = new Set(['sua','hau','chay','ca'])
 const hasPhrase = (text: string, term: string) => Boolean(term) && (' ' + text + ' ').includes(' ' + term + ' ')
 
 const families = {
@@ -31,8 +34,50 @@ const families = {
 }
 const familyLabels = new Map(Object.entries(families).flatMap(([family, {labels}]) =>
   labels.map(label => [culinaryWords(label),family])))
+const exactFamilyLabels = new Map(Object.entries(families).flatMap(([family,{labels}]) =>
+  labels.map(label=>[culinaryKey(label),family])))
 export const v14CategoryLabels = Object.values(families).flatMap(({labels})=>labels)
-export const v14CategoryKey = (label: string) => familyLabels.get(culinaryWords(label))
+export const v14CategoryKey = (label: string, accentSensitive = false) => {
+  if (!accentSensitive) return familyLabels.get(culinaryWords(label))
+  const key = culinaryKey(label)
+  if (ambiguousPlainCulinaryWords.has(key)) return undefined
+  return exactFamilyLabels.get(key) ?? (key===culinaryWords(key) ? familyLabels.get(key) : undefined)
+}
+
+// Explicit unaccented culinary expressions with enough context to distinguish
+// homographs. Isolated tokens such as "ca", "hau" and "sua" provide no proof.
+const unaccentedSeafood = [
+  'hai san','ca hoi','ca mu','ca chim','ca bop','ca ngu','ca chem','bach tuoc',
+  'tom hum','tom tit','cua bien','ghe xanh','muc ong','muc la','so diep','hau nuong mo hanh',
+]
+const unaccentedVegetarian = ['mon chay','thuan chay','nha hang chay','quan chay']
+
+export function hasVietnameseVegetarianPhrase(value: string) {
+  const tokens = value.split(' ')
+  return unaccentedVegetarian.some(alias=>hasPhrase(value,alias)) || tokens.some((token,index)=>
+    token==='chay' && index > 0 && tokens[index-1]!==culinaryWords(tokens[index-1]))
+}
+
+function exactFamilyDish(label: string,key: string,recognizeVeg: boolean): boolean {
+  const value = culinaryKey(label)
+  const plain = culinaryWords(label)
+  if (key === 'vegetarian') {
+    // "com chay" may be crispy rice or vegetarian rice. In a Vietnamese
+    // label with tones, only the literal token "chay" is vegetarian evidence.
+    const clear = hasVietnameseVegetarianPhrase(value)
+    const explicit = /\b(?:vegetarian|vegetarien(?:ne)?|vegan(?:e)?|vegetalien(?:ne)?)\b/.test(plain)
+    if (/\b(?:khong chay|non vegetarian|non vegan)\b/.test(plain)) return false
+    return clear || explicit || (recognizeVeg && reviewedVegetarian(label,true) && !hasPhrase(plain,'chay'))
+  }
+  const family = families[key as keyof typeof families]
+  if (!family) return false
+  if (key === 'seafood') {
+    return !exactFamilyDish(label,'vegetarian',true) && (
+      family.menu.some(term=>hasPhrase(value,culinaryKey(term)))
+      || unaccentedSeafood.some(term=>hasPhrase(value,term)))
+  }
+  return family.menu.some(term=>hasPhrase(value,culinaryKey(term)))
+}
 
 function hasFamilyDish(text: string, key: string) {
   const family = families[key as keyof typeof families]
@@ -69,8 +114,9 @@ function reviewedSteak(label: string) {
     || /\b(?:beef|ribeye|rib eye|striploin|t bone|picanha|angus|tomahawk)\b/.test(plain)
 }
 
-export const hasReviewedVegetarianDish = (menu: string[], recognizeVeg = false) => menu.some(label=>
-  v14CategoryKey(label) !== 'vegetarian' && reviewedVegetarian(label,recognizeVeg))
+export const hasReviewedVegetarianDish = (menu: string[], recognizeVeg = false, accentSensitive = false) => menu.some(label=>
+  v14CategoryKey(label,accentSensitive) !== 'vegetarian' && (accentSensitive
+    ? exactFamilyDish(label,'vegetarian',recognizeVeg) : reviewedVegetarian(label,recognizeVeg)))
 
 const weight = String.raw`\d+(?:[.,]\d+)?\s*(?:kg|grams?|gr|g)\b`
 const weightRange = String.raw`${weight}(?:\s*[/–-]\s*${weight})*`
@@ -93,7 +139,8 @@ export function cleanMenuLabel(label: string) {
 
 type Locale = 'vi' | 'fr'
 const labels = (menu: string[] | undefined) => Array.isArray(menu) ? menu.filter(label=>typeof label==='string') : []
-export function v14Menu(venue: RestaurantSource, locale: Locale, safeText: (label: string)=>string) {
+export function v14Menu(venue: RestaurantSource, locale: Locale, safeText: (label: string)=>string, accentSensitive = false) {
+  const keyOf = accentSensitive ? culinaryKey : culinaryWords
   const normalized = venue.menuCleanupPilot
   // Language arrays are sorted separately by the source and cannot be matched by array index.
   const input = normalized ? labels(normalized[locale] ?? normalized.vi ?? normalized.fr)
@@ -104,7 +151,7 @@ export function v14Menu(venue: RestaurantSource, locale: Locale, safeText: (labe
   for (const value of input) {
     const before = safeText(value)
     const clean = safeText(cleanMenuLabel(value))
-    const key = culinaryWords(clean)
+    const key = keyOf(clean)
     if (!key) {
       dropped.commercialOnly++
       changes.push({reason:'commercialOnly',before,after:null})
@@ -123,24 +170,27 @@ export function v14Menu(venue: RestaurantSource, locale: Locale, safeText: (labe
     }
   }
   const menu = [...terms.values()]
-  const lookup = new Set<string>(menu.map(culinaryWords))
+  const lookup = new Set<string>(menu.map(keyOf))
   const published = new Set(menu)
   const primaryNames = new Set(lookup)
   if (normalized) for (const label of [...labels(normalized.vi),...labels(normalized.fr)]) {
     const clean = safeText(cleanMenuLabel(label))
-    const key = culinaryWords(clean)
+    const key = keyOf(clean)
     if (key) {
       primaryNames.add(key)
       published.add(clean)
     }
   }
   for (const term of venue.menu ?? []) {
-    const key = culinaryWords(cleanMenuLabel(term.name))
+    const key = keyOf(cleanMenuLabel(term.name))
     if (!key || !primaryNames.has(key)) continue
     for (const alias of term.aliases ?? []) {
       if (typeof alias === 'string') {
-        const normalizedAlias = culinaryWords(cleanMenuLabel(alias))
-        if (normalizedAlias) lookup.add(normalizedAlias)
+        const normalizedAlias = keyOf(cleanMenuLabel(alias))
+        if (!normalizedAlias) continue
+        if (accentSensitive && (ambiguousPlainCulinaryWords.has(normalizedAlias)
+          || (normalizedAlias!==key && culinaryWords(normalizedAlias)===culinaryWords(key)))) continue
+        lookup.add(normalizedAlias)
       }
     }
   }
@@ -154,17 +204,23 @@ export const foodTiers = ['category','specialty','menu'] as const
 export type FoodTier = typeof foodTiers[number]
 type TieredVenue = Pick<RestaurantSource,'type'|'cuisines'|'categoryLabels'|'dishSpecialty'|'specialties'>
 export function foodEvidence(venue: TieredVenue, menu: string[], query: CulinaryQuery,
-  categoryKey: (label: string)=>string, reviewedMenu?: string[], recognizeVeg = false) {
+  categoryKey: (label: string)=>string, reviewedMenu?: string[], recognizeVeg = false, accentSensitive = false) {
+  const keyOf = accentSensitive ? culinaryKey : culinaryWords
   // A more specific documented dish takes precedence over broad family mentions in the same phrase.
-  const specific = query.dish.filter(dish=>!v14CategoryKey(dish.label) && !query.categories.includes(categoryKey(dish.label)))
+  const specific = query.dish.filter(dish=>!v14CategoryKey(dish.label,accentSensitive) && !query.categories.includes(categoryKey(dish.label)))
   const hasSpecific = (value: string) => specific.some(dish=>hasPhrase(value,dish.key) || hasPhrase(value,dish.label))
   const matchesCategory = (label: string) => {
-    if (specific.length) return specific.some(dish=>[dish.key,dish.label].includes(culinaryWords(label)))
+    if (specific.length) return specific.some(dish=>[dish.key,dish.label].includes(keyOf(label)))
     const key = categoryKey(label)
-    return query.categories.includes(key) && (!reviewedMenu || key !== 'vegetarian' || reviewedVegetarian(label))
+    return query.categories.includes(key) && (!reviewedMenu || key !== 'vegetarian'
+      || (accentSensitive ? exactFamilyDish(label,key,true) : reviewedVegetarian(label)))
   }
   const matchesKey = (label: string,key: string, isMenu: boolean) => {
     const value = culinaryWords(label)
+    if (accentSensitive && key==='vegetarian') {
+      return exactFamilyDish(label,key,recognizeVeg && isMenu) && (!isMenu || v14CategoryKey(label,true)!=='vegetarian')
+    }
+    if (accentSensitive && key==='seafood') return categoryKey(label)===key || exactFamilyDish(label,key,recognizeVeg)
     if (reviewedMenu && key === 'vegetarian') {
       return reviewedVegetarian(label,recognizeVeg && isMenu) && (!isMenu || v14CategoryKey(label) !== 'vegetarian')
     }
@@ -173,13 +229,15 @@ export function foodEvidence(venue: TieredVenue, menu: string[], query: Culinary
         || (label.includes('|') && hasPhrase(value,'steak') && hasPhrase(value,'bit tet'))
       return reviewedSteak(label) && (!isMenu || !heading)
     }
+    if (accentSensitive) return categoryKey(label)===key
+      || (Object.hasOwn(families,key) ? exactFamilyDish(label,key,recognizeVeg) : hasPhrase(keyOf(label),key))
     return categoryKey(value)===key || (Object.hasOwn(families,key) ? hasFamilyDish(value,key) : hasPhrase(value,key))
   }
   const category = [venue.type ?? '',...(venue.cuisines ?? []),...(venue.categoryLabels ?? [])].filter(matchesCategory)
   const specialty = [venue.dishSpecialty ?? '',...(venue.specialties ?? [])].filter(label=>specific.length
-    ? hasSpecific(culinaryWords(label)) : query.categories.some(key=>matchesKey(label,key,false)))
+    ? hasSpecific(keyOf(label)) : query.categories.some(key=>matchesKey(label,key,false)))
   const menuMatches = specific.length ? menu.filter(hasSpecific) : query.categories.flatMap(key=>
-    (reviewedMenu && (key === 'steak' || key === 'vegetarian') ? reviewedMenu : menu)
+    (reviewedMenu && (accentSensitive || key === 'steak' || key === 'vegetarian') ? reviewedMenu : menu)
       .filter(label=>matchesKey(label,key,true)))
   return {category,specialty,menu:[...new Set(menuMatches)]}
 }

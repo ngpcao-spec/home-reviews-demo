@@ -3,6 +3,72 @@ import { expect, it } from 'vitest'
 import { PGlite } from '@electric-sql/pglite'
 import { readFileSync } from 'node:fs'
 
+it('returns the same catalogue in FR and VI while reporting the actual read path to the service role',async()=>{
+  const db = new PGlite()
+  try {
+    await db.exec(`
+      create role anon; create role authenticated; create role service_role;
+      create schema private;
+      create table private.helpeat_common_rollout(outing_active bool);
+      insert into private.helpeat_common_rollout values(true);
+      create table private.helpeat_common_publication(
+        enabled bool,reconciled_at timestamptz,reports_reconciled_at timestamptz,terms text,outing_revision bigint);
+      insert into private.helpeat_common_publication values(true,now(),now(),'["menu"]',6);
+      create table private.helpeat_common_changes(mask int,report_error text);
+      create table private.helpeat_common_catalog(establishment_id int,outing_core text,reports_fr text,reports_vi text,rating json);
+      insert into private.helpeat_common_catalog values(1,'{"name":"Fixture"}','["FR"]','["VI"]','{"rating":4.5}');
+      create function private.helpeat_common_pending_outing(p_language text,p_terms text)
+      returns json language plpgsql stable as $$
+      begin
+        if exists(select from private.helpeat_common_changes where mask=3) then raise exception 'fixture failed'; end if;
+        return json_build_object('overlay',p_language,'dishTerms',p_terms::json);
+      end;
+      $$;
+      create function public.restaurant_light_v12_helpeat_source(text) returns jsonb language sql stable
+      as $$ select jsonb_build_object('direct',$1) $$;
+    `)
+    const load = (name:string) => readFileSync('scripts/sql/'+name+'.sql','utf8')
+    const common = load('helpeat-common-catalog')
+    const cutover = load('helpeat-common-cutover')
+    const extract = (sql:string,fn:string) => sql.match(new RegExp('create function '+fn.replace('.','\\.')+'\\([\\s\\S]*?\\n\\$\\$;'))![0]
+    for (const fn of ['private.helpeat_common_pending_or_legacy','private.helpeat_common_outing']) await db.exec(extract(common,fn))
+    await db.exec(extract(cutover,'public.helpeat_outing_catalog'))
+
+    const rows = async (fn:string,locale:string) => (await db.query('select * from '+fn+'($1)',[locale])).rows[0]
+    const states = [
+      ['', 'projected'],
+      ['insert into private.helpeat_common_changes values(1,null)', 'overlay'],
+      ["update private.helpeat_common_changes set report_error='fixture'", 'direct'],
+      ['update private.helpeat_common_changes set report_error=null,mask=3', 'direct'],
+      ['delete from private.helpeat_common_changes; update private.helpeat_common_rollout set outing_active=false', 'direct'],
+    ]
+    const old = []
+    for (const [statement] of states) {
+      if (statement) await db.exec(statement)
+      old.push(await Promise.all(['fr','vi'].map(locale=>rows('public.helpeat_outing_catalog',locale))))
+    }
+    await db.exec("update private.helpeat_common_rollout set outing_active=true")
+    await db.exec(load('helpeat-light-v12-c-timing'))
+    for (const role of ['anon','authenticated']) {
+      await db.exec('set role '+role)
+      await expect(rows('public.helpeat_outing_catalog_timed','vi')).rejects.toThrow('permission denied')
+      await db.exec('reset role')
+    }
+    for (const [step,[statement,source]] of states.entries()) {
+      if (statement) await db.exec(statement)
+      for (const [i,locale] of ['fr','vi'].entries()) {
+        const previous = old[step][i]
+        expect(await rows('public.helpeat_outing_catalog',locale)).toEqual(previous)
+        await db.exec('set role service_role')
+        const measured = await rows('public.helpeat_outing_catalog_timed',locale)
+        await db.exec('reset role')
+        expect(measured).toEqual({catalogue:previous.catalogue,revision:previous.revision,source,sql_ms:expect.any(Number)})
+        expect(measured.sql_ms).toBeGreaterThanOrEqual(0)
+      }
+    }
+  } finally { await db.close() }
+},30000)
+
 it('keeps source data and cache server-only and scopes and deduplicates attempts', async()=>{
   const db=new PGlite()
   const a='aaaaaaaa-0000-4000-8000-000000000001', b='bbbbbbbb-0000-4000-8000-000000000002'

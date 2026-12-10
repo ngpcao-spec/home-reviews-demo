@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { placeProfile } from '../../supabase/functions/_shared/google-place-profile.ts'
 import { restaurantV12Handler } from '../../supabase/functions/_shared/restaurant-light-v12-api.ts'
-import { prepare, providerRequest, readSearch, results, validatedChoices, type Catalogue, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
+import { prepare, providerRequest, readSearch, results, validatedChoices, visitTime, type Catalogue, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
+import { readMeasuredOutingCatalogue } from '../../supabase/functions/_shared/restaurant-light-v12-catalogue.ts'
 import { cleanMenuLabel } from '../../supabase/functions/_shared/restaurant-light-v12-v14-menu.ts'
-import { mergeCautions, relevantCautions } from '../../supabase/functions/_shared/restaurant-light-v12-v14-refined.ts'
+import { mergeCautions, relatedMenuLabels, relevantCautions } from '../../supabase/functions/_shared/restaurant-light-v12-v14-refined.ts'
 
 const now = new Date('2026-12-10T09:00:00.000Z')
 const request = { wish:'Hải sản',party:2,locale:'vi',mode:'zone',zone:'Nha Trang',moment:'dinner' }
@@ -16,6 +17,94 @@ const configure = (restaurants: RestaurantSource[], query = request) =>
   prepare(sheet(restaurants),readSearch(query),now,'helpeat','menu_v14')
 
 describe('Light V12 on the V14 Helpeat test channel',()=>{
+  it('requires unambiguous culinary evidence with and without Vietnamese tones',()=>{
+    const catalogue = {
+      restaurants:[
+        venue('Category',{categoryLabels:['Nhà hàng hải sản']}),
+        venue('Specialty',{dishSpecialty:'Hàu nướng'}),
+        venue('Seafood',{menu:terms('Sứa','Hàu','Cá')}),
+        venue('Market',{menu:terms('Sữa','Hấu','Cà')}),
+        venue('Vegetarian',{menu:terms('Cơm chay')}),
+        venue('Crispy rice',{menu:terms('Cơm cháy','Phô mai chảy','Đĩa com chay')}),
+      ],
+      dishTerms:[...terms('Sứa','Sữa','Hàu','Hấu','Cá','Cà','Cơm cháy','Cơm chay'),
+        {name:'Hàu',aliases:['Hấu']}],
+    }
+    const query = (wish:string) => prepare(catalogue,readSearch({...request,wish}),now,'helpeat','menu_v14',{refined:true})
+    const direct = (wish:string) => query(wish).foodMatches?.map(c=>c.name)
+    expect(direct('Hải sản tươi')).toEqual(['Category','Specialty','Seafood'])
+    expect(direct('hai san tuoi')).toEqual(direct('Hải sản tươi'))
+    expect(direct('Món chay')).toEqual(['Vegetarian'])
+    expect(direct('mon chay')).toEqual(['Vegetarian'])
+    expect(direct('Su\u031B\u0301a')).toEqual(direct('Sứa'))
+    expect(direct('Sứa')).toEqual(['Seafood'])
+    expect(direct('Sữa')).toEqual(['Market'])
+    expect(direct('Hấu')).toEqual(['Market'])
+    expect(direct('Cá')).toEqual(['Seafood'])
+    expect(direct('Cà')).toEqual(['Market'])
+    for (const wish of ['sua','hau','ca','chay','com chay']) expect(direct(wish)).toEqual([])
+    const menus = query('Hải sản tươi').candidates.find(c=>c.card.name==='Seafood')?.input.menu
+    expect(menus).toEqual(['Sứa','Hàu','Cá'])
+    expect(relatedMenuLabels(['seafood'],['Cà nướng','Cá nướng','Cá mú hấp','Cá nướngmặn'],true))
+      .toEqual(['Cá nướng','Cá mú hấp'])
+  })
+
+  it('uses exactly the fixed Vietnam minute and preserves legacy requests',()=>{
+    const at = new Date('2026-12-10T15:23:55Z')
+    const nextDay = { ...request, moment:'breakfast', visitDateTime:'2026-12-11T07:00' }
+    expect(visitTime(readSearch(nextDay,true),at)).toEqual({
+      display:'2026-12-11T07:00',instant:'2026-12-11T00:00:00.000Z',context:'2026-12-11T07:00',
+    })
+    expect(visitTime(readSearch({...request,moment:'next'}),at).display).toBe('2026-12-11T07:00')
+    const current = {...request,moment:'now',visitDateTime:'2026-12-10T22:23'}
+    expect(visitTime(readSearch(current,true),at).instant).toBe('2026-12-10T15:23:00.000Z')
+    const more = {...current,seen:['aaaaaaaa-0000-4000-8000-000000000001']}
+    expect(visitTime(readSearch(more,true),new Date('2026-12-10T15:30:00Z')).display).toBe(current.visitDateTime)
+    for (const visitDateTime of ['2026-12-11T07:01','2026-02-30T07:00','2026-12-11T07:00:00','2026-12-11T07:00Z']) {
+      expect(()=>visitTime(readSearch({...nextDay,visitDateTime},true),at)).toThrow('invalidOutingTime')
+    }
+    expect(()=>visitTime(readSearch({...current,visitDateTime:'2026-12-10T22:24'},true),at)).toThrow('invalidOutingTime')
+  })
+
+  it('measures the catalogue body, then records scoped cache timings without GPS or the free text',async()=>{
+    const catalogue: Catalogue = { ...sheet([venue('Menu',{
+      point:{latitude:12.245,longitude:109.19},categoryLabels:['Nhà hàng hải sản'],menu:terms('Hàu nướng'),
+    })]) }
+    const audit: Record<string,unknown>[] = []
+    const timing: Record<string,unknown>[] = []
+    const responseBody = JSON.stringify({catalogue,revision:6,source:'projected',sql_ms:12.5})
+    const handler = restaurantV12Handler({
+      publicHelpeat:true,now:()=>now,model:'terra',
+      authorize:async()=>({user:'fixture',scope:'helpeat:fixture',organization:null}),
+      catalogue:(_org,locale,record)=>readMeasuredOutingCatalogue('https://db.example.test','fake-key',locale,record,async (
+        url,init,
+      )=>{
+        expect(String(url)).toBe('https://db.example.test/rest/v1/rpc/helpeat_outing_catalog_timed')
+        expect(JSON.parse(String(init?.body))).toEqual({p_language:'vi'})
+        return new Response(responseBody)
+      }),
+      reserve:async()=>({state:'ok',result:{choices:[{
+        id:'r1',group:'main',reason:'Réponse archivée.',cautions:[],unknown:[],unmet:[],dish_refs:[1],
+      }]}}),
+      finish:async()=>{throw Error('Cache hit must not write a new result')},
+      providerKey:()=> 'offline-stub',http:async()=>{throw Error('Cache hit must not call provider')},
+      recordSearch:async(_user,data)=>{audit.push(data)},recordTiming:data=>{timing.push(data)},
+    })
+    const response = await handler(new Request('https://helpeat.example.test',{method:'POST',body:JSON.stringify({
+      client:'helpeat',...request,mode:'gps',origin:{latitude:12.2448,longitude:109.1912},
+      wish:'Hải sản, confidential fixture',visitDateTime:'2026-12-10T19:00',
+    })}))
+    expect(response.status).toBe(200)
+    expect((await response.json()).source).toBe('cache')
+    const [event] = timing
+    expect(event).toMatchObject({trace_id:audit[0].trace_id,visit_datetime:'2026-12-10T19:00',cache_hit:true,
+      candidate_count:1,audit_stored:true,usage:{input_tokens:0,output_tokens:0,reasoning_tokens:0,estimated_usd:0},
+      catalogue_read:{source:'projected',revision:6,sql_ms:12.5,bytes:new TextEncoder().encode(responseBody).length,
+        rpc_ms:expect.any(Number),transfer_ms:expect.any(Number)},
+      stages:{auth_ms:expect.any(Number),preselection_ms:expect.any(Number),prompt_ms:expect.any(Number),cache_ms:expect.any(Number)},
+      total_ms:expect.any(Number),audit_write_ms:expect.any(Number)})
+    expect(JSON.stringify([audit,timing])).not.toMatch(/latitude|longitude|12\.2448|109\.1912|confidential fixture/)
+  })
   it('orders category, specialty and menu evidence before scores and retains complementary candidates',()=>{
     const closed = placeProfile([{cid:'1',language:'vi',scrapedAt:now.toISOString(),countryCode:'VN',reviews:[],
       openingHours:[{day:'Thursday',hours:'Closed'}]}],
@@ -268,11 +357,11 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
     })
     const send = () => new Request('https://helpeat.example.test',{method:'POST',body:JSON.stringify({client:'helpeat',...request})})
     const test = await handler('test')(send())
-    expect(test.headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-2')
+    expect(test.headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-3')
     expect((await test.json()).main[0].suggestedDishes).toEqual(['Cua sốt bơ'])
     const publicRoute = handler(undefined,true)
     const publicResponse = await publicRoute(send())
-    expect(publicResponse.headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-2')
+    expect(publicResponse.headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-3')
     expect((await publicResponse.json()).main[0].suggestedDishes).toEqual(['Cua sốt bơ'])
     const forbidden = await publicRoute(new Request('https://helpeat.example.test',{method:'POST',
       body:JSON.stringify({client:'home',organization:'aaaaaaaa-0000-4000-8000-000000000001',...request})}))

@@ -111,7 +111,7 @@ const edgeRequest=async (side,scenario=cases[0])=>{
   assert.ok(rpc)
   const payload=JSON.parse(Buffer.from(data))
   assert.equal(payload.source,'presel')
-  assert.match(r.headers.get('x-helpeat-cache-version'),/menu-v14-c-2/)
+  assert.match(r.headers.get('x-helpeat-cache-version'),/menu-v14-c-3/)
   return {ms:wall,rpc_ms:round(rpc.ms),rpc_bytes:rpc.bytes,api_body_bytes:data.byteLength,
     cache_version:r.headers.get('x-helpeat-cache-version'),
     projected:rpc.projected??null,digest:sha256(JSON.stringify(payload))}

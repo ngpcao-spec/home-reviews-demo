@@ -1,4 +1,4 @@
-import { culinaryWords, v14CategoryKey } from './restaurant-light-v12-v14-menu.ts'
+import { culinaryKey, culinaryWords, v14CategoryKey } from './restaurant-light-v12-v14-menu.ts'
 
 type Wish = {feature:string;expected:boolean}
 type Fact = boolean | 'conflicted'
@@ -12,11 +12,16 @@ const relatedMenus: Record<string,RegExp> = {
   japanese: /\b(?:teriyaki|tataki|korean bbq|korean barbecue|kimchi soup|kim chi jjigae|canh kim chi|com chien kim chi|com chien kimchi|bibimbap|bulgogi|tokbokki|gimbap|com tron han quoc)\b/,
 }
 
-export function relatedMenuLabels(categories: string[], menu: string[]) {
+const seafoodInContext = /(?:^| )(?:fish|poisson|cá|ca (?:hoi|mu|chim|bop|ngu|chem)) (?:.* )?(?:nướng|chiên|hấp|sốt|nuong|chien|hap|sot|grilled|fried|poêle)(?: |$)|(?:^| )(?:grilled|fried) (?:.* )?(?:fish|cá|poisson)(?: |$)/u
+const steakInContext = /(?:^| )(?:bbq|barbecue|spareribs|ribs|sườn nướng|grilled beef|bò nướng|hamburger steak|combo thịt bò)(?: |$)/u
+
+export function relatedMenuLabels(categories: string[], menu: string[], accentSensitive = false) {
   return menu.filter(label=>categories.some(category=>{
-    const matcher=relatedMenus[category]
     const value=culinaryWords(label)
-    return matcher?.test(value) && !/\b(?:nuoc mam|fish sauce|soya sauce|an lien|mi goi|instant)\b/.test(value)
+    const matches = accentSensitive && category==='seafood' ? seafoodInContext.test(culinaryKey(label))
+      : accentSensitive && category==='steak' ? steakInContext.test(culinaryKey(label))
+      : relatedMenus[category]?.test(value)
+    return matches && !/\b(?:nuoc mam|fish sauce|soya sauce|an lien|mi goi|instant)\b/.test(value)
   }))
 }
 
@@ -35,18 +40,23 @@ const menuCuisine: [RegExp,string][] = [
   [/\b(?:bourguignon|bourguignonne|vol au vent|coquilles saint jacques)\b/,'french'],
   [/\b(?:bun|pho|com tam|banh canh|hu tieu)\b/,'vietnamese'],
 ]
-export function cuisineGroups(declared: string[], specialties: string[], menu: string[]) {
+export function cuisineGroups(declared: string[], specialties: string[], menu: string[], accentSensitive = false) {
   const known=declared.filter(label=>namedCuisines.has(label))
   const specific=known.filter(label=>!broad.has(label))
   if (specific.length) return specific
   const specialtyGroups = specialties.flatMap(label=>{
-    const key=v14CategoryKey(label)
+    const key=v14CategoryKey(label,accentSensitive)
     return key ? [key] : []
   })
   if (specialtyGroups.length) return [...new Set(specialtyGroups)]
   if (known.length) return known
   const dishes = menu.map(culinaryWords)
-  return menuCuisine.flatMap(([pattern,key])=>dishes.some(label=>pattern.test(label)) ? [key] : [])
+  return menuCuisine.flatMap(([pattern,key])=>{
+    const matched = accentSensitive && key==='vietnamese'
+      ? menu.some(label=>/(?:^| )(?:bún|phở|cơm tấm|bánh canh|hủ tiếu)(?: |$)/u.test(culinaryKey(label)))
+      : dishes.some(label=>pattern.test(label))
+    return matched ? [key] : []
+  })
 }
 
 export function variedDiscovery<T extends {cuisines:string[];declaredCuisines:string[]}>(available: T[], resultCount: number) {

@@ -1,10 +1,11 @@
 import { prepare, providerRequest, readSearch, results, searchIdentity, validatedChoices, version, type Catalogue, type V12InputFormat } from './restaurant-light-v12.ts'
+import type { CatalogueRead } from './restaurant-light-v12-catalogue.ts'
 
 type Audience = {kind:'home'; organization:string} | {kind:'helpeat'}
 type Identity = {user:string; scope:string; organization:string | null}
 type Options = {
   authorize:(request:Request,audience:Audience)=>Promise<Identity>
-  catalogue:(organization:string|null,locale:string)=>Promise<Catalogue>
+  catalogue:(organization:string|null,locale:string,record?: (read:CatalogueRead)=>void)=>Promise<Catalogue>
   reserve?:(user:string,hash:string)=>Promise<{state:string; id?:string; result?:unknown}>
   finish?:(id:string,result:unknown,metrics:Record<string,unknown>)=>Promise<void>
   recordSearch?:(user:string,search:Record<string,unknown>)=>Promise<void>
@@ -16,6 +17,7 @@ type Options = {
   testConciseReason?:boolean
   testCatalogueV14?:boolean
   publicHelpeat?:boolean
+  recordTiming?:(value:Record<string,unknown>)=>void
   prices?:{input:number; cached:number; output:number}
   http?: typeof fetch
   now?:()=>Date
@@ -47,7 +49,7 @@ export function restaurantV12Handler(options: Options) {
   const v14 = options.publicHelpeat === true || options.channel === 'test' && options.testCatalogueV14 === true
   const format = v14 ? 'compact_v1' : options.channel === 'test' ? options.testInputFormat : undefined
   const conciseReason = options.channel === 'test' && options.testConciseReason === true
-  const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null, v14 ? 'menu-v14-c-2' : null].filter(Boolean).join(':')
+  const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null, v14 ? 'menu-v14-c-3' : null].filter(Boolean).join(':')
   const headers = {'Access-Control-Allow-Origin':options.origin ?? 'https://ngpcao-spec.github.io',
     'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization,apikey,x-client-info,content-type',
     'Cache-Control':'no-store','Vary':'Origin',
@@ -62,6 +64,13 @@ export function restaurantV12Handler(options: Options) {
     if (request.method === 'OPTIONS') return new Response(null,{status:204,headers})
     if (request.method !== 'POST') return reply({error:'invalidOuting'},405)
     const startedSearch = performance.now()
+    const received = now()
+    const trace = options.publicHelpeat ? crypto.randomUUID() : null
+    const stages: Record<string,number> = {}
+    let catalogueRead: CatalogueRead | null = null
+    let visit: string | null = null
+    const elapsed = (started:number) => Math.round(performance.now()-started)
+    const stage = (key:string,started:number) => { if (trace) stages[key] = elapsed(started) }
     let audit: {identity:Identity; candidates:string[]; reportCount:number; run:string|null; sentToAi:boolean} | null = null
     const record = async (source:string, returned:string[], error:string|null, metrics?:Record<string,unknown>) => {
       if (!audit || !options.recordSearch) return
@@ -69,17 +78,33 @@ export function restaurantV12Handler(options: Options) {
       const event = {version,scope:identity.organization ? 'home' : 'helpeat',source,cache_hit:source==='cache',
         ...(options.channel ? {channel:options.channel} : {}),
         ...(!identity.organization && cacheVersion ? {cache_version:cacheVersion} : {}),
-        duration_ms:Math.round(performance.now()-startedSearch),candidate_count:candidates.length,candidate_ids:candidates,
+        duration_ms:elapsed(startedSearch),candidate_count:candidates.length,candidate_ids:candidates,
         report_count:reportCount,recommended_ids:returned,run_id:run,sent_to_ai:sentToAi,error,metrics:metrics??null}
-      try { await options.recordSearch(identity.user,event) }
+      const usage = sentToAi ? {
+        input_tokens:metrics?.input_tokens??null,output_tokens:metrics?.output_tokens??null,
+        reasoning_tokens:metrics?.reasoning_tokens??null,estimated_usd:metrics?.estimated_usd??null,
+      } : {input_tokens:0,output_tokens:0,reasoning_tokens:0,estimated_usd:0}
+      const diagnostics = trace ? {trace_id:trace,visit_datetime:visit,catalogue_read:catalogueRead,stages,usage} : {}
+      const loggingStarted = performance.now()
+      let auditStored = false
+      try { await options.recordSearch(identity.user,{...event,...diagnostics});auditStored=true }
       catch { console.error('restaurant_light_v12_search_audit_unavailable', JSON.stringify(event)) }
+      if (trace) {
+        const completed = {...diagnostics,event:'helpeat_light_v12_timing',cache_hit:source==='cache',
+          candidate_count:candidates.length,source,audit_stored:auditStored,
+          audit_write_ms:elapsed(loggingStarted),total_ms:elapsed(startedSearch)}
+        if (options.recordTiming) options.recordTiming(completed)
+        else console.info(JSON.stringify(completed))
+      }
     }
     try {
       const raw = await readBody(request)
       if (!raw || !['home','helpeat'].includes(raw?.client)
         || raw.client==='home' && (typeof raw.organization!=='string' || !uuid.test(raw.organization))) throw Error('invalidOuting')
       if (options.publicHelpeat && raw.client!=='helpeat') throw Error('FORBIDDEN')
+      const authStarted = performance.now()
       const identity = await options.authorize(request,raw.client==='home' ? {kind:'home',organization:raw.organization} : {kind:'helpeat'})
+      stage('auth_ms',authStarted)
       if (raw.action === 'access') return reply({version})
       if (raw.action === 'zones') {
         const catalog = await options.catalogue(identity.organization,raw.locale==='fr'?'fr':'vi')
@@ -88,9 +113,14 @@ export function restaurantV12Handler(options: Options) {
       }
       audit = {identity,candidates:[],reportCount:0,run:null,sentToAi:false}
       if (raw.action !== undefined && raw.action !== 'search') throw Error('invalidOuting')
-      const search = readSearch(raw)
-      const p = prepare(await options.catalogue(identity.organization,search.locale),search,now(),raw.client,v14?'menu_v14':'legacy',
+      const search = readSearch(raw,v14 && raw.client==='helpeat')
+      const catalogue = await options.catalogue(identity.organization,search.locale,
+        trace ? read=>{catalogueRead=read} : undefined)
+      const preparationStarted = performance.now()
+      const p = prepare(catalogue,search,search.visitDateTime ? received : now(),raw.client,v14?'menu_v14':'legacy',
         {refined:v14})
+      stage('preselection_ms',preparationStarted)
+      visit = p.visit.display
       audit.candidates = p.candidates.map(c=>c.card.id)
       audit.reportCount = p.candidates.filter(c=>c.input.report).length
       const respond = async (choices:ReturnType<typeof validatedChoices>,source:string,error:string|null=null,
@@ -102,10 +132,14 @@ export function restaurantV12Handler(options: Options) {
       if (!p.candidates.length) return await respond(null,'presel',p.unresolved?'unsupported_mandatory_criterion':null)
       const key = options.providerKey?.()
       if (!key || !options.reserve || !options.finish) return await respond(null,'presel','ai_disabled')
+      const promptStarted = performance.now()
       const input = providerRequest(p,options.model,format,conciseReason)
+      stage('prompt_ms',promptStarted)
       const cacheScope = !identity.organization && cacheVersion
         ? identity.scope+':'+cacheVersion : identity.scope
+      const cacheStarted = performance.now()
       const attempt = await options.reserve(identity.user,await searchIdentity(p,cacheScope,input,format))
+      stage('cache_ms',cacheStarted)
       audit.run = attempt.id ?? null
       if (attempt.state === 'ok') {
         const choices = validatedChoices(attempt.result,p)
@@ -134,6 +168,7 @@ export function restaurantV12Handler(options: Options) {
         errorCode = signal.aborted ? 'provider_timeout'
           : error instanceof Error && /^provider_/.test(error.message) ? error.message : 'provider_error'
       }
+      stage('ai_ms',started)
       const usage = provider?.usage ?? {}
       const count = (x:unknown):number|null => typeof x==='number' && Number.isInteger(x) && x>=0 ? x : null
       const inputTokens = count(usage.input_tokens), outputTokens = count(usage.output_tokens)
@@ -150,8 +185,10 @@ export function restaurantV12Handler(options: Options) {
         reasoning_tokens:count(usage.output_tokens_details?.reasoning_tokens),cached_input_tokens:cached,
         cache_write_30m_tokens:written30m,cache_write_12h_tokens:written12h,estimated_usd:cost,
         duration_ms:Math.round(performance.now()-started),candidates:p.candidates.length,results:choices?.length??0,error:errorCode}
+      const writingStarted = performance.now()
       try { await options.finish(attempt.id,choices?{choices}:null,metrics) }
       catch { errorCode ??= 'cache_write_failed' }
+      stage('result_write_ms',writingStarted)
       return await respond(choices,choices?'ai':'fallback',errorCode,metrics)
     } catch (error) {
       const code = error instanceof Error ? error.message : ''

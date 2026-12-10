@@ -6,7 +6,7 @@ import { taxonomyValue } from './google-place-taxonomy.ts'
 import { shortlistPreferences } from './shortlist-preferences.ts'
 import { privateReportText } from './recommendation-report-facts.ts'
 import { compactProviderInput } from './restaurant-light-v12-compact.ts'
-import { cleanMenuLabel, culinaryWords, foodEvidence, foodTiers, hasReviewedVegetarianDish, hasVegetarianDish, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
+import { ambiguousPlainCulinaryWords, cleanMenuLabel, culinaryKey, culinaryWords, foodEvidence, foodTiers, hasReviewedVegetarianDish, hasVegetarianDish, hasVietnameseVegetarianPhrase, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
 import { candidatesWithDocumentedWishes, compareRelatedMenus, cuisineGroups, mergeCautions, relatedMenuLabels, relevantCautions, variedDiscovery } from './restaurant-light-v12-v14-refined.ts'
 
 export const version = 'recommendation-ai-light-v12'
@@ -39,7 +39,8 @@ type Choice = { id: string; group: Group; reason: string; cautions: string[]; un
   dish_refs?: number[] }
 type Search = {
   party: number; locale: 'vi' | 'fr'; wish: string; mode: 'gps' | 'zone'; origin: Point | null; zone: string
-  moment: 'next' | 'now' | 'lunch' | 'dinner' | 'custom'; dateTime: string; seen: string[]
+  moment: 'next' | 'now' | 'breakfast' | 'lunch' | 'dinner' | 'custom'; dateTime: string; seen: string[]
+  visitDateTime?: string
 }
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const words = culinaryWords
@@ -71,16 +72,21 @@ const featureLabel: Record<string, [string, string]> = {
   wheelchair_entrance: ['accès en fauteuil','lối vào cho xe lăn'], live_music: ['musique en direct','nhạc sống'],
 }
 const wall = (value: Date): string => new Date(+value + 7 * 3_600_000).toISOString().slice(0, 16)
-const culinaryCategory = (label:string) => Object.entries(extraCulinary)
+const knownCulinaryCategory = (label:string) => Object.entries(extraCulinary)
   .find(([key,names])=>[key,...names].some(value=>words(value)===words(label)))?.[0]
-  ?? taxonomyValue('specialties',label) ?? taxonomyValue('cuisines',label) ?? taxonomyValue('usages',label) ?? words(label)
-const v14Category = (label:string) => v14CategoryKey(label) ?? culinaryCategory(label)
+  ?? taxonomyValue('specialties',label) ?? taxonomyValue('cuisines',label) ?? taxonomyValue('usages',label)
+const culinaryCategory = (label:string) => knownCulinaryCategory(label) ?? words(label)
+const v14Category = (label:string, accentSensitive = false) => v14CategoryKey(label,accentSensitive)
+  ?? (accentSensitive ? (v14CategoryKey(label) ? null : knownCulinaryCategory(label)) ?? culinaryKey(label) : culinaryCategory(label))
 
-export function readSearch(value: unknown): Search {
+export function readSearch(value: unknown, allowFixedVisit = false): Search {
   const x = value as Partial<Search> | null
+  const fixed = allowFixedVisit && x?.visitDateTime !== undefined
   if (!x || !Number.isInteger(x.party) || x.party! < 2 || x.party! > 100
     || !['vi','fr'].includes(x.locale ?? '') || !['gps','zone'].includes(x.mode ?? '')
-    || !['next','now','lunch','dinner','custom'].includes(x.moment ?? '')) throw Error('invalidOuting')
+    || !(fixed ? ['breakfast','lunch','dinner','now','custom'] : ['next','now','lunch','dinner','custom'])
+      .includes(x.moment ?? '')) throw Error('invalidOuting')
+  if (fixed && (typeof x.visitDateTime !== 'string' || !x.visitDateTime)) throw Error('invalidOutingTime')
   const zone = typeof x.zone === 'string' ? x.zone.trim() : ''
   if (x.mode === 'zone' && (!words(zone) || zone.length > 150)) throw Error('outingChooseZone')
   if (x.mode === 'gps' && (!x.origin || !validPoint(x.origin))) throw Error('outingGpsUnavailable')
@@ -91,6 +97,7 @@ export function readSearch(value: unknown): Search {
     party: x.party!, locale: x.locale!, wish: checkedRecommendationPreference(x.wish ?? ''),
     mode: x.mode!, origin: x.mode === 'gps' ? x.origin! : null, zone: x.mode === 'zone' ? zone : '',
     moment: x.moment!, dateTime: typeof x.dateTime === 'string' ? x.dateTime : '', seen: uniq(x.seen ?? []).sort(),
+    ...(fixed ? {visitDateTime:x.visitDateTime} : {}),
   }
 }
 
@@ -99,8 +106,14 @@ export function visitTime(search: Search, now: Date) {
   const today = local.slice(0, 10)
   const time = local.slice(11)
   let dateTime: string
-  if (search.moment === 'now') return { instant: now.toISOString(), display: local, context: today + ':' + time.slice(0,3) + (Math.floor(Number(time.slice(3))/15)*15).toString().padStart(2,'0') }
-  if (search.moment === 'custom') dateTime = search.dateTime
+  const fixed = search.visitDateTime
+  if (fixed) {
+    dateTime = fixed
+    const mealHours = { breakfast:'07:00',lunch:'12:00',dinner:'19:00' }
+    const scheduled = mealHours[search.moment as keyof typeof mealHours]
+    if (scheduled && dateTime.slice(11)!==scheduled) throw Error('invalidOutingTime')
+  } else if (search.moment === 'now') return { instant: now.toISOString(), display: local, context: today + ':' + time.slice(0,3) + (Math.floor(Number(time.slice(3))/15)*15).toString().padStart(2,'0') }
+  else if (search.moment === 'custom') dateTime = search.dateTime
   else if (search.moment === 'lunch' || search.moment === 'dinner') dateTime = today + (search.moment === 'lunch' ? 'T12:00' : 'T19:00')
   else {
     const next = time < '09:30' ? '07:00' : time < '14:00' ? '12:00' : time < '21:30' ? '19:00' : null
@@ -109,31 +122,68 @@ export function visitTime(search: Search, now: Date) {
   }
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(dateTime)) throw Error('invalidOutingTime')
   const instant = new Date(dateTime + '+07:00')
-  if (!Number.isFinite(+instant) || wall(instant) !== dateTime || +instant < +now - 60_000) throw Error('invalidOutingTime')
+  // Pagination keeps the visit used for the previous cards, even after the
+  // provider's response has carried the request into the next minute.
+  const pastAllowance = fixed && search.seen.length ? 2 * 3_600_000 : 60_000
+  if (!Number.isFinite(+instant) || wall(instant) !== dateTime || +instant < +now - pastAllowance
+    || (fixed && search.moment==='now' && dateTime>local)) throw Error('invalidOutingTime')
   return { instant: instant.toISOString(), display: dateTime, context: dateTime }
 }
 
-function termsFor(catalogue: Catalogue, menus?: Map<string, ReturnType<typeof v14Menu>>) {
+function termsFor(catalogue: Catalogue, menus?: Map<string, ReturnType<typeof v14Menu>>, accentSensitive = false) {
   const normalized: Term[] = menus ? [...menus.values()].flatMap(({menu})=>menu.map(name=>({name}))) : []
+  const keyOf = accentSensitive ? culinaryKey : words
   return [...catalogue.dishTerms, ...catalogue.restaurants.flatMap(r => r.menu ?? []), ...normalized]
-    .flatMap(term => uniq([words(term.name), ...list(term.aliases).map(words)]).map(label => ({ key: words(term.name), label })))
+    .flatMap(term => {
+      const key = keyOf(term.name)
+      return uniq([key,...list(term.aliases).map(keyOf)])
+        .filter(label=>!accentSensitive || label===key || words(label)!==words(key))
+        .map(label=>({key,label}))
+    })
     .sort((a,b) => b.label.length-a.label.length)
 }
 
 function culinaryTerms(text: string, all: ReturnType<typeof termsFor>, labels: string[],
-  category = culinaryCategory) {
+  category = culinaryCategory, accentSensitive = false) {
+  const keyOf = accentSensitive ? culinaryKey : words
+  const query = keyOf(text)
+  const identities = new Map<string,Set<string>>()
+  if (accentSensitive) for (const {label,key} of all) {
+    const plain = words(label)
+    const known = identities.get(plain)
+    if (known) known.add(key)
+    else identities.set(plain,new Set([key]))
+  }
+  const matches = (label:string,key:string,controlled = false) => {
+    const plain = words(label)
+    if (!accentSensitive) return phrase(query,plain)
+    if (label!==plain && phrase(query,label)) return true
+    if (ambiguousPlainCulinaryWords.has(plain) || !phrase(query,plain)) return false
+    if (controlled) return true
+    const known = [...(identities.get(plain) ?? [])]
+    const accented = known.filter(name=>name!==words(name))
+    const canonical = accented.length ? accented : known
+    return canonical.length===0 || (canonical.length===1 && canonical[0]===key)
+  }
   const found: { key: string; label: string }[] = []
-  for (const item of all) if (item.label.length >= 3 && phrase(text,item.label)
+  for (const item of all) if ((item.label.length >= 3 || accentSensitive && ambiguousPlainCulinaryWords.has(words(item.label)))
+    && matches(item.label,item.key)
     && !found.some(f => f.key === item.key || phrase(f.label,item.label))) found.push(item)
   const categories = uniq([...labels, ...Object.entries(extraCulinary).flatMap(([key, names]) => [key,...names])]
     .filter(label => words(label).length >= 3 && !['restaurant','nha hang','quan an','quan','cafe'].includes(words(label))
-      && phrase(text,words(label)))
+      && matches(keyOf(label),keyOf(label),Boolean(v14CategoryKey(label,true))))
     .map(category))
   return { dish: found, categories }
 }
 
-function wishes(text: string): Wish[] {
+function wishes(text: string, accentSensitive = false): Wish[] {
+  const literal = culinaryKey(text)
+  const plain = words(text)
+  const explicitPlantBased = /\b(?:vegetarien(?:ne)?|vegetarian|vegan(?:e)?|vegetalien(?:ne)?)\b/.test(plain)
+  const vietnamesePlantBased = hasVietnameseVegetarianPhrase(literal)
   const basic = shortlistPreferences({ geography:'not_requested' },text).features.map(({feature,expected}) => ({feature,expected}))
+    .filter(({feature})=>!accentSensitive || !['vegetarian_options','vegan_options'].includes(feature)
+      || explicitPlantBased || vietnamesePlantBased)
   for (const [feature, aliases] of Object.entries(extraFeatures)) {
     const clause = text.split(/[;,!.?\n]/).map(words).find(value => aliases.some(label => phrase(value,words(label))))
     if (clause && !negation.test(clause)) basic.push({feature,expected:true})
@@ -141,12 +191,13 @@ function wishes(text: string): Wish[] {
   return basic
 }
 
-function interpret(search: Search, catalogue: Catalogue, menus?: Map<string, ReturnType<typeof v14Menu>>) {
-  const terms = termsFor(catalogue,menus)
-  const category = menus ? v14Category : culinaryCategory
+function interpret(search: Search, catalogue: Catalogue, menus?: Map<string, ReturnType<typeof v14Menu>>, accentSensitive = false) {
+  const terms = termsFor(catalogue,menus,accentSensitive)
+  const category = menus ? (label:string)=>v14Category(label,accentSensitive) : culinaryCategory
   const labels = uniq(['hải sản','fruits de mer','seafood',...(menus ? v14CategoryLabels : []),...catalogue.restaurants.flatMap(r =>
     [r.type ?? '',...list(r.cuisines),...list(r.specialties),...list(r.usages),...list(r.categoryLabels)])])
-  const soft = culinaryTerms(search.wish.split(/[;,!.?\n]/).map(words).filter(clause=>!negation.test(clause)).join(' '),terms,labels,category)
+  const soft = culinaryTerms(search.wish.split(/[;,!.?\n]/).filter(clause=>!negation.test(words(clause))).join(' '),
+    terms,labels,category,accentSensitive)
   const requirements: {feature?: Wish; food?: ReturnType<typeof culinaryTerms>; capacity?: number}[] = []
   let unresolved = false
   const constraintWords = (s:string) => words(s).replace(mandatory,' ')
@@ -161,23 +212,24 @@ function interpret(search: Search, catalogue: Catalogue, menus?: Map<string, Ret
     for (const item of items) {
       const size = /^(?:du |au moins |it nhat )?(\d{1,3}) (?:nguoi|personnes|people|convives)$/.exec(item)
       if (size) { requirements.push({capacity:Number(size[1])}); continue }
-      const itemFeatures = wishes(source).filter(({feature})=>[
+      const itemFeatures = wishes(source,accentSensitive).filter(({feature})=>[
         ...(extraFeatures[feature] ?? []),...(featureLabel[feature] ?? []),
         ...(feature === 'air_conditioning' ? ['điều hòa','clim'] : []),
       ].some(s=>constraintWords(s)===item))
       const label = itemFeatures[0]
       if (label && itemFeatures.length === 1) { requirements.push({feature:label}); continue }
-      const food = culinaryTerms(clause,terms,labels,category)
+      const food = culinaryTerms(accentSensitive ? source : clause,terms,labels,category,accentSensitive)
       if (!negation.test(item)) {
         const dish = food.dish.filter(d=>constraintWords(d.label)===item)
-        const categories = labels.filter(l=>constraintWords(l)===item)
-          .flatMap(l=>culinaryTerms(words(l),[],labels,category).categories)
+        const categories = labels.filter(l=>constraintWords(l)===item).flatMap(l=>accentSensitive
+          ? food.categories.filter(key=>key===category(l))
+          : culinaryTerms(words(l),[],labels,category).categories)
         if (dish.length || categories.length) { requirements.push({food:{dish,categories:uniq(categories)}}); continue }
       }
       unresolved = true
     }
   }
-  return { soft, desires:wishes(search.wish), requirements, unresolved }
+  return { soft, desires:wishes(search.wish,accentSensitive), requirements, unresolved }
 }
 
 function opening(hours: Hours | undefined, when: string) {
@@ -277,13 +329,16 @@ function hoursView(hours: Hours | undefined) {
 
 export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
   audience: keyof typeof recommendationLimits = 'helpeat', format: 'legacy'|'menu_v14' = 'legacy',
-  simulation: { adaptive?:boolean; verifyCulinaryEvidence?:boolean; refined?:boolean } = {}) {
+  simulation: { adaptive?:boolean; verifyCulinaryEvidence?:boolean; refined?:boolean; accentSensitive?:boolean } = {}) {
   const limits = recommendationLimits[audience]
   const visit = visitTime(search,now)
+  const accentSensitive = audience==='helpeat' && format==='menu_v14' && Boolean(simulation.refined)
+    && simulation.accentSensitive!==false
+  const keyOf = accentSensitive ? culinaryKey : culinaryWords
   const menus = audience === 'helpeat' && format === 'menu_v14'
-    ? new Map(catalogue.restaurants.map(r=>[r.id,v14Menu(r,search.locale,safeText)])) : undefined
+    ? new Map(catalogue.restaurants.map(r=>[r.id,v14Menu(r,search.locale,safeText,accentSensitive)])) : undefined
   const refined = Boolean(menus && simulation.refined)
-  const intent = interpret(search,catalogue,menus)
+  const intent = interpret(search,catalogue,menus,accentSensitive)
   const sought = intent.soft.dish.length > 0 || intent.soft.categories.length > 0
   const discovery = !sought && !intent.desires.length
   const plantBased = intent.soft.categories.includes('vegetarian')
@@ -302,9 +357,10 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
     const r = enrich(raw,audience==='helpeat')
     const menu = menus?.get(r.id)
     const reviewedMenu = simulation.verifyCulinaryEvidence || refined ? menu?.published : undefined
-    const evidence = (query: typeof intent.soft) => foodEvidence(r,menu?.lookup ?? [],query,v14Category,reviewedMenu,refined)
+    const evidence = (query: typeof intent.soft) => foodEvidence(r,menu?.lookup ?? [],query,
+      label=>v14Category(label,accentSensitive),reviewedMenu,refined,accentSensitive)
     const documentedVegetarian = menu && (reviewedMenu
-      ? hasReviewedVegetarianDish(menu.menu,refined) : hasVegetarianDish(menu.menu.map(words)))
+      ? hasReviewedVegetarianDish(menu.menu,refined,accentSensitive) : hasVegetarianDish(menu.menu.map(words)))
     const wishState = (wish: Wish, strict = false) => {
       const state = featureState(r,wish,strict)
       const declared = r.features[wish.feature]
@@ -323,9 +379,9 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
     const confirmed = statuses.filter(f=>f.state==='known').length
     const contradicted = statuses.filter(f=>f.state==='unmet').length
     const groupFit = r.capacity === null ? (r.features.groups === true ? 2 : 1) : r.capacity >= search.party ? 3 : 0
-    const related = refined && sought ? relatedMenuLabels(intent.soft.categories,menu?.published ?? []) : []
+    const related = refined && sought ? relatedMenuLabels(intent.soft.categories,menu?.published ?? [],accentSensitive) : []
     const declaredCuisines = refined ? list(r.cuisines) : []
-    const cuisines = refined ? cuisineGroups(declaredCuisines,r.specialties,menu?.published ?? []) : []
+    const cuisines = refined ? cuisineGroups(declaredCuisines,r.specialties,menu?.published ?? [],accentSensitive) : []
     return [{ r,hours,distance,match,statuses,confirmed,contradicted,groupFit,menu,proof,related,cuisines,declaredCuisines,
       foodTier:evidenceIndex < 0 ? null : foodTiers[evidenceIndex] }]
   }).sort((a,b)=>b.match-a.match || b.confirmed-a.confirmed || a.contradicted-b.contradicted
@@ -415,14 +471,18 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
         positive:r.notes.positive.filter(point=>point.category!=='price'),
         negative:negatives,
       } : undefined }
-    const evidenceDishes = new Set((group==='alternative' ? c.related : c.proof?.menu ?? []).map(culinaryWords))
+    const evidenceDishes = new Set((group==='alternative' ? c.related : c.proof?.menu ?? []).map(keyOf))
     if (refined && group==='main' && evidenceDishes.size) for (const term of r.menu ?? []) {
-      if (term.aliases?.some(alias=>evidenceDishes.has(culinaryWords(cleanMenuLabel(alias))))) {
-        evidenceDishes.add(culinaryWords(cleanMenuLabel(term.name)))
+      const name = keyOf(cleanMenuLabel(term.name))
+      if (term.aliases?.some(alias=>{
+        const key = keyOf(cleanMenuLabel(alias))
+        return evidenceDishes.has(key) && (!accentSensitive || key===name || words(key)!==words(name))
+      })) {
+        evidenceDishes.add(name)
       }
     }
     const preferredDishes = refined && evidenceDishes.size
-      ? input.menu.flatMap((label,index)=>evidenceDishes.has(culinaryWords(label)) ? [index+1] : []) : []
+      ? input.menu.flatMap((label,index)=>evidenceDishes.has(keyOf(label)) ? [index+1] : []) : []
     return { id:ids.get(r.id)!, group, card, input, hoursTimezone:r.hours?.timezone, foodTier:c.foodTier, menuStats:c.menu,
       alternativeEvidence:c.related,cuisines:c.cuisines,wishCoverage:coverage.includes(c),preferredDishes,
       limitations: {unknown:labels('unknown'),unmet:labels('unmet')} }

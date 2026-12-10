@@ -1,6 +1,7 @@
 import { assertMembership, requireUser } from './auth.ts'
 import { restaurantV12Handler } from './restaurant-light-v12-api.ts'
 import type { Catalogue } from './restaurant-light-v12.ts'
+import { readMeasuredOutingCatalogue } from './restaurant-light-v12-catalogue.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 
 const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
@@ -23,7 +24,10 @@ export function createRestaurantLightV12Edge({test = false, useCommonPilotCatalo
       if (error || context.user.is_anonymous || data!==context.user.id) throw Error('FORBIDDEN')
       return {user:context.user.id,scope:test?'helpeat:test':'helpeat',organization:null}
     },
-    async catalogue(organization,language) {
+    async catalogue(organization,language,record) {
+      if (publicHelpeat && organization === null) {
+        return readMeasuredOutingCatalogue(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,language,record)
+      }
       if ((commonCatalogue || projection) && organization === null) {
         const source = commonCatalogue ? 'helpeat_outing_catalog' : 'restaurant_light_v12_test_projected_source'
         const {data,error} = await adminClient.rpc(source,{p_language:language}).single()
