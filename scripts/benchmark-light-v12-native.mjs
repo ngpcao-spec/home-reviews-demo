@@ -9,8 +9,9 @@ import { createServer } from 'node:net'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 
-const [snapshotPath,baselinePath,dailyMigration,pgBin,pgModule,restExe,denoExe,outputPath]=process.argv.slice(2)
-if (!outputPath) throw Error('Usage: node scripts/benchmark-light-v12-native.mjs <snapshot> <baseline SQL> <daily migration> <PostgreSQL bin> <pg package> <PostgREST> <Deno> <report JSON>')
+const [snapshotPath,baselinePath,dailyMigration,pgBin,pgModule,restExe,denoExe,outputPath,mode]=process.argv.slice(2)
+if (!outputPath) throw Error('Usage: node scripts/benchmark-light-v12-native.mjs <snapshot> <baseline SQL> <daily migration> <PostgreSQL bin> <pg package> <PostgREST> <Deno> <report JSON> [common]')
+const compareCommon=mode==='common'
 const require=createRequire(import.meta.url)
 const {Pool}=require(resolve(pgModule))
 const load=name=>readFileSync(new URL(name,import.meta.url),'utf8')
@@ -166,7 +167,7 @@ let rest,edge,started=false
 try {
   run(bin('initdb'),['-D',files('data'),'-U','postgres','-A','trust','--no-locale','-E','UTF8'])
   control(['-D',files('data'),'-l',files('postgres.log'),'-o',
-    `-h ${address} -p ${pgPort} -c timezone=UTC -c shared_buffers=128MB -c work_mem=4MB`,'-w','start'])
+    `-h ${address} -p ${pgPort} -c timezone=UTC -c shared_buffers=128MB -c work_mem=4MB${compareCommon?' -c track_functions=all':''}`,'-w','start'])
   started=true
   const [schema,seed]=load('./sql/helpeat-outing-projection-fixture.sql').split('-- Load the snapshot into the two staging tables here.')
   await pg.query(schema)
@@ -175,6 +176,7 @@ try {
   await pg.query(seed)
   await pg.query(readFileSync(baselinePath,'utf8'))
   await pg.query(load('./sql/helpeat-outing-native-fixture.sql'))
+  if(compareCommon)await pg.query(load('./sql/helpeat-common-catalog-fixture.sql'))
   const zoneMigration=readFileSync(join(dirname(dailyMigration),'20261128080836_helpeat_resolve_zone_from_saved_address.sql'),'utf8')
   const zoneFunction=zoneMigration.match(/create function private\.helpeat_zone_from_saved_address[\s\S]+?\$function\$;/)?.[0]
   assert.ok(zoneFunction)
@@ -202,7 +204,7 @@ try {
   const completeMenus=await first(`select count(*)::int mismatches from private.helpeat_outing_rows p
     join public.outing_fixture f on p.establishment_id=(f.venue->>'id')::uuid
     where p.vi::jsonb->'menuCleanupPilot' is distinct from f.venue->'menuCleanupPilot'`)
-  assert.equal(completeMenus.mismatches,0)
+  if(!compareCommon)assert.equal(completeMenus.mismatches,0)
   rest=child(restExe,[],{PGRST_DB_URI:`postgres://authenticator@${address}:${pgPort}/postgres`,
     PGRST_DB_ANON_ROLE:'anon',PGRST_DB_SCHEMAS:'public',PGRST_JWT_SECRET:secret,PGRST_SERVER_HOST:address,
     PGRST_SERVER_PORT:String(restPort),PGRST_DB_POOL:'8',PGRST_LOG_LEVEL:'warn'},'postgrest')
@@ -212,6 +214,14 @@ try {
     HELPEAT_BENCH_USER_ID:user,HELPEAT_BENCH_USER_JWT:token,HELPEAT_BENCH_SERVICE_KEY:service,HELPEAT_BENCH_ANON_KEY:anon},'edge')
   await ready(edge,url(edgePort,'/health'))
 
+  if(compareCommon){
+    const {benchmarkCommon}=await import('./benchmark-helpeat-common-catalog.mjs')
+    const comparison=await benchmarkCommon({pg,first,timed,stats,load,cases,criteria,visitLocal,round,getCpu,cpuBetween,
+      refreshDaily,refreshOuting,edgeRequest,imports,restPort,url,token,dailyMigration,source})
+    writeFileSync(outputPath,JSON.stringify({environment:{database_version:(await first("select current_setting('server_version') v")).v,
+      postgrest:run(restExe,['--version']).trim(),edge:run(denoExe,['--version']).split(/\r?\n/)[0],
+      hosting:'isolated loopback',paid_calls:0},fixture:benchmark.snapshot,counts,...comparison},null,2)+'\n')
+  } else {
   const sql={before:[],after:[]},api={before:[],after:[]}
   const daily=await dailyRequest()
   assert.equal(daily.restaurants.length,counts.daily)
@@ -335,6 +345,7 @@ try {
       source_sql:{daily_sha256:sha256(readFileSync(dailyMigration)),original_sha256:sha256(readFileSync(baselinePath))},
     },null,2)+'\n')
   } finally {for(const connection of pools) connection.release()}
+  }
 } catch(error) {
   console.error('Isolated logs:',tmp)
   throw error

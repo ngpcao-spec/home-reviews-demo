@@ -1,0 +1,897 @@
+{
+  "environment": {
+    "database_version": "17.10",
+    "postgrest": "PostgREST 14.17",
+    "edge": "deno 2.9.6 (stable, release, x86_64-pc-windows-msvc)",
+    "hosting": "isolated loopback",
+    "paid_calls": 0
+  },
+  "fixture": {
+    "observed_at": "2026-12-10 09:22:37.70473+00",
+    "sha256": "84f459d6b9418a6c1540ae61d1fbb28033f7319b99eb3ae1dbff46c8136be637",
+    "restaurants": 103,
+    "normalized_menus": 87,
+    "dish_terms": 2159
+  },
+  "counts": {
+    "outing": 103,
+    "daily": 56,
+    "reviews": 12316
+  },
+  "full": {
+    "A": {
+      "ms": 629.29,
+      "value": {
+        "daily_changed": 0,
+        "outing_changed": 0,
+        "daily_publish_ms": 75.31,
+        "outing_publish_ms": 581.417,
+        "offer_calls": 158
+      },
+      "cpu": {
+        "cpu_ms": 640.625,
+        "percent_one_core": 101.801,
+        "exited_processes": 0
+      },
+      "storage_bytes": 2220032
+    },
+    "B": {
+      "ms": 568.369,
+      "value": {
+        "removed": 0,
+        "menu_rows": 103,
+        "rating_rows": 103,
+        "report_rows": 103,
+        "offer_scopes": 87,
+        "daily_publish_ms": 563.576,
+        "outing_publish_ms": 563.576,
+        "offer_calls": 87
+      },
+      "cpu": {
+        "cpu_ms": 546.875,
+        "percent_one_core": 96.218,
+        "exited_processes": 0
+      },
+      "storage_bytes": 2326528
+    }
+  },
+  "measurements": {
+    "A": [
+      {
+        "scenario": "Hải sản",
+        "sql_ms": {
+          "daily": 7.632,
+          "daily_revision": 0.493,
+          "outing": 30.546
+        },
+        "daily_api": {
+          "ms": 24.781,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 5.481,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 1025.692,
+          "rpc_ms": 74.095,
+          "rpc_bytes": 3381425,
+          "api_body_bytes": 21098,
+          "projected": true,
+          "digest": "4fa81821d5ee4b4b084394432b361ac5dc8691ea8ec59fcd28b1d50722bdcabc"
+        }
+      },
+      {
+        "scenario": "Pizza",
+        "sql_ms": {
+          "daily": 5.569,
+          "daily_revision": 0.419,
+          "outing": 27.269
+        },
+        "daily_api": {
+          "ms": 13.014,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.833,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 717.453,
+          "rpc_ms": 64.401,
+          "rpc_bytes": 3381425,
+          "api_body_bytes": 33379,
+          "projected": true,
+          "digest": "881b174253219272d46c2b0b0994e84ba6282082f64eadb2201d3ae6336c5566"
+        }
+      },
+      {
+        "scenario": "Steak",
+        "sql_ms": {
+          "daily": 7.086,
+          "daily_revision": 0.395,
+          "outing": 26.76
+        },
+        "daily_api": {
+          "ms": 12.595,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.315,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 619.441,
+          "rpc_ms": 60.74,
+          "rpc_bytes": 3381425,
+          "api_body_bytes": 40047,
+          "projected": true,
+          "digest": "b2d5716bdcaad45792b79a9ca8daf197c69f1d72a7f8f484db0a82b4846c40b9"
+        }
+      },
+      {
+        "scenario": "Món Nhật",
+        "sql_ms": {
+          "daily": 5.538,
+          "daily_revision": 0.39,
+          "outing": 26.583
+        },
+        "daily_api": {
+          "ms": 11.747,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.291,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 619.671,
+          "rpc_ms": 60.222,
+          "rpc_bytes": 3381425,
+          "api_body_bytes": 31337,
+          "projected": true,
+          "digest": "d9d62f37bceb84d416e5c20dde469e6a28f8f0fd56b27400d2788a340517028a"
+        }
+      },
+      {
+        "scenario": "Món chay",
+        "sql_ms": {
+          "daily": 5.71,
+          "daily_revision": 0.5,
+          "outing": 34.288
+        },
+        "daily_api": {
+          "ms": 16.215,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.671,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 673.086,
+          "rpc_ms": 84.13,
+          "rpc_bytes": 3381425,
+          "api_body_bytes": 13408,
+          "projected": true,
+          "digest": "79fd178ae4aefeb50c728c0b65f90f8b060228fc9221728ccf817c6a3961b643"
+        }
+      },
+      {
+        "scenario": "Sans catégorie précise",
+        "sql_ms": {
+          "daily": 9.26,
+          "daily_revision": 0.491,
+          "outing": 30.088
+        },
+        "daily_api": {
+          "ms": 15.97,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.668,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 643.746,
+          "rpc_ms": 67.088,
+          "rpc_bytes": 3381425,
+          "api_body_bytes": 29025,
+          "projected": true,
+          "digest": "43fa1aaccea6a766cb0aa8f4ef34b86a0af64a4d5e83eb15f3f6290440482625"
+        }
+      },
+      {
+        "scenario": "Multicritère",
+        "sql_ms": {
+          "daily": 7.351,
+          "daily_revision": 0.514,
+          "outing": 27.97
+        },
+        "daily_api": {
+          "ms": 14.575,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.724,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 715.079,
+          "rpc_ms": 60.744,
+          "rpc_bytes": 3381425,
+          "api_body_bytes": 24264,
+          "projected": true,
+          "digest": "c462713b796f23ab53772ed398612846824b14f4333e569aa785fb32d6bc5604"
+        }
+      }
+    ],
+    "B": [
+      {
+        "scenario": "Hải sản",
+        "sql_ms": {
+          "daily": 7.238,
+          "daily_revision": 0.518,
+          "outing": 41.166
+        },
+        "daily_api": {
+          "ms": 17.534,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 3.741,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 743.687,
+          "rpc_ms": 93.302,
+          "rpc_bytes": 3381116,
+          "api_body_bytes": 21098,
+          "projected": true,
+          "digest": "4fa81821d5ee4b4b084394432b361ac5dc8691ea8ec59fcd28b1d50722bdcabc"
+        }
+      },
+      {
+        "scenario": "Pizza",
+        "sql_ms": {
+          "daily": 5.818,
+          "daily_revision": 0.462,
+          "outing": 34.255
+        },
+        "daily_api": {
+          "ms": 14.15,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.647,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 669.832,
+          "rpc_ms": 71.852,
+          "rpc_bytes": 3381116,
+          "api_body_bytes": 33379,
+          "projected": true,
+          "digest": "881b174253219272d46c2b0b0994e84ba6282082f64eadb2201d3ae6336c5566"
+        }
+      },
+      {
+        "scenario": "Steak",
+        "sql_ms": {
+          "daily": 6.188,
+          "daily_revision": 0.573,
+          "outing": 33.275
+        },
+        "daily_api": {
+          "ms": 12.611,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.714,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 653.574,
+          "rpc_ms": 68.831,
+          "rpc_bytes": 3381116,
+          "api_body_bytes": 40047,
+          "projected": true,
+          "digest": "b2d5716bdcaad45792b79a9ca8daf197c69f1d72a7f8f484db0a82b4846c40b9"
+        }
+      },
+      {
+        "scenario": "Món Nhật",
+        "sql_ms": {
+          "daily": 6.659,
+          "daily_revision": 0.516,
+          "outing": 43.026
+        },
+        "daily_api": {
+          "ms": 16.285,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 3.145,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 687.178,
+          "rpc_ms": 75.301,
+          "rpc_bytes": 3381116,
+          "api_body_bytes": 31337,
+          "projected": true,
+          "digest": "d9d62f37bceb84d416e5c20dde469e6a28f8f0fd56b27400d2788a340517028a"
+        }
+      },
+      {
+        "scenario": "Món chay",
+        "sql_ms": {
+          "daily": 10.11,
+          "daily_revision": 0.642,
+          "outing": 36.851
+        },
+        "daily_api": {
+          "ms": 16.738,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.762,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 612.906,
+          "rpc_ms": 73.858,
+          "rpc_bytes": 3381116,
+          "api_body_bytes": 13408,
+          "projected": true,
+          "digest": "79fd178ae4aefeb50c728c0b65f90f8b060228fc9221728ccf817c6a3961b643"
+        }
+      },
+      {
+        "scenario": "Sans catégorie précise",
+        "sql_ms": {
+          "daily": 5.792,
+          "daily_revision": 0.513,
+          "outing": 33.742
+        },
+        "daily_api": {
+          "ms": 18.34,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 3.144,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 605.387,
+          "rpc_ms": 86.831,
+          "rpc_bytes": 3381116,
+          "api_body_bytes": 29025,
+          "projected": true,
+          "digest": "43fa1aaccea6a766cb0aa8f4ef34b86a0af64a4d5e83eb15f3f6290440482625"
+        }
+      },
+      {
+        "scenario": "Multicritère",
+        "sql_ms": {
+          "daily": 6.296,
+          "daily_revision": 0.554,
+          "outing": 34.789
+        },
+        "daily_api": {
+          "ms": 11.98,
+          "bytes": 186483
+        },
+        "daily_warm_api": {
+          "ms": 2.527,
+          "bytes": 67
+        },
+        "outing_api": {
+          "ms": 674.6,
+          "rpc_ms": 68.914,
+          "rpc_bytes": 3381116,
+          "api_body_bytes": 24264,
+          "projected": true,
+          "digest": "c462713b796f23ab53772ed398612846824b14f4333e569aa785fb32d6bc5604"
+        }
+      }
+    ]
+  },
+  "timing": {
+    "A": {
+      "daily_sql": {
+        "count": 7,
+        "mean": 6.878,
+        "median": 7.086,
+        "min": 5.538,
+        "max": 9.26
+      },
+      "daily_revision_sql": {
+        "count": 7,
+        "mean": 0.457,
+        "median": 0.491,
+        "min": 0.39,
+        "max": 0.514
+      },
+      "outing_sql": {
+        "count": 7,
+        "mean": 29.072,
+        "median": 27.97,
+        "min": 26.583,
+        "max": 34.288
+      },
+      "daily_api": {
+        "count": 7,
+        "mean": 15.557,
+        "median": 14.575,
+        "min": 11.747,
+        "max": 24.781
+      },
+      "daily_warm_api": {
+        "count": 7,
+        "mean": 2.998,
+        "median": 2.671,
+        "min": 2.291,
+        "max": 5.481
+      },
+      "outing_api": {
+        "count": 7,
+        "mean": 716.31,
+        "median": 673.086,
+        "min": 619.441,
+        "max": 1025.692
+      }
+    },
+    "B": {
+      "daily_sql": {
+        "count": 7,
+        "mean": 6.872,
+        "median": 6.296,
+        "min": 5.792,
+        "max": 10.11
+      },
+      "daily_revision_sql": {
+        "count": 7,
+        "mean": 0.54,
+        "median": 0.518,
+        "min": 0.462,
+        "max": 0.642
+      },
+      "outing_sql": {
+        "count": 7,
+        "mean": 36.729,
+        "median": 34.789,
+        "min": 33.275,
+        "max": 43.026
+      },
+      "daily_api": {
+        "count": 7,
+        "mean": 15.377,
+        "median": 16.285,
+        "min": 11.98,
+        "max": 18.34
+      },
+      "daily_warm_api": {
+        "count": 7,
+        "mean": 2.954,
+        "median": 2.762,
+        "min": 2.527,
+        "max": 3.741
+      },
+      "outing_api": {
+        "count": 7,
+        "mean": 663.881,
+        "median": 669.832,
+        "min": 605.387,
+        "max": 743.687
+      }
+    }
+  },
+  "runs": [
+    {
+      "mode": "A",
+      "imports": {
+        "wall_ms": 35.414,
+        "max_in_flight": 4,
+        "rows": 1800,
+        "batch_ms": {
+          "count": 12,
+          "mean": 10.906,
+          "median": 7.589,
+          "min": 4.44,
+          "max": 22.903
+        }
+      },
+      "import_cpu": {
+        "cpu_ms": 93.75,
+        "percent_one_core": 264.726,
+        "exited_processes": 0
+      },
+      "queue_rows": 12,
+      "update": {
+        "ms": 96.649,
+        "value": {
+          "daily_changed": 6,
+          "outing_changed": 6,
+          "daily_publish_ms": 42.519,
+          "outing_publish_ms": 90.706,
+          "offer_calls": 14
+        }
+      },
+      "update_cpu": {
+        "cpu_ms": 140.625,
+        "percent_one_core": 145.46,
+        "exited_processes": 0
+      },
+      "update_and_daily_check_ms": 96.676,
+      "daily_api_during_update": {
+        "ms": 5.836,
+        "bytes": 67,
+        "served_catalogue": false
+      },
+      "dirty_read": {
+        "elapsed_with_hash_ms": 541.587,
+        "offer_calls": 107
+      }
+    },
+    {
+      "mode": "B",
+      "imports": {
+        "wall_ms": 39.386,
+        "max_in_flight": 4,
+        "rows": 1800,
+        "batch_ms": {
+          "count": 12,
+          "mean": 12.827,
+          "median": 9.657,
+          "min": 7.892,
+          "max": 21.411
+        }
+      },
+      "import_cpu": {
+        "cpu_ms": 140.625,
+        "percent_one_core": 357.043,
+        "exited_processes": 0
+      },
+      "queue_rows": 6,
+      "update": {
+        "ms": 53.41,
+        "value": {
+          "removed": 0,
+          "menu_rows": 0,
+          "rating_rows": 6,
+          "report_rows": 5,
+          "offer_scopes": 0,
+          "daily_publish_ms": 48.492,
+          "outing_publish_ms": 48.492,
+          "offer_calls": 0
+        }
+      },
+      "update_cpu": {
+        "cpu_ms": 46.875,
+        "percent_one_core": 87.712,
+        "exited_processes": 0
+      },
+      "update_and_daily_check_ms": 53.442,
+      "daily_api_during_update": {
+        "ms": 7.137,
+        "bytes": 67,
+        "served_catalogue": false
+      },
+      "dirty_read": {
+        "elapsed_with_hash_ms": 156.396,
+        "offer_calls": 0
+      }
+    },
+    {
+      "mode": "B",
+      "imports": {
+        "wall_ms": 23.492,
+        "max_in_flight": 4,
+        "rows": 1800,
+        "batch_ms": {
+          "count": 12,
+          "mean": 7.372,
+          "median": 7.639,
+          "min": 5.83,
+          "max": 9.151
+        }
+      },
+      "import_cpu": {
+        "cpu_ms": 46.875,
+        "percent_one_core": 199.536,
+        "exited_processes": 0
+      },
+      "queue_rows": 6,
+      "update": {
+        "ms": 73.472,
+        "value": {
+          "removed": 0,
+          "menu_rows": 0,
+          "rating_rows": 6,
+          "report_rows": 5,
+          "offer_scopes": 0,
+          "daily_publish_ms": 67.796,
+          "outing_publish_ms": 67.796,
+          "offer_calls": 0
+        }
+      },
+      "update_cpu": {
+        "cpu_ms": 62.5,
+        "percent_one_core": 85.033,
+        "exited_processes": 1
+      },
+      "update_and_daily_check_ms": 73.501,
+      "daily_api_during_update": {
+        "ms": 7.107,
+        "bytes": 67,
+        "served_catalogue": false
+      },
+      "dirty_read": {
+        "elapsed_with_hash_ms": 142.682,
+        "offer_calls": 0
+      }
+    },
+    {
+      "mode": "A",
+      "imports": {
+        "wall_ms": 29.822,
+        "max_in_flight": 4,
+        "rows": 1800,
+        "batch_ms": {
+          "count": 12,
+          "mean": 9.791,
+          "median": 7.636,
+          "min": 6.212,
+          "max": 15.666
+        }
+      },
+      "import_cpu": {
+        "cpu_ms": 109.375,
+        "percent_one_core": 366.759,
+        "exited_processes": 0
+      },
+      "queue_rows": 12,
+      "update": {
+        "ms": 73.236,
+        "value": {
+          "daily_changed": 6,
+          "outing_changed": 6,
+          "daily_publish_ms": 23.192,
+          "outing_publish_ms": 68.511,
+          "offer_calls": 14
+        }
+      },
+      "update_cpu": {
+        "cpu_ms": 109.375,
+        "percent_one_core": 149.279,
+        "exited_processes": 0
+      },
+      "update_and_daily_check_ms": 73.269,
+      "daily_api_during_update": {
+        "ms": 6.75,
+        "bytes": 67,
+        "served_catalogue": false
+      },
+      "dirty_read": {
+        "elapsed_with_hash_ms": 558.121,
+        "offer_calls": 107
+      }
+    },
+    {
+      "mode": "A",
+      "imports": {
+        "wall_ms": 33.96,
+        "max_in_flight": 4,
+        "rows": 1800,
+        "batch_ms": {
+          "count": 12,
+          "mean": 8.738,
+          "median": 8.038,
+          "min": 7.586,
+          "max": 14.287
+        }
+      },
+      "import_cpu": {
+        "cpu_ms": 109.375,
+        "percent_one_core": 322.07,
+        "exited_processes": 0
+      },
+      "queue_rows": 12,
+      "update": {
+        "ms": 70.007,
+        "value": {
+          "daily_changed": 6,
+          "outing_changed": 6,
+          "daily_publish_ms": 20.957,
+          "outing_publish_ms": 65.285,
+          "offer_calls": 14
+        }
+      },
+      "update_cpu": {
+        "cpu_ms": 109.375,
+        "percent_one_core": 156.21,
+        "exited_processes": 0
+      },
+      "update_and_daily_check_ms": 70.018,
+      "daily_api_during_update": {
+        "ms": 5.07,
+        "bytes": 67,
+        "served_catalogue": false
+      },
+      "dirty_read": {
+        "elapsed_with_hash_ms": 486.9,
+        "offer_calls": 107
+      }
+    },
+    {
+      "mode": "B",
+      "imports": {
+        "wall_ms": 33.527,
+        "max_in_flight": 4,
+        "rows": 1800,
+        "batch_ms": {
+          "count": 12,
+          "mean": 11.075,
+          "median": 9.923,
+          "min": 7.163,
+          "max": 16.254
+        }
+      },
+      "import_cpu": {
+        "cpu_ms": 62.5,
+        "percent_one_core": 186.417,
+        "exited_processes": 0
+      },
+      "queue_rows": 6,
+      "update": {
+        "ms": 50.786,
+        "value": {
+          "removed": 0,
+          "menu_rows": 0,
+          "rating_rows": 6,
+          "report_rows": 5,
+          "offer_scopes": 0,
+          "daily_publish_ms": 47.067,
+          "outing_publish_ms": 47.067,
+          "offer_calls": 0
+        }
+      },
+      "update_cpu": {
+        "cpu_ms": 46.875,
+        "percent_one_core": 92.279,
+        "exited_processes": 0
+      },
+      "update_and_daily_check_ms": 50.797,
+      "daily_api_during_update": {
+        "ms": 7.418,
+        "bytes": 67,
+        "served_catalogue": false
+      },
+      "dirty_read": {
+        "elapsed_with_hash_ms": 168.569,
+        "offer_calls": 0
+      }
+    }
+  ],
+  "equivalence": {
+    "catalogues_vi_fr_and_initial_revisions": true,
+    "complete_frozen_menus": 87,
+    "daily_cases": [
+      {
+        "meal": "breakfast",
+        "candidates": 120
+      },
+      {
+        "meal": "lunch",
+        "candidates": 120
+      },
+      {
+        "meal": "dinner",
+        "candidates": 120
+      }
+    ],
+    "outing_cases": [
+      {
+        "scenario": "Hải sản",
+        "candidates": 7
+      },
+      {
+        "scenario": "Pizza",
+        "candidates": 9
+      },
+      {
+        "scenario": "Steak",
+        "candidates": 15
+      },
+      {
+        "scenario": "Món Nhật",
+        "candidates": 8
+      },
+      {
+        "scenario": "Món chay",
+        "candidates": 5
+      },
+      {
+        "scenario": "Sans catégorie précise",
+        "candidates": 11
+      },
+      {
+        "scenario": "Multicritère",
+        "candidates": 10
+      }
+    ],
+    "daily_street_food": 56,
+    "all_establishments": 103,
+    "outing_dirty_fallback": true,
+    "permissions": true,
+    "daily_identity_guard": true,
+    "daily_unchanged_under_report_edit": true,
+    "report_only": {
+      "removed": 0,
+      "menu_rows": 0,
+      "rating_rows": 0,
+      "report_rows": 1,
+      "offer_scopes": 0,
+      "daily_publish_ms": 15.867,
+      "outing_publish_ms": 15.867,
+      "offer_calls": 0
+    },
+    "price_only": {
+      "removed": 0,
+      "menu_rows": 1,
+      "rating_rows": 0,
+      "report_rows": 0,
+      "offer_scopes": 1,
+      "daily_publish_ms": 30.41,
+      "outing_publish_ms": 30.41,
+      "offer_calls": 1
+    },
+    "price_pending_offer_calls": 1
+  },
+  "summary": {
+    "storage_bytes": {
+      "A": 2220032,
+      "B": 2326528
+    },
+    "imports_ms": {
+      "A": 33.065333333333335,
+      "B": 32.135
+    },
+    "imports_cpu_ms": {
+      "A": 104.16666666666667,
+      "B": 83.33333333333333
+    },
+    "update_ms": {
+      "A": 79.964,
+      "B": 59.22266666666667
+    },
+    "update_and_daily_cpu_ms": {
+      "A": 119.79166666666667,
+      "B": 52.083333333333336
+    },
+    "daily_publication_ms": {
+      "A": 28.889333333333337,
+      "B": 54.451666666666675
+    },
+    "daily_cached_api_under_update_ms": {
+      "A": 5.885333333333333,
+      "B": 7.220666666666666
+    },
+    "dirty_outing_ms_with_integrity_hash": {
+      "A": 528.8693333333334,
+      "B": 155.88233333333332
+    }
+  },
+  "production": {
+    "deployments": 0,
+    "observed_catalogue_cron": [
+      "helpeat-catalog-projection"
+    ],
+    "observed_read_only": true
+  },
+  "decision": {
+    "independent_outing_rollout_suspended": true,
+    "daily_publication_non_regression_validated": false
+  }
+}
