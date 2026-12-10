@@ -96,7 +96,9 @@ create table private.helpeat_outing_rows (
 create table private.helpeat_outing_state (
   singleton boolean primary key default true check (singleton),
   revision bigint not null default 0,
-  terms text
+  terms text,
+  refresh_enabled boolean not null default true,
+  reconciled_at timestamptz
 );
 insert into private.helpeat_outing_state default values;
 create sequence private.helpeat_outing_change_id;
@@ -114,12 +116,16 @@ declare
   affected uuid[];
   source_rows jsonb;
   current_terms text;
+  state private.helpeat_outing_state;
   changed integer;
   removed integer;
 begin
   if not pg_try_advisory_xact_lock(hashtextextended('helpeat-outing-projection',0)) then return 0; end if;
-  select terms into current_terms from private.helpeat_outing_state;
-  select p_full or current_terms is null or exists(
+  select * into state from private.helpeat_outing_state;
+  if not state.refresh_enabled then return 0; end if;
+  current_terms := state.terms;
+  select p_full or current_terms is null or state.reconciled_at is null
+    or state.reconciled_at <= statement_timestamp() - interval '6 hours' or exists(
     select from private.helpeat_outing_changes where establishment_id=all_ids
   ) into rebuild;
   select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into taken
@@ -153,14 +159,29 @@ begin
       where (venue->>'id')::uuid=stored.establishment_id);
   get diagnostics removed = row_count;
 
-  update private.helpeat_outing_state set terms=current_terms,revision=revision+1
-  where terms is distinct from current_terms or changed+removed>0;
+  update private.helpeat_outing_state
+  set terms=current_terms,
+    revision=revision+case when terms is distinct from current_terms or changed+removed>0 then 1 else 0 end,
+    reconciled_at=case when rebuild then statement_timestamp() else reconciled_at end
+  where rebuild or changed+removed>0;
   -- A source mutation accepted while the build ran gets a new token and
   -- remains queued for the next pass. The reader falls back until caught up.
   delete from private.helpeat_outing_changes q using
     jsonb_to_recordset(taken) t(establishment_id uuid,change_id bigint)
     where (q.establishment_id,q.change_id)=(t.establishment_id,t.change_id);
   return changed+removed;
+end;
+$$;
+
+create function private.helpeat_outing_set_refresh_enabled(p_enabled boolean)
+returns void language plpgsql set search_path = '' as $$
+begin
+  -- Complete the active refresh before acknowledging rollback. Once disabled,
+  -- even a scheduled or manually forced refresh cannot publish content.
+  perform pg_advisory_xact_lock(hashtextextended('helpeat-outing-projection',0));
+  update private.helpeat_outing_state
+  set refresh_enabled=p_enabled,reconciled_at=null
+  where refresh_enabled is distinct from p_enabled;
 end;
 $$;
 
@@ -176,7 +197,8 @@ language sql stable security definer set search_path = '' as $$
     case when ready then s.revision end,
     ready
   from private.helpeat_outing_state s
-  cross join lateral (select coalesce(p_language in ('vi','fr'),false) and s.terms is not null
+  cross join lateral (select coalesce(p_language in ('vi','fr'),false) and s.refresh_enabled
+    and s.reconciled_at is not null and s.terms is not null
     and not exists(select from private.helpeat_outing_changes) as ready) status;
 $$;
 
@@ -262,7 +284,8 @@ revoke all on table private.helpeat_outing_rows,private.helpeat_outing_state,pri
   from public,anon,authenticated,service_role;
 revoke all on sequence private.helpeat_outing_change_id from public,anon,authenticated,service_role;
 revoke all on function private.helpeat_outing_terms(),private.helpeat_outing_build_rows(uuid[]),
-  private.helpeat_outing_french(jsonb),private.helpeat_outing_refresh(boolean,integer),private.helpeat_outing_enqueue()
+  private.helpeat_outing_french(jsonb),private.helpeat_outing_refresh(boolean,integer),private.helpeat_outing_enqueue(),
+  private.helpeat_outing_set_refresh_enabled(boolean)
   from public,anon,authenticated,service_role;
 revoke all on function public.restaurant_light_v12_test_projected_source(text) from public,anon,authenticated,service_role;
 grant execute on function public.restaurant_light_v12_test_projected_source(text) to service_role;
