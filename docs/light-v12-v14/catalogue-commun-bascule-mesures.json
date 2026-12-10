@@ -1,0 +1,244 @@
+{
+  "production": {
+    "migration": "20261210144209",
+    "migration_sha256": "7d1377920b25f06b9c52ab5d3927cabb57d849ca3841c25054cbb2e2f06a1176",
+    "daily_reference_md5": "9e3b3f78b79efc38bfbb42d541463158",
+    "readers_activation_order": [
+      "restaurant-light-v12-test",
+      "helpeat-daily"
+    ],
+    "paid_ai_test_calls": 0,
+    "old_tables_dropped": 0
+  },
+  "reconstruction": {
+    "initial_pending": 40,
+    "at_utc": "2026-12-10 14:43:07.00057+00",
+    "reconciled_at": "2026-12-10 14:43:00.090064+00",
+    "reports_reconciled_at": "2026-12-10 14:43:00.090064+00",
+    "daily_revision": 2,
+    "outing_revision": 6,
+    "common_pending": 0,
+    "daily_pending": 0,
+    "errors": 0,
+    "runs": [
+      {
+        "ms": 5941.5,
+        "status": "succeeded",
+        "message": "CALL",
+        "start_time": "2026-12-10T14:43:00.090468+00:00"
+      }
+    ],
+    "concurrent_report_events": 34,
+    "report_batch": {
+      "removed": 0,
+      "menu_rows": 0,
+      "rating_rows": 0,
+      "report_rows": 34,
+      "offer_scopes": 0,
+      "report_failures": 0
+    },
+    "first_cutover_rejected_while_reports_pending": true
+  },
+  "exact_parity": {
+    "daily": {
+      "equal_legacy": true,
+      "equal_live": true,
+      "legacy_is_current": true,
+      "restaurants": 65,
+      "image_keys_present": 65,
+      "specialty_images": 48,
+      "dishes": 691,
+      "missing_dish_ids": 0,
+      "dish_images": 55,
+      "priced_dishes": 159,
+      "dishes_with_max_price": 159,
+      "fallback_dishes": 0,
+      "common_queue": 0,
+      "legacy_queue": 0
+    },
+    "light_v12": [
+      {
+        "lang": "fr",
+        "projected": true,
+        "revision": 6,
+        "equal": true,
+        "common_count": 121,
+        "direct_count": 121,
+        "same_terms": true,
+        "pending": 0
+      },
+      {
+        "lang": "vi",
+        "projected": true,
+        "revision": 6,
+        "equal": true,
+        "common_count": 121,
+        "direct_count": 121,
+        "same_terms": true,
+        "pending": 0
+      }
+    ]
+  },
+  "load_observation": {
+    "kind": "single_dashboard_sample_after_cutover",
+    "status": "Healthy",
+    "cpu_percent": 16,
+    "disk_used_percent": 36,
+    "ram_percent": 64,
+    "connections": 24,
+    "max_connections": 60
+  },
+  "pilot": {
+    "edge_version": 7,
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "cache_version": "retained-review-ratings-v1:compact_v1:menu-v14-c-2",
+    "unauthenticated_access_http": 401,
+    "gateway_options_http": 204,
+    "projected_service_role_catalogue": [
+      {
+        "lang": "fr",
+        "projected": true,
+        "revision": 6,
+        "restaurants": 121,
+        "photos": 121,
+        "missing_ids": 0
+      },
+      {
+        "lang": "vi",
+        "projected": true,
+        "revision": 6,
+        "restaurants": 121,
+        "photos": 121,
+        "missing_ids": 0
+      }
+    ],
+    "full_qualitative_paid_search_performed": false
+  },
+  "daily": {
+    "effort": "low",
+    "daily_active": true,
+    "outing_active": true,
+    "preserved_daily_token": true,
+    "same_daily_payload": true,
+    "legacy_daily_cron_active": true
+  },
+  "independent_rollback": {
+    "type": "uncommitted production rehearsal",
+    "daily_rollback_passed": true,
+    "outing_rollback_passed": true
+  },
+  "isolated": {
+    "environment": {
+      "database_version": "18.6",
+      "postgrest": "PostgREST 14.17",
+      "edge": "deno 2.9.6 (stable, release, x86_64-pc-windows-msvc)",
+      "hosting": "isolated loopback",
+      "paid_calls": 0
+    },
+    "fixture": {
+      "observed_at": "2026-12-10 09:22:37.70473+00",
+      "sha256": "84f459d6b9418a6c1540ae61d1fbb28033f7319b99eb3ae1dbff46c8136be637",
+      "restaurants": 103,
+      "normalized_menus": 87,
+      "dish_terms": 2159
+    },
+    "counts": {
+      "outing": 103,
+      "daily": 56,
+      "reviews": 12316
+    },
+    "repair": {
+      "live_builder_output_preserved": true,
+      "specialty_images": 2,
+      "specialty_fallbacks": 1,
+      "priced_dishes": 561
+    },
+    "shadow_build": {
+      "ms": 498.954,
+      "all_establishments": 103,
+      "street_food": 56,
+      "pending": 0,
+      "readers_switched_during_build": false,
+      "separate_outing_projection_installed": false
+    },
+    "failure_isolation": {
+      "healthy_report_published": true,
+      "failed_report_retained": true,
+      "legacy_outing_fallback": true,
+      "attempts_before_recovery": 2,
+      "core_commits_during_failures": 4,
+      "retry_recovered": true,
+      "unhandled_report_error_keeps_daily": true,
+      "report_statement_timeout_keeps_daily": true
+    },
+    "caches": {
+      "daily_legacy_token_reused_on_cutover": true,
+      "daily_report_only_token_unchanged": true,
+      "daily_price_change_invalidates": true,
+      "outing_price_only_key_unchanged": true,
+      "outing_relevant_report_key_changes": true,
+      "outing_cache_version": "retained-review-ratings-v1:compact_v1:menu-v14-c-2",
+      "outing_identical_keys_during_cutover_and_rollback": true,
+      "outing_existing_cache_replayed": true
+    },
+    "rollback": {
+      "daily_ms": 128.446,
+      "outing_ms": 11.104,
+      "legacy_daily_kept": true,
+      "daily_rebuilds_legacy_if_behind": true,
+      "daily_token_collision_avoided": true,
+      "independent_readers": true,
+      "outing_rollback_with_publication_lock_held": true,
+      "outing_first_cutover_preserves_daily": true
+    },
+    "permissions": {
+      "outing_rpc_denied_to_authenticated": true,
+      "worker_call_without_table_access": true
+    },
+    "targeted_unit_tests_passed": 36,
+    "deno_typecheck_passed": true
+  },
+  "final_state": {
+    "observed_at": "2026-12-10 14:47:26.006683+00",
+    "daily_active": true,
+    "outing_active": true,
+    "daily_revision": 25,
+    "outing_revision": 6,
+    "daily_uses_shared": true,
+    "daily_equals_legacy": true,
+    "common_pending": 0,
+    "legacy_pending": 0,
+    "report_errors": 0,
+    "common_restaurants": 121,
+    "daily_restaurants": 65,
+    "legacy_table_retained": true,
+    "crons_active": {
+      "helpeat-catalog-projection": true,
+      "helpeat-common-catalog-shadow": true
+    },
+    "runs": [
+      {
+        "ms": 19.4,
+        "status": "succeeded",
+        "message": "CALL",
+        "end_time": "2026-12-10T14:47:00.14139+00:00",
+        "start_time": "2026-12-10T14:47:00.121984+00:00"
+      },
+      {
+        "ms": 61.9,
+        "status": "succeeded",
+        "message": "CALL",
+        "end_time": "2026-12-10T14:45:00.345257+00:00",
+        "start_time": "2026-12-10T14:45:00.283333+00:00"
+      },
+      {
+        "ms": 5941.5,
+        "status": "succeeded",
+        "message": "CALL",
+        "end_time": "2026-12-10T14:43:06.031945+00:00",
+        "start_time": "2026-12-10T14:43:00.090468+00:00"
+      }
+    ]
+  }
+}

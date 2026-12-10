@@ -1,0 +1,159 @@
+{
+  "environment": {
+    "database_version": "17.10",
+    "postgrest": "PostgREST 14.17",
+    "edge": "deno 2.9.6 (stable, release, x86_64-pc-windows-msvc)",
+    "hosting": "isolated loopback",
+    "paid_calls": 0
+  },
+  "fixture": {
+    "observed_at": "2026-12-10 09:22:37.70473+00",
+    "sha256": "84f459d6b9418a6c1540ae61d1fbb28033f7319b99eb3ae1dbff46c8136be637",
+    "restaurants": 103,
+    "normalized_menus": 87,
+    "dish_terms": 2159
+  },
+  "counts": {
+    "outing": 103,
+    "daily": 56,
+    "reviews": 12316
+  },
+  "shadow_build": {
+    "ms": 742.964,
+    "all_establishments": 103,
+    "street_food": 56,
+    "pending": 0,
+    "readers_switched_during_build": false,
+    "separate_outing_projection_installed": false
+  },
+  "failure_isolation": {
+    "healthy_report_published": true,
+    "failed_report_retained": true,
+    "legacy_outing_fallback": true,
+    "attempts_before_recovery": 2,
+    "core_commits_during_failures": 4,
+    "retry_recovered": true,
+    "unhandled_report_error_keeps_daily": true,
+    "report_statement_timeout_keeps_daily": true
+  },
+  "caches": {
+    "daily_legacy_token_reused_on_cutover": true,
+    "daily_report_only_token_unchanged": true,
+    "daily_price_change_invalidates": true,
+    "outing_price_only_key_unchanged": true,
+    "outing_relevant_report_key_changes": true,
+    "outing_cache_version": "retained-review-ratings-v1:compact_v1:menu-v14-c-2",
+    "outing_identical_keys_during_cutover_and_rollback": true,
+    "outing_existing_cache_replayed": true
+  },
+  "rollback": {
+    "daily_ms": 140.803,
+    "outing_ms": 10.017,
+    "legacy_daily_kept": true,
+    "daily_rebuilds_legacy_if_behind": true,
+    "daily_token_collision_avoided": true,
+    "independent_readers": true,
+    "outing_rollback_with_publication_lock_held": true,
+    "outing_first_cutover_preserves_daily": true
+  },
+  "permissions": {
+    "outing_rpc_denied_to_authenticated": true,
+    "worker_call_without_table_access": true
+  },
+  "production_read_only_preflight": {
+    "sql_dependencies_found": 8,
+    "existing_daily_cron": "helpeat-catalog-projection",
+    "existing_daily_cron_interval_minutes": 2,
+    "pg_cron_version": "1.6.4",
+    "pg_cron_uses_background_workers": false,
+    "shared_projection_installed": false,
+    "separate_outing_projection_installed": false,
+    "hosted_worker_validated": false
+  },
+  "regression": {
+    "targeted_tests_passed": 36,
+    "deno_typecheck_passed": true,
+    "projection_equivalence": {
+      "catalogues_vi_fr_and_initial_revisions": true,
+      "complete_frozen_menus": 87,
+      "daily_cases": [
+        {
+          "meal": "breakfast",
+          "candidates": 120
+        },
+        {
+          "meal": "lunch",
+          "candidates": 120
+        },
+        {
+          "meal": "dinner",
+          "candidates": 120
+        }
+      ],
+      "outing_cases": [
+        {
+          "scenario": "Hải sản",
+          "candidates": 7
+        },
+        {
+          "scenario": "Pizza",
+          "candidates": 9
+        },
+        {
+          "scenario": "Steak",
+          "candidates": 15
+        },
+        {
+          "scenario": "Món Nhật",
+          "candidates": 8
+        },
+        {
+          "scenario": "Món chay",
+          "candidates": 5
+        },
+        {
+          "scenario": "Sans catégorie précise",
+          "candidates": 11
+        },
+        {
+          "scenario": "Multicritère",
+          "candidates": 10
+        }
+      ],
+      "daily_street_food": 56,
+      "all_establishments": 103,
+      "outing_dirty_fallback": true,
+      "permissions": true,
+      "daily_identity_guard": true,
+      "daily_unchanged_under_report_edit": true,
+      "report_only": {
+        "removed": 0,
+        "menu_rows": 0,
+        "rating_rows": 0,
+        "report_rows": 1,
+        "offer_scopes": 0,
+        "report_failures": 0,
+        "daily_publish_ms": 54.428,
+        "outing_publish_ms": 54.428,
+        "offer_calls": 0
+      },
+      "price_only": {
+        "removed": 0,
+        "menu_rows": 1,
+        "rating_rows": 0,
+        "report_rows": 0,
+        "offer_scopes": 1,
+        "report_failures": 0,
+        "daily_publish_ms": 124.291,
+        "outing_publish_ms": 124.291,
+        "offer_calls": 1
+      },
+      "price_pending_offer_calls": 1
+    }
+  },
+  "installer": {
+    "sha256": "22397474508bef3e22263d28e077c8c99a721c379c354040043c4844cfd96815",
+    "bytes": 48648,
+    "production_installed": false
+  }
+}

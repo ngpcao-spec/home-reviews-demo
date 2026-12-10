@@ -35,7 +35,14 @@ export function commonCatalogBuilders(daily, outing) {
   const outingFields=between(outing,"'restaurants', coalesce(jsonb_agg(jsonb_build_object(",
     ") || case when run.contract='menu-dish-ai-v14'")
   const reports=between(outing,'    left join lateral (\n      select jsonb_agg(jsonb_build_object(\'score\'','    ) reports on true;')
+  const helper=(name,replacement)=>'create function '+replacement+
+    between(outing,'create function '+name,'$$;')+'$$;'
+  const terms=helper('private.helpeat_outing_terms','private.helpeat_common_terms')
+  const french=helper('private.helpeat_outing_french','private.helpeat_common_french')
   return `
+${terms}
+${french}
+
 create function private.helpeat_common_build_menus(p_ids uuid[],p_daily boolean default true)
 returns table(establishment_id uuid,place_id text,daily jsonb,outing jsonb,offer_scopes integer)
 language sql stable set search_path='' set timezone='UTC' as $$
@@ -114,14 +121,15 @@ create function private.helpeat_common_build_reports(p_ids uuid[])
 returns table(establishment_id uuid,vi jsonb,fr jsonb)
 language sql stable set search_path='' set timezone='UTC' as $$
   select e.id,coalesce(reports.items,'[]'::jsonb),
-    private.helpeat_outing_french(jsonb_build_object('reportSheets',coalesce(reports.items,'[]'::jsonb)))->'reportSheets'
+    private.helpeat_common_french(jsonb_build_object('reportSheets',coalesce(reports.items,'[]'::jsonb)))->'reportSheets'
   from public.establishments e
   left join lateral (
     select jsonb_agg(jsonb_build_object('score'${reports}
   ) reports on true
   where e.active and (p_ids is null or e.id=any(p_ids));
 $$;
-revoke all on function private.helpeat_common_build_menus(uuid[],boolean),private.helpeat_common_build_reports(uuid[])
+revoke all on function private.helpeat_common_terms(),private.helpeat_common_french(jsonb),
+  private.helpeat_common_build_menus(uuid[],boolean),private.helpeat_common_build_reports(uuid[])
   from public,anon,authenticated,service_role;
 `
 }
@@ -144,7 +152,10 @@ export function commonCatalogTriggers(daily, outing) {
     .replace('insert into private.helpeat_outing_changes(establishment_id)','insert into private.helpeat_common_changes as q(establishment_id,mask)')
     .replace('select distinct id from affected','select distinct id,$1 from affected')
     .replace('do update set change_id=excluded.change_id\',changed,affected);',
-      "do update set change_id=excluded.change_id,mask=q.mask|excluded.mask',changed,affected) using tg_argv[1]::integer;")
+      `do update set change_id=excluded.change_id,mask=q.mask|excluded.mask,
+      report_attempts=case when excluded.mask & 4 > 0 then 0 else q.report_attempts end,
+      report_retry_at=case when excluded.mask & 4 > 0 then null else q.report_retry_at end,
+      report_error=case when excluded.mask & 4 > 0 then null else q.report_error end',changed,affected) using tg_argv[1]::integer;`)
   if(!trigger.includes('mask=q.mask|excluded.mask')) throw Error('Catalogue queue contract changed')
   return trigger+'\n'+install.replace(sources,masked).replaceAll('helpeat_outing_','helpeat_common_')
     .replace('helpeat_common_enqueue(%L)','helpeat_common_enqueue(%L,%L)')

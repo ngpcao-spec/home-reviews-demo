@@ -10,8 +10,12 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 
 const [snapshotPath,baselinePath,dailyMigration,pgBin,pgModule,restExe,denoExe,outputPath,mode]=process.argv.slice(2)
-if (!outputPath) throw Error('Usage: node scripts/benchmark-light-v12-native.mjs <snapshot> <baseline SQL> <daily migration> <PostgreSQL bin> <pg package> <PostgREST> <Deno> <report JSON> [common]')
-const compareCommon=mode==='common'
+if (!outputPath) throw Error('Usage: node scripts/benchmark-light-v12-native.mjs <snapshot> <baseline SQL> <daily migration> <PostgreSQL bin> <pg package> <PostgREST> <Deno> <report JSON> [common|rollout]')
+const testRollout=mode==='rollout'
+const compareCommon=mode==='common'||testRollout
+const liveBuilders=testRollout&&process.env.HELPEAT_BENCH_LIVE_BUILDERS
+  ? JSON.parse(readFileSync(process.env.HELPEAT_BENCH_LIVE_BUILDERS,'utf8')) : null
+const exactDefinition=signature=>liveBuilders.find(row=>row.signature===signature).definition
 const require=createRequire(import.meta.url)
 const {Pool}=require(resolve(pgModule))
 const load=name=>readFileSync(new URL(name,import.meta.url),'utf8')
@@ -109,6 +113,7 @@ const edgeRequest=async (side,scenario=cases[0])=>{
   assert.equal(payload.source,'presel')
   assert.match(r.headers.get('x-helpeat-cache-version'),/menu-v14-c-2/)
   return {ms:wall,rpc_ms:round(rpc.ms),rpc_bytes:rpc.bytes,api_body_bytes:data.byteLength,
+    cache_version:r.headers.get('x-helpeat-cache-version'),
     projected:rpc.projected??null,digest:sha256(JSON.stringify(payload))}
 }
 
@@ -182,45 +187,87 @@ try {
   assert.ok(zoneFunction)
   await pg.query(zoneFunction)
   await pg.query(readFileSync(dailyMigration,'utf8'))
-  await pg.query(load('./sql/helpeat-outing-projection.sql'))
+  let repairChecks
+  if(liveBuilders){
+    for(const signature of ['private.helpeat_v14_offer_facts(text)','private.helpeat_build_catalog_projection(uuid[])']){
+      await pg.query(exactDefinition(signature))
+    }
+    await pg.query(load('./sql/helpeat-common-repair-fixture.sql'))
+  }
+  if(!testRollout)await pg.query(load('./sql/helpeat-outing-projection.sql'))
 
   const dailyCpuStart=getCpu()
   const fullDaily=await timed(()=>first('select private.helpeat_set_catalog_projection(true) value'))
   const dailyCpu=cpuBetween(dailyCpuStart,getCpu(),fullDaily.ms)
   const outingCpuStart=getCpu()
-  const fullOuting=await timed(refreshOuting)
-  const outingCpu=cpuBetween(outingCpuStart,getCpu(),fullOuting.ms)
-  await checkState()
-  const fr=await first(`select p.catalogue::jsonb=public.restaurant_light_v12_helpeat_source('fr') equal
-    from public.restaurant_light_v12_test_projected_source('fr') p`)
-  assert.equal(fr.equal,true)
-  const initial=await state()
+  const fullOuting=testRollout?null:await timed(refreshOuting)
+  const outingCpu=fullOuting?cpuBetween(outingCpuStart,getCpu(),fullOuting.ms):null
+  if(!testRollout){
+    await checkState()
+    const fr=await first(`select p.catalogue::jsonb=public.restaurant_light_v12_helpeat_source('fr') equal
+      from public.restaurant_light_v12_test_projected_source('fr') p`)
+    assert.equal(fr.equal,true)
+  }
+  const initial=testRollout?null:await state()
+  const outingCount=testRollout?"jsonb_array_length(public.restaurant_light_v12_helpeat_source('vi')->'restaurants')":
+    '(select count(*)::int from private.helpeat_outing_rows)'
   const counts=await first(`select
-    (select count(*)::int from private.helpeat_outing_rows) outing,
+    ${outingCount} outing,
     (select count(*)::int from private.helpeat_catalog_projection) daily,
     (select count(*)::int from public.reviews) reviews`)
   assert.equal(counts.outing,103)
   assert.ok(counts.daily>0)
-  const completeMenus=await first(`select count(*)::int mismatches from private.helpeat_outing_rows p
-    join public.outing_fixture f on p.establishment_id=(f.venue->>'id')::uuid
-    where p.vi::jsonb->'menuCleanupPilot' is distinct from f.venue->'menuCleanupPilot'`)
-  if(!compareCommon)assert.equal(completeMenus.mismatches,0)
+  if(!compareCommon){
+    const completeMenus=await first(`select count(*)::int mismatches from private.helpeat_outing_rows p
+      join public.outing_fixture f on p.establishment_id=(f.venue->>'id')::uuid
+      where p.vi::jsonb->'menuCleanupPilot' is distinct from f.venue->'menuCleanupPilot'`)
+    assert.equal(completeMenus.mismatches,0)
+  }
+  if(testRollout){
+    const {commonInstall}=await import('./prepare-helpeat-common-install.mjs')
+    await pg.query(commonInstall(readFileSync(dailyMigration,'utf8'),load))
+    assert.equal((await first("select to_regclass('private.helpeat_outing_rows') is null no_second_catalogue")).no_second_catalogue,true)
+    if(liveBuilders){
+      for(const signature of ['private.helpeat_common_build_menus(uuid[],boolean)','private.helpeat_common_enqueue()']){
+        await pg.query(exactDefinition(signature))
+      }
+      const {commonRepair}=await import('./prepare-helpeat-common-repair.mjs')
+      const before=await first('select private.helpeat_build_catalog_projection(null) payload')
+      await pg.query(commonRepair(liveBuilders))
+      const after=await first('select private.helpeat_build_catalog_projection(null) payload')
+      assert.deepEqual(after,before)
+      const cards=after.payload.restaurants
+      repairChecks={
+        live_builder_output_preserved:true,
+        specialty_images:cards.filter(card=>card.specialtyImageUrl==='https://example.test/live-specialty.jpg'
+          && card.specialtyImageSource==='ai_generated').length,
+        specialty_fallbacks:cards.flatMap(card=>card.dishes).filter(dish=>dish.specialtyFallback
+          && dish.id==='00000000-0000-4000-8000-000000008901').length,
+        priced_dishes:cards.flatMap(card=>card.dishes).filter(dish=>dish.priceVnd!==null).length,
+      }
+      assert.ok(repairChecks.specialty_images>0)
+      assert.ok(repairChecks.specialty_fallbacks>0)
+      assert.ok(repairChecks.priced_dishes>0)
+    }
+  }
   rest=child(restExe,[],{PGRST_DB_URI:`postgres://authenticator@${address}:${pgPort}/postgres`,
     PGRST_DB_ANON_ROLE:'anon',PGRST_DB_SCHEMAS:'public',PGRST_JWT_SECRET:secret,PGRST_SERVER_HOST:address,
     PGRST_SERVER_PORT:String(restPort),PGRST_DB_POOL:'8',PGRST_LOG_LEVEL:'warn'},'postgrest')
   await ready(rest,url(restPort,'/'))
   edge=child(denoExe,['run','--no-lock','--allow-env',`--allow-net=${address}:${edgePort},${address}:${restPort}`,
     fileURLToPath(localPath)],{HELPEAT_BENCH_EDGE_PORT:String(edgePort),HELPEAT_BENCH_REST_PORT:String(restPort),
+    HELPEAT_BENCH_CUTOVER:String(testRollout),
     HELPEAT_BENCH_USER_ID:user,HELPEAT_BENCH_USER_JWT:token,HELPEAT_BENCH_SERVICE_KEY:service,HELPEAT_BENCH_ANON_KEY:anon},'edge')
   await ready(edge,url(edgePort,'/health'))
 
   if(compareCommon){
-    const {benchmarkCommon}=await import('./benchmark-helpeat-common-catalog.mjs')
-    const comparison=await benchmarkCommon({pg,first,timed,stats,load,cases,criteria,visitLocal,round,getCpu,cpuBetween,
+    const runCheck=testRollout? (await import('./test-helpeat-common-rollout.mjs')).testCommonRollout
+      : (await import('./benchmark-helpeat-common-catalog.mjs')).benchmarkCommon
+    const comparison=await runCheck({pg,first,timed,stats,load,cases,criteria,visitLocal,round,getCpu,cpuBetween,
       refreshDaily,refreshOuting,edgeRequest,imports,restPort,url,token,dailyMigration,source})
     writeFileSync(outputPath,JSON.stringify({environment:{database_version:(await first("select current_setting('server_version') v")).v,
       postgrest:run(restExe,['--version']).trim(),edge:run(denoExe,['--version']).split(/\r?\n/)[0],
-      hosting:'isolated loopback',paid_calls:0},fixture:benchmark.snapshot,counts,...comparison},null,2)+'\n')
+      hosting:'isolated loopback',paid_calls:0},fixture:benchmark.snapshot,counts,repair:repairChecks,...comparison},null,2)+'\n')
   } else {
   const sql={before:[],after:[]},api={before:[],after:[]}
   const daily=await dailyRequest()

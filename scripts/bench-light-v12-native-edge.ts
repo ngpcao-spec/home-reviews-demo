@@ -23,7 +23,7 @@ globalThis.fetch = async (input,init) => {
   const url=new URL(input instanceof Request ? input.url : String(input))
   if (url.origin!==gateway) throw Error('Unexpected network destination')
   const method=init?.method ?? (input instanceof Request ? input.method : 'GET')
-  if (method==='POST' && /\/rpc\/restaurant_light_v12_(?:helpeat_source|test_projected_source)$/.test(url.pathname)) {
+  if (method==='POST' && /\/rpc\/(?:restaurant_light_v12_(?:helpeat_source|test_projected_source)|helpeat_outing_catalog)$/.test(url.pathname)) {
     const start=performance.now()
     const response=await requestFetch(input,init)
     const body=await response.arrayBuffer()
@@ -39,8 +39,10 @@ globalThis.fetch = async (input,init) => {
 
 const {createRestaurantLightV12Edge} = await import('../supabase/functions/_shared/restaurant-light-v12-edge.ts')
 Deno.env.set('RESTAURANT_LIGHT_V12_TEST_PROJECTION','false')
+Deno.env.set('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE','false')
 const baseline = createRestaurantLightV12Edge(true)
 Deno.env.set('RESTAURANT_LIGHT_V12_TEST_PROJECTION','true')
+Deno.env.set('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE',env('CUTOVER')==='true'?'true':'false')
 const projected = createRestaurantLightV12Edge(true)
 
 Deno.serve({hostname:'127.0.0.1',port:edgePort},async request=>{

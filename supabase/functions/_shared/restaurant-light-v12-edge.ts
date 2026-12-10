@@ -6,9 +6,10 @@ import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
 const adminClient = createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}})
 
-export function createRestaurantLightV12Edge(test = false) {
-  const v14 = test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true'
+export function createRestaurantLightV12Edge(test = false, useCommonPilotCatalogue = false) {
+  const v14 = test && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true')
   const projection = v14 && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_PROJECTION') === 'true'
+  const commonCatalogue = v14 && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE') === 'true')
   return restaurantV12Handler({
     async authorize(request,audience) {
       const context = await requireUser(request)
@@ -23,8 +24,9 @@ export function createRestaurantLightV12Edge(test = false) {
       return {user:context.user.id,scope:test?'helpeat:test':'helpeat',organization:null}
     },
     async catalogue(organization,language) {
-      if (projection && organization === null) {
-        const {data,error} = await adminClient.rpc('restaurant_light_v12_test_projected_source',{p_language:language}).single()
+      if ((commonCatalogue || projection) && organization === null) {
+        const source = commonCatalogue ? 'helpeat_outing_catalog' : 'restaurant_light_v12_test_projected_source'
+        const {data,error} = await adminClient.rpc(source,{p_language:language}).single()
         const catalogue = (data as {catalogue:Catalogue} | null)?.catalogue
         if (error || !catalogue) throw Error('UNAVAILABLE')
         return catalogue
