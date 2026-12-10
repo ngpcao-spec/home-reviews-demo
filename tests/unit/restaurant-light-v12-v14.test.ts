@@ -250,10 +250,10 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
     }
   })
 
-  it('wires Terra Medium and the new menu contract only on the test channel with a mocked provider',async()=>{
+  it('uses Terra Medium and verified menus on both Helpeat C routes and keeps the legacy request',async()=>{
     const requests:ReturnType<typeof providerRequest>[] = []
-    const handler = (channel?:'test')=>restaurantV12Handler({
-      channel, testCatalogueV14:true, now:()=>now,model:'terra',
+    const handler = (channel?:'test',publicHelpeat = false)=>restaurantV12Handler({
+      channel, publicHelpeat, testCatalogueV14:true, now:()=>now,model:'terra',
       authorize:async()=>({user:'fixture',scope:'helpeat:fixture',organization:null}),
       catalogue:async()=>sheet([venue('Menu',{categoryLabels:['Nhà hàng hải sản'],menu:terms('Cua sốt bơ')})]),
       reserve:async()=>({state:'reserved',id:'test'}),finish:async()=>{},
@@ -261,7 +261,7 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
         const input = JSON.parse(String(init?.body))
         requests.push(input)
         const value = {id:'r1',group:'main',reason:'Propose du crabe.',cautions:[],unknown:[],unmet:[],
-          ...(channel==='test'?{dish_refs:[1]}:{})}
+          ...(channel==='test'||publicHelpeat?{dish_refs:[1]}:{})}
         return Response.json({status:'completed',model:input.model,output:[{content:[{type:'output_text',
           text:JSON.stringify({choices:[value]})}]}]})
       },
@@ -270,8 +270,16 @@ describe('Light V12 on the V14 Helpeat test channel',()=>{
     const test = await handler('test')(send())
     expect(test.headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-2')
     expect((await test.json()).main[0].suggestedDishes).toEqual(['Cua sốt bơ'])
+    const publicRoute = handler(undefined,true)
+    const publicResponse = await publicRoute(send())
+    expect(publicResponse.headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-2')
+    expect((await publicResponse.json()).main[0].suggestedDishes).toEqual(['Cua sốt bơ'])
+    const forbidden = await publicRoute(new Request('https://helpeat.example.test',{method:'POST',
+      body:JSON.stringify({client:'home',organization:'aaaaaaaa-0000-4000-8000-000000000001',...request})}))
+    expect(forbidden.status).toBe(403)
     const current = await handler()(send())
     expect((await current.json()).main[0].suggestedDishes).toBeUndefined()
-    expect(requests.map(x=>x.reasoning.effort)).toEqual(['medium','high'])
+    expect(requests[0]).toEqual(requests[1])
+    expect(requests.map(x=>x.reasoning.effort)).toEqual(['medium','medium','high'])
   })
 })

@@ -1,0 +1,131 @@
+{
+  "frontend_commit": "9c782b199de81261b0b3853505af2ecde75e84fe",
+  "github_pages_workflow": {
+    "name": "Deploy Helpeat to GitHub Pages",
+    "id": 48576196291,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/ngpcao-spec/helpeat/actions/runs/48576196291"
+  },
+  "live_pages": {
+    "release": "a6a5f5b77481dd19",
+    "pages_serving_public_c": true,
+    "worker_and_index_use_same_shell": true,
+    "app": "/helpeat/assets/index-BQAnoXaG.js",
+    "api": "assets/supabase-Bmyi1xd4.js",
+    "manifest_identity_preserved": true,
+    "manifest": "./"
+  },
+  "edge_deployments": [
+    {
+      "slug": "restaurant-light-v12-test",
+      "version": 8,
+      "sha": "8daeb00cb01635fdf7784f113e269fc2a162b55a651103a4b1d07cc3df9cf6c4"
+    },
+    {
+      "slug": "restaurant-light-v12",
+      "version": 8,
+      "sha": "183bf5a7a60890c55980d5ffa0bbd9bb72bb4650e30d57954a2734d9aff165f2"
+    },
+    {
+      "slug": "helpeat-daily",
+      "version": 18,
+      "sha": "605d99a09e53ac54c8e2b2e07acaa086bdf0de9bfc323baed171a43e859f50c1"
+    }
+  ],
+  "edge_checks": {
+    "edge": {
+      "route": "restaurant-light-v12-test/public",
+      "status": 204,
+      "version": "retained-review-ratings-v1:compact_v1:menu-v14-c-2",
+      "channel": "public",
+      "body": ""
+    },
+    "pilot": {
+      "route": "restaurant-light-v12-test",
+      "status": 204,
+      "version": "retained-review-ratings-v1:compact_v1:menu-v14-c-2",
+      "channel": null,
+      "body": ""
+    },
+    "home": {
+      "route": "restaurant-light-v12",
+      "status": 204,
+      "version": "retained-review-ratings-v1",
+      "channel": null,
+      "body": ""
+    },
+    "unauth": {
+      "route": "restaurant-light-v12-test/public",
+      "status": 401,
+      "version": "retained-review-ratings-v1:compact_v1:menu-v14-c-2",
+      "channel": "public",
+      "body": "{\"error\":\"signInRequired\"}"
+    },
+    "wrongClient": {
+      "route": "restaurant-light-v12-test/public",
+      "status": 403,
+      "version": "retained-review-ratings-v1:compact_v1:menu-v14-c-2",
+      "channel": "public",
+      "body": "{\"error\":\"forbidden\"}"
+    }
+  },
+  "live_catalogue": [
+    {
+      "lang": "fr",
+      "projected": true,
+      "revision": 6,
+      "restaurants": 121
+    },
+    {
+      "lang": "vi",
+      "projected": true,
+      "revision": 6,
+      "restaurants": 121
+    }
+  ],
+  "live_state": {
+    "at_utc": "2026-12-10 15:08:18.063295+00",
+    "daily_active": true,
+    "outing_active": true,
+    "outing_revision": 6,
+    "outing_pending": 0,
+    "report_errors": 0,
+    "old_projection_present": true
+  },
+  "tests": {
+    "backend": 36,
+    "frontend": 76,
+    "deno_typecheck": true,
+    "webkit_service_worker_update": {
+      "oldRelease": "abc701de43154956",
+      "newRelease": "4c9117fd443f7cc2",
+      "manifestIdentityPreserved": true,
+      "measurements": [
+        {
+          "device": "iPhone 13",
+          "locale": "vi",
+          "installed_service_worker_updated": true,
+          "stored_session_preserved": true,
+          "no_horizontal_overflow": true,
+          "rendered_verified_dishes": true,
+          "searches": 1,
+          "external_requests_allowed": 0
+        },
+        {
+          "device": "iPad (gen 7)",
+          "locale": "fr",
+          "installed_service_worker_updated": true,
+          "stored_session_preserved": true,
+          "no_horizontal_overflow": true,
+          "rendered_verified_dishes": true,
+          "searches": 1,
+          "external_requests_allowed": 0
+        }
+      ]
+    }
+  },
+  "paid_ai_calls_for_tests": 0,
+  "old_tables_dropped": 0,
+  "physical_ios_device_test": false
+}

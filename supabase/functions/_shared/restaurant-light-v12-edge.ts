@@ -6,16 +6,16 @@ import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
 const adminClient = createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}})
 
-export function createRestaurantLightV12Edge(test = false, useCommonPilotCatalogue = false) {
+export function createRestaurantLightV12Edge({test = false, useCommonPilotCatalogue = false, publicHelpeat = false} = {}) {
   const v14 = test && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true')
   const projection = v14 && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_PROJECTION') === 'true'
-  const commonCatalogue = v14 && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE') === 'true')
+  const commonCatalogue = publicHelpeat || v14 && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE') === 'true')
   return restaurantV12Handler({
     async authorize(request,audience) {
       const context = await requireUser(request)
       if (!pilotIds.has(context.user.id)) throw Error('FORBIDDEN')
       if (audience.kind==='home') {
-        if (test) throw Error('FORBIDDEN')
+        if (test || publicHelpeat) throw Error('FORBIDDEN')
         await assertMembership(context.client,context.user.id,audience.organization,['owner','admin','manager'])
         return {user:context.user.id,scope:'home:'+audience.organization,organization:audience.organization}
       }
@@ -56,6 +56,7 @@ export function createRestaurantLightV12Edge(test = false, useCommonPilotCatalog
     testInputFormat: test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_INPUT_FORMAT') === 'compact_v1' ? 'compact_v1' : undefined,
     testConciseReason: test && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CONCISE_REASON') === 'true',
     testCatalogueV14: v14,
+    publicHelpeat,
     model: Deno.env.get('RESTAURANT_LIGHT_V12_MODEL')==='terra' ? 'terra' : 'sol',
     prices: (() => {
       const [input,cached,output] = ['INPUT','CACHED_INPUT','OUTPUT'].map(field=>{

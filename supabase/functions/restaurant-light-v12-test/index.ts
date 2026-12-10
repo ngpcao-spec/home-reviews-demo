@@ -1,3 +1,11 @@
 import { createRestaurantLightV12Edge } from '../_shared/restaurant-light-v12-edge.ts'
 
-Deno.serve(createRestaurantLightV12Edge(true, true))
+const pilot = createRestaurantLightV12Edge({test:true,useCommonPilotCatalogue:true})
+const publicHelpeat = createRestaurantLightV12Edge({publicHelpeat:true})
+
+Deno.serve(request => {
+  const path = new URL(request.url).pathname
+  return path === '/public' || path.endsWith('/restaurant-light-v12-test/public')
+    ? publicHelpeat(request)
+    : pilot(request)
+})

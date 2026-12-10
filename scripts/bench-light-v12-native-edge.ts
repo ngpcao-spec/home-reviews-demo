@@ -40,10 +40,10 @@ globalThis.fetch = async (input,init) => {
 const {createRestaurantLightV12Edge} = await import('../supabase/functions/_shared/restaurant-light-v12-edge.ts')
 Deno.env.set('RESTAURANT_LIGHT_V12_TEST_PROJECTION','false')
 Deno.env.set('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE','false')
-const baseline = createRestaurantLightV12Edge(true)
+const baseline = createRestaurantLightV12Edge({test:true})
 Deno.env.set('RESTAURANT_LIGHT_V12_TEST_PROJECTION','true')
 Deno.env.set('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE',env('CUTOVER')==='true'?'true':'false')
-const projected = createRestaurantLightV12Edge(true)
+const projected = createRestaurantLightV12Edge({test:true})
 
 Deno.serve({hostname:'127.0.0.1',port:edgePort},async request=>{
   const {pathname,search}=new URL(request.url)

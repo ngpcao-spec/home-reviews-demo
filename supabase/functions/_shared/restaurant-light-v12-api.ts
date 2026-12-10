@@ -15,6 +15,7 @@ type Options = {
   testInputFormat?:V12InputFormat
   testConciseReason?:boolean
   testCatalogueV14?:boolean
+  publicHelpeat?:boolean
   prices?:{input:number; cached:number; output:number}
   http?: typeof fetch
   now?:()=>Date
@@ -43,13 +44,14 @@ async function readBody(request:Request) {
 export function restaurantV12Handler(options: Options) {
   const http = options.http ?? fetch
   const now = options.now ?? (()=>new Date())
-  const v14 = options.channel === 'test' && options.testCatalogueV14 === true
+  const v14 = options.publicHelpeat === true || options.channel === 'test' && options.testCatalogueV14 === true
   const format = v14 ? 'compact_v1' : options.channel === 'test' ? options.testInputFormat : undefined
   const conciseReason = options.channel === 'test' && options.testConciseReason === true
   const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null, v14 ? 'menu-v14-c-2' : null].filter(Boolean).join(':')
   const headers = {'Access-Control-Allow-Origin':options.origin ?? 'https://ngpcao-spec.github.io',
     'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization,apikey,x-client-info,content-type',
     'Cache-Control':'no-store','Vary':'Origin',
+    ...(options.publicHelpeat ? {'X-Helpeat-Channel':'public'} : {}),
     ...(cacheVersion ? {'X-Helpeat-Cache-Version':cacheVersion} : {})}
   const reply = (data:unknown,status=200)=>Response.json(data,{status,headers})
 
@@ -76,6 +78,7 @@ export function restaurantV12Handler(options: Options) {
       const raw = await readBody(request)
       if (!raw || !['home','helpeat'].includes(raw?.client)
         || raw.client==='home' && (typeof raw.organization!=='string' || !uuid.test(raw.organization))) throw Error('invalidOuting')
+      if (options.publicHelpeat && raw.client!=='helpeat') throw Error('FORBIDDEN')
       const identity = await options.authorize(request,raw.client==='home' ? {kind:'home',organization:raw.organization} : {kind:'helpeat'})
       if (raw.action === 'access') return reply({version})
       if (raw.action === 'zones') {
