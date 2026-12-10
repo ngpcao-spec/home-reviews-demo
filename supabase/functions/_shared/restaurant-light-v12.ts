@@ -6,6 +6,7 @@ import { taxonomyValue } from './google-place-taxonomy.ts'
 import { shortlistPreferences } from './shortlist-preferences.ts'
 import { privateReportText } from './recommendation-report-facts.ts'
 import { compactProviderInput } from './restaurant-light-v12-compact.ts'
+import { culinaryWords, foodEvidence, foodTiers, hasVegetarianDish, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
 
 export const version = 'recommendation-ai-light-v12'
 const recommendationLimits = {
@@ -28,18 +29,19 @@ export type RestaurantSource = {
   capacity?: number; dishSpecialty?: string; menu?: Term[]; score?: number; sheet?: SheetRow
   reportSheets?: { score: number | null; sheet: SheetRow }[]
   homeScore?: number | null; homeReviewCount?: number
+  menuCleanupPilot?: { fr: string[]; vi: string[] }
 }
 export type Catalogue = { restaurants: RestaurantSource[]; dishTerms: Term[] }
 type Group = 'main' | 'alternative'
 type Wish = { feature: string; expected: boolean }
-type Choice = { id: string; group: Group; reason: string; cautions: string[]; unknown: string[]; unmet: string[] }
+type Choice = { id: string; group: Group; reason: string; cautions: string[]; unknown: string[]; unmet: string[];
+  dish_refs?: number[] }
 type Search = {
   party: number; locale: 'vi' | 'fr'; wish: string; mode: 'gps' | 'zone'; origin: Point | null; zone: string
   moment: 'next' | 'now' | 'lunch' | 'dinner' | 'custom'; dateTime: string; seen: string[]
 }
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
-const words = (x: string) => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd')
-  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+const words = culinaryWords
 const phrase = (text: string, term: string) => Boolean(term) && (' ' + text + ' ').includes(' ' + term + ' ')
 const list = (values: unknown): string[] => Array.isArray(values) ? values.filter(x => typeof x === 'string') : []
 const uniq = (values: string[]) => [...new Set(values.filter(Boolean))]
@@ -71,6 +73,7 @@ const wall = (value: Date): string => new Date(+value + 7 * 3_600_000).toISOStri
 const culinaryCategory = (label:string) => Object.entries(extraCulinary)
   .find(([key,names])=>[key,...names].some(value=>words(value)===words(label)))?.[0]
   ?? taxonomyValue('specialties',label) ?? taxonomyValue('cuisines',label) ?? taxonomyValue('usages',label) ?? words(label)
+const v14Category = (label:string) => v14CategoryKey(label) ?? culinaryCategory(label)
 
 export function readSearch(value: unknown): Search {
   const x = value as Partial<Search> | null
@@ -109,20 +112,22 @@ export function visitTime(search: Search, now: Date) {
   return { instant: instant.toISOString(), display: dateTime, context: dateTime }
 }
 
-function termsFor(catalogue: Catalogue) {
-  return [...catalogue.dishTerms, ...catalogue.restaurants.flatMap(r => r.menu ?? [])]
+function termsFor(catalogue: Catalogue, menus?: Map<string, ReturnType<typeof v14Menu>>) {
+  const normalized: Term[] = menus ? [...menus.values()].flatMap(({menu})=>menu.map(name=>({name}))) : []
+  return [...catalogue.dishTerms, ...catalogue.restaurants.flatMap(r => r.menu ?? []), ...normalized]
     .flatMap(term => uniq([words(term.name), ...list(term.aliases).map(words)]).map(label => ({ key: words(term.name), label })))
     .sort((a,b) => b.label.length-a.label.length)
 }
 
-function culinaryTerms(text: string, all: ReturnType<typeof termsFor>, labels: string[]) {
+function culinaryTerms(text: string, all: ReturnType<typeof termsFor>, labels: string[],
+  category = culinaryCategory) {
   const found: { key: string; label: string }[] = []
   for (const item of all) if (item.label.length >= 3 && phrase(text,item.label)
     && !found.some(f => f.key === item.key || phrase(f.label,item.label))) found.push(item)
   const categories = uniq([...labels, ...Object.entries(extraCulinary).flatMap(([key, names]) => [key,...names])]
     .filter(label => words(label).length >= 3 && !['restaurant','nha hang','quan an','quan','cafe'].includes(words(label))
       && phrase(text,words(label)))
-    .map(culinaryCategory))
+    .map(category))
   return { dish: found, categories }
 }
 
@@ -135,11 +140,12 @@ function wishes(text: string): Wish[] {
   return basic
 }
 
-function interpret(search: Search, catalogue: Catalogue) {
-  const terms = termsFor(catalogue)
-  const labels = uniq(['hải sản','fruits de mer','seafood',...catalogue.restaurants.flatMap(r =>
+function interpret(search: Search, catalogue: Catalogue, menus?: Map<string, ReturnType<typeof v14Menu>>) {
+  const terms = termsFor(catalogue,menus)
+  const category = menus ? v14Category : culinaryCategory
+  const labels = uniq(['hải sản','fruits de mer','seafood',...(menus ? v14CategoryLabels : []),...catalogue.restaurants.flatMap(r =>
     [r.type ?? '',...list(r.cuisines),...list(r.specialties),...list(r.usages),...list(r.categoryLabels)])])
-  const soft = culinaryTerms(search.wish.split(/[;,!.?\n]/).map(words).filter(clause=>!negation.test(clause)).join(' '),terms,labels)
+  const soft = culinaryTerms(search.wish.split(/[;,!.?\n]/).map(words).filter(clause=>!negation.test(clause)).join(' '),terms,labels,category)
   const requirements: {feature?: Wish; food?: ReturnType<typeof culinaryTerms>; capacity?: number}[] = []
   let unresolved = false
   const constraintWords = (s:string) => words(s).replace(mandatory,' ')
@@ -160,11 +166,11 @@ function interpret(search: Search, catalogue: Catalogue) {
       ].some(s=>constraintWords(s)===item))
       const label = itemFeatures[0]
       if (label && itemFeatures.length === 1) { requirements.push({feature:label}); continue }
-      const food = culinaryTerms(clause,terms,labels)
+      const food = culinaryTerms(clause,terms,labels,category)
       if (!negation.test(item)) {
         const dish = food.dish.filter(d=>constraintWords(d.label)===item)
         const categories = labels.filter(l=>constraintWords(l)===item)
-          .flatMap(l=>culinaryTerms(words(l),[],labels).categories)
+          .flatMap(l=>culinaryTerms(words(l),[],labels,category).categories)
         if (dish.length || categories.length) { requirements.push({food:{dish,categories:uniq(categories)}}); continue }
       }
       unresolved = true
@@ -268,10 +274,13 @@ function hoursView(hours: Hours | undefined) {
     .map(({day,status,intervals})=>({day,status,intervals:intervals.map(({start,end})=>({start,end}))}))
 }
 
-export function prepare(catalogue: Catalogue, search: Search, now = new Date(), audience: keyof typeof recommendationLimits = 'helpeat') {
+export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
+  audience: keyof typeof recommendationLimits = 'helpeat', format: 'legacy'|'menu_v14' = 'legacy') {
   const limits = recommendationLimits[audience]
   const visit = visitTime(search,now)
-  const intent = interpret(search,catalogue)
+  const menus = audience === 'helpeat' && format === 'menu_v14'
+    ? new Map(catalogue.restaurants.map(r=>[r.id,v14Menu(r,search.locale,safeText)])) : undefined
+  const intent = interpret(search,catalogue,menus)
   const sought = intent.soft.dish.length > 0 || intent.soft.categories.length > 0
   const zones = uniq(catalogue.restaurants.flatMap(r=>list(r.zones).slice(0,3))).sort()
   const seen = new Set(search.seen)
@@ -285,14 +294,29 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(), 
     const distance = search.origin && raw.point ? Math.round(distanceMetres(search.origin,raw.point)) : null
     if (distance !== null && distance > 20_000) return []
     const r = enrich(raw,audience==='helpeat')
-    if (intent.requirements.some(req=>req.food ? foodMatch(r,req.food) < 2 : req.feature
-      ? featureState(r,req.feature,true) !== 'known' : r.capacity === null || r.capacity < req.capacity!)) return []
-    const match = foodMatch(r,intent.soft)
-    const statuses = intent.desires.map(need=>({feature:need.feature,state:featureState(r,need)}))
+    const menu = menus?.get(r.id)
+    const evidence = (query: typeof intent.soft) => foodEvidence(r,menu?.lookup ?? [],query,v14Category)
+    const documentedVegetarian = menu && hasVegetarianDish(menu.menu.map(words))
+    const wishState = (wish: Wish, strict = false) => {
+      const state = featureState(r,wish,strict)
+      const declared = r.features[wish.feature]
+      if (documentedVegetarian && wish.feature === 'vegetarian_options' && declared !== false && declared !== 'conflicted') {
+        return wish.expected ? 'known' : 'unmet'
+      }
+      return state
+    }
+    if (intent.requirements.some(req=>req.food ? (menu
+      ? !Object.values(evidence(req.food)).some(Boolean) : foodMatch(r,req.food) < 2) : req.feature
+      ? wishState(req.feature,true) !== 'known' : r.capacity === null || r.capacity < req.capacity!)) return []
+    const proof = menu ? evidence(intent.soft) : null
+    const evidenceIndex = proof ? foodTiers.findIndex(key=>proof[key]) : -1
+    const match = proof ? (evidenceIndex < 0 ? 0 : foodTiers.length - evidenceIndex) : foodMatch(r,intent.soft)
+    const statuses = intent.desires.map(need=>({feature:need.feature,state:wishState(need)}))
     const confirmed = statuses.filter(f=>f.state==='known').length
     const contradicted = statuses.filter(f=>f.state==='unmet').length
     const groupFit = r.capacity === null ? (r.features.groups === true ? 2 : 1) : r.capacity >= search.party ? 3 : 0
-    return [{ r,hours,distance,match,statuses,confirmed,contradicted,groupFit }]
+    return [{ r,hours,distance,match,statuses,confirmed,contradicted,groupFit,menu,proof,
+      foodTier:evidenceIndex < 0 ? null : foodTiers[evidenceIndex] }]
   }).sort((a,b)=>b.match-a.match || b.confirmed-a.confirmed || a.contradicted-b.contradicted
     || (b.r.score ?? -1)-(a.r.score ?? -1) || b.groupFit-a.groupFit
     || (a.distance ?? Infinity)-(b.distance ?? Infinity) || a.r.id.localeCompare(b.r.id))
@@ -342,11 +366,15 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(), 
       score:r.score, scoreMax:audience==='helpeat'?5:6, distanceKm:distance===null?null:distance/1000, specialties:r.specialties,
       ...(audience==='helpeat' ? {reviewCount:r.reviewRating?.review_count ?? 0} : {}),
       hours:hoursView(r.hours), opening:hours, capacity:r.capacity, report:visibleReport(r) }
+    const rating: { review_rating?:Venue['reviewRating']; scores?:NonNullable<Venue['light']>['scores'] | {global:number} } =
+      audience==='helpeat' ? {review_rating:r.reviewRating}
+        : {scores:r.light?.scores ?? (r.score===null?undefined:{global:r.score})}
     const input = { id:ids.get(r.id), group, name:card.name, type:r.type ?? undefined,
       categories:uniq(r.categories.map(safeText)),
-      specialties:r.specialties, menu:r.menuNames, culinary_match:match===2?'documented':match===1?'name_hint':'not_documented',
-      ...(audience==='helpeat' ? {review_rating:r.reviewRating}
-        : {scores:r.light?.scores ?? (r.score===null?undefined:{global:r.score})}),
+      specialties:r.specialties,
+      menu:c.menu?.menu ?? (audience==='helpeat' && r.menuCleanupPilot ? uniq(list(r.menuCleanupPilot[search.locale]).map(safeText)) : r.menuNames),
+      culinary_match:(menus ? match > 0 : match === 2)?'documented':match===1?'name_hint':'not_documented',
+      ...rating,
       distance_km:card.distanceKm ?? undefined,
       opening:hours, scheduled_hours:card.hours.length ? card.hours : undefined,
       capacity:r.capacity ?? undefined, group_fit:groupFit===3?'documented':groupFit===0?'too_small':groupFit===2?'groups_reported':'unknown',
@@ -356,11 +384,12 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(), 
         positive:r.notes.positive.filter(point=>point.category!=='price'),
         negative:r.notes.negative.filter(point=>point.category!=='price'),
       } : undefined }
-    return { id:ids.get(r.id)!, group, card, input, hoursTimezone:r.hours?.timezone,
+    return { id:ids.get(r.id)!, group, card, input, hoursTimezone:r.hours?.timezone, foodTier:c.foodTier, menuStats:c.menu,
       limitations: {unknown:labels('unknown'),unmet:labels('unmet')} }
   })
   const localArea = search.mode === 'gps' ? {mode:'around_me',radius_km:radius} : {mode:'area',zone:search.zone}
   return { search, visit, radius, zones, candidates, mainCount, altCount, limits, unresolved:intent.unresolved,
+    foodEvidence:menus ? Object.fromEntries(foodTiers.map(key=>[key,available.filter(c=>c.proof?.[key]).map(c=>safeText(c.r.name))])) : undefined,
     eligibleCount:audience==='helpeat'?uniqueRanked.length:candidates.length,
     input:{ engine:version, light_sheet:LIGHT_SHEET_VERSION, language:search.locale, wish:search.wish,
       party:search.party, meal:{mode:search.moment,local:visit.context,timezone:'Asia/Ho_Chi_Minh'},area:localArea,
@@ -375,17 +404,21 @@ export type V12InputFormat = 'full_v5' | 'compact_v1'
 const arrayOfText = {type:'array',items:{type:'string'}}
 export function providerRequest(p: PreparedV12, variant: 'sol' | 'terra' = 'sol',
   format: V12InputFormat = 'full_v5', conciseReason = false) {
+  const v14 = p.foodEvidence !== undefined
   const instructions = recommendationPrompt(p.limits.countText) + (conciseReason ?
     '\nGive one concise sentence explaining why this restaurant fits this request. Avoid repeating the score, distance or hours unless essential to the fit. Keep relevant cautions and material uncertainty in their dedicated fields.' : '')
+    + (v14 ? '\nSuggest dishes using dish_refs: each is the one-based position in the selected restaurant’s m list, regardless of whether its value is a dictionary index or a literal label. Use only positions from that restaurant, without duplicates. Return [] if no suitable documented dish is available. A general menu label or category does not establish a dish. Include dish suggestions only through these references and never infer ingredients or availability.' : '')
   return {
-    model:variant==='terra'?'gpt-6.1-terra':RECOMMENDATION_AI_MODEL, reasoning:{effort:variant==='terra'?'high':'low'},
+    model:v14||variant==='terra'?'gpt-6.1-terra':RECOMMENDATION_AI_MODEL,
+    reasoning:{effort:v14?'medium':variant==='terra'?'high':'low'},
     store:false,max_output_tokens:p.limits.outputTokens,instructions,
-    input:JSON.stringify(format==='compact_v1' ? compactProviderInput(p) : p.input),
-    text:{format:{type:'json_schema',name:'restaurant_selection_v12',strict:true,schema:{
+    input:JSON.stringify(v14 || format==='compact_v1' ? compactProviderInput(p) : p.input),
+    text:{format:{type:'json_schema',name:v14?'restaurant_selection_v12_menu_v14':'restaurant_selection_v12',strict:true,schema:{
       type:'object',additionalProperties:false,required:['choices'],properties:{choices:{type:'array',maxItems:p.limits.total,items:{
-        type:'object',additionalProperties:false,required:['id','group','reason','cautions','unknown','unmet'],
+        type:'object',additionalProperties:false,required:['id','group','reason','cautions','unknown','unmet',...(v14?['dish_refs']:[])],
         properties:{id:{type:'string',enum:p.candidates.map(c=>c.id)},group:{type:'string',enum:['main','alternative']},
-          reason:{type:'string'},cautions:arrayOfText,unknown:arrayOfText,unmet:arrayOfText},
+          reason:{type:'string'},cautions:arrayOfText,unknown:arrayOfText,unmet:arrayOfText,
+          ...(v14 ? {dish_refs:{type:'array',items:{type:'integer',minimum:1}}} : {})},
       }}},
     }}},
   }
@@ -404,8 +437,13 @@ export function validatedChoices(raw: unknown, p: PreparedV12): Choice[] | null 
       || typeof item.reason!=='string' || !item.reason.trim() || item.reason.length>500) return null
     const cautions = summary(item.cautions), unknown = summary(item.unknown), unmet = summary(item.unmet)
     if (!cautions || !unknown || !unmet) return null
+    const dishRefs = item.dish_refs
+    if (p.foodEvidence && (!Array.isArray(dishRefs) || dishRefs.length > candidate.input.menu.length
+      || dishRefs.some(ref=>!Number.isSafeInteger(ref) || ref < 1 || ref > candidate.input.menu.length)
+      || new Set(dishRefs).size !== dishRefs.length)) return null
     used.add(candidate.id)
-    cleaned.push({id:candidate.id,group:candidate.group,reason:safeText(item.reason),cautions,unknown,unmet})
+    cleaned.push({id:candidate.id,group:candidate.group,reason:safeText(item.reason),cautions,unknown,unmet,
+      ...(p.foodEvidence ? {dish_refs:dishRefs} : {})})
   }
   if (cleaned.filter(c=>c.group==='main').length > p.mainCount || cleaned.filter(c=>c.group==='alternative').length > p.altCount) return null
   return cleaned
@@ -418,6 +456,7 @@ export function results(p: PreparedV12, choices: Choice[] | null, source: string
     const c = p.candidates.find(c=>c.id===pick.id)!
     const detail = pick as Partial<Choice>
     return { ...c.card, group:c.group, match:c.input.culinary_match, reason:detail.reason ?? null,
+      ...(p.foodEvidence ? {suggestedDishes:detail.dish_refs?.map(ref=>c.input.menu[ref-1]) ?? []} : {}),
       cautions:detail.cautions ?? [],unknown:uniq([...c.limitations.unknown,...(detail.unknown ?? [])]),
       unmet:uniq([...c.limitations.unmet,...(detail.unmet ?? [])]) }
   })
