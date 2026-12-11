@@ -19,6 +19,7 @@ type Options = {
   testCatalogueV14?:boolean
   testSpecialtyD?:boolean
   publicHelpeat?:boolean
+  publicSpecialtyD?:boolean
   recordTiming?:(value:Record<string,unknown>)=>void
   prices?:{input:number; cached:number; output:number}
   http?: typeof fetch
@@ -49,7 +50,8 @@ export function restaurantV12Handler(options: Options) {
   const http = options.http ?? fetch
   const now = options.now ?? (()=>new Date())
   const v14 = options.publicHelpeat === true || options.channel === 'test' && options.testCatalogueV14 === true
-  const specialtyD = !options.publicHelpeat && v14 && options.channel==='test' && options.testSpecialtyD===true
+  const specialtyD = v14 && (options.publicHelpeat ? options.publicSpecialtyD===true
+    : options.channel==='test' && options.testSpecialtyD===true)
   const format = v14 ? 'compact_v1' : options.channel === 'test' ? options.testInputFormat : undefined
   const conciseReason = options.channel === 'test' && options.testConciseReason === true
   const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null,

@@ -128,17 +128,18 @@ function sectionMatches(category:string|null) {
   return (Object.entries(sectionFamilies) as [Family,RegExp][]).flatMap(([family,re])=>re.test(key)?[family]:[])
 }
 
-function attachMenu(venue:RestaurantSource, locale:Locale, publication:MenuPublicationD|undefined):DishD[] {
+function attachMenu(venue:RestaurantSource, locale:Locale, publication:MenuPublicationD|undefined,
+  sanitize:typeof safeMenuTextD, familiesOf:typeof dishFamilies, sectionsOf:typeof sectionMatches):DishD[] {
   const byDisplay = new Map<string,MenuPublicationD['offers']>()
   for (const offer of publication?.offers ?? []) {
     const label = offer.display[locale]
     if (!offer.dishId || !label || !offer.originals.length) continue
-    const key = culinaryKey(safeMenuTextD(cleanMenuLabel(label)))
+    const key = culinaryKey(sanitize(cleanMenuLabel(label)))
     const previous = byDisplay.get(key)
     if (previous) previous.push(offer)
     else byDisplay.set(key,[offer])
   }
-  return v14Menu(venue,locale,safeMenuTextD,true).menu.map(label=>{
+  return v14Menu(venue,locale,sanitize,true).menu.map(label=>{
     const matches = byDisplay.get(culinaryKey(label)) ?? []
     const ids = unique(matches.map(offer=>offer.dishId))
     // Display collisions are not identities. Use original evidence only for
@@ -146,11 +147,11 @@ function attachMenu(venue:RestaurantSource, locale:Locale, publication:MenuPubli
     const bound = ids.length===1 ? matches : []
     const originals = bound.flatMap(offer=>offer.originals)
     const base = unique(bound.flatMap(offer=>offer.variantOf?[offer.variantOf]:[]))
-    const known = new Set([...dishFamilies(label),...base.flatMap(dishFamilies)])
+    const known = new Set([...familiesOf(label),...base.flatMap(familiesOf)])
     const sourceFamilies = originals.map(original=>{
       const name = originalTitle(original.name??'')
-      const verified = dishFamilies(name)
-      return unique([...verified,...sectionMatches(original.category).filter(family=>
+      const verified = familiesOf(name)
+      return unique([...verified,...sectionsOf(original.category).filter(family=>
         family!=='vegetarian' || verified.includes('vegetarian') || !obviousMeat.test(culinaryKey(name+' '+label)))])
     })
     // A base offer can group several recipes. The shared display position
@@ -167,7 +168,7 @@ function attachMenu(venue:RestaurantSource, locale:Locale, publication:MenuPubli
   })
 }
 
-function classify(venue:RestaurantSource, menu:DishD[]) {
+function classify(venue:RestaurantSource, menu:DishD[], sectionsOf:typeof sectionMatches) {
   const name = specializationLabels(venue.name)
   const named = new Set(name.filter(family=>focal.has(family)))
   const designated = new Set(specializationLabels(venue.dishSpecialty??''))
@@ -181,7 +182,7 @@ function classify(venue:RestaurantSource, menu:DishD[]) {
     const categories = (venue.categoryLabels??[]).filter(label=>categoryFamily(label)===family)
     const items = menu.filter(item=>item.families.includes(family))
     const sections = unique(items.flatMap(item=>item.originals??[]).flatMap(row=>
-      row.category && sectionMatches(row.category).includes(family)?[row.category]:[]))
+      row.category && sectionsOf(row.category).includes(family)?[row.category]:[]))
     const proofs:SpecialtyD['proofs'] = [
       ...(name.includes(family)?[{source:'name' as const,label:venue.name}]:[]),
       ...categories.map(label=>({source:'google_category' as const,label})),
@@ -215,15 +216,36 @@ function specializationLabels(label:string):Family[] {
 }
 
 export function projectLightV12D(catalogue:Catalogue, publications:MenuPublicationD[]) {
+  // The same display labels, original titles and section names recur in both
+  // languages. Cache only within this build and retain each venue's own proof.
+  const memoize = <K,V>(read:(key:K)=>V) => {
+    const values=new Map<K,V>()
+    return (key:K):V => {
+      const known=values.get(key)
+      if (known!==undefined) return known
+      const value=read(key)
+      values.set(key,value)
+      return value
+    }
+  }
+  const sanitize = memoize(safeMenuTextD)
+  const familiesOf = memoize(dishFamilies)
+  const sectionsOf = memoize(sectionMatches)
   const byVenue = new Map<string,MenuPublicationD|null>()
   for (const publication of publications) {
     byVenue.set(publication.establishmentId,byVenue.has(publication.establishmentId)?null:publication)
   }
   return { ...catalogue,restaurants:catalogue.restaurants.map((venue):Venue=>{
     const publication = byVenue.get(venue.id) ?? undefined
-    const menu = {vi:attachMenu(venue,'vi',publication),fr:attachMenu(venue,'fr',publication)}
+    const vi = attachMenu(venue,'vi',publication,sanitize,familiesOf,sectionsOf)
+    const labels = venue.menuCleanupPilot
+    const identicalLabels = !labels?.vi || !labels?.fr || (labels.vi.length===labels.fr.length
+      && labels.vi.every((label,index)=>label===labels.fr[index]))
+    const identicalProofs = !publication || publication.offers.every(offer=>offer.display.vi===offer.display.fr)
+    const fr = identicalLabels && identicalProofs ? vi : attachMenu(venue,'fr',publication,sanitize,familiesOf,sectionsOf)
+    const menu = {vi,fr}
     return {...venue,culinaryD:{publicationId:publication?.publicationId??null,
-      specialties:classify(venue,[...menu.vi,...menu.fr]),menu}}
+      specialties:classify(venue,[...vi,...fr],sectionsOf),menu}}
   }) }
 }
 

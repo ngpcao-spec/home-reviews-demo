@@ -5,6 +5,7 @@ import { PGlite } from '@electric-sql/pglite'
 import { culinaryExclusionsD, projectLightV12D, specialtyD, interpretLightV12D, menuMatchesD, safeMenuTextD, type MenuPublicationD } from '../../supabase/functions/_shared/restaurant-light-v12-d.ts'
 import { prepare, providerRequest, readSearch, results, validatedChoices, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
 import { restaurantV12Handler } from '../../supabase/functions/_shared/restaurant-light-v12-api.ts'
+import { readPublishedOutingD } from '../../supabase/functions/_shared/restaurant-light-v12-catalogue.ts'
 
 const now = new Date('2026-12-10T09:00:00Z')
 const request = {client:'helpeat',party:2,locale:'vi',mode:'zone',zone:'Nha Trang',moment:'dinner'}
@@ -280,8 +281,8 @@ describe('Light V12 D isolated projection and search',()=>{
     const d = prep('',true)
     expect(providerRequest(d,'terra','compact_v1')).toEqual(providerRequest(c,'terra','compact_v1'))
     const hashes:string[] = []
-    const routes = (testSpecialtyD:boolean,publicHelpeat:boolean) => restaurantV12Handler({
-      channel:'test',testCatalogueV14:true,testSpecialtyD,publicHelpeat,now:()=>now,
+    const routes = (testSpecialtyD:boolean,publicHelpeat:boolean,publicSpecialtyD=false) => restaurantV12Handler({
+      channel:'test',testCatalogueV14:true,testSpecialtyD,publicHelpeat,publicSpecialtyD,now:()=>now,
       authorize:async()=>({user:'test',scope:'test',organization:null}),catalogue:async()=>projected,
       providerKey:()=> 'fixture',reserve:async(_user,hash)=>{hashes.push(hash);return {state:'pending'}},finish:async()=>{},
       http:async()=>{throw Error('No provider call expected')},
@@ -289,10 +290,44 @@ describe('Light V12 D isolated projection and search',()=>{
     const send = () => new Request('https://isolated.example.test',{method:'OPTIONS'})
     expect((await routes(true,false)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-d-3')
     expect((await routes(true,true)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-3')
+    expect((await routes(false,true,true)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-d-3')
+    expect((await routes(false,false,true)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-3')
     for (const enabled of [false,true]) await routes(enabled,false)(new Request('https://isolated.example.test',{
       method:'POST',body:JSON.stringify({...request,wish:''}),
     }))
     expect(new Set(hashes).size).toBe(2)
+  })
+
+  it('publishes D only on a miss, then reuses the same projection with the fresh common data',async()=>{
+    let culinary:unknown=null
+    const timings: {d_publication_hit?:boolean}[]=[]
+    const calls:string[]=[]
+    let catalogue={restaurants:[venue('green','Green Home',['Prawns'])],dishTerms:[]}
+    const service = async (url:URL|string|Request,init?:RequestInit) => {
+      const route=new URL(String(url)).pathname.split('/').at(-1)!
+      calls.push(route)
+      expect(new Headers(init?.headers).get('authorization')).toBe('Bearer fixture')
+      const body=JSON.parse(String(init?.body))
+      if (route==='helpeat_outing_d_publish') {
+        culinary=body.p_culinary
+        expect(body.p_basis).toBe('a'.repeat(32))
+        return Response.json(true)
+      }
+      expect(body).toEqual({p_language:'vi',p_algorithm:'menu-v14-d-3'})
+      return Response.json({catalogue,source:'projected',revision:6,sql_ms:3,basis:'a'.repeat(32),
+        observed_at:'2026-12-11T03:00:00Z',culinary,evidence:culinary?null:[offers('green',[['Prawns','GRILLED PRAWNS',null]])]})
+    }
+    const read=()=>readPublishedOutingD('https://db.example.test','fixture','vi',note=>timings.push(note),service)
+    const cold=await read()
+    catalogue={...catalogue,restaurants:[{...catalogue.restaurants[0],homeScore:4.75}]}
+    const warm=await read()
+    expect(warm.restaurants[0].homeScore).toBe(4.75)
+    expect(warm.restaurants[0].culinaryD).toEqual(cold.restaurants[0].culinaryD)
+    expect(calls).toEqual(['helpeat_outing_d_catalog','helpeat_outing_d_publish','helpeat_outing_d_catalog'])
+    expect(timings.map(t=>t.d_publication_hit)).toEqual([false,true])
+    const search=prepare(warm,readSearch({...request,wish:'Tôm nướng'}),now,'helpeat','menu_v14',{refined:true,specialtyD:true})
+    expect(search.candidates[0].preferredDishes).toEqual([1])
+    expect(providerRequest(search).input).not.toContain('GRILLED PRAWNS')
   })
 
   it('only captures original rows belonging to the active published dish and skips active cleanup overlays',async()=>{
