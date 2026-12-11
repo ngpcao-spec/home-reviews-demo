@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
-import { culinaryExclusionsD, projectLightV12D, specialtyD, interpretLightV12D, menuMatchesD, type MenuPublicationD } from '../../supabase/functions/_shared/restaurant-light-v12-d.ts'
+import { culinaryExclusionsD, projectLightV12D, specialtyD, interpretLightV12D, menuMatchesD, safeMenuTextD, type MenuPublicationD } from '../../supabase/functions/_shared/restaurant-light-v12-d.ts'
 import { prepare, providerRequest, readSearch, results, validatedChoices, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
 import { restaurantV12Handler } from '../../supabase/functions/_shared/restaurant-light-v12-api.ts'
 
@@ -84,6 +84,43 @@ describe('Light V12 D isolated projection and search',()=>{
     const [grilled,steak] = projectLightV12D({restaurants:[venueA,venueB],dishTerms:[]},[]).restaurants
     expect(menuMatchesD(grilled,'vi',interpretLightV12D('Tom nuong')!)).toEqual([1])
     expect(menuMatchesD(steak,'vi',interpretLightV12D('Bò bít tết')!)).toEqual([1])
+  })
+
+  it('matches grilled shrimp across languages and keeps each crustacean and cooking method distinct',()=>{
+    const labels = ['Tôm sú nướng bơ tỏi','Tôm thẻ nướng','Grilled shrimp','Grilled prawns','Tôm hùm nướng',
+      'Tôm tít nướng','Grilled lobster','Grilled mantis shrimp','Tôm sú hấp','Fried prawns','Tôm hấp và gà nướng',
+      'Prawn','Tôm Xiên Nướng','Potato with prawns and grilled chicken','Tôm hùm đất nướng']
+    const [r] = projectLightV12D({restaurants:[venue('menu','Quán',labels)],dishTerms:[]},[]).restaurants
+    const names = (wish:string)=>menuMatchesD(r,'vi',interpretLightV12D(wish)!).map(ref=>r.culinaryD.menu.vi[ref-1].label)
+    const expected = [...labels.slice(0,4),'Tôm Xiên Nướng']
+    expect(names('Tôm nướng')).toEqual(expected)
+    expect(names('Grilled shrimp')).toEqual(expected)
+    expect(names('Tôm hùm nướng')).toEqual(['Tôm hùm nướng','Grilled lobster'])
+    expect(names('Tôm tít nướng')).toEqual(['Tôm tít nướng','Grilled mantis shrimp'])
+  })
+
+  it('rejects exact recipes when the bound active menu contradicts the species or preparation',()=>{
+    const food = venue('proof','Quán',['Tôm sú nướng','Tôm thẻ nướng','Prawns au poivre','Phở bò','Pizza Pepperoni'])
+    const [r] = projectLightV12D({restaurants:[food],dishTerms:[]},[offers('proof',[
+      ['Tôm sú nướng','Tôm hùm nướng',null],['Tôm thẻ nướng','Tôm thẻ hấp',null],
+      ['Prawns au poivre','Grilled prawns with pepper',null],['Phở bò','Phở gà',null],
+      ['Pizza Pepperoni','Pepperoni Pasta',null],
+    ])]).restaurants
+    expect(menuMatchesD(r,'vi',interpretLightV12D('Tôm nướng')!)).toEqual([3])
+    expect(menuMatchesD(r,'vi',interpretLightV12D('Phở bò')!)).toEqual([])
+    expect(menuMatchesD(r,'vi',interpretLightV12D('Pepperoni')!)).toEqual([])
+  })
+
+  it('keeps verified uppercase menu labels while still masking contacts and actual personal titles',()=>{
+    const names = ['TÔM SÚ NƯỚNG BƠ TỎI','TÔM SÚ NƯỚNG PHÔ MAI']
+    const source = projectLightV12D({restaurants:[venue('pho-khoi','Tiệm Phở Khói',names)],dishTerms:[]},[
+      offers('pho-khoi',names.map(name=>[name,name,null])),
+    ])
+    const p = prepare(source,readSearch({...request,wish:'Tôm nướng'}),now,'helpeat','menu_v14',{refined:true,specialtyD:true})
+    const [candidate] = p.candidates
+    expect(candidate.preferredDishes.map(ref=>candidate.input.menu[ref-1])).toEqual(names)
+    expect(safeMenuTextD('TÔM SÚ NƯỚNG PHÔ MAI · M. Jean Dupont · chef@example.com · +84 901 123 456'))
+      .toBe('TÔM SÚ NƯỚNG PHÔ MAI · M. [person redacted] · [contact redacted] · [contact redacted]')
   })
 
   it.each([
@@ -203,6 +240,41 @@ describe('Light V12 D isolated projection and search',()=>{
     expect(results(prepared,parse([2,3]),'ai').main[0].suggestedDishes).toEqual(['Tôm sú nướng'])
   })
 
+  it('attributes documented freshness to the restaurant reviews and omits unsupported current claims',()=>{
+    const p = prep('Hải sản tươi')
+    const [c] = p.candidates
+    c.input.report={positive:[{category:'quality',text:'Một khách khen tôm tươi.',reviews:1}],negative:[]}
+    const choice = {id:c.id,group:c.group,reason:'Thực đơn đa dạng; hôm nay tôm chắc chắn tươi.',cautions:[],unknown:[],unmet:[],dish_refs:[2]}
+    const card = results(p,validatedChoices({choices:[choice]},p),'ai').main[0]
+    expect(card.reason).toContain('Trong các đánh giá đã được HOME Reviews phân tích có ghi: “Một khách khen tôm tươi.”')
+    expect(card.reason).toContain('Thực đơn đa dạng.')
+    expect(card.reason).not.toContain('chắc chắn')
+    expect(card.unknown).toContain('Chưa xác nhận độ tươi tại thời điểm dùng bữa.')
+  })
+
+  it('rejects a bare shrimp label as a cooked preparation and does not suggest it as a specific seafood dish',()=>{
+    const r = venue('bare','Quán Hải Sản',['Prawn','Tôm sú nướng'],{categoryLabels:[sea]})
+    const [projectedVenue] = projectLightV12D({restaurants:[r],dishTerms:[]},[]).restaurants
+    expect(menuMatchesD(projectedVenue,'vi',interpretLightV12D('Tôm nướng')!)).toEqual([2])
+    expect(menuMatchesD(projectedVenue,'vi',interpretLightV12D('Hải sản tươi')!)).toEqual([2])
+  })
+
+  it('renders status and opening time distinctly and leaves missing schedules unverified',()=>{
+    const hours = (start:number,end=1260,day=4)=>({timezone:'Asia/Ho_Chi_Minh',
+      weekly:[{day,label:'',raw:'',status:'parsed' as const,intervals:[{start,end}]}]}) as RestaurantSource['hours']
+    const source = projectLightV12D({restaurants:[
+      venue('earlier','Nhà hàng chay A',['Pizza chay'],{hours:hours(930)}),
+      venue('starts','Nhà hàng chay B',['Pizza chay'],{hours:hours(1140)}),
+      venue('unknown','Nhà hàng chay C',['Pizza chay']),
+    ],dishTerms:[]},[])
+    const p=prepare(source,readSearch({...request,wish:'Nhà hàng chay'}),now,'helpeat','menu_v14',{refined:true,specialtyD:true})
+    const choices=p.candidates.map(c=>({id:c.id,group:c.group,reason:'Quán có món chay, mở cửa lúc 19h.',cautions:[],unknown:[],unmet:[],dish_refs:[1]}))
+    const cards=results(p,validatedChoices({choices},p),'ai').main
+    expect(cards.find(c=>c.id==='earlier')?.reason).toContain('quán đang mở vào lúc 19:00')
+    expect(cards.find(c=>c.id==='starts')?.reason).toContain('quán bắt đầu mở cửa lúc 19:00')
+    expect(cards.find(c=>c.id==='unknown')?.reason).toContain('Cần xác nhận giờ mở cửa vào lúc 19:00')
+  })
+
   it('leaves non-culinary provider requests and ranking byte-identical and isolates the cache',async()=>{
     const c = prep('',false)
     const d = prep('',true)
@@ -215,7 +287,7 @@ describe('Light V12 D isolated projection and search',()=>{
       http:async()=>{throw Error('No provider call expected')},
     })
     const send = () => new Request('https://isolated.example.test',{method:'OPTIONS'})
-    expect((await routes(true,false)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-d-2')
+    expect((await routes(true,false)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-d-3')
     expect((await routes(true,true)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-3')
     for (const enabled of [false,true]) await routes(enabled,false)(new Request('https://isolated.example.test',{
       method:'POST',body:JSON.stringify({...request,wish:''}),

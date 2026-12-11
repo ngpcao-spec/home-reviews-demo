@@ -5,7 +5,7 @@ const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 // Follow scheduledOpening's current-day and overnight conventions. An unknown
 // schedule never yields a time, even if an incomplete weekly schedule exists.
-function visitWindows(candidate: Candidate, instant: string): [number, number][] | undefined {
+export function structuredVisitHours(candidate: Candidate, instant: string) {
   if (candidate.input.opening !== 'scheduled_open' || !candidate.hoursTimezone) return
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: candidate.hoursTimezone, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -23,7 +23,7 @@ function visitWindows(candidate: Candidate, instant: string): [number, number][]
       if (start <= at && at < end) windows.push([start, end])
     }
   }
-  return windows.length ? windows : undefined
+  return windows.length ? {at,windows} : undefined
 }
 
 const nonempty = <T>(list: T[]) => list.length ? list : undefined
@@ -69,7 +69,7 @@ export function compactProviderInput(p: PreparedV12) {
       q: input.culinary_match === 'documented' ? 'd' : input.culinary_match === 'name_hint' ? 'h' : 'u',
       sc: scores, rv: input.review_rating && [input.review_rating.average, input.review_rating.review_count],
       km: input.distance_km, o: input.opening === 'scheduled_open' ? 'o' : 'u',
-      w: visitWindows(candidate, p.visit.instant), cap: input.capacity, gf: groupFit[input.group_fit],
+      w: structuredVisitHours(candidate, p.visit.instant)?.windows, cap: input.capacity, gf: groupFit[input.group_fit],
       f: features(input.attributes), rf: features(input.reported_features), y: nonempty(input.matched_wishes),
       u: nonempty(input.unknown_wishes), x: nonempty(input.unmet_wishes),
       r: report && { at: report.analyzed_at, fr: report.freshness,

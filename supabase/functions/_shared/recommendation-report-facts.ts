@@ -19,13 +19,15 @@ export function savedReportPoints(p:Proposal,row?:SheetRow):Citation[]{
  * Redact contacts and explicitly named people, without summarizing, clipping or removing a negative clause.
  * This is not a universal multilingual name recognizer. Report publication already uses anonymous prose;
  * current saved payloads are checked privately before release. No source prose is logged/persisted here. */
-export function privateReportText(text:string){
+const personalRole=/((?:\b(?:Mr|Mrs|Ms|Dr|Mme|Mlle|M)\.?|\b(?:[Mm]onsieur|[Mm]adame|[Pp]erson|[Pp]ersonne|[Cc]lient|[Cc]ustomer|[Ww]aiter|[Ww]aitress|[Ss]erveur|[Ss]erveuse|[Mm]anager|[Ss]taff)|(?:[Nn]hân viên|[Cc]hị|[Cc]ô|[Ôô]ng|[Bb]à|[Aa]nh|[Bb]ạn))\s+)(\p{Lu}[\p{L}\p{M}'’-]+(?:\s+\p{Lu}[\p{L}\p{M}'’-]+){0,2})/gu;
+const wholePersonalRole=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+personalRole.source,personalRole.flags);
+export function privateReportText(text:string, wholeTitle=false){
  let safe=text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/gu,'');
  const contact='[contact redacted]',person='[person redacted]';
  safe=safe.replace(/(?:https?:\/\/|www\.)[^\s<>]+|[^\s@]+@[^\s@]+\.[^\s@]+|(?<![\p{L}\d])@[^\s<>]+/giu,contact)
   .replace(/(?<!\d)\+?\d(?:[ \t().-]*\d){7,}(?!\d)/gu,contact);
  // Honorifics and personal-role introductions; keep all surrounding observations/qualifiers intact.
- safe=safe.replace(/((?:\b(?:Mr|Mrs|Ms|Dr|Mme|Mlle|M)\.?|\b(?:[Mm]onsieur|[Mm]adame|[Pp]erson|[Pp]ersonne|[Cc]lient|[Cc]ustomer|[Ww]aiter|[Ww]aitress|[Ss]erveur|[Ss]erveuse|[Mm]anager|[Ss]taff)|(?:[Nn]hân viên|[Cc]hị|[Cc]ô|[Ôô]ng|[Bb]à|[Aa]nh|[Bb]ạn))\s+)(\p{Lu}[\p{L}\p{M}'’-]+(?:\s+\p{Lu}[\p{L}\p{M}'’-]+){0,2})/gu,(_,role:string)=>role+person);
+ safe=safe.replace(wholeTitle?wholePersonalRole:personalRole,(_,role:string)=>role+person);
  return {text:safe,redacted:safe!==text};
 }
 
