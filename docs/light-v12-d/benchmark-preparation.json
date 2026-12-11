@@ -1,0 +1,429 @@
+{
+  "snapshot_sha256": "9e1c93d99105abc01e1a872abb50737ff0e9beb5f5273a503d8095e4b639daa3",
+  "observed_at": "2026-12-11 01:38:53.973438+00",
+  "revision": 6,
+  "prepared_calls": 10,
+  "executed_calls": 0,
+  "model": "gpt-6.1-terra",
+  "reasoning": "medium",
+  "clock_utc": "2026-12-11T11:00:00.000Z",
+  "estimated_input_tokens": 78524,
+  "maximum_output_tokens": 60000,
+  "no_cuisine": [
+    {
+      "wish": "",
+      "language": "vi",
+      "party": 2,
+      "request_equal": true,
+      "ranking_equal": true,
+      "simulated_response_equal": true,
+      "intent_d": null,
+      "candidates": [
+        11,
+        11
+      ]
+    },
+    {
+      "wish": "yên tĩnh, có máy lạnh",
+      "language": "vi",
+      "party": 2,
+      "request_equal": true,
+      "ranking_equal": true,
+      "simulated_response_equal": true,
+      "intent_d": null,
+      "candidates": [
+        12,
+        12
+      ]
+    },
+    {
+      "wish": "quán cho 4 người, có phòng riêng",
+      "language": "vi",
+      "party": 4,
+      "request_equal": true,
+      "ranking_equal": true,
+      "simulated_response_equal": true,
+      "intent_d": null,
+      "candidates": [
+        9,
+        9
+      ]
+    },
+    {
+      "wish": "Restaurant calme avec une terrasse",
+      "language": "fr",
+      "party": 2,
+      "request_equal": true,
+      "ranking_equal": true,
+      "simulated_response_equal": true,
+      "intent_d": null,
+      "candidates": [
+        7,
+        7
+      ]
+    },
+    {
+      "wish": "bonne ambiance, terrasse ouverte",
+      "language": "fr",
+      "party": 2,
+      "request_equal": true,
+      "ranking_equal": true,
+      "simulated_response_equal": true,
+      "intent_d": null,
+      "candidates": [
+        16,
+        16
+      ]
+    },
+    {
+      "wish": "sans fruits de mer, calme",
+      "language": "fr",
+      "party": 2,
+      "request_equal": true,
+      "ranking_equal": true,
+      "simulated_response_equal": true,
+      "intent_d": null,
+      "candidates": [
+        10,
+        10
+      ]
+    },
+    {
+      "wish": "quán yên tĩnh, không ăn hải sản",
+      "language": "vi",
+      "party": 2,
+      "request_equal": true,
+      "ranking_equal": true,
+      "simulated_response_equal": true,
+      "intent_d": null,
+      "candidates": [
+        10,
+        10
+      ]
+    },
+    {
+      "wish": "không hải sản, yên tĩnh",
+      "language": "vi",
+      "party": 2,
+      "request_equal": false,
+      "ranking_equal": false,
+      "simulated_response_equal": false,
+      "intent_d": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "candidates": [
+        10,
+        5
+      ]
+    },
+    {
+      "wish": "Restaurant calme sans fruits de mer",
+      "language": "fr",
+      "party": 2,
+      "request_equal": false,
+      "ranking_equal": false,
+      "simulated_response_equal": false,
+      "intent_d": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "candidates": [
+        10,
+        5
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "pair": 1,
+      "wish": "Hải sản tươi",
+      "purpose": "Specialist confirmed, no unrelated alternative",
+      "request_context": {
+        "client": "helpeat",
+        "party": 2,
+        "mode": "zone",
+        "zone": "Nha Trang",
+        "moment": "custom",
+        "visitDateTime": "2026-12-11T19:00",
+        "wish": "Hải sản tươi",
+        "locale": "vi"
+      },
+      "request_context_sha256": "e934111cf30487028e00b794804dbed1e78e26427dda8bc67c7648bdbdf64087",
+      "order": [
+        "C",
+        "D"
+      ],
+      "payload_equal": false,
+      "variants": [
+        {
+          "variant": "C",
+          "filename": "1-C.json",
+          "request_sha256": "2e0142e7d91e864764b2cbe3edb3609a38d58b0e6656088e60047a19e8500bbf",
+          "request_bytes": 24757,
+          "input_tokens_estimated": 6798,
+          "candidates": [
+            "NHÀ HÀNG CẢM [person redacted]",
+            "Mai Hương Restaurant - Nha Trang",
+            "Nhà hàng hải sản JJ Seafood",
+            "Luong Son Cang Restaurant",
+            "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "I Restaurant",
+            "Quán Hải Sản Thanh [person redacted]",
+            "Nem Nướng A Long"
+          ],
+          "output_tokens_max": 6000
+        },
+        {
+          "variant": "D",
+          "filename": "1-D.json",
+          "request_sha256": "eeffbd1a751483e3ee8a3b2675b4a924b5ce0cf34dceeb1081a37acf9e5da4ea",
+          "request_bytes": 20829,
+          "input_tokens_estimated": 5616,
+          "candidates": [
+            "Mai Hương Restaurant - Nha Trang",
+            "Nhà hàng hải sản JJ Seafood",
+            "Luong Son Cang Restaurant",
+            "I Restaurant",
+            "Quán Hải Sản Thanh [person redacted]"
+          ],
+          "output_tokens_max": 6000
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "wish": "Nhà hàng có hải sản, yên tĩnh, có máy lạnh",
+      "purpose": "Availability plus quiet seating and air conditioning",
+      "request_context": {
+        "client": "helpeat",
+        "party": 2,
+        "mode": "zone",
+        "zone": "Nha Trang",
+        "moment": "custom",
+        "visitDateTime": "2026-12-11T19:00",
+        "wish": "Nhà hàng có hải sản, yên tĩnh, có máy lạnh",
+        "locale": "vi"
+      },
+      "request_context_sha256": "75268fce7386b5957c659560a24f861c89e8fd4652e3f45aa5b701470e026d55",
+      "order": [
+        "D",
+        "C"
+      ],
+      "payload_equal": false,
+      "variants": [
+        {
+          "variant": "C",
+          "filename": "2-C.json",
+          "request_sha256": "e2f3affe0147572ccdbb7a4050451cf163cf9b089b62d798ac01841faf06dc6c",
+          "request_bytes": 32828,
+          "input_tokens_estimated": 9103,
+          "candidates": [
+            "I Restaurant",
+            "NHÀ HÀNG CẢM [person redacted]",
+            "Mai Hương Restaurant - Nha Trang",
+            "Nhà hàng hải sản JJ Seafood",
+            "Luong Son Cang Restaurant",
+            "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "Quán Hải Sản Thanh [person redacted]",
+            "Nem Nướng A Long",
+            "MaXi's",
+            "Nhà hàng Green Home"
+          ],
+          "output_tokens_max": 6000
+        },
+        {
+          "variant": "D",
+          "filename": "2-D.json",
+          "request_sha256": "43d9c1913172823c27ae40cd2db5e28defd3fcaec0e54c2d67829fab3ba90629",
+          "request_bytes": 21262,
+          "input_tokens_estimated": 5742,
+          "candidates": [
+            "I Restaurant",
+            "Mai Hương Restaurant - Nha Trang",
+            "Nhà hàng hải sản JJ Seafood",
+            "Luong Son Cang Restaurant",
+            "Quán Hải Sản Thanh [person redacted]"
+          ],
+          "output_tokens_max": 6000
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "wish": "Tôm nướng",
+      "purpose": "Exact preparation, including equivalent names in the menu",
+      "request_context": {
+        "client": "helpeat",
+        "party": 2,
+        "mode": "zone",
+        "zone": "Nha Trang",
+        "moment": "custom",
+        "visitDateTime": "2026-12-11T19:00",
+        "wish": "Tôm nướng",
+        "locale": "vi"
+      },
+      "request_context_sha256": "0dfb531e6a5de252145247e65639d2bff669251447648a4ac3f65ce27c1ac12c",
+      "order": [
+        "C",
+        "D"
+      ],
+      "payload_equal": false,
+      "variants": [
+        {
+          "variant": "C",
+          "filename": "3-C.json",
+          "request_sha256": "2ba723a86ee9d7099cc7ec7222a87668783f44189c0c5014ab12ad5cf7260ac5",
+          "request_bytes": 10640,
+          "input_tokens_estimated": 2484,
+          "candidates": [
+            "Little Corner Restaurant"
+          ],
+          "output_tokens_max": 6000
+        },
+        {
+          "variant": "D",
+          "filename": "3-D.json",
+          "request_sha256": "50824305b9d7ad0aeebc3ae8f306b4b720e6c7bd79599b6df9f767ef319605e6",
+          "request_bytes": 27587,
+          "input_tokens_estimated": 7277,
+          "candidates": [
+            "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "Nhà hàng hải sản JJ Seafood",
+            "Luong Son Cang Restaurant",
+            "Nhà Xanh",
+            "Little Corner Restaurant",
+            "I Restaurant",
+            "Johnny Steak House 1"
+          ],
+          "output_tokens_max": 6000
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "wish": "Pizza",
+      "purpose": "Published pizza, distinguish pinsa and pasta",
+      "request_context": {
+        "client": "helpeat",
+        "party": 2,
+        "mode": "zone",
+        "zone": "Nha Trang",
+        "moment": "custom",
+        "visitDateTime": "2026-12-11T19:00",
+        "wish": "Pizza",
+        "locale": "vi"
+      },
+      "request_context_sha256": "a929874f46c7ad5562e98f589651b660fdbb3ae14f5b454caf3bcce94488680e",
+      "order": [
+        "D",
+        "C"
+      ],
+      "payload_equal": false,
+      "variants": [
+        {
+          "variant": "C",
+          "filename": "4-C.json",
+          "request_sha256": "6b4ff16c68d550758033eb12a609057eb169b6fdb9ab0e86622e3190f0620653",
+          "request_bytes": 34661,
+          "input_tokens_estimated": 8933,
+          "candidates": [
+            "MaXi's",
+            "Bottega 26",
+            "Bếp Nhà Thu",
+            "The Home Pizza Nha Trang",
+            "Pinsa De Roma",
+            "K.HOUSE Restaurant",
+            "Johnny Steak House 1",
+            "Barrique Nha Trang",
+            "TITO restaurant"
+          ],
+          "output_tokens_max": 6000
+        },
+        {
+          "variant": "D",
+          "filename": "4-D.json",
+          "request_sha256": "2c6ade02de420c2df12875e09dcdca85d4436ee20176d6b5fb456f9503f4a632",
+          "request_bytes": 23648,
+          "input_tokens_estimated": 6023,
+          "candidates": [
+            "Bếp Nhà Thu",
+            "The Home Pizza Nha Trang",
+            "MaXi's",
+            "K.HOUSE Restaurant",
+            "Bottega 26",
+            "Johnny Steak House 1"
+          ],
+          "output_tokens_max": 6000
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "wish": "yên tĩnh, có máy lạnh",
+      "purpose": "Identical control without a culinary criterion",
+      "request_context": {
+        "client": "helpeat",
+        "party": 2,
+        "mode": "zone",
+        "zone": "Nha Trang",
+        "moment": "custom",
+        "visitDateTime": "2026-12-11T19:00",
+        "wish": "yên tĩnh, có máy lạnh",
+        "locale": "vi"
+      },
+      "request_context_sha256": "ea2a09163fb0480e89872e275dc6ace600f16903cb7d58eef6345800b50a877b",
+      "order": [
+        "C",
+        "D"
+      ],
+      "payload_equal": true,
+      "variants": [
+        {
+          "variant": "C",
+          "filename": "5-C.json",
+          "request_sha256": "9e17edb515baad9d2d4f87501d7d6de4215840ccd385103dbb702914b913bc73",
+          "request_bytes": 50123,
+          "input_tokens_estimated": 13274,
+          "candidates": [
+            "MaXi's",
+            "Kerala Palace Authentic Indian Restaurant",
+            "Nhà hàng Green Home",
+            "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "OPTIMIST Casual Cafe",
+            "Norden Steakhouse",
+            "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "TITO restaurant",
+            "Pinsa De Roma",
+            "Little Corner Restaurant",
+            "I Restaurant"
+          ],
+          "output_tokens_max": 6000
+        },
+        {
+          "variant": "D",
+          "filename": "5-D.json",
+          "request_sha256": "9e17edb515baad9d2d4f87501d7d6de4215840ccd385103dbb702914b913bc73",
+          "request_bytes": 50123,
+          "input_tokens_estimated": 13274,
+          "candidates": [
+            "MaXi's",
+            "Kerala Palace Authentic Indian Restaurant",
+            "Nhà hàng Green Home",
+            "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "OPTIMIST Casual Cafe",
+            "Norden Steakhouse",
+            "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "TITO restaurant",
+            "Pinsa De Roma",
+            "Little Corner Restaurant",
+            "I Restaurant"
+          ],
+          "output_tokens_max": 6000
+        }
+      ]
+    }
+  ]
+}
