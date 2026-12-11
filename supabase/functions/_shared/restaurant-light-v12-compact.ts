@@ -55,7 +55,9 @@ export function compactProviderInput(p: PreparedV12) {
     + (p.candidates.some(c=>c.input.review_rating) ? ' rv HOME Reviews retained review rating [average out of 5, count].' : '')
     + (p.candidates.some(c=>c.input.wish_cautions) ? ' wc marks wish-related cautions. l means the venue lists live music. n gives zero-based positions in r.n.' : '')
     + (p.candidates.some(c=>c.preferredDishes.length) ? ' dm gives the one-based positions in this candidate’s m list of dishes that match the wish or document its link as an alternative.' : '')
-  return { ...context, keys: legend, d: nonempty(dictionary), fd:nonempty(featureNames), candidates: p.candidates.map(candidate => {
+    + (p.criteria.length ? ' cf lists criteria as [feature, desired boolean, strength]. ce follows cf order and lists [state, schedule_unknown, evidence]. Evidence is [source (g listing, p or n review section), true/false/conflicted, listing date or zero-based review index]. Review dates are r.at.' : '')
+  return { ...context, keys: legend, d: nonempty(dictionary), fd:nonempty(featureNames),
+    ...(p.criteria.length ? {cf:p.criteria.map(c=>[c.feature,c.expected,c.strength])} : {}), candidates: p.candidates.map(candidate => {
     const input = candidate.input
     const report = input.report
     const scores = input.scores && Object.fromEntries(Object.entries(input.scores).map(([name, score]) => {
@@ -76,6 +78,11 @@ export function compactProviderInput(p: PreparedV12) {
         p: nonempty(report.positive.map(({category,text,reviews}) => [category,text,reviews])),
         n: nonempty(report.negative.map(({category,text,reviews}) => [category,text,reviews])) },
       wc: input.wish_cautions && {l:input.wish_cautions.liveMusic || undefined,n:nonempty(input.wish_cautions.reviewIndices)},
+      ce: candidate.criteriaEvidence.length ? candidate.criteriaEvidence.map(c=>[
+        c.state,c.scheduled,c.evidence.filter(proof=>proof.usable && proof.value!=='unknown').map(proof=>proof.reference
+          ? [proof.reference[0]==='positive'?'p':'n',proof.value,proof.reference[1]]
+          : ['g',proof.value,proof.date]),
+      ]) : undefined,
     }
   }) }
 }

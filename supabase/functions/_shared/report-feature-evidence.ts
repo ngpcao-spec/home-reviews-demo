@@ -57,7 +57,7 @@ function scopeFor(clause: string): FeatureScope {
     || !!(before && end === null || after && start === null || exception && !excludedDays);
   return {days, start, start_exclusive:!!after&&/^(?:apres|sau|after)\b/.test(after[0]), end, unresolved};
 }
-function applies(scope: FeatureScope, visit: FeatureVisit): boolean | null {
+export function featureScopeApplies(scope: FeatureScope, visit: FeatureVisit): boolean | null {
   if (!limitedScope(scope)) return true;
   if (!visit.instant || !visit.timezone) return null;
   let parts: Intl.DateTimeFormatPart[];
@@ -71,27 +71,30 @@ function applies(scope: FeatureScope, visit: FeatureVisit): boolean | null {
 }
 /** Semicolons/contrast/conjunctions delimit scope; a scoped unknown may refer to
  * the feature in the previous clause of THIS point, never another report point. */
-export function reportFeatureSignals(text: string, feature: string, visit: FeatureVisit = {}): FeatureSignal[] {
-  if (!Object.hasOwn(REPORT_FEATURE_PHRASES, feature)) return [];
+export function reportFeatureSignals(text: string, feature: string, visit: FeatureVisit = {},
+  custom?: {positive: string[]; opposite?: string[]; accepts?: (clause:string, before:string)=>boolean}): FeatureSignal[] {
+  if (!custom && !Object.hasOwn(REPORT_FEATURE_PHRASES, feature)) return [];
   const result: FeatureSignal[] = [];
   let antecedent: boolean = false;
   const clauses = normalize(text).split(/[;.!?\n,]+|\b(?:mais|pourtant|nhung|tuy nhien|but|however|et|va|and)\b/).map(s => s.trim()).filter(Boolean);
   for (const clause of clauses) {
     const scope = scopeFor(clause);
     let mentioned = false;
-    for (const [phrases, opposite] of [[REPORT_FEATURE_PHRASES[feature], false], [contrary[feature] ?? [], true]] as const) {
+    for (const [phrases, opposite] of [[custom?.positive ?? REPORT_FEATURE_PHRASES[feature], false],
+      [custom?.opposite ?? contrary[feature] ?? [], true]] as const) {
       for (const phrase of phrases) for (const match of clause.matchAll(new RegExp('\\b' + words(phrase) + '\\b', 'g'))) {
-        mentioned = true;
         const before = clause.slice(0, match.index), after = clause.slice(match.index! + match[0].length);
+        if (custom?.accepts && !custom.accepts(clause,before)) continue;
+        mentioned = true;
         const negated = negationBefore.test(before) || negationAfter.test(after);
         const notEvidence = unknown.test(clause) || wish.test(clause) || complaintDenial.test(clause)
           || opposite && (negated || /\b(?:aucun\w*|pas|not|khong|chua)\b/.test(clause) && reportDenialAfter.test(after));
         const polarity = notEvidence ? 'unknown' : opposite || negated ? 'negative' : 'positive';
-        result.push({polarity, scope, applies: applies(scope, visit)});
+        result.push({polarity, scope, applies: featureScopeApplies(scope, visit)});
       }
     }
     const inherited: boolean = !mentioned && antecedent && limitedScope(scope) && unknown.test(clause);
-    if (inherited) result.push({polarity: 'unknown', scope, applies: applies(scope, visit)});
+    if (inherited) result.push({polarity: 'unknown', scope, applies: featureScopeApplies(scope, visit)});
     antecedent = mentioned || inherited;
   }
   return result;

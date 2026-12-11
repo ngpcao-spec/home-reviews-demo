@@ -21,11 +21,16 @@ export function savedReportPoints(p:Proposal,row?:SheetRow):Citation[]{
  * current saved payloads are checked privately before release. No source prose is logged/persisted here. */
 const personalRole=/((?:\b(?:Mr|Mrs|Ms|Dr|Mme|Mlle|M)\.?|\b(?:[Mm]onsieur|[Mm]adame|[Pp]erson|[Pp]ersonne|[Cc]lient|[Cc]ustomer|[Ww]aiter|[Ww]aitress|[Ss]erveur|[Ss]erveuse|[Mm]anager|[Ss]taff)|(?:[Nn]hân viên|[Cc]hị|[Cc]ô|[Ôô]ng|[Bb]à|[Aa]nh|[Bb]ạn))\s+)(\p{Lu}[\p{L}\p{M}'’-]+(?:\s+\p{Lu}[\p{L}\p{M}'’-]+){0,2})/gu;
 const wholePersonalRole=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+personalRole.source,personalRole.flags);
-export function privateReportText(text:string, wholeTitle=false){
+export function privateContactText(text:string){
  let safe=text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/gu,'');
- const contact='[contact redacted]',person='[person redacted]';
+ const contact='[contact redacted]';
  safe=safe.replace(/(?:https?:\/\/|www\.)[^\s<>]+|[^\s@]+@[^\s@]+\.[^\s@]+|(?<![\p{L}\d])@[^\s<>]+/giu,contact)
   .replace(/(?<!\d)\+?\d(?:[ \t().-]*\d){7,}(?!\d)/gu,contact);
+ return safe;
+}
+export function privateReportText(text:string, wholeTitle=false){
+ let safe=privateContactText(text);
+ const person='[person redacted]';
  // Honorifics and personal-role introductions; keep all surrounding observations/qualifiers intact.
  safe=safe.replace(wholeTitle?wholePersonalRole:personalRole,(_,role:string)=>role+person);
  return {text:safe,redacted:safe!==text};
