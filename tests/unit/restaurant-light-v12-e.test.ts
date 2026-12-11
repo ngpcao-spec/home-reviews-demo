@@ -159,18 +159,23 @@ describe('Light V12 E',()=>{
     expect(results(p,validatedChoices(raw,p),'ai').main[0].reason).toBe('Thông tin hiện có cho biết địa điểm không có nhạc sống.')
   })
 
-  it('keeps the E cache and activation confined to the test handler',async()=>{
+  it('uses an isolated E cache on the explicitly enabled public and test handlers',async()=>{
     const http = vi.fn(async()=>{ throw Error('unexpected network') })
-    const handler = (publicHelpeat:boolean) => restaurantV12Handler({
-      channel:'test',testCatalogueV14:true,testSpecialtyD:true,testCriteriaE:true,publicHelpeat,publicSpecialtyD:true,
+    const handler = (publicHelpeat:boolean,publicCriteriaE=false,publicSpecialtyD=true) => restaurantV12Handler({
+      channel:'test',testCatalogueV14:true,testSpecialtyD:true,testCriteriaE:true,publicHelpeat,publicSpecialtyD,publicCriteriaE,
       now:()=>now,catalogue:async()=>catalogue,authorize:async()=>({user:'test',organization:null,scope:'test'}),http,
     })
     const req = ()=>new Request('https://example.test',{method:'POST',body:JSON.stringify(body('Nhà hàng ấm cúng'))})
     const e = await handler(false)(req())
     const d = await handler(true)(req())
+    const publicE = await handler(true,true)(req())
+    const publicC = await handler(true,true,false)(req())
     expect(e.headers.get('X-Helpeat-Cache-Version')).toContain('menu-v14-e-2')
     expect(d.headers.get('X-Helpeat-Cache-Version')).toContain('menu-v14-d-')
+    expect(publicE.headers.get('X-Helpeat-Cache-Version')).toContain('menu-v14-e-2')
+    expect(publicC.headers.get('X-Helpeat-Cache-Version')).toContain('menu-v14-c-3')
     expect((await e.json()).main).toHaveLength(1)
+    expect((await publicE.json()).main).toHaveLength(1)
     expect((await d.json()).main.length).toBeGreaterThan(1)
     expect(http).not.toHaveBeenCalled()
   })

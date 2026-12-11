@@ -7,7 +7,9 @@ import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
 const adminClient = createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}})
 
-export function createRestaurantLightV12Edge({test = false, useCommonPilotCatalogue = false, publicHelpeat = false, publicSpecialtyD = false} = {}) {
+export function createRestaurantLightV12Edge({
+  test = false, useCommonPilotCatalogue = false, publicHelpeat = false, publicSpecialtyD = false, publicCriteriaE = false,
+} = {}) {
   const v14 = test && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true')
   const projection = v14 && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_PROJECTION') === 'true'
   const commonCatalogue = publicHelpeat || v14 && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE') === 'true')
@@ -63,6 +65,7 @@ export function createRestaurantLightV12Edge({test = false, useCommonPilotCatalo
     testCatalogueV14: v14,
     publicHelpeat,
     publicSpecialtyD,
+    publicCriteriaE,
     model: Deno.env.get('RESTAURANT_LIGHT_V12_MODEL')==='terra' ? 'terra' : 'sol',
     prices: (() => {
       const [input,cached,output] = ['INPUT','CACHED_INPUT','OUTPUT'].map(field=>{

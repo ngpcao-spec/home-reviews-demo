@@ -22,6 +22,7 @@ type Options = {
   testCriteriaE?:boolean
   publicHelpeat?:boolean
   publicSpecialtyD?:boolean
+  publicCriteriaE?:boolean
   recordTiming?:(value:Record<string,unknown>)=>void
   prices?:{input:number; cached:number; output:number}
   http?: typeof fetch
@@ -54,7 +55,8 @@ export function restaurantV12Handler(options: Options) {
   const v14 = options.publicHelpeat === true || options.channel === 'test' && options.testCatalogueV14 === true
   const specialtyD = v14 && (options.publicHelpeat ? options.publicSpecialtyD===true
     : options.channel==='test' && options.testSpecialtyD===true)
-  const criteriaE = specialtyD && !options.publicHelpeat && options.channel==='test' && options.testCriteriaE===true
+  const criteriaE = specialtyD && (options.publicHelpeat ? options.publicCriteriaE===true
+    : options.channel==='test' && options.testCriteriaE===true)
   const format = v14 ? 'compact_v1' : options.channel === 'test' ? options.testInputFormat : undefined
   const conciseReason = options.channel === 'test' && options.testConciseReason === true
   const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null,
