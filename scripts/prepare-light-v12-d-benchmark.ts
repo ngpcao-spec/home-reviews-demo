@@ -7,10 +7,11 @@ import { prepare, providerRequest, readSearch, results, validatedChoices, type C
 import { projectLightV12D, type MenuPublicationD } from '../supabase/functions/_shared/restaurant-light-v12-d.ts'
 
 // This command only creates local payloads. It has no provider or credential path.
-const [snapshotPath, privateDirectory, summaryPath] = process.argv.slice(2)
+const [snapshotPath, privateDirectory, summaryPath, protocol] = process.argv.slice(2)
 if (!snapshotPath || !privateDirectory || !summaryPath) {
-  throw Error('Usage: node scripts/prepare-light-v12-d-benchmark.ts <frozen snapshot> <private payload directory> <summary JSON>')
+  throw Error('Usage: node scripts/prepare-light-v12-d-benchmark.ts <frozen snapshot> <private payload directory> <summary JSON> [real]')
 }
+assert.ok(!protocol || protocol==='real')
 const snapshotBytes = readFileSync(snapshotPath)
 const sha = (value:string|Uint8Array) => createHash('sha256').update(value).digest('hex')
 const snapshotHash = sha(snapshotBytes)
@@ -26,7 +27,13 @@ const json = (value:unknown) => JSON.stringify(value)
 const write = (path:string,value:unknown) => writeFileSync(path,JSON.stringify(value,null,2)+'\n')
 const clock = new Date('2026-12-11T11:00:00Z')
 const context = {client:'helpeat',party:2,mode:'zone',zone:'Nha Trang',moment:'custom',visitDateTime:'2026-12-11T19:00'}
-const profiles = [
+const profiles = protocol==='real' ? [
+  {wish:'Hải sản tươi',purpose:'Confirmed seafood specialists'},
+  {wish:'Tôm nướng',purpose:'Documented grilled prawns at specialist and generalist venues'},
+  {wish:'Pizza',purpose:'Documented pizza menus and relevant alternatives'},
+  {wish:'Nhà hàng chay',purpose:'Confirmed vegetarian specialization'},
+  {wish:'Nhà hàng yên tĩnh',purpose:'Non-culinary control with a quiet venue preference'},
+] : [
   {wish:'Hải sản tươi', purpose:'Specialist confirmed, no unrelated alternative'},
   {wish:'Nhà hàng có hải sản, yên tĩnh, có máy lạnh', purpose:'Availability plus quiet seating and air conditioning'},
   {wish:'Tôm nướng', purpose:'Exact preparation, including equivalent names in the menu'},
@@ -35,9 +42,18 @@ const profiles = [
 ]
 const providers = (wish:string, locale:'vi'|'fr', party=2) => {
   const search = {...context,wish,locale,party}
-  const plans = [false,true].map(specialtyD=>prepare(specialtyD?projected:frozen.catalogue,readSearch(search,true),
-    clock,'helpeat','menu_v14',{refined:true,specialtyD}))
-  return {search,plans,requests:plans.map(plan=>providerRequest(plan,'terra','compact_v1'))}
+  const measurements = [false,true].map(specialtyD=>{
+    const start = performance.now()
+    const plan = prepare(specialtyD?projected:frozen.catalogue,readSearch(search,true),clock,
+      'helpeat','menu_v14',{refined:true,specialtyD})
+    return {plan,presel_ms:Number((performance.now()-start).toFixed(3))}
+  })
+  const plans = measurements.map(({plan})=>plan)
+  const requests = plans.map(plan=>{
+    const request = providerRequest(plan,'terra','compact_v1')
+    return protocol==='real' ? {...request,service_tier:'default'} : request
+  })
+  return {search,plans,requests,measurements}
 }
 const referenceResponse = (p:PreparedV12) => {
   const picks = [...p.candidates.filter(c=>c.group==='main').slice(0,p.mainCount),
@@ -71,13 +87,14 @@ const checks = ([
 })
 mkdirSync(privateDirectory,{recursive:true})
 const manifest = profiles.map(({wish,purpose},i)=>{
-  const {search,plans,requests} = providers(wish,'vi')
+  const {search,plans,requests,measurements} = providers(wish,'vi')
   const [first,second] = requests
   assert.deepEqual([first.model,first.reasoning,first.store,first.max_output_tokens],
     [second.model,second.reasoning,second.store,second.max_output_tokens])
   assert.equal(first.model,'gpt-6.1-terra')
   assert.equal(first.reasoning.effort,'medium')
   const pair = i+1
+  assert.ok(plans.every(plan=>plan.candidates.length>0 && plan.candidates.length<=20),wish)
   const order = i%2===0 ? ['C','D'] as const : ['D','C'] as const
   return {pair,wish,purpose,request_context:search,request_context_sha256:sha(json(search)),order,
     payload_equal:json(first)===json(second), variants:requests.map((request,j)=>{
@@ -88,6 +105,7 @@ const manifest = profiles.map(({wish,purpose},i)=>{
       return {variant,filename,request_sha256:sha(text),request_bytes:Buffer.byteLength(text),
         input_tokens_estimated:encoder.encode(request.input).length+encoder.encode(request.instructions).length
           +encoder.encode(json(request.text)).length,
+        ...(protocol==='real' ? {presel_ms:measurements[j].presel_ms} : {}),
         candidates:plans[j].candidates.map(c=>c.card.name),output_tokens_max:request.max_output_tokens}
     })}
 })

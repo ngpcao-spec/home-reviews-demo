@@ -1,0 +1,4389 @@
+{
+  "snapshot": {
+    "sha256": "9e1c93d99105abc01e1a872abb50737ff0e9beb5f5273a503d8095e4b639daa3",
+    "observed_at": "2026-12-11 01:38:53.973438+00",
+    "revision": 6
+  },
+  "model": "gpt-6.1-terra",
+  "reasoning": "medium",
+  "context": {
+    "location": "Nha Trang (zone)",
+    "party": 2,
+    "visit": "2026-12-11T19:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "language": "vi"
+  },
+  "budget": {
+    "budget_usd": 0.5,
+    "reserved_usd": 0.404774,
+    "model": "gpt-6.1-terra",
+    "prices": {
+      "input": 1,
+      "cached": 0.05,
+      "write30m": 1.25,
+      "write12h": 2.5,
+      "output": 5
+    },
+    "cases": [
+      {
+        "id": "1-C",
+        "input_tokens_bound": 8418,
+        "reserved_usd": 0.040523
+      },
+      {
+        "id": "1-D",
+        "input_tokens_bound": 7059,
+        "reserved_usd": 0.038824
+      },
+      {
+        "id": "2-D",
+        "input_tokens_bound": 11290,
+        "reserved_usd": 0.044113
+      },
+      {
+        "id": "2-C",
+        "input_tokens_bound": 3457,
+        "reserved_usd": 0.034322
+      },
+      {
+        "id": "3-C",
+        "input_tokens_bound": 10873,
+        "reserved_usd": 0.043592
+      },
+      {
+        "id": "3-D",
+        "input_tokens_bound": 7527,
+        "reserved_usd": 0.039409
+      },
+      {
+        "id": "4-D",
+        "input_tokens_bound": 2038,
+        "reserved_usd": 0.032548
+      },
+      {
+        "id": "4-C",
+        "input_tokens_bound": 5772,
+        "reserved_usd": 0.037215
+      },
+      {
+        "id": "5-C",
+        "input_tokens_bound": 13691,
+        "reserved_usd": 0.047114
+      },
+      {
+        "id": "5-D",
+        "input_tokens_bound": 13691,
+        "reserved_usd": 0.047114
+      }
+    ]
+  },
+  "price_source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+  "request_limit": 10,
+  "retries": 0,
+  "results_cache": false,
+  "aggregate": {
+    "C": {
+      "attempts": 5,
+      "validated": 5,
+      "candidates": 33,
+      "mean_presel_ms": 516.1,
+      "mean_ia_ms": 11575.4,
+      "mean_total_ms": 12247.4,
+      "input_tokens": 33870,
+      "output_tokens": 4240,
+      "reasoning_tokens": 1335,
+      "cached_input_tokens": 0,
+      "estimated_usd": 0.06353375,
+      "selections": 30,
+      "dishes_delivered": 76
+    },
+    "D": {
+      "attempts": 5,
+      "validated": 5,
+      "candidates": 31,
+      "mean_presel_ms": 231,
+      "mean_ia_ms": 13238.2,
+      "mean_total_ms": 13665,
+      "input_tokens": 33342,
+      "output_tokens": 4530,
+      "reasoning_tokens": 2033,
+      "cached_input_tokens": 11335,
+      "estimated_usd": 0.05072175,
+      "selections": 26,
+      "dishes_delivered": 58
+    },
+    "all": {
+      "attempts": 10,
+      "validated": 10,
+      "candidates": 64,
+      "mean_presel_ms": 373.5,
+      "mean_ia_ms": 12406.8,
+      "mean_total_ms": 12956.2,
+      "input_tokens": 67212,
+      "output_tokens": 8770,
+      "reasoning_tokens": 3368,
+      "cached_input_tokens": 11335,
+      "estimated_usd": 0.1142555,
+      "selections": 56,
+      "dishes_delivered": 134
+    }
+  },
+  "runs": [
+    {
+      "id": "1-C",
+      "variant": "C",
+      "wish": "Hải sản tươi",
+      "request_sha256": "bf066727502bee83df16cdfed135faf990690946614ce5002d229afa1d6f4191",
+      "paired_payload_equal": false,
+      "candidate_count": 8,
+      "allocation": {
+        "main": 7,
+        "alternative": 1
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 657.8,
+      "ia_ms": 14868,
+      "edge_ms": 14869,
+      "client_ms": 15017,
+      "total_ms": 15675,
+      "input_tokens": 6753,
+      "output_tokens": 956,
+      "reasoning_tokens": 216,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 6750
+      },
+      "estimated_usd": 0.0132205,
+      "billed_usd": null,
+      "checked_upper_usd": 0.040523,
+      "accounted_after_usd": 0.013221,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "NHÀ HÀNG CẢM ĐỘNG",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "uncertain",
+          "documented_dishes": [
+            "Mì Quảng hải sản",
+            "Mì xào hải sản",
+            "Mực chiên giòn",
+            "Ốc móng tay sốt bơ tỏi",
+            "Rau muống xào ốc móng tay",
+            "Salad tôm bơ",
+            "Sò điệp nướng phô mai",
+            "Tôm chiên bột",
+            "Tôm sốt bơ tỏi"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r2",
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "ARK CLAM",
+            "Cơm Chiên Hải Sản",
+            "CRAB",
+            "LẨU CÁ MÚ NẤU CHUA",
+            "LẨU CÁ MÚ NẤU NGÓT",
+            "LẨU GHẸ",
+            "LẨU THÁI HẢI SẢN",
+            "MANTIS SHRIMP",
+            "Mì Xào Hải Sản",
+            "MIẾN XÀO GHẸ",
+            "MỰC TƯƠI CHIÊN GIÒN",
+            "OYSTER",
+            "Prawn",
+            "RAZOR CLAM",
+            "SALAD CÁ NGỪ",
+            "SALMON WITH PASSION FRUIT SAUCE",
+            "SEAFOOD STEAMED WITH MUSHROOMS",
+            "Shrimp Tempura",
+            "SLIPPER LOBSTER",
+            "SPINY LOBSTER",
+            "SQUID",
+            "TÔM [person redacted]"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r3",
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Cá chim nướng mọi",
+            "Cá mú nướng mọi",
+            "Mực cơm chiên giòn",
+            "Mực cơm nướng mọi",
+            "Mực cơm nướng muối ớt",
+            "Mực lá hấp hành",
+            "Mực lá nướng mọi",
+            "Mực lá nướng muối ớt",
+            "Mực lá sốt chanh + ớt xanh",
+            "Mực lá xào sa tế",
+            "Nghêu hải còi hấp mộc",
+            "Nghêu hải còi hấp Thái",
+            "Nghêu hải còi xào sa tế",
+            "Ốc hương hấp sả",
+            "Ốc hương nướng mọi",
+            "Ốc hương rang muối tuyết",
+            "Ốc hương xào bơ tỏi",
+            "Sò điệp nướng mỡ hành",
+            "Sò điệp nướng phô mai Mozza",
+            "Tôm sú nướng muối ớt xanh"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r4",
+          "restaurant": "Luong Son Cang Restaurant",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Cà Ri Tôm",
+            "Cháo Hải Sản",
+            "Cháo Hàu",
+            "Cháo Mực",
+            "Cháo Nghêu",
+            "Cháo Tôm",
+            "Cơm Chiên Hải Sản",
+            "Cua xanh [person redacted] cháy tỏi",
+            "Cua xanh [person redacted] hấp gừng",
+            "Cua xanh [person redacted] ram me",
+            "Cua Xanh [person redacted] Bơ Tỏi",
+            "Cua xanh [person redacted] sốt cay Việt Nam",
+            "Cua Xanh [person redacted] Singapore",
+            "Cua Xanh [person redacted] Tiêu Đen",
+            "Cua Xanh [person redacted] Trứng Muối",
+            "Cua xanh [person redacted] xào hành gừng",
+            "Giò Quay Tôm",
+            "Mì Xào Hải Sản",
+            "Miến xào cua xanh [person redacted] đặc biệt",
+            "Phô Mai Tôm",
+            "Salad Chà Tôm",
+            "Tôm thẻ nướng muối ớt",
+            "Tôm thẻ sốt bơ tỏi",
+            "Tôm thẻ sốt phô mai",
+            "Tôm thẻ sốt sa tế",
+            "Tôm thẻ sốt tiêu",
+            "Tôm thẻ sốt trứng muối"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r5",
+          "restaurant": "Bánh Canh Ghẹ Cô Ba Miền Biển - CN2 Thái Nguyên",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": "uncertain",
+          "documented_dishes": [
+            "Chả Mực",
+            "DĨA CHẢ MỰC",
+            "Mẹt Chả Mực",
+            "Ủ NỤ GHẸ 1",
+            "Ủ NỤ TÔM [person redacted] 1",
+            "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r6",
+          "restaurant": "I Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Baked oysters",
+            "Cơm chiên cá hồi Rong biển",
+            "Cơm chiên thịt ghẹ",
+            "Cua gạch sốt bơ tỏi",
+            "Cua gạch sốt me",
+            "Cua gạch sốt trứng muối",
+            "Gỏi hải sản",
+            "Gỏi mực chua cay",
+            "Gỏi ốc ngũ sơn",
+            "Gỏi sứa",
+            "Gỏi tôm đất thái",
+            "Mực đốt thổ đá",
+            "Nghêu hấp sả",
+            "Nộm sứa nha trang",
+            "Ốc hương sốt bơ tỏi",
+            "Ốc hương sốt trứng muối",
+            "Stir fried glass noodles with crab roe",
+            "Súp hải sản",
+            "Tôm đất nướng xiên",
+            "Tôm hấp muối hạt",
+            "Tôm hùm nướng bơ tỏi",
+            "Tôm sốt thái",
+            "Tuna salad"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r7",
+          "restaurant": "Quán Hải Sản Thanh Sương",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Cháo hải sản",
+            "Cháo hàu",
+            "Cơm Chiên Hải Sản",
+            "Cơm Chiên Tôm",
+            "Gỏi Hải Sản",
+            "Gỏi Hải Sản Rong Nho",
+            "Gỏi Mực",
+            "Gỏi Ốc Đụn (nón)",
+            "Gỏi Sứa",
+            "Gỏi Tôm",
+            "Gỏi Tôm Thái",
+            "Lẩu Cá Chim",
+            "Lẩu Cá Mú",
+            "Lẩu Hải Sản",
+            "Lẩu Mực Lá",
+            "Lẩu Tôm",
+            "Mì Xào Hải Sản",
+            "Mì Xào Mực Lá",
+            "Mì Xào Tôm",
+            "Mực Lá Hấp Gừng",
+            "Mực Măm Nhi",
+            "Mực Mắm Nhĩ",
+            "Ốc móng tay xào rau muống",
+            "Sứa Mắm Nhi",
+            "Sứa Mắm Nhĩ",
+            "Súp Ghẹ, Hải Sản",
+            "Tôm Mắm Nhi",
+            "Tôm Mắm Nhĩ"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r8",
+          "restaurant": "Nem Nướng A Long",
+          "group": "alternative",
+          "opening": "scheduled_open",
+          "criterion_specialty": "not_demonstrated",
+          "documented_dishes": [],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r2",
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Chuyên hải sản; thực khách có khen hải sản tươi. Thực đơn phong phú, phù hợp để hai người chọn vài món dùng chung.",
+          "cautions": [
+            "Một số phản hồi không hài lòng về hải sản và sashimi; một khách thấy nhạc quá lớn."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 24,
+              "name": "MỰC TƯƠI CHIÊN GIÒN",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 17,
+              "name": "LẨU GHẸ",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 30,
+              "name": "RAZOR CLAM",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Chuyên hải sản; thực khách có khen hải sản tươi. Thực đơn phong phú, phù hợp để hai người chọn vài món dùng chung.",
+          "final_cautions": [
+            "Một số phản hồi không hài lòng về hải sản và sashimi; một khách thấy nhạc quá lớn."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 2,
+          "ref": "r1",
+          "restaurant": "NHÀ HÀNG CẢM ĐỘNG",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "uncertain",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có nhiều món tôm, mực, sò và ốc; điểm đánh giá lưu giữ cao, 4,95/5.",
+          "cautions": [],
+          "unknown": [
+            "Chưa có nhận xét được cung cấp để xác nhận độ tươi."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 9,
+              "name": "Mực chiên giòn",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 11,
+              "name": "Ốc móng tay sốt bơ tỏi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 16,
+              "name": "Sò điệp nướng phô mai",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 18,
+              "name": "Tôm sốt bơ tỏi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có nhiều món tôm, mực, sò và ốc; điểm đánh giá lưu giữ cao, 4,95/5.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Chưa có nhận xét được cung cấp để xác nhận độ tươi."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 3,
+          "ref": "r3",
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Chuyên hải sản, với nhiều cách chế biến cá, mực và ốc; có thực khách khen đồ ăn tươi ngon.",
+          "cautions": [
+            "Một số khách phản ánh món chưa hợp vị; cũng có nhận xét về nóng, nhạc lớn và mùi khói."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 4,
+              "name": "Cá mú nướng mọi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 8,
+              "name": "Mực lá hấp hành",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 16,
+              "name": "Ốc hương hấp sả",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 23,
+              "name": "Tôm sú nướng muối ớt xanh",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Chuyên hải sản, với nhiều cách chế biến cá, mực và ốc; có thực khách khen đồ ăn tươi ngon.",
+          "final_cautions": [
+            "Một số khách phản ánh món chưa hợp vị; cũng có nhận xét về nóng, nhạc lớn và mùi khói."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 4,
+          "ref": "r7",
+          "restaurant": "Quán Hải Sản Thanh Sương",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Thực đơn hải sản đa dạng, từ mực hấp đến lẩu, thuận tiện cho bữa ăn hai người.",
+          "cautions": [],
+          "unknown": [
+            "Chưa có nhận xét được cung cấp để xác nhận độ tươi."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 56,
+              "name": "Mực Lá Hấp Gừng",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 46,
+              "name": "Lẩu Hải Sản",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 37,
+              "name": "Gỏi Tôm",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Thực đơn hải sản đa dạng, từ mực hấp đến lẩu, thuận tiện cho bữa ăn hai người.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Chưa có nhận xét được cung cấp để xác nhận độ tươi."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 5,
+          "ref": "r6",
+          "restaurant": "I Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có nhiều món hải sản; một khách khen hàu tươi, mập.",
+          "cautions": [
+            "Hai khách phản ánh mực chưa được làm sạch; cũng có phản ánh riêng về cá hồi chưa chín kỹ và trai còn sống."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 10,
+              "name": "Cua gạch sốt bơ tỏi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 24,
+              "name": "Nghêu hấp sả",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 36,
+              "name": "Tôm hấp muối hạt",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có nhiều món hải sản; một khách khen hàu tươi, mập.",
+          "final_cautions": [
+            "Hai khách phản ánh mực chưa được làm sạch; cũng có phản ánh riêng về cá hồi chưa chín kỹ và trai còn sống."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 6,
+          "ref": "r5",
+          "restaurant": "Bánh Canh Ghẹ Cô Ba Miền Biển - CN2 Thái Nguyên",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "uncertain",
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Lựa chọn thiên về bánh canh ghẹ và các món liên quan; một khách khen tôm tít, thịt ghẹ và chả mực ngon, không tanh hay khô.",
+          "cautions": [
+            "Có khách phản ánh tôm tít khô; nhiều khách cũng phản ánh phục vụ chậm."
+          ],
+          "unknown": [
+            "Chưa xác định được quán có mở lúc 19:00."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 20,
+              "name": "Ủ NỤ GHẸ 1",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 23,
+              "name": "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 9,
+              "name": "DĨA CHẢ MỰC",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Lựa chọn thiên về bánh canh ghẹ và các món liên quan; một khách khen tôm tít, thịt ghẹ và chả mực ngon, không tanh hay khô.",
+          "final_cautions": [
+            "Có khách phản ánh tôm tít khô; nhiều khách cũng phản ánh phục vụ chậm."
+          ],
+          "final_unknown": [
+            "Chưa xác định được quán có mở lúc 19:00."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 7,
+          "ref": "r4",
+          "restaurant": "Luong Son Cang Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có nhiều món cua và tôm; một số thực khách khen các món hải sản.",
+          "cautions": [
+            "Hai khách phản ánh hải sản không nóng, trong đó một người nói tôm hùm có mùi và vị khó chịu. Có một cáo buộc ngộ độc ở trẻ em chưa được xác minh; một khách khác phản ánh có kiến trên bàn và quầy."
+          ],
+          "unknown": [
+            "Chưa xác định được nhà hàng có mở lúc 19:00."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 15,
+              "name": "Cua xanh [person redacted] hấp gừng",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 16,
+              "name": "Cua xanh [person redacted] ram me",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 33,
+              "name": "Tôm thẻ nướng muối ớt",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có nhiều món cua và tôm; một số thực khách khen các món hải sản.",
+          "final_cautions": [
+            "Hai khách phản ánh hải sản không nóng, trong đó một người nói tôm hùm có mùi và vị khó chịu. Có một cáo buộc ngộ độc ở trẻ em chưa được xác minh; một khách khác phản ánh có kiến trên bàn và quầy."
+          ],
+          "final_unknown": [
+            "Chưa xác định được nhà hàng có mở lúc 19:00."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 8,
+          "ref": "r8",
+          "restaurant": "Nem Nướng A Long",
+          "group": "alternative",
+          "in_candidates": true,
+          "criterion_specialty": "not_demonstrated",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": false,
+          "reason": "Phương án bổ sung khác trải nghiệm: quán chuyên nem nướng nhưng có chả cá thu chiên, liên quan đến sở thích hải sản của bạn.",
+          "cautions": [],
+          "unknown": [
+            "Chưa có thông tin xác nhận độ tươi của cá."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 3,
+              "name": "Chả cá thu chiên",
+              "in_menu": true,
+              "matches_culinary_request": false,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Phương án bổ sung khác trải nghiệm: quán chuyên nem nướng nhưng có chả cá thu chiên, liên quan đến sở thích hải sản của bạn.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Chưa có thông tin xác nhận độ tươi của cá."
+          ],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "1-D",
+      "variant": "D",
+      "wish": "Hải sản tươi",
+      "request_sha256": "6ce347c404b9ff4f21be147320b091a86f296d8395e35646f9889963e07045e1",
+      "paired_payload_equal": false,
+      "candidate_count": 5,
+      "allocation": {
+        "main": 5,
+        "alternative": 0
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 198.249,
+      "ia_ms": 12723,
+      "edge_ms": 12724,
+      "client_ms": 13063,
+      "total_ms": 13261,
+      "input_tokens": 5571,
+      "output_tokens": 910,
+      "reasoning_tokens": 347,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5568
+      },
+      "estimated_usd": 0.011513,
+      "billed_usd": null,
+      "checked_upper_usd": 0.052045,
+      "accounted_after_usd": 0.024734,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "ARK CLAM",
+            "Cơm Chiên Hải Sản",
+            "CRAB",
+            "LẨU CÁ MÚ NẤU CHUA",
+            "LẨU CÁ MÚ NẤU NGÓT",
+            "LẨU GHẸ",
+            "LẨU THÁI HẢI SẢN",
+            "MANTIS SHRIMP",
+            "Mì Xào Hải Sản",
+            "MIẾN XÀO GHẸ",
+            "MỰC TƯƠI CHIÊN GIÒN",
+            "OYSTER",
+            "Prawn",
+            "RAZOR CLAM",
+            "SALAD CÁ NGỪ",
+            "SALMON WITH PASSION FRUIT SAUCE",
+            "SEAFOOD STEAMED WITH MUSHROOMS",
+            "Shrimp Tempura",
+            "SLIPPER LOBSTER",
+            "SPINY LOBSTER",
+            "SQUID",
+            "TÔM [person redacted]"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r2",
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Cá chim nướng mọi",
+            "Cá mú nướng mọi",
+            "Mực cơm chiên giòn",
+            "Mực cơm nướng mọi",
+            "Mực cơm nướng muối ớt",
+            "Mực lá hấp hành",
+            "Mực lá nướng mọi",
+            "Mực lá nướng muối ớt",
+            "Mực lá sốt chanh + ớt xanh",
+            "Mực lá xào sa tế",
+            "Nghêu hải còi hấp mộc",
+            "Nghêu hải còi hấp Thái",
+            "Nghêu hải còi xào sa tế",
+            "Ốc hương hấp sả",
+            "Ốc hương nướng mọi",
+            "Ốc hương rang muối tuyết",
+            "Ốc hương xào bơ tỏi",
+            "Sò điệp nướng mỡ hành",
+            "Sò điệp nướng phô mai Mozza",
+            "Tôm sú nướng muối ớt xanh"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r3",
+          "restaurant": "Luong Son Cang Restaurant",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Cà Ri Tôm",
+            "Cháo Hải Sản",
+            "Cháo Hàu",
+            "Cháo Mực",
+            "Cháo Nghêu",
+            "Cháo Tôm",
+            "Cơm Chiên Hải Sản",
+            "Cua xanh [person redacted] cháy tỏi",
+            "Cua xanh [person redacted] hấp gừng",
+            "Cua xanh [person redacted] ram me",
+            "Cua Xanh [person redacted] Bơ Tỏi",
+            "Cua xanh [person redacted] sốt cay Việt Nam",
+            "Cua Xanh [person redacted] Singapore",
+            "Cua Xanh [person redacted] Tiêu Đen",
+            "Cua Xanh [person redacted] Trứng Muối",
+            "Cua xanh [person redacted] xào hành gừng",
+            "Giò Quay Tôm",
+            "Mì Xào Hải Sản",
+            "Miến xào cua xanh [person redacted] đặc biệt",
+            "Phô Mai Tôm",
+            "Salad Chà Tôm",
+            "Tôm thẻ nướng muối ớt",
+            "Tôm thẻ sốt bơ tỏi",
+            "Tôm thẻ sốt phô mai",
+            "Tôm thẻ sốt sa tế",
+            "Tôm thẻ sốt tiêu",
+            "Tôm thẻ sốt trứng muối"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r4",
+          "restaurant": "I Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Baked oysters",
+            "Cơm chiên cá hồi Rong biển",
+            "Cơm chiên thịt ghẹ",
+            "Cua gạch sốt bơ tỏi",
+            "Cua gạch sốt me",
+            "Cua gạch sốt trứng muối",
+            "Gỏi hải sản",
+            "Gỏi mực chua cay",
+            "Gỏi ốc ngũ sơn",
+            "Gỏi sứa",
+            "Gỏi tôm đất thái",
+            "Mực đốt thổ đá",
+            "Nghêu hấp sả",
+            "Nộm sứa nha trang",
+            "Ốc hương sốt bơ tỏi",
+            "Ốc hương sốt trứng muối",
+            "Stir fried glass noodles with crab roe",
+            "Súp hải sản",
+            "Tôm đất nướng xiên",
+            "Tôm hấp muối hạt",
+            "Tôm hùm nướng bơ tỏi",
+            "Tôm sốt thái",
+            "Tuna salad"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r5",
+          "restaurant": "Quán Hải Sản Thanh Sương",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Cháo hải sản",
+            "Cháo hàu",
+            "Cơm Chiên Hải Sản",
+            "Cơm Chiên Tôm",
+            "Gỏi Hải Sản",
+            "Gỏi Hải Sản Rong Nho",
+            "Gỏi Mực",
+            "Gỏi Ốc Đụn (nón)",
+            "Gỏi Sứa",
+            "Gỏi Tôm",
+            "Gỏi Tôm Thái",
+            "Lẩu Cá Chim",
+            "Lẩu Cá Mú",
+            "Lẩu Hải Sản",
+            "Lẩu Mực Lá",
+            "Lẩu Tôm",
+            "Mì Xào Hải Sản",
+            "Mì Xào Mực Lá",
+            "Mì Xào Tôm",
+            "Mực Lá Hấp Gừng",
+            "Mực Măm Nhi",
+            "Mực Mắm Nhĩ",
+            "Ốc móng tay xào rau muống",
+            "Sứa Mắm Nhi",
+            "Sứa Mắm Nhĩ",
+            "Súp Ghẹ, Hải Sản",
+            "Tôm Mắm Nhi",
+            "Tôm Mắm Nhĩ"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r1",
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Mai Hương Restaurant - Nha Trang chuyên hải sản, có thực đơn đa dạng; nhiều khách khen hải sản tươi. Phù hợp cho bữa tối hai người.",
+          "cautions": [
+            "Một số khách chưa hài lòng với hải sản hoặc sashimi cá hồi."
+          ],
+          "unknown": [
+            "Độ tươi của hải sản tại thời điểm dùng bữa."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 27,
+              "name": "Prawn",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 24,
+              "name": "MỰC TƯƠI CHIÊN GIÒN",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 17,
+              "name": "LẨU GHẸ",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán được xác định là chuyên về hải sản.",
+          "final_cautions": [
+            "Một số khách chưa hài lòng với hải sản hoặc sashimi cá hồi."
+          ],
+          "final_unknown": [
+            "Độ tươi của hải sản tại thời điểm dùng bữa."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 2,
+          "ref": "r2",
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Nhà hàng hải sản JJ Seafood chuyên hải sản; có khách khen đồ ăn tươi và ngon.",
+          "cautions": [
+            "Hai khách cho rằng sốt phô mai lấn át vị hải sản; một người trong đó cũng chê ốc khô.",
+            "Một số khách phản ánh nhà hàng nóng."
+          ],
+          "unknown": [
+            "Độ tươi của hải sản tại thời điểm dùng bữa."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 23,
+              "name": "Tôm sú nướng muối ớt xanh",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 16,
+              "name": "Ốc hương hấp sả",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 20,
+              "name": "Sò điệp nướng mỡ hành",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán được xác định là chuyên về hải sản.",
+          "final_cautions": [
+            "Hai khách cho rằng sốt phô mai lấn át vị hải sản; một người trong đó cũng chê ốc khô.",
+            "Một số khách phản ánh nhà hàng nóng."
+          ],
+          "final_unknown": [
+            "Độ tươi của hải sản tại thời điểm dùng bữa."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 3,
+          "ref": "r5",
+          "restaurant": "Quán Hải Sản Thanh Sương",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Quán Hải Sản Thanh [person redacted] chuyên hải sản, với nhiều lựa chọn món cho bữa ăn hai người.",
+          "cautions": [],
+          "unknown": [
+            "Không có nhận xét đánh giá được cung cấp để kiểm chứng độ tươi; độ tươi hiện tại cũng chưa rõ."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 46,
+              "name": "Lẩu Hải Sản",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 56,
+              "name": "Mực Lá Hấp Gừng",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 37,
+              "name": "Gỏi Tôm",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán Hải Sản Thanh [person redacted] chuyên hải sản, với nhiều lựa chọn món cho bữa ăn hai người.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Không có nhận xét đánh giá được cung cấp để kiểm chứng độ tươi; độ tươi hiện tại cũng chưa rõ."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 4,
+          "ref": "r4",
+          "restaurant": "I Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "I Restaurant chuyên hải sản; một khách khen hàu tươi và mập.",
+          "cautions": [
+            "Hai khách riêng biệt phản ánh mực chưa được làm sạch; cũng có phản ánh riêng về cá hồi chưa chín kỹ và trai còn sống."
+          ],
+          "unknown": [
+            "Độ tươi của hải sản tại thời điểm dùng bữa."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 1,
+              "name": "Baked oysters",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 24,
+              "name": "Nghêu hấp sả",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 37,
+              "name": "Tôm hùm nướng bơ tỏi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán được xác định là chuyên về hải sản.",
+          "final_cautions": [
+            "Hai khách riêng biệt phản ánh mực chưa được làm sạch; cũng có phản ánh riêng về cá hồi chưa chín kỹ và trai còn sống."
+          ],
+          "final_unknown": [
+            "Độ tươi của hải sản tại thời điểm dùng bữa."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 5,
+          "ref": "r3",
+          "restaurant": "Luong Son Cang Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Luong Son Cang Restaurant chuyên hải sản; khách có khen các món tôm và cháo hải sản.",
+          "cautions": [
+            "Hai khách phản ánh món cua hoặc tôm hùm không nóng; một người còn nói tôm hùm có mùi và vị khó chịu.",
+            "Một cáo buộc riêng lẻ về ngộ độc ở trẻ em chưa được xác minh; một khách cũng phản ánh có kiến trên bàn và quầy thanh toán."
+          ],
+          "unknown": [
+            "Giờ mở cửa vào thời điểm dự định dùng bữa.",
+            "Độ tươi của hải sản tại thời điểm dùng bữa."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 34,
+              "name": "Tôm thẻ sốt bơ tỏi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 4,
+              "name": "Cháo Hải Sản",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 15,
+              "name": "Cua xanh [person redacted] hấp gừng",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Luong Son Cang Restaurant chuyên hải sản; khách có khen các món tôm và cháo hải sản.",
+          "final_cautions": [
+            "Hai khách phản ánh món cua hoặc tôm hùm không nóng; một người còn nói tôm hùm có mùi và vị khó chịu.",
+            "Một cáo buộc riêng lẻ về ngộ độc ở trẻ em chưa được xác minh; một khách cũng phản ánh có kiến trên bàn và quầy thanh toán."
+          ],
+          "final_unknown": [
+            "Giờ mở cửa vào thời điểm dự định dùng bữa.",
+            "Độ tươi của hải sản tại thời điểm dùng bữa."
+          ],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "2-D",
+      "variant": "D",
+      "wish": "Tôm nướng",
+      "request_sha256": "edaa1279038e566b7c6c171da5a4ae6312da8a0e189ecb88d83fbb3eb22210af",
+      "paired_payload_equal": false,
+      "candidate_count": 9,
+      "allocation": {
+        "main": 7,
+        "alternative": 0
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 202.894,
+      "ia_ms": 20799,
+      "edge_ms": 20800,
+      "client_ms": 20988,
+      "total_ms": 21191,
+      "input_tokens": 9250,
+      "output_tokens": 1170,
+      "reasoning_tokens": 516,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 9247
+      },
+      "estimated_usd": 0.01741175,
+      "billed_usd": null,
+      "checked_upper_usd": 0.068847,
+      "accounted_after_usd": 0.042146,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "Nhà hàng Green Home",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "GRILLED PRAWNS"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r2",
+          "restaurant": "Goen Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Grilled Prawns with Rich Bisque Sauc"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r3",
+          "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "TÔM [person redacted] TỎI",
+            "TÔM [person redacted] MAI"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r4",
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Tôm sú nướng muối ớt xanh"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r5",
+          "restaurant": "Luong Son Cang Restaurant",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Tôm thẻ nướng muối ớt"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r6",
+          "restaurant": "Nhà Xanh",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Tôm Hùm Nướng 2 Vị"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r7",
+          "restaurant": "Little Corner Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Tôm nướng muối ớt"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r8",
+          "restaurant": "I Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Tôm đất nướng xiên",
+            "Tôm hùm nướng bơ tỏi"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r9",
+          "restaurant": "Johnny Steak House 1",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Tôm Xiên Nướng Sốt Cay Kiểu Ý"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r1",
+          "restaurant": "Nhà hàng Green Home",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có tôm nướng trong thực đơn; không gian ấm cúng và phục vụ được khách khen, phù hợp bữa ăn hai người.",
+          "cautions": [
+            "Một khách phản ánh nhân viên dùng tay xé rau cho vào súp; thông tin này chưa được xác minh."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 15,
+              "name": "GRILLED PRAWNS",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có tôm nướng trong thực đơn; không gian ấm cúng và phục vụ được khách khen, phù hợp bữa ăn hai người.",
+          "final_cautions": [
+            "Một khách phản ánh nhân viên dùng tay xé rau cho vào súp; thông tin này chưa được xác minh."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 2,
+          "ref": "r2",
+          "restaurant": "Goen Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có tôm nướng sốt bisque; khách khen không gian sạch sẽ, riêng tư, thích hợp cho hai người.",
+          "cautions": [
+            "Hai khách nhận xét xiên nướng mặn; một người trong số đó còn thấy xiên dai."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 22,
+              "name": "Grilled Prawns with Rich Bisque Sauc",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có tôm nướng sốt bisque; khách khen không gian sạch sẽ, riêng tư, thích hợp cho hai người.",
+          "final_cautions": [
+            "Hai khách nhận xét xiên nướng mặn; một người trong số đó còn thấy xiên dai."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 3,
+          "ref": "r4",
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Nhà hàng chuyên hải sản, có tôm sú nướng muối ớt xanh trong thực đơn.",
+          "cautions": [
+            "Một số khách phản ánh quán nóng; cũng có ý kiến về nhạc lớn và mùi khói bám quần áo.",
+            "Có khách phản ánh được nhắc viết đánh giá."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 23,
+              "name": "Tôm sú nướng muối ớt xanh",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Nhà hàng chuyên hải sản, có tôm sú nướng muối ớt xanh trong thực đơn.",
+          "final_cautions": [
+            "Một số khách phản ánh quán nóng; cũng có ý kiến về nhạc lớn và mùi khói bám quần áo.",
+            "Có khách phản ánh được nhắc viết đánh giá."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 4,
+          "ref": "r3",
+          "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Thực đơn có các mục tôm phù hợp yêu cầu; khách cũng khen phục vụ và không gian ấm cúng.",
+          "cautions": [
+            "Một khách phản ánh vệ sinh kém và thùng rác dưới bàn đầy tràn; đây là phản ánh riêng lẻ."
+          ],
+          "unknown": [
+            "Tên các mục tôm bị ẩn một phần; nên xác nhận cách chế biến khi gọi."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 33,
+              "name": "TÔM [person redacted] TỎI",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 34,
+              "name": "TÔM [person redacted] MAI",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Thực đơn có các mục tôm phù hợp yêu cầu; khách cũng khen phục vụ và không gian ấm cúng.",
+          "final_cautions": [
+            "Một khách phản ánh vệ sinh kém và thùng rác dưới bàn đầy tràn; đây là phản ánh riêng lẻ."
+          ],
+          "final_unknown": [
+            "Tên các mục tôm bị ẩn một phần; nên xác nhận cách chế biến khi gọi."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 5,
+          "ref": "r9",
+          "restaurant": "Johnny Steak House 1",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có tôm xiên nướng sốt cay kiểu Ý, tạo lựa chọn đổi vị cho bữa ăn hai người.",
+          "cautions": [
+            "Một số khách phản ánh phục vụ và việc xử lý yêu cầu chưa tốt."
+          ],
+          "unknown": [
+            "Chưa rõ nhà hàng có mở cửa vào giờ dự kiến."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 45,
+              "name": "Tôm Xiên Nướng Sốt Cay Kiểu Ý",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có tôm xiên nướng sốt cay kiểu Ý, tạo lựa chọn đổi vị cho bữa ăn hai người.",
+          "final_cautions": [
+            "Một số khách phản ánh phục vụ và việc xử lý yêu cầu chưa tốt."
+          ],
+          "final_unknown": [
+            "Chưa rõ nhà hàng có mở cửa vào giờ dự kiến."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 6,
+          "ref": "r8",
+          "restaurant": "I Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Nhà hàng chuyên hải sản có cả tôm đất nướng xiên và tôm hùm nướng trong thực đơn.",
+          "cautions": [
+            "Hai khách riêng biệt phản ánh mực chưa được làm sạch; cũng có phản ánh về hải sản chưa chín hoặc còn sống. Các thông tin này cần được xác minh.",
+            "Một số khách phản ánh phải chờ lâu hoặc yêu cầu chưa được theo dõi."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 35,
+              "name": "Tôm đất nướng xiên",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 37,
+              "name": "Tôm hùm nướng bơ tỏi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Nhà hàng chuyên hải sản có cả tôm đất nướng xiên và tôm hùm nướng trong thực đơn.",
+          "final_cautions": [
+            "Hai khách riêng biệt phản ánh mực chưa được làm sạch; cũng có phản ánh về hải sản chưa chín hoặc còn sống. Các thông tin này cần được xác minh.",
+            "Một số khách phản ánh phải chờ lâu hoặc yêu cầu chưa được theo dõi."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 7,
+          "ref": "r6",
+          "restaurant": "Nhà Xanh",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có tôm hùm nướng hai vị, phù hợp nếu hai bạn muốn chọn tôm hùm thay cho tôm thường.",
+          "cautions": [],
+          "unknown": [
+            "Chưa rõ nhà hàng có mở cửa vào giờ dự kiến.",
+            "Không có báo cáo nhận xét chi tiết về trải nghiệm tại quán."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 15,
+              "name": "Tôm Hùm Nướng 2 Vị",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có tôm hùm nướng hai vị, phù hợp nếu hai bạn muốn chọn tôm hùm thay cho tôm thường.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Chưa rõ nhà hàng có mở cửa vào giờ dự kiến.",
+            "Không có báo cáo nhận xét chi tiết về trải nghiệm tại quán."
+          ],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "2-C",
+      "variant": "C",
+      "wish": "Tôm nướng",
+      "request_sha256": "1bb4b4bfff379e81b268a246732edb14b0ae3ec82a097934c9a1e45dd3575486",
+      "paired_payload_equal": false,
+      "candidate_count": 1,
+      "allocation": {
+        "main": 1,
+        "alternative": 0
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 443.227,
+      "ia_ms": 4282,
+      "edge_ms": 4283,
+      "client_ms": 4401,
+      "total_ms": 4844,
+      "input_tokens": 2439,
+      "output_tokens": 217,
+      "reasoning_tokens": 84,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2436
+      },
+      "estimated_usd": 0.004133,
+      "billed_usd": null,
+      "checked_upper_usd": 0.076468,
+      "accounted_after_usd": 0.046279,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "Little Corner Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Tôm nướng muối ớt"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r1",
+          "restaurant": "Little Corner Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Thực đơn có món tôm nướng phù hợp yêu cầu; quán mở cửa theo lịch vào thời điểm dự kiến và từng được các nhóm ghé dùng bữa.",
+          "cautions": [
+            "Một khách báo có triệu chứng tiêu hóa và sốt sau khi ăn cơm tôm; nguyên nhân chưa được xác minh.",
+            "Một số đánh giá phản ánh chờ món lâu và có góp ý về vệ sinh bàn, kiến trong quán."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 65,
+              "name": "Tôm nướng muối ớt",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Thực đơn có món tôm nướng phù hợp yêu cầu; quán mở cửa theo lịch vào thời điểm dự kiến và từng được các nhóm ghé dùng bữa.",
+          "final_cautions": [
+            "Một khách báo có triệu chứng tiêu hóa và sốt sau khi ăn cơm tôm; nguyên nhân chưa được xác minh.",
+            "Một số đánh giá phản ánh chờ món lâu và có góp ý về vệ sinh bàn, kiến trong quán."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "3-C",
+      "variant": "C",
+      "wish": "Pizza",
+      "request_sha256": "a28444428aaaa6ddbfed59e9ef251ea5b95c3b7a624ab9ce1f16e2636bf9e02c",
+      "paired_payload_equal": false,
+      "candidate_count": 9,
+      "allocation": {
+        "main": 7,
+        "alternative": 2
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 579.022,
+      "ia_ms": 14169,
+      "edge_ms": 14170,
+      "client_ms": 14293,
+      "total_ms": 14872,
+      "input_tokens": 8888,
+      "output_tokens": 1185,
+      "reasoning_tokens": 244,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 8885
+      },
+      "estimated_usd": 0.01703425,
+      "billed_usd": null,
+      "checked_upper_usd": 0.089871,
+      "accounted_after_usd": 0.063314,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "MaXi's",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Pizza Burrata",
+            "Pizza Crudo E Parmigiano",
+            "Pizza Napoli",
+            "Pizza Pepperoni",
+            "Pizza Quattro Formaggi",
+            "Pizza Rustica"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r2",
+          "restaurant": "Bottega 26",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "FOUR CHEESE",
+            "MARGHERITA",
+            "ROMANA"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r3",
+          "restaurant": "Bếp Nhà Thu",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Pizza miếng bò phô mai",
+            "Pizza miếng phô mai",
+            "Pizza miếng sốt phô mai",
+            "Pizza miếngé"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r4",
+          "restaurant": "The Home Pizza Nha Trang",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Ba Rọi Xông [person redacted] & Blue Cheese",
+            "Burrata Parma Ham",
+            "Margherita",
+            "Napoli",
+            "Parma Ham",
+            "Pepperoni",
+            "Pizza Cá Hồi",
+            "Pizza Cà Tím",
+            "Pizza Hải Sản Phú Quốc",
+            "Pizza Phô Mai",
+            "Xúc Xích Ý & 3 Loại Phô Mai"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r5",
+          "restaurant": "Pinsa De Roma",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r6",
+          "restaurant": "K.HOUSE Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Pizza Bò Bulgogi/Bulgogi Pizza",
+            "Pizza Hải sản/Seafood Pizza",
+            "Pizza Margherita/Маргарита Пицца",
+            "Pizza Táo/Gorgonzola Pizza",
+            "Pizza Xúc Xích Pepperoni/Pepperoni Pizza"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r7",
+          "restaurant": "Johnny Steak House 1",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "4 Cheeses Pizza with Honey",
+            "Groud Beef and Cheese Chicago style Pizza",
+            "Johnny Meat-lover and Milano Salami Pizza",
+            "Margherita Pizza",
+            "Signature Nha Trang Seafood Pizza"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r8",
+          "restaurant": "Barrique Nha Trang",
+          "group": "alternative",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r9",
+          "restaurant": "TITO restaurant",
+          "group": "alternative",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r4",
+          "restaurant": "The Home Pizza Nha Trang",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Thực đơn có nhiều pizza; khách khen đế mỏng và phục vụ chu đáo, thích hợp cho bữa tối hai người.",
+          "cautions": [
+            "Một số khách có nhận xét trái chiều về pizza; có người muốn đế giòn hơn."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 3,
+              "name": "Margherita",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 10,
+              "name": "Pizza Cá Hồi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 12,
+              "name": "Pizza Hải Sản Phú Quốc",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 13,
+              "name": "Pizza Phô Mai",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Thực đơn có nhiều pizza; khách khen đế mỏng và phục vụ chu đáo, thích hợp cho bữa tối hai người.",
+          "final_cautions": [
+            "Một số khách có nhận xét trái chiều về pizza; có người muốn đế giòn hơn."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 2,
+          "ref": "r1",
+          "restaurant": "MaXi's",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có nhiều lựa chọn pizza và khách đánh giá không gian ấm cúng, phù hợp cho hai người dùng bữa.",
+          "cautions": [
+            "Một khách nhận xét pizza hơi mặn, dù khen đế mỏng."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 23,
+              "name": "Pizza Burrata",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 25,
+              "name": "Pizza Napoli",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 26,
+              "name": "Pizza Pepperoni",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 27,
+              "name": "Pizza Quattro Formaggi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có nhiều lựa chọn pizza và khách đánh giá không gian ấm cúng, phù hợp cho hai người dùng bữa.",
+          "final_cautions": [
+            "Một khách nhận xét pizza hơi mặn, dù khen đế mỏng."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 3,
+          "ref": "r2",
+          "restaurant": "Bottega 26",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Quán chuyên pizza và món Ý, có Margherita trong thực đơn; khách nhận xét không gian ấm cúng.",
+          "cautions": [
+            "Có khách phản ánh pizza nhiều dầu hoặc thiếu sốt."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 14,
+              "name": "MARGHERITA",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán chuyên pizza và món Ý, có Margherita trong thực đơn; khách nhận xét không gian ấm cúng.",
+          "final_cautions": [
+            "Có khách phản ánh pizza nhiều dầu hoặc thiếu sốt."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 4,
+          "ref": "r6",
+          "restaurant": "K.HOUSE Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Thực đơn có nhiều loại pizza, từ Margherita đến Bulgogi; khách cũng khen sự thân thiện và khung cảnh gần biển.",
+          "cautions": [
+            "Một khách phản ánh gọi món bị nhầm hoặc thiếu và phải chờ lâu."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 9,
+              "name": "Pizza Bò Bulgogi/Bulgogi Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 10,
+              "name": "Pizza Hải sản/Seafood Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 11,
+              "name": "Pizza Margherita/Маргарита Пицца",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 13,
+              "name": "Pizza Xúc Xích Pepperoni/Pepperoni Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Thực đơn có nhiều loại pizza, từ Margherita đến Bulgogi; khách cũng khen sự thân thiện và khung cảnh gần biển.",
+          "final_cautions": [
+            "Một khách phản ánh gọi món bị nhầm hoặc thiếu và phải chờ lâu."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 5,
+          "ref": "r3",
+          "restaurant": "Bếp Nhà Thu",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Có pizza miếng với nhiều lựa chọn, thuận tiện nếu hai người muốn gọi các vị khác nhau.",
+          "cautions": [],
+          "unknown": [
+            "Chưa rõ quán có mở cửa vào thời điểm dự kiến hay không."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 14,
+              "name": "Pizza miếng bò phô mai",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 15,
+              "name": "Pizza miếng phô mai",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 16,
+              "name": "Pizza miếng sốt phô mai",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có pizza miếng với nhiều lựa chọn, thuận tiện nếu hai người muốn gọi các vị khác nhau.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Chưa rõ quán có mở cửa vào thời điểm dự kiến hay không."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 6,
+          "ref": "r5",
+          "restaurant": "Pinsa De Roma",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": false,
+          "reason": "Có Pinsa Margherita, lựa chọn gần với pizza; khách khen đế pinsa xốp và nhân đầy đặn.",
+          "cautions": [
+            "Một số khách phản ánh chờ món lâu."
+          ],
+          "unknown": [
+            "Chưa rõ quán có mở cửa vào thời điểm dự kiến hay không."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 9,
+              "name": "PINSA MARGHERITA",
+              "in_menu": true,
+              "matches_culinary_request": false,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có Pinsa Margherita, lựa chọn gần với pizza; khách khen đế pinsa xốp và nhân đầy đặn.",
+          "final_cautions": [
+            "Một số khách phản ánh chờ món lâu."
+          ],
+          "final_unknown": [
+            "Chưa rõ quán có mở cửa vào thời điểm dự kiến hay không."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 7,
+          "ref": "r7",
+          "restaurant": "Johnny Steak House 1",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Dù nổi bật với bít tết, quán có nhiều loại pizza cho hai người lựa chọn.",
+          "cautions": [
+            "Một số khách phản ánh phục vụ chưa chu đáo."
+          ],
+          "unknown": [
+            "Chưa rõ quán có mở cửa vào thời điểm dự kiến hay không."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 2,
+              "name": "4 Cheeses Pizza with Honey",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 20,
+              "name": "Groud Beef and Cheese Chicago style Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 23,
+              "name": "Johnny Meat-lover and Milano Salami Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 28,
+              "name": "Margherita Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 38,
+              "name": "Signature Nha Trang Seafood Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Dù nổi bật với bít tết, quán có nhiều loại pizza cho hai người lựa chọn.",
+          "final_cautions": [
+            "Một số khách phản ánh phục vụ chưa chu đáo."
+          ],
+          "final_unknown": [
+            "Chưa rõ quán có mở cửa vào thời điểm dự kiến hay không."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 8,
+          "ref": "r9",
+          "restaurant": "TITO restaurant",
+          "group": "alternative",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": false,
+          "reason": "Lựa chọn bổ sung nếu muốn đổi từ pizza sang mì Ý; khách có lời khen về mì và không khí kiểu bar.",
+          "cautions": [
+            "Một khách mua mang về phản ánh mì cua không có cua; một số khách khác thấy bàn ghế bất tiện."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 9,
+              "name": "Crab Meat Pasta",
+              "in_menu": true,
+              "matches_culinary_request": false,
+              "delivered": true
+            },
+            {
+              "ref": 10,
+              "name": "Crab Rosé Pasta",
+              "in_menu": true,
+              "matches_culinary_request": false,
+              "delivered": true
+            },
+            {
+              "ref": 18,
+              "name": "Rich Tomato Seafood Pasta",
+              "in_menu": true,
+              "matches_culinary_request": false,
+              "delivered": true
+            },
+            {
+              "ref": 24,
+              "name": "Seafood Pasta",
+              "in_menu": true,
+              "matches_culinary_request": false,
+              "delivered": true
+            },
+            {
+              "ref": 25,
+              "name": "Seafood Spaghetti",
+              "in_menu": true,
+              "matches_culinary_request": false,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Lựa chọn bổ sung nếu muốn đổi từ pizza sang mì Ý; khách có lời khen về mì và không khí kiểu bar.",
+          "final_cautions": [
+            "Một khách mua mang về phản ánh mì cua không có cua; một số khách khác thấy bàn ghế bất tiện."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 9,
+          "ref": "r8",
+          "restaurant": "Barrique Nha Trang",
+          "group": "alternative",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": false,
+          "reason": "Homemade Gnocchi tạo liên hệ với ẩm thực Ý cho bữa ăn thay thế pizza; quán thiên về món Pháp và được khách khen không gian thanh lịch.",
+          "cautions": [],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 25,
+              "name": "Homemade Gnocchi",
+              "in_menu": true,
+              "matches_culinary_request": false,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Homemade Gnocchi tạo liên hệ với ẩm thực Ý cho bữa ăn thay thế pizza; quán thiên về món Pháp và được khách khen không gian thanh lịch.",
+          "final_cautions": [],
+          "final_unknown": [],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "3-D",
+      "variant": "D",
+      "wish": "Pizza",
+      "request_sha256": "a14b77afa7334692df66fd3309f6879a1447ca98f56d7dcca1fb697827451ac1",
+      "paired_payload_equal": false,
+      "candidate_count": 6,
+      "allocation": {
+        "main": 6,
+        "alternative": 0
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 201.825,
+      "ia_ms": 12459,
+      "edge_ms": 12460,
+      "client_ms": 12598,
+      "total_ms": 12800,
+      "input_tokens": 5978,
+      "output_tokens": 979,
+      "reasoning_tokens": 424,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5975
+      },
+      "estimated_usd": 0.01236675,
+      "billed_usd": null,
+      "checked_upper_usd": 0.102723,
+      "accounted_after_usd": 0.075681,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "Bếp Nhà Thu",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Pizza miếng bò phô mai",
+            "Pizza miếng phô mai",
+            "Pizza miếng sốt phô mai",
+            "Pizza miếngé"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r2",
+          "restaurant": "The Home Pizza Nha Trang",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Ba Rọi Xông [person redacted] & Blue Cheese",
+            "Burrata Parma Ham",
+            "Margherita",
+            "Napoli",
+            "Parma Ham",
+            "Pepperoni",
+            "Pizza Cá Hồi",
+            "Pizza Cà Tím",
+            "Pizza Hải Sản Phú Quốc",
+            "Pizza Phô Mai",
+            "Xúc Xích Ý & 3 Loại Phô Mai"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r3",
+          "restaurant": "MaXi's",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Pizza Burrata",
+            "Pizza Crudo E Parmigiano",
+            "Pizza Napoli",
+            "Pizza Pepperoni",
+            "Pizza Quattro Formaggi",
+            "Pizza Rustica"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r4",
+          "restaurant": "K.HOUSE Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "Pizza Bò Bulgogi/Bulgogi Pizza",
+            "Pizza Hải sản/Seafood Pizza",
+            "Pizza Margherita/Маргарита Пицца",
+            "Pizza Táo/Gorgonzola Pizza",
+            "Pizza Xúc Xích Pepperoni/Pepperoni Pizza"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r5",
+          "restaurant": "Bottega 26",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "FOUR CHEESE",
+            "MARGHERITA",
+            "ROMANA"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r6",
+          "restaurant": "Johnny Steak House 1",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [
+            "4 Cheeses Pizza with Honey",
+            "Groud Beef and Cheese Chicago style Pizza",
+            "Johnny Meat-lover and Milano Salami Pizza",
+            "Margherita Pizza",
+            "Signature Nha Trang Seafood Pizza"
+          ],
+          "matched_wishes": [],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r2",
+          "restaurant": "The Home Pizza Nha Trang",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Thực đơn có nhiều lựa chọn pizza; đánh giá khen phục vụ chu đáo và không gian thoáng nhìn ra biển. Quán có lịch mở cửa lúc 19:00.",
+          "cautions": [
+            "Một số khách nhận xét hương vị pizza chưa hợp khẩu vị hoặc muốn đế giòn hơn."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 3,
+              "name": "Margherita",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 9,
+              "name": "Pepperoni",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 12,
+              "name": "Pizza Hải Sản Phú Quốc",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Thực đơn có nhiều lựa chọn pizza; đánh giá khen phục vụ chu đáo và không gian thoáng nhìn ra biển. Quán có lịch mở cửa lúc 19:00.",
+          "final_cautions": [
+            "Một số khách nhận xét hương vị pizza chưa hợp khẩu vị hoặc muốn đế giòn hơn."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 2,
+          "ref": "r3",
+          "restaurant": "MaXi's",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Pizza là một đặc sản được ghi nhận, với nhiều lựa chọn trong thực đơn. Khách khen không gian ấm cúng và phục vụ chu đáo; quán có lịch mở cửa lúc 19:00.",
+          "cautions": [
+            "Một khách nhận xét pizza hơi mặn, dù khen đế mỏng."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 23,
+              "name": "Pizza Burrata",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 26,
+              "name": "Pizza Pepperoni",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 27,
+              "name": "Pizza Quattro Formaggi",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Pizza là một đặc sản được ghi nhận, với nhiều lựa chọn trong thực đơn. Khách khen không gian ấm cúng và phục vụ chu đáo; quán có lịch mở cửa lúc 19:00.",
+          "final_cautions": [
+            "Một khách nhận xét pizza hơi mặn, dù khen đế mỏng."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 3,
+          "ref": "r5",
+          "restaurant": "Bottega 26",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Quán chuyên pizza và có lịch mở cửa lúc 19:00; không gian được khách nhận xét là thoải mái, ấm cúng.",
+          "cautions": [
+            "Một số phản hồi chê pizza nhiều dầu hoặc thiếu sốt."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 11,
+              "name": "FOUR CHEESE",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 14,
+              "name": "MARGHERITA",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 22,
+              "name": "ROMANA",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán chuyên pizza và có lịch mở cửa lúc 19:00; không gian được khách nhận xét là thoải mái, ấm cúng.",
+          "final_cautions": [
+            "Một số phản hồi chê pizza nhiều dầu hoặc thiếu sốt."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 4,
+          "ref": "r4",
+          "restaurant": "K.HOUSE Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Thực đơn có nhiều pizza, quán có lịch mở cửa lúc 19:00 và được khách khen về vị trí gần biển.",
+          "cautions": [
+            "Một khách phản ánh gọi món bị nhầm hoặc thiếu và phải chờ lâu.",
+            "Một khách phản ánh xúc xích trong cơm chiên có mùi ôi."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 9,
+              "name": "Pizza Bò Bulgogi/Bulgogi Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 11,
+              "name": "Pizza Margherita/Маргарита Пицца",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 13,
+              "name": "Pizza Xúc Xích Pepperoni/Pepperoni Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Thực đơn có nhiều pizza, quán có lịch mở cửa lúc 19:00 và được khách khen về vị trí gần biển.",
+          "final_cautions": [
+            "Một khách phản ánh gọi món bị nhầm hoặc thiếu và phải chờ lâu.",
+            "Một khách phản ánh xúc xích trong cơm chiên có mùi ôi."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 5,
+          "ref": "r1",
+          "restaurant": "Bếp Nhà Thu",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Thực đơn có pizza dạng miếng, phù hợp nếu hai bạn muốn lựa chọn đơn giản; điểm đánh giá lưu giữ là 4,97/5 từ 79 lượt.",
+          "cautions": [],
+          "unknown": [
+            "Chưa rõ quán có mở cửa lúc 19:00 ngày dự kiến hay không."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 14,
+              "name": "Pizza miếng bò phô mai",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 15,
+              "name": "Pizza miếng phô mai",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 16,
+              "name": "Pizza miếng sốt phô mai",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Thực đơn có pizza dạng miếng, phù hợp nếu hai bạn muốn lựa chọn đơn giản; điểm đánh giá lưu giữ là 4,97/5 từ 79 lượt.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Chưa rõ quán có mở cửa lúc 19:00 ngày dự kiến hay không."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 6,
+          "ref": "r6",
+          "restaurant": "Johnny Steak House 1",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "unknown",
+          "matched_wishes": [],
+          "confirmed_dish_available": true,
+          "reason": "Dù thiên về bít tết, thực đơn vẫn có nhiều lựa chọn pizza cho hai bạn.",
+          "cautions": [
+            "Một số khách phản ánh cách phục vụ và xử lý yêu cầu chưa tốt."
+          ],
+          "unknown": [
+            "Chưa rõ quán có mở cửa lúc 19:00 ngày dự kiến hay không."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 2,
+              "name": "4 Cheeses Pizza with Honey",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 20,
+              "name": "Groud Beef and Cheese Chicago style Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 28,
+              "name": "Margherita Pizza",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Dù thiên về bít tết, thực đơn vẫn có nhiều lựa chọn pizza cho hai bạn.",
+          "final_cautions": [
+            "Một số khách phản ánh cách phục vụ và xử lý yêu cầu chưa tốt."
+          ],
+          "final_unknown": [
+            "Chưa rõ quán có mở cửa lúc 19:00 ngày dự kiến hay không."
+          ],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "4-D",
+      "variant": "D",
+      "wish": "Nhà hàng chay",
+      "request_sha256": "b8ae3ecf08ea3ff1f5cced98678e32f5f84b5abd8666401afbf046d125d12356",
+      "paired_payload_equal": false,
+      "candidate_count": 1,
+      "allocation": {
+        "main": 1,
+        "alternative": 0
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 122.951,
+      "ia_ms": 3733,
+      "edge_ms": 3734,
+      "client_ms": 3911,
+      "total_ms": 4034,
+      "input_tokens": 1205,
+      "output_tokens": 206,
+      "reasoning_tokens": 111,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1202
+      },
+      "estimated_usd": 0.0025355,
+      "billed_usd": null,
+      "checked_upper_usd": 0.108229,
+      "accounted_after_usd": 0.078217,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "Hủ Tiếu Khô Chay",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Hamburger chay",
+            "Hủ tiếu khô chay"
+          ],
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r1",
+          "restaurant": "Hủ Tiếu Khô Chay",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "món chay"
+          ],
+          "confirmed_dish_available": true,
+          "reason": "Quán có các món chay trong thực đơn, mở cửa lúc 19h và đạt 4,95/5 từ 37 đánh giá HOME Reviews.",
+          "cautions": [],
+          "unknown": [
+            "Chưa rõ khả năng bố trí chỗ cho hai người."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 2,
+              "name": "Hamburger chay",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 3,
+              "name": "Hủ tiếu khô chay",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán có các món chay trong thực đơn, mở cửa lúc 19h và đạt 4,95/5 từ 37 đánh giá HOME Reviews.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Chưa rõ khả năng bố trí chỗ cho hai người."
+          ],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "4-C",
+      "variant": "C",
+      "wish": "Nhà hàng chay",
+      "request_sha256": "c40cb84cba5e9abfdebc53186f31c426190f5df9bbb52a01c1c0748ae34fc976",
+      "paired_payload_equal": false,
+      "candidate_count": 5,
+      "allocation": {
+        "main": 5,
+        "alternative": 0
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 471.612,
+      "ia_ms": 9765,
+      "edge_ms": 9766,
+      "client_ms": 10004,
+      "total_ms": 10476,
+      "input_tokens": 4452,
+      "output_tokens": 720,
+      "reasoning_tokens": 275,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 4449
+      },
+      "estimated_usd": 0.00916425,
+      "billed_usd": null,
+      "checked_upper_usd": 0.115432,
+      "accounted_after_usd": 0.087382,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "Hủ Tiếu Khô Chay",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "confirmed",
+          "documented_dishes": [
+            "Hamburger chay",
+            "Hủ tiếu khô chay"
+          ],
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r2",
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "not_demonstrated",
+          "documented_dishes": [
+            "Aloo Gobi Mattar",
+            "Aloo Tikki",
+            "Bhindi Masala",
+            "Chana Masala",
+            "Corn Tikki",
+            "Daal Fry",
+            "Daal Makhani",
+            "Daal Palak",
+            "Fried Masala Papado",
+            "Fried Papado",
+            "Gobi Manchurian",
+            "Kadai Paneer",
+            "Mix Veg Curry",
+            "Mushroom Masala",
+            "Onion Bajji",
+            "Palak Paneer",
+            "Paneer Butter Masala",
+            "Paneer Chilli",
+            "Paneer Tikka Masala",
+            "Roasted Masala Papado",
+            "Roasted Papado",
+            "Veg Chettinadu",
+            "Veg Korma",
+            "Veg Malai Tikka",
+            "Veg Pakoda",
+            "Veg Pulao",
+            "Veg Samoosa",
+            "Veg Upma",
+            "Veg Vindaloo"
+          ],
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r3",
+          "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "not_demonstrated",
+          "documented_dishes": [
+            "Bắp nướng mỡ hành",
+            "Bông cải baby xào ruốc Nấm hương",
+            "Cà tím mỡ hành",
+            "Đậu bắp nướng",
+            "Gỏi bưởi nấm hương",
+            "Mì xào chay rau nấm",
+            "Nấm hương",
+            "Xào tỏi"
+          ],
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r4",
+          "restaurant": "Bánh mì Út Thương",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "not_demonstrated",
+          "documented_dishes": [
+            "Fried Egg Cheese Vegetarian",
+            "Tofu Vegetarian"
+          ],
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": false,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r5",
+          "restaurant": "Bottega 26",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": "not_demonstrated",
+          "documented_dishes": [
+            "VEGETARIAN CANNELLONI"
+          ],
+          "matched_wishes": [
+            "món chay"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r1",
+          "restaurant": "Hủ Tiếu Khô Chay",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "confirmed",
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "món chay"
+          ],
+          "confirmed_dish_available": true,
+          "reason": "Quán có món chay được ghi nhận, phù hợp nhất với mong muốn của hai bạn; mở cửa theo lịch lúc 19:00.",
+          "cautions": [],
+          "unknown": [
+            "Chưa rõ có chỗ ngồi dùng bữa tại quán."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 3,
+              "name": "Hủ tiếu khô chay",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán có món chay được ghi nhận, phù hợp nhất với mong muốn của hai bạn; mở cửa theo lịch lúc 19:00.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Chưa rõ có chỗ ngồi dùng bữa tại quán."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 2,
+          "ref": "r2",
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "not_demonstrated",
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "món chay"
+          ],
+          "confirmed_dish_available": true,
+          "reason": "Nhà hàng Ấn có nhiều món chay để hai bạn lựa chọn; đánh giá khen sự hỗ trợ chọn món và điều chỉnh độ cay.",
+          "cautions": [
+            "Nhà hàng cũng phục vụ món mặn.",
+            "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 56,
+              "name": "Mix Veg Curry",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 91,
+              "name": "Veg Chettinadu",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 92,
+              "name": "Veg Korma",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 96,
+              "name": "Veg Samoosa",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Nhà hàng Ấn có nhiều món chay để hai bạn lựa chọn; đánh giá khen sự hỗ trợ chọn món và điều chỉnh độ cay.",
+          "final_cautions": [
+            "Nhà hàng cũng phục vụ món mặn.",
+            "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 3,
+          "ref": "r3",
+          "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "not_demonstrated",
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "món chay"
+          ],
+          "confirmed_dish_available": true,
+          "reason": "Nhà hàng Việt có món chay được ghi nhận và từng đón các nhóm, phù hợp cho bữa tối hai người.",
+          "cautions": [
+            "Nhà hàng cũng phục vụ món mặn.",
+            "Một số khách phản ánh chờ lâu hoặc bị sót món; các đánh giá về hương vị cũng có ý kiến trái chiều."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 25,
+              "name": "Mì xào chay rau nấm",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Nhà hàng Việt có món chay được ghi nhận và từng đón các nhóm, phù hợp cho bữa tối hai người.",
+          "final_cautions": [
+            "Nhà hàng cũng phục vụ món mặn.",
+            "Một số khách phản ánh chờ lâu hoặc bị sót món; các đánh giá về hương vị cũng có ý kiến trái chiều."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 4,
+          "ref": "r5",
+          "restaurant": "Bottega 26",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "not_demonstrated",
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "món chay"
+          ],
+          "confirmed_dish_available": true,
+          "reason": "Lựa chọn món Ý cho hai bạn, có món chay được ghi nhận và không gian được khách nhận xét là thoải mái, ấm cúng.",
+          "cautions": [
+            "Nhà hàng cũng phục vụ món mặn.",
+            "Một số khách nhận xét món mì thiếu hương vị; một khách phản ánh chờ món lâu."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 26,
+              "name": "VEGETARIAN CANNELLONI",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Lựa chọn món Ý cho hai bạn, có món chay được ghi nhận và không gian được khách nhận xét là thoải mái, ấm cúng.",
+          "final_cautions": [
+            "Nhà hàng cũng phục vụ món mặn.",
+            "Một số khách nhận xét món mì thiếu hương vị; một khách phản ánh chờ món lâu."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 5,
+          "ref": "r4",
+          "restaurant": "Bánh mì Út Thương",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": "not_demonstrated",
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "món chay"
+          ],
+          "confirmed_dish_available": true,
+          "reason": "Lựa chọn bánh mì chay đơn giản cho hai bạn, mở cửa theo lịch lúc 19:00.",
+          "cautions": [
+            "Cửa hàng cũng phục vụ món mặn."
+          ],
+          "unknown": [
+            "Chưa rõ có chỗ ngồi dùng bữa tại quán."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 42,
+              "name": "Tofu Vegetarian",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            },
+            {
+              "ref": 17,
+              "name": "Fried Egg Cheese Vegetarian",
+              "in_menu": true,
+              "matches_culinary_request": true,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Lựa chọn bánh mì chay đơn giản cho hai bạn, mở cửa theo lịch lúc 19:00.",
+          "final_cautions": [
+            "Cửa hàng cũng phục vụ món mặn."
+          ],
+          "final_unknown": [
+            "Chưa rõ có chỗ ngồi dùng bữa tại quán."
+          ],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "5-C",
+      "variant": "C",
+      "wish": "Nhà hàng yên tĩnh",
+      "request_sha256": "7d3dfced1454c4e1cc5519695e98e2477b58efac3960bd1e103770fbbee07026",
+      "paired_payload_equal": true,
+      "candidate_count": 10,
+      "allocation": {
+        "main": 7,
+        "alternative": 0
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 428.72,
+      "ia_ms": 14793,
+      "edge_ms": 14794,
+      "client_ms": 14941,
+      "total_ms": 15370,
+      "input_tokens": 11338,
+      "output_tokens": 1162,
+      "reasoning_tokens": 516,
+      "cached_input_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 11335
+      },
+      "estimated_usd": 0.01998175,
+      "billed_usd": null,
+      "checked_upper_usd": 0.134496,
+      "accounted_after_usd": 0.107364,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r2",
+          "restaurant": "MaXi's",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r3",
+          "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r4",
+          "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [
+            "Một khách phàn nàn về tiếng ồn, bàn nhỏ và quy định hạn chế laptop sau 18 giờ."
+          ],
+          "live_music": false
+        },
+        {
+          "ref": "r5",
+          "restaurant": "OPTIMIST Casual Cafe",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [
+            "Bàn sát đường bị nhận xét ồn; chỗ ngồi ngoài trời có thể nóng ẩm dù có quạt."
+          ],
+          "live_music": false
+        },
+        {
+          "ref": "r6",
+          "restaurant": "Norden Steakhouse",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [
+            "Tiếng từ quầy pha chế bị một khách cho là phá vỡ sự yên tĩnh. Một cư dân đối diện phản ánh nhạc ngoài trời lặp lại gây khó chịu trong căn hộ; đây là tín hiệu cần kiểm tra tại vị trí người phản ánh."
+          ],
+          "live_music": false
+        },
+        {
+          "ref": "r7",
+          "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": true
+        },
+        {
+          "ref": "r8",
+          "restaurant": "Pinsa De Roma",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r9",
+          "restaurant": "Little Corner Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r10",
+          "restaurant": "I Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": true
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r1",
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Không gian được ghi nhận yên tĩnh; khách cũng khen bầu không khí ấm cúng và thư thái. Điểm đánh giá giữ lại rất cao: 4,98/5 từ 150 lượt.",
+          "cautions": [
+            "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 89,
+              "name": "Tandoori Chicken",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 96,
+              "name": "Veg Samoosa",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Không gian được ghi nhận yên tĩnh; khách cũng khen bầu không khí ấm cúng và thư thái. Điểm đánh giá giữ lại rất cao: 4,98/5 từ 150 lượt.",
+          "final_cautions": [
+            "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 2,
+          "ref": "r2",
+          "restaurant": "MaXi's",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Phù hợp cho bữa tối thư giãn với không gian ấm cúng. Có khách nhận xét yên tĩnh khi đến khuya, dù lúc đó quán chỉ có nhóm của họ.",
+          "cautions": [],
+          "unknown": [
+            "Độ yên tĩnh lúc 19:00 chưa được xác nhận."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 30,
+              "name": "Ribeye Steak",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 35,
+              "name": "Spaghetti Bolognese",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Phù hợp cho bữa tối thư giãn với không gian ấm cúng. Có khách nhận xét yên tĩnh khi đến khuya, dù lúc đó quán chỉ có nhóm của họ.",
+          "final_cautions": [],
+          "final_unknown": [
+            "Độ yên tĩnh lúc 19:00 chưa được xác nhận."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 3,
+          "ref": "r3",
+          "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Khách nhận xét quán yên tĩnh, ấm cúng; phở và cách phục vụ cũng được khen.",
+          "cautions": [
+            "Một khách phản ánh quán rất bẩn và thùng rác dưới bàn đầy tràn; đây là phản ánh riêng lẻ cần kiểm tra."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 24,
+              "name": "PHỞ BÒ TÁI",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 26,
+              "name": "PHỞ ĐẶC BIỆT",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Khách nhận xét quán yên tĩnh, ấm cúng; phở và cách phục vụ cũng được khen.",
+          "final_cautions": [
+            "Một khách phản ánh quán rất bẩn và thùng rác dưới bàn đầy tràn; đây là phản ánh riêng lẻ cần kiểm tra."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 4,
+          "ref": "r4",
+          "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Bistro có không gian làm việc chung, được ghi nhận là yên tĩnh; khách khen địa điểm đẹp và khu làm việc sạch sẽ.",
+          "cautions": [
+            "Một khách phàn nàn về tiếng ồn; một số khách khác phản ánh thời gian chờ lâu."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 4,
+              "name": "Braised Beef Short Ribs",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 26,
+              "name": "Swedish Salmon Gratin",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Bistro có không gian làm việc chung, được ghi nhận là yên tĩnh; khách khen địa điểm đẹp và khu làm việc sạch sẽ.",
+          "final_cautions": [
+            "Đánh giá HOME Reviews · Một khách phàn nàn về tiếng ồn, bàn nhỏ và quy định hạn chế laptop sau 18 giờ.",
+            "Một khách phàn nàn về tiếng ồn; một số khách khác phản ánh thời gian chờ lâu."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 5,
+          "ref": "r6",
+          "restaurant": "Norden Steakhouse",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Nhà hàng bít tết được ghi nhận là yên tĩnh, với nội thất trang nhã và không khí dễ chịu theo đánh giá của khách.",
+          "cautions": [
+            "Một khách cho rằng tiếng từ quầy pha chế phá vỡ sự yên tĩnh."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 6,
+              "name": "Picanha · MS2+ / portion",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 4,
+              "name": "Grilled Octopus",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Nhà hàng bít tết được ghi nhận là yên tĩnh, với nội thất trang nhã và không khí dễ chịu theo đánh giá của khách.",
+          "final_cautions": [
+            "Đánh giá HOME Reviews · Tiếng từ quầy pha chế bị một khách cho là phá vỡ sự yên tĩnh. Một cư dân đối diện phản ánh nhạc ngoài trời lặp lại gây khó chịu trong căn hộ; đây là tín hiệu cần kiểm tra tại vị trí người phản ánh.",
+            "Một khách cho rằng tiếng từ quầy pha chế phá vỡ sự yên tĩnh."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 6,
+          "ref": "r7",
+          "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Một lựa chọn món Việt được ghi nhận là yên tĩnh; khách khen cách trang trí và một số món cơm địa phương.",
+          "cautions": [
+            "Nhà hàng có nhạc sống, có thể ảnh hưởng đến sự yên tĩnh."
+          ],
+          "unknown": [
+            "Chưa rõ lịch nhạc sống vào tối dự kiến."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 10,
+              "name": "Cơm chiên muối é gà lá chanh",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 22,
+              "name": "Gỏi củ hũ dừa tôm mực",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Một lựa chọn món Việt được ghi nhận là yên tĩnh; khách khen cách trang trí và một số món cơm địa phương.",
+          "final_cautions": [
+            "Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.",
+            "Nhà hàng có nhạc sống, có thể ảnh hưởng đến sự yên tĩnh."
+          ],
+          "final_unknown": [
+            "Chưa rõ lịch nhạc sống vào tối dự kiến."
+          ],
+          "final_unmet": []
+        },
+        {
+          "rank": 7,
+          "ref": "r8",
+          "restaurant": "Pinsa De Roma",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "unknown",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Khách mô tả không gian yên tĩnh, ấm cúng; pinsa và mì cũng có đánh giá tích cực.",
+          "cautions": [
+            "Một khách kể đã gặp nhân viên xem video lớn tiếng trong ít nhất hai lần ghé; nhiều khách khác phản ánh chờ món lâu."
+          ],
+          "unknown": [
+            "Chưa xác nhận nhà hàng mở cửa lúc 19:00 vào ngày dự kiến."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 11,
+              "name": "PINSA NAPOLI",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 3,
+              "name": "Linguine frutti di mare",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Khách mô tả không gian yên tĩnh, ấm cúng; pinsa và mì cũng có đánh giá tích cực.",
+          "final_cautions": [
+            "Một khách kể đã gặp nhân viên xem video lớn tiếng trong ít nhất hai lần ghé; nhiều khách khác phản ánh chờ món lâu."
+          ],
+          "final_unknown": [
+            "Chưa xác nhận nhà hàng mở cửa lúc 19:00 vào ngày dự kiến."
+          ],
+          "final_unmet": []
+        }
+      ]
+    },
+    {
+      "id": "5-D",
+      "variant": "D",
+      "wish": "Nhà hàng yên tĩnh",
+      "request_sha256": "7d3dfced1454c4e1cc5519695e98e2477b58efac3960bd1e103770fbbee07026",
+      "paired_payload_equal": true,
+      "candidate_count": 10,
+      "allocation": {
+        "main": 7,
+        "alternative": 0
+      },
+      "attempt_started": true,
+      "attempted": true,
+      "http": 200,
+      "provider_http": 200,
+      "provider_status": "completed",
+      "provider_model": "gpt-6.1-terra",
+      "validated": true,
+      "error": null,
+      "presel_ms": 428.849,
+      "ia_ms": 16477,
+      "edge_ms": 16478,
+      "client_ms": 16610,
+      "total_ms": 17039,
+      "input_tokens": 11338,
+      "output_tokens": 1265,
+      "reasoning_tokens": 635,
+      "cached_input_tokens": 11335,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "estimated_usd": 0.00689475,
+      "billed_usd": null,
+      "checked_upper_usd": 0.154478,
+      "accounted_after_usd": 0.114259,
+      "candidates": [
+        {
+          "ref": "r1",
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r2",
+          "restaurant": "MaXi's",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r3",
+          "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r4",
+          "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [
+            "Một khách phàn nàn về tiếng ồn, bàn nhỏ và quy định hạn chế laptop sau 18 giờ."
+          ],
+          "live_music": false
+        },
+        {
+          "ref": "r5",
+          "restaurant": "OPTIMIST Casual Cafe",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [
+            "Bàn sát đường bị nhận xét ồn; chỗ ngồi ngoài trời có thể nóng ẩm dù có quạt."
+          ],
+          "live_music": false
+        },
+        {
+          "ref": "r6",
+          "restaurant": "Norden Steakhouse",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [
+            "Tiếng từ quầy pha chế bị một khách cho là phá vỡ sự yên tĩnh. Một cư dân đối diện phản ánh nhạc ngoài trời lặp lại gây khó chịu trong căn hộ; đây là tín hiệu cần kiểm tra tại vị trí người phản ánh."
+          ],
+          "live_music": false
+        },
+        {
+          "ref": "r7",
+          "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": true
+        },
+        {
+          "ref": "r8",
+          "restaurant": "Pinsa De Roma",
+          "group": "main",
+          "opening": "unknown",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r9",
+          "restaurant": "Little Corner Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": false
+        },
+        {
+          "ref": "r10",
+          "restaurant": "I Restaurant",
+          "group": "main",
+          "opening": "scheduled_open",
+          "criterion_specialty": null,
+          "documented_dishes": [],
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "unknown_wishes": [],
+          "unmet_wishes": [],
+          "has_report": true,
+          "matching_review_cautions": [],
+          "live_music": true
+        }
+      ],
+      "selections": [
+        {
+          "rank": 1,
+          "ref": "r1",
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Có thông tin phù hợp với mong muốn yên tĩnh; khách khen không khí ấm cúng, thư thái và nhân viên chu đáo.",
+          "cautions": [
+            "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 8,
+              "name": "Butter Chicken",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 89,
+              "name": "Tandoori Chicken",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Có thông tin phù hợp với mong muốn yên tĩnh; khách khen không khí ấm cúng, thư thái và nhân viên chu đáo.",
+          "final_cautions": [
+            "Một khách phản ánh phải xếp hàng lâu khi quán đông."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 2,
+          "ref": "r2",
+          "restaurant": "MaXi's",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Không gian ấm cúng, được khách khen về ánh sáng và sự thư giãn; thực đơn Âu có nhiều lựa chọn cho bữa tối hai người.",
+          "cautions": [
+            "Một khách ghi nhận quán yên tĩnh khi đến khuya và là khách duy nhất, nên chưa thể suy rộng cho 19 giờ."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 17,
+              "name": "Lasagne Classic",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 30,
+              "name": "Ribeye Steak",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Không gian ấm cúng, được khách khen về ánh sáng và sự thư giãn; thực đơn Âu có nhiều lựa chọn cho bữa tối hai người.",
+          "final_cautions": [
+            "Một khách ghi nhận quán yên tĩnh khi đến khuya và là khách duy nhất, nên chưa thể suy rộng cho 19 giờ."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 3,
+          "ref": "r3",
+          "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Khách mô tả không gian yên tĩnh, ấm cúng và khen phở cùng cách phục vụ.",
+          "cautions": [
+            "Một khách phản ánh quán bẩn và thùng rác dưới bàn đầy tràn; một khách khác thấy hơi nóng."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 23,
+              "name": "PHỞ BÒ NAM",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 24,
+              "name": "PHỞ BÒ TÁI",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Khách mô tả không gian yên tĩnh, ấm cúng và khen phở cùng cách phục vụ.",
+          "final_cautions": [
+            "Một khách phản ánh quán bẩn và thùng rác dưới bàn đầy tràn; một khách khác thấy hơi nóng."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 4,
+          "ref": "r4",
+          "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Bistro kết hợp không gian làm việc, có thông tin phù hợp với mong muốn yên tĩnh; khách khen địa điểm đẹp và khu làm việc sạch sẽ.",
+          "cautions": [
+            "Một khách phàn nàn về tiếng ồn; nhiều khách khác phản ánh thời gian chờ lâu."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 4,
+              "name": "Braised Beef Short Ribs",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 26,
+              "name": "Swedish Salmon Gratin",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Bistro kết hợp không gian làm việc, có thông tin phù hợp với mong muốn yên tĩnh; khách khen địa điểm đẹp và khu làm việc sạch sẽ.",
+          "final_cautions": [
+            "Đánh giá HOME Reviews · Một khách phàn nàn về tiếng ồn, bàn nhỏ và quy định hạn chế laptop sau 18 giờ.",
+            "Một khách phàn nàn về tiếng ồn; nhiều khách khác phản ánh thời gian chờ lâu."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 5,
+          "ref": "r6",
+          "restaurant": "Norden Steakhouse",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Nhà hàng bít tết có không khí dễ chịu, nội thất trang nhã theo nhận xét của khách.",
+          "cautions": [
+            "Một khách cho rằng tiếng từ quầy pha chế phá vỡ sự yên tĩnh."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 6,
+              "name": "Picanha · MS2+ / portion",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 8,
+              "name": "Wagyu Bruschetta",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Nhà hàng bít tết có không khí dễ chịu, nội thất trang nhã theo nhận xét của khách.",
+          "final_cautions": [
+            "Đánh giá HOME Reviews · Tiếng từ quầy pha chế bị một khách cho là phá vỡ sự yên tĩnh. Một cư dân đối diện phản ánh nhạc ngoài trời lặp lại gây khó chịu trong căn hộ; đây là tín hiệu cần kiểm tra tại vị trí người phản ánh.",
+            "Một khách cho rằng tiếng từ quầy pha chế phá vỡ sự yên tĩnh."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 6,
+          "ref": "r5",
+          "restaurant": "OPTIMIST Casual Cafe",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Quán cà phê có thông tin phù hợp với mong muốn yên tĩnh; khách khen không gian ấm cúng và thư giãn.",
+          "cautions": [
+            "Khách nhận xét bàn sát đường bị ồn.",
+            "Một khách báo có tóc trong thức ăn và mảnh nhựa trong cà phê."
+          ],
+          "unknown": [],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 8,
+              "name": "Duck Sandwich with Mulberry Jam & Cream Cheese",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 18,
+              "name": "Tuna Confit, Pickles & Tonnato Sauce Sandwich MUST",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Quán cà phê có thông tin phù hợp với mong muốn yên tĩnh; khách khen không gian ấm cúng và thư giãn.",
+          "final_cautions": [
+            "Đánh giá HOME Reviews · Bàn sát đường bị nhận xét ồn; chỗ ngồi ngoài trời có thể nóng ẩm dù có quạt.",
+            "Khách nhận xét bàn sát đường bị ồn.",
+            "Một khách báo có tóc trong thức ăn và mảnh nhựa trong cà phê."
+          ],
+          "final_unknown": [],
+          "final_unmet": []
+        },
+        {
+          "rank": 7,
+          "ref": "r7",
+          "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "group": "main",
+          "in_candidates": true,
+          "criterion_specialty": null,
+          "opening": "scheduled_open",
+          "matched_wishes": [
+            "yên tĩnh"
+          ],
+          "confirmed_dish_available": null,
+          "reason": "Lựa chọn món Việt với thông tin phù hợp với mong muốn yên tĩnh và không gian được khách khen trang trí đẹp.",
+          "cautions": [
+            "Nhà hàng có liệt kê nhạc sống, có thể ảnh hưởng đến sự yên tĩnh.",
+            "Có khách phản ánh chờ lâu và bị sót món."
+          ],
+          "unknown": [
+            "Chưa rõ lịch nhạc sống vào thời điểm dùng bữa."
+          ],
+          "unmet": [],
+          "dishes": [
+            {
+              "ref": 1,
+              "name": "Bánh hỏi thịt nướng chả giò",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            },
+            {
+              "ref": 10,
+              "name": "Cơm chiên muối é gà lá chanh",
+              "in_menu": true,
+              "matches_culinary_request": null,
+              "delivered": true
+            }
+          ],
+          "final_reason": "Lựa chọn món Việt với thông tin phù hợp với mong muốn yên tĩnh và không gian được khách khen trang trí đẹp.",
+          "final_cautions": [
+            "Địa điểm có thông tin về nhạc sống. Cần xác nhận lịch biểu diễn.",
+            "Nhà hàng có liệt kê nhạc sống, có thể ảnh hưởng đến sự yên tĩnh.",
+            "Có khách phản ánh chờ lâu và bị sót món."
+          ],
+          "final_unknown": [
+            "Chưa rõ lịch nhạc sống vào thời điểm dùng bữa."
+          ],
+          "final_unmet": []
+        }
+      ]
+    }
+  ]
+}
