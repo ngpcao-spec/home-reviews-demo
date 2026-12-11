@@ -1,0 +1,281 @@
+import type { Catalogue, RestaurantSource } from './restaurant-light-v12.ts'
+import { privateReportText } from './recommendation-report-facts.ts'
+import { cleanMenuLabel, culinaryKey, culinaryWords, foodEvidence, hasReviewedVegetarianDish, v14Menu } from './restaurant-light-v12-v14-menu.ts'
+
+export const lightV12DCache = 'menu-v14-d-1'
+type Locale = 'vi'|'fr'
+type Family = keyof typeof labels
+const labels = {
+  seafood: ['hải sản','seafood','fruits de mer','nhà hàng hải sản','restaurant de fruits de mer','quán hải sản'],
+  pizza: ['pizza','pizzeria','nhà hàng pizza','pizza restaurant'],
+  pinsa: ['pinsa','pinseria','nhà hàng pinsa'],
+  steak: ['steak','steakhouse','steak house','nhà hàng bít tết','restaurant de grillades à l’américaine'],
+  barbecue: ['barbecue','bbq','texas bbq','nhà hàng món nướng','restaurant de grillades','nhà hàng bbq'],
+  vegetarian: ['vegetarian','vegan','chay','quán chay','nhà hàng chay','vegetarian restaurant','vegan restaurant',
+    'restaurant végétarien','restaurant végétalien','thuần chay'],
+  pho: ['phở','nhà hàng phở','quán phở','pho restaurant','restaurant de phở'],
+  banh_canh: ['bánh canh','quán bánh canh','nhà hàng bánh canh'],
+  bun_cha: ['bún chả','quán bún chả'],
+  nem_nuong: ['nem nướng','quán nem nướng'],
+  japanese: ['japanese','japanese restaurant','nhà hàng nhật bản','nhà hàng nhật','restaurant japonais'],
+  vietnamese: ['vietnamese','vietnamese restaurant','nhà hàng việt nam','restaurant vietnamien'],
+  indian: ['indian','indian restaurant','nhà hàng ấn độ','restaurant indien'],
+  italian: ['italian','italian restaurant','nhà hàng ý','restaurant italien'],
+  korean: ['korean','korean restaurant','nhà hàng hàn quốc','restaurant coréen'],
+} as const
+const families = Object.keys(labels) as Family[]
+const familyByLabel = new Map(families.flatMap(family=>labels[family].map(label=>[culinaryKey(label),family] as const)))
+const aliasesByPlain = new Map([...familyByLabel].map(([label,family])=>[culinaryWords(label),family]))
+const has = (text:string,phrase:string) => (' '+text+' ').includes(' '+phrase+' ')
+const unique = <T>(values:T[]) => [...new Set(values)]
+const categoryFamily = (label:string) => {
+  const key = culinaryKey(label)
+  return familyByLabel.get(key) ?? (key===culinaryWords(key) ? aliasesByPlain.get(key) : undefined)
+}
+const visibleText = (value:string) => privateReportText(value).text.trim()
+const originalTitle = (label:string) => label.replace(/^\s*#?\d{1,4}\s*[.):–-]\s*/u,'')
+
+type Original = {row:number; name:string|null; category:string|null}
+export type MenuPublicationD = {
+  establishmentId:string; publicationId:string
+  offers:{dishId:string; display:Partial<Record<Locale,string>>; variantOf?:string|null; originals:Original[]}[]
+}
+type DishD = {label:string; families:Family[]; dishId?:string; originals?:Original[]; variantOf?:string}
+export type SpecialtyD = {
+  state:'confirmed'|'uncertain'|'not_demonstrated'
+  proofs:{source:'name'|'google_category'|'recorded_specialty'|'menu_item'|'menu_section'|'conflict'; label:string}[]
+}
+export type CulinaryProjectionD = {
+  publicationId:string|null; specialties:Partial<Record<Family,SpecialtyD>>; menu:Record<Locale,DishD[]>
+}
+type Venue = RestaurantSource & {culinaryD:CulinaryProjectionD}
+
+const specialistName = {
+  seafood: /(?:^| )(?:hải sản|seafood|fruits de mer)(?: |$)/u,
+  pizza: /(?:^| )(?:pizza|pizzeria)(?: |$)/u,
+  pinsa: /^(?:pinsa|pinseria)(?: |$)/u,
+  steak: /(?:^| )(?:steakhouse|steak house|nhà hàng bít tết)(?: |$)/u,
+  barbecue: /(?:^| )(?:bbq|barbecue|nhà hàng món nướng)(?: |$)/u,
+  vegetarian: /(?:^| )(?:chay|vegetarian|vegan|végétarien|végétalien)(?: |$)/u,
+  pho: /(?:^| )(?:phở|pho)(?: |$)/u,
+  banh_canh: /(?:^| )bánh canh(?: |$)/u,
+  bun_cha: /(?:^| )bún chả(?: |$)/u,
+  nem_nuong: /(?:^| )nem nướng(?: |$)/u,
+} satisfies Partial<Record<Family,RegExp>>
+const focal: ReadonlySet<Family> = new Set(['seafood','pizza','pinsa','steak','barbecue','vegetarian','pho','banh_canh','bun_cha','nem_nuong'])
+const obviousMeat = /(?:^| )(?:chicken|beef|pork|fish|shrimp|prawn|crab|bacon|lamb|mutton|seafood|trứng|thịt|bò|heo|gà|cá|tôm|cua|hải sản|poulet|bœuf|porc|poisson)(?: |$)/u
+const vegetarianHeading = /^(?:(?:veg|vegetarian|veggie|vegan) (?:curry|curries|main course|starters|soups|dishes)|món (?:thuần )?chay|thực đơn (?:thuần )?chay|plats végétariens|vegetarian|vegan)$/u
+const sectionFamilies: Partial<Record<Family,RegExp>> = {
+  vegetarian: vegetarianHeading,
+  pizza: /^(?:(?:(?:classic|traditional|signature) )?pizzas?|pizzas artisanales|bánh pizza)$/u,
+  pinsa: /^(?:pinsa|pinse|pinsa romana)$/u,
+  steak: /^(?:steak|steaks|beef steaks|bít tết|bò bít tết|steaks de bœuf)$/u,
+  seafood: /^(?:seafood|fruits de mer|hải sản|món hải sản)$/u,
+  barbecue: /^(?:bbq|barbecue|texas bbq|thịt nướng|món nướng)$/u,
+  pho: /^(?:phở|phở bò|pho)$/u,
+}
+const genericHeadings = /^(?:pizza|pizzas|seafood|hải sản|fruits de mer|nhà hàng|vegetarian|vegan|veg menu|menu|món (?:thuần )?chay|steaks|steak|barbecue|bbq)$/u
+const proofCategories = ['seafood','pizza','steak','japanese'] as const
+const cuts = /(?:^| )(?:entrecôte|côte de bœuf|côte de boeuf|faux filet|filet mignon|sirloin|tenderloin|flank steak|porterhouse|new york strip)(?: |$)/u
+const steakAsIngredient = /^(?:phở|pho|bún|bun|miến|mì|hủ tiếu|hu tieu|salad|salade|sandwich|burger|carpaccio|tartare)(?: |$)/u
+
+function nameFamilies(value:string):Family[] {
+  const key = culinaryKey(value)
+  if (!key) return []
+  const named = (Object.entries(specialistName) as [Family,RegExp][]).flatMap(([family,pattern])=>pattern.test(key)?[family]:[])
+  if (key === culinaryWords(key) && /(?:^| )hai san(?: |$)/.test(key)) named.push('seafood')
+  return named.filter(family=>family!=='vegetarian' || !/(?:^| )không chay(?: |$)/u.test(key))
+}
+
+function dishFamilies(value:string):Family[] {
+  const key = culinaryKey(value)
+  if (!key || genericHeadings.test(key)) return []
+  const vegetarian = hasReviewedVegetarianDish([value],true,true)
+    || /^(?:hamburger|burger|sandwich|pizza) chay(?: |$)/u.test(key)
+  const found: Family[] = nameFamilies(value).filter(family=>family!=='steak' && family!=='vegetarian')
+  for (const category of proofCategories) {
+    // Recipe aliases such as Margherita alone can also refer to pinsa or other dishes.
+    if (category==='pizza' && !has(key,'pizza')) continue
+    if (foodEvidence({},[],{dish:[],categories:[category]},categoryFamilyOrKey,[value],true,true).menu.length) found.push(category)
+  }
+  if (cuts.test(key) && !vegetarian && !/(?:^| )(?:sandwich|burger|salade|salad|carpaccio)(?: |$)/u.test(key)) found.push('steak')
+  if (/(?:^| )(?:teriyaki|tataki)(?: |$)/u.test(key)) found.push('japanese')
+  if (vegetarian) found.push('vegetarian')
+  return unique(found.filter(family=>!(family==='pizza' && found.includes('pinsa'))
+    && !(family==='seafood' && (vegetarian || found.includes('vegetarian')))
+    && !(family==='steak' && steakAsIngredient.test(key))))
+}
+
+function categoryFamilyOrKey(label:string) { return categoryFamily(label) ?? culinaryKey(label) }
+
+function sectionMatches(category:string|null) {
+  const key = culinaryKey(category??'')
+  return (Object.entries(sectionFamilies) as [Family,RegExp][]).flatMap(([family,re])=>re.test(key)?[family]:[])
+}
+
+function attachMenu(venue:RestaurantSource, locale:Locale, publication:MenuPublicationD|undefined):DishD[] {
+  const byDisplay = new Map<string,MenuPublicationD['offers']>()
+  for (const offer of publication?.offers ?? []) {
+    const label = offer.display[locale]
+    if (!offer.dishId || !label || !offer.originals.length) continue
+    const key = culinaryKey(visibleText(cleanMenuLabel(label)))
+    const previous = byDisplay.get(key)
+    if (previous) previous.push(offer)
+    else byDisplay.set(key,[offer])
+  }
+  return v14Menu(venue,locale,visibleText,true).menu.map(label=>{
+    const matches = byDisplay.get(culinaryKey(label)) ?? []
+    const ids = unique(matches.map(offer=>offer.dishId))
+    // Display collisions are not identities. Use original evidence only for
+    // a unique offer in this venue and current, transaction-bound publication.
+    const bound = ids.length===1 ? matches : []
+    const originals = bound.flatMap(offer=>offer.originals)
+    const base = unique(bound.flatMap(offer=>offer.variantOf?[offer.variantOf]:[]))
+    const known = new Set([...dishFamilies(label),...base.flatMap(dishFamilies)])
+    const sourceFamilies = originals.map(original=>{
+      const name = originalTitle(original.name??'')
+      const verified = dishFamilies(name)
+      return unique([...verified,...sectionMatches(original.category).filter(family=>
+        family!=='vegetarian' || verified.includes('vegetarian') || !obviousMeat.test(culinaryKey(name+' '+label)))])
+    })
+    // A base offer can group several recipes. The shared display position
+    // only inherits families that apply to every original recipe in the group.
+    for (const family of sourceFamilies[0]??[]) {
+      if (sourceFamilies.every(selected=>selected.includes(family))) known.add(family)
+    }
+    if (known.has('vegetarian') && originals.some((row,index)=>obviousMeat.test(culinaryKey(row.name??''))
+      && !sourceFamilies[index].includes('vegetarian'))) known.delete('vegetarian')
+    if (known.has('pinsa')) known.delete('pizza')
+    if (known.has('vegetarian')) known.delete('seafood')
+    return {label,families:[...known],...(bound.length?{dishId:ids[0],originals}:{}),
+      ...(base.length===1?{variantOf:base[0]}:{})}
+  })
+}
+
+function classify(venue:RestaurantSource, menu:DishD[]) {
+  const name = specializationLabels(venue.name)
+  const named = new Set(name.filter(family=>focal.has(family)))
+  const designated = new Set(specializationLabels(venue.dishSpecialty??''))
+  const explicit = new Set([...named,...[...designated].filter(family=>focal.has(family))])
+  return Object.fromEntries(families.flatMap(family=>{
+    const direct = [venue.dishSpecialty,...(venue.specialties??[])].filter((label):label is string=>Boolean(label)).filter(label=>{
+      // Category-derived tags are recorded separately as category evidence.
+      if (label!==venue.dishSpecialty && (venue.categoryLabels??[]).some(category=>categoryFamily(category)===family)) return false
+      return categoryFamily(label)===family || (label===venue.dishSpecialty && designated.has(family))
+    })
+    const categories = (venue.categoryLabels??[]).filter(label=>categoryFamily(label)===family)
+    const items = menu.filter(item=>item.families.includes(family))
+    const sections = unique(items.flatMap(item=>item.originals??[]).flatMap(row=>
+      row.category && sectionMatches(row.category).includes(family)?[row.category]:[]))
+    const proofs:SpecialtyD['proofs'] = [
+      ...(name.includes(family)?[{source:'name' as const,label:venue.name}]:[]),
+      ...categories.map(label=>({source:'google_category' as const,label})),
+      ...direct.map(label=>({source:'recorded_specialty' as const,label})),
+      ...sections.slice(0,3).map(label=>({source:'menu_section' as const,label})),
+      ...unique(items.map(item=>item.label)).slice(0,3).map(label=>({source:'menu_item' as const,label})),
+    ]
+    if (!proofs.length) return []
+    const competingIdentity = focal.has(family) && explicit.size>0 && !explicit.has(family)
+    const animalDish = family==='vegetarian' && menu.find(item=>!item.families.includes('vegetarian')
+      && /(?:^| )(?:chicken|pork|beef|gà|heo|bò|poulet|porc|bœuf)(?: |$)/u.test(culinaryKey(item.label)))
+    const contradiction = competingIdentity || Boolean(animalDish)
+    if (competingIdentity) proofs.push({source:'conflict',label:venue.dishSpecialty??venue.name})
+    if (animalDish) proofs.push({source:'conflict',label:animalDish.label})
+    const identity = !animalDish && (name.includes(family) || (venue.dishSpecialty != null && direct.includes(venue.dishSpecialty)))
+    const declared = categories.length > 0 || direct.length > 0
+    const state:SpecialtyD['state'] = identity || (declared && !contradiction) ? 'confirmed'
+      : declared || (sections.length>0 && !contradiction) ? 'uncertain' : 'not_demonstrated'
+    return [[family,{state,proofs}]]
+  })) as CulinaryProjectionD['specialties']
+}
+
+function specializationLabels(label:string):Family[] {
+  const exact = categoryFamily(label)
+  if (exact) return [exact]
+  const names = nameFamilies(label)
+  // A seafood ingredient in the name of a noodle or pizza specialist does
+  // not make the business a seafood restaurant.
+  return names.some(family=>['pho','banh_canh','bun_cha','nem_nuong','pizza','pinsa'].includes(family))
+    ? names.filter(family=>family!=='seafood') : names
+}
+
+export function projectLightV12D(catalogue:Catalogue, publications:MenuPublicationD[]) {
+  const byVenue = new Map<string,MenuPublicationD|null>()
+  for (const publication of publications) {
+    byVenue.set(publication.establishmentId,byVenue.has(publication.establishmentId)?null:publication)
+  }
+  return { ...catalogue,restaurants:catalogue.restaurants.map((venue):Venue=>{
+    const publication = byVenue.get(venue.id) ?? undefined
+    const menu = {vi:attachMenu(venue,'vi',publication),fr:attachMenu(venue,'fr',publication)}
+    return {...venue,culinaryD:{publicationId:publication?.publicationId??null,
+      specialties:classify(venue,[...menu.vi,...menu.fr]),menu}}
+  }) }
+}
+
+export function specialtyD(venue:RestaurantSource, family:Family):SpecialtyD {
+  return venue.culinaryD?.specialties[family] ?? {state:'not_demonstrated',proofs:[]}
+}
+
+export type CulinaryIntentD =
+  | {kind:'specialist'; family:Family}
+  | {kind:'dish'; family:Family; recipe?:'grilled_prawn'|'beef_pho'|'pepperoni'|'paneer_butter'}
+  | {kind:'menu'; terms:string[]}
+
+const preparedSeafood = [
+  ['pizza hải sản','seafood pizza','pizza aux fruits de mer'],
+  ['mì xào hải sản','seafood fried noodles','nouilles sautées aux fruits de mer'],
+  ['cơm chiên hải sản','seafood fried rice','riz sauté aux fruits de mer','riz aux fruits de mer'],
+]
+
+export function interpretLightV12D(wish:string):CulinaryIntentD|null {
+  const clauses = wish.split(/[,;!?\n]+/).map(culinaryKey).filter(clause=>
+    !/^(?:không (?:muốn|ăn|chọn|cần)|khong (?:muon|an|chon|can)|sans |pas de |je ne veux pas)/u.test(clause))
+  for (const clause of clauses) {
+    const plain = culinaryWords(clause)
+    const vi = (...phrases:string[]) => phrases.some(phrase=>has(clause,phrase)
+      || has(clause,culinaryWords(phrase)))
+    if (vi('tôm nướng','tôm sú nướng','tôm thẻ nướng','crevettes grillées','gambas grillées','grilled prawns')) {
+      return {kind:'dish',family:'seafood',recipe:'grilled_prawn'}
+    }
+    if (vi('phở bò','phở bắp bò','phở gầu bò','phở au bœuf','pho boeuf')) return {kind:'dish',family:'pho',recipe:'beef_pho'}
+    if (vi('pepperoni')) return {kind:'dish',family:'pizza',recipe:'pepperoni'}
+    if (vi('paneer butter masala')) return {kind:'dish',family:'vegetarian',recipe:'paneer_butter'}
+    if (vi('món chay','plats végétariens','plat végétarien','option végétarienne')) return {kind:'dish',family:'vegetarian'}
+    if (vi('bò bít tết','bít tết','steak de bœuf') && !vi('nhà hàng bít tết')) return {kind:'dish',family:'steak'}
+    const seafoodDish = preparedSeafood.find(terms=>vi(...terms))
+    if (seafoodDish) return {kind:'menu',terms:seafoodDish}
+    const category = categoryFamily(clause)
+    const isRestaurant = /\b(?:nha hang|quan|restaurant|resto|specialise|specialite|chuyen)\b/.test(plain)
+    if (isRestaurant && category) return {kind:'specialist',family:category}
+    if (vi('hải sản','fruits de mer','seafood')) return {kind:'specialist',family:'seafood'}
+    if (vi('steakhouse','steak house')) return {kind:'specialist',family:'steak'}
+    if (vi('pizzeria','nhà hàng pizza')) return {kind:'specialist',family:'pizza'}
+    if (vi('pinseria','nhà hàng pinsa')) return {kind:'specialist',family:'pinsa'}
+    if (['bbq','barbecue','texas bbq'].includes(plain)) return {kind:'specialist',family:'barbecue'}
+    if (isRestaurant) for (const family of families) {
+      if (labels[family].some(label=>label!=='chay' && vi(label))) return {kind:'specialist',family}
+    }
+    if (vi('món nhật','cuisine japonaise')) return {kind:'dish',family:'japanese'}
+    if (category && focal.has(category) && !['seafood','vegetarian'].includes(category)) return {kind:'dish',family:category}
+  }
+  return null
+}
+
+const recipes:Record<NonNullable<Extract<CulinaryIntentD,{kind:'dish'}>['recipe']>,(label:string)=>boolean> = {
+  grilled_prawn:key=>/(?:^| )(?:tôm|crevettes?|gambas|prawns?|shrimps?)(?: |$)/u.test(key)
+    && /(?:^| )(?:nướng|grill(?:é|ée|és|ées|ed)?|bbq)(?: |$)/u.test(key),
+  beef_pho:key=>/(?:^| )(?:bò|beef|bœuf|boeuf)(?: |$)/u.test(key),
+  pepperoni:key=>has(key,'pepperoni'),
+  paneer_butter:key=>has(key,'paneer butter masala'),
+}
+
+export function menuMatchesD(venue:RestaurantSource, locale:Locale, intent:CulinaryIntentD) {
+  return (venue.culinaryD?.menu[locale]??[]).flatMap((dish,index)=>{
+    const matches = (match:(label:string)=>boolean) => match(culinaryKey(dish.label))
+      || (Boolean(dish.originals?.length) && dish.originals!.every(row=>match(culinaryKey(originalTitle(row.name??'')))))
+    if (intent.kind==='menu') return matches(name=>intent.terms.some(term=>has(name,term)))?[index+1]:[]
+    if (!dish.families.includes(intent.family)) return []
+    if (intent.kind==='dish' && intent.recipe && !matches(recipes[intent.recipe])) return []
+    return [index+1]
+  })
+}

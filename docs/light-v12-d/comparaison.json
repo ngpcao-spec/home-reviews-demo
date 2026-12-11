@@ -1,0 +1,4596 @@
+{
+  "snapshot": {
+    "observed_at": "2026-12-11 01:38:53.973438+00",
+    "source": "projected",
+    "revision": 6,
+    "restaurants": 121,
+    "published_v14": 103,
+    "bound_vi_dishes": 2222,
+    "catalogue_bytes_C": 3310407,
+    "catalogue_bytes_D": 4282964,
+    "precomputation_ms": 3030.47,
+    "sha256": "9e1c93d99105abc01e1a872abb50737ff0e9beb5f5273a503d8095e4b639daa3"
+  },
+  "provider": {
+    "model": "gpt-6.1-terra",
+    "reasoning": "medium",
+    "paid_calls": 0
+  },
+  "metrics": {
+    "C": {
+      "candidates": 103,
+      "request_bytes": 322609,
+      "input_tokens": 87248,
+      "output_tokens_simulated": 3040,
+      "median_presel_ms": 642.96,
+      "median_total_simulated_ms": 657.25,
+      "estimated_usd_simulated": 0.102448
+    },
+    "D": {
+      "candidates": 61,
+      "request_bytes": 246364,
+      "input_tokens": 65947,
+      "output_tokens_simulated": 2065,
+      "median_presel_ms": 219.03,
+      "median_total_simulated_ms": 229.87,
+      "estimated_usd_simulated": 0.07627199999999999
+    }
+  },
+  "objectives": {
+    "seafood_confirm": [
+      {
+        "restaurant": "Luong Son Cang Restaurant",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "google_category",
+            "label": "Nhà hàng hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cà Ri Tôm"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cháo Hải Sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cháo Hàu"
+          }
+        ]
+      },
+      {
+        "restaurant": "Nhà hàng hải sản JJ Seafood",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "name",
+            "label": "Nhà hàng hải sản JJ Seafood"
+          },
+          {
+            "source": "google_category",
+            "label": "Nhà hàng hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cá chim nướng mọi"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cá mú nướng mọi"
+          },
+          {
+            "source": "menu_item",
+            "label": "Mực cơm chiên giòn"
+          }
+        ]
+      },
+      {
+        "restaurant": "Mai Hương Restaurant - Nha Trang",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "google_category",
+            "label": "Nhà hàng hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "ARK CLAM"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cơm Chiên Hải Sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "CRAB"
+          }
+        ]
+      },
+      {
+        "restaurant": "Quán Hải Sản Thanh Sương",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "name",
+            "label": "Quán Hải Sản Thanh Sương"
+          },
+          {
+            "source": "google_category",
+            "label": "Nhà hàng hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cháo hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cháo hàu"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cơm Chiên Hải Sản"
+          }
+        ]
+      },
+      {
+        "restaurant": "I Restaurant",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "google_category",
+            "label": "Nhà hàng hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Baked oysters"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cơm chiên cá hồi Rong biển"
+          },
+          {
+            "source": "menu_item",
+            "label": "Cơm chiên thịt ghẹ"
+          }
+        ]
+      }
+    ],
+    "seafood_exclude": [
+      {
+        "restaurant": "Nem Nướng A Long",
+        "state": "not_demonstrated",
+        "proofs": []
+      },
+      {
+        "restaurant": "Cơm Niêu Thiên Lý Vietnamese Restaurant",
+        "state": "not_demonstrated",
+        "proofs": [
+          {
+            "source": "menu_item",
+            "label": "Bánh khọt tôm thịt"
+          },
+          {
+            "source": "menu_item",
+            "label": "Bánh xèo tôm thịt"
+          },
+          {
+            "source": "menu_item",
+            "label": "CÁ BỚP KHO TÔ"
+          }
+        ]
+      },
+      {
+        "restaurant": "Johnny Steak House 1",
+        "state": "not_demonstrated",
+        "proofs": [
+          {
+            "source": "menu_item",
+            "label": "CRAWFISH, ALASKA CRAB, LOBSTER, KING PRAWN, SMOKED SAUSAGE"
+          },
+          {
+            "source": "menu_item",
+            "label": "ALASKA CRAB, LOBSTER, SMOKED SAUSAGE"
+          },
+          {
+            "source": "menu_item",
+            "label": "CRAWFISH, MUSSELS, SAUSAGE"
+          },
+          {
+            "source": "conflict",
+            "label": "Johnny Steak House 1"
+          }
+        ]
+      },
+      {
+        "restaurant": "Nhà hàng Green Home",
+        "state": "not_demonstrated",
+        "proofs": [
+          {
+            "source": "menu_item",
+            "label": "CRISPY FRIED SHRIMP"
+          },
+          {
+            "source": "menu_item",
+            "label": "FRENCH LOBSTER BISQUE"
+          },
+          {
+            "source": "menu_item",
+            "label": "FRENCH SHRIMP BISQUE"
+          }
+        ]
+      },
+      {
+        "restaurant": "Bánh Canh Tôm Tít Thiên Ân",
+        "state": "not_demonstrated",
+        "proofs": [
+          {
+            "source": "menu_item",
+            "label": "Bánh canh tôm tít"
+          },
+          {
+            "source": "conflict",
+            "label": "Bánh canh tôm tít"
+          }
+        ]
+      },
+      {
+        "restaurant": "Nhà hàng Green Home",
+        "state": "not_demonstrated",
+        "proofs": [
+          {
+            "source": "menu_item",
+            "label": "CRISPY FRIED SHRIMP"
+          },
+          {
+            "source": "menu_item",
+            "label": "FRENCH LOBSTER BISQUE"
+          },
+          {
+            "source": "menu_item",
+            "label": "FRENCH SHRIMP BISQUE"
+          }
+        ]
+      },
+      {
+        "restaurant": "Bánh Canh Ghẹ Cô Ba Miền Biển - CN2 Thái Nguyên",
+        "state": "uncertain",
+        "proofs": [
+          {
+            "source": "google_category",
+            "label": "Nhà hàng hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Chả Mực"
+          },
+          {
+            "source": "menu_item",
+            "label": "DĨA CHẢ MỰC"
+          },
+          {
+            "source": "menu_item",
+            "label": "Mẹt Chả Mực"
+          },
+          {
+            "source": "conflict",
+            "label": "Bánh Canh Ghẹ"
+          }
+        ]
+      },
+      {
+        "restaurant": "Goen Restaurant",
+        "state": "not_demonstrated",
+        "proofs": [
+          {
+            "source": "menu_item",
+            "label": "Fresh Garden Salad with Shrimp"
+          },
+          {
+            "source": "menu_item",
+            "label": "Fried Shrimp"
+          },
+          {
+            "source": "menu_item",
+            "label": "Oyster"
+          }
+        ]
+      },
+      {
+        "restaurant": "Bánh Canh Cua Thố Đá T&N",
+        "state": "not_demonstrated",
+        "proofs": [
+          {
+            "source": "menu_item",
+            "label": "Cơm chiên cua đặc biệt T&N"
+          },
+          {
+            "source": "menu_item",
+            "label": "Lẩu Cua Bầu T&N"
+          },
+          {
+            "source": "conflict",
+            "label": "BÁNH CANH CUA"
+          }
+        ]
+      }
+    ],
+    "cam_dong": [
+      {
+        "restaurant": "NHÀ HÀNG CẢM ĐỘNG",
+        "state": "uncertain",
+        "proofs": [
+          {
+            "source": "google_category",
+            "label": "Nhà hàng hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Mì Quảng hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Mì xào hải sản"
+          },
+          {
+            "source": "menu_item",
+            "label": "Mực chiên giòn"
+          },
+          {
+            "source": "conflict",
+            "label": "Bún chả Hà Nội"
+          }
+        ]
+      }
+    ],
+    "pizza": [
+      {
+        "restaurant": "MaXi's",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "google_category",
+            "label": "Nhà hàng pizza"
+          },
+          {
+            "source": "menu_item",
+            "label": "Pizza Burrata"
+          },
+          {
+            "source": "menu_item",
+            "label": "Pizza Crudo E Parmigiano"
+          },
+          {
+            "source": "menu_item",
+            "label": "Pizza Napoli"
+          }
+        ]
+      },
+      {
+        "restaurant": "The Home Pizza Nha Trang",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "name",
+            "label": "The Home Pizza Nha Trang"
+          },
+          {
+            "source": "menu_item",
+            "label": "Ba Rọi Xông [person redacted] & Blue Cheese"
+          },
+          {
+            "source": "menu_item",
+            "label": "Burrata Parma Ham"
+          },
+          {
+            "source": "menu_item",
+            "label": "Margherita"
+          }
+        ]
+      },
+      {
+        "restaurant": "The Home Pizza Phu Quoc",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "name",
+            "label": "The Home Pizza Phu Quoc"
+          },
+          {
+            "source": "google_category",
+            "label": "Nhà hàng pizza"
+          },
+          {
+            "source": "recorded_specialty",
+            "label": "Pizza"
+          },
+          {
+            "source": "menu_item",
+            "label": "Bánh Pizza \"Chấm Sữa\" Nhà Làm"
+          },
+          {
+            "source": "menu_item",
+            "label": "Bánh Pizza Tỏi & Mật Ong"
+          },
+          {
+            "source": "menu_item",
+            "label": "Burrata Parma Ham Pizza"
+          }
+        ]
+      },
+      {
+        "restaurant": "Pinsa De Roma",
+        "state": "not_demonstrated",
+        "proofs": []
+      }
+    ],
+    "pinsa": [
+      {
+        "restaurant": "Pinsa De Roma",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "name",
+            "label": "Pinsa De Roma"
+          },
+          {
+            "source": "recorded_specialty",
+            "label": "Pinsa"
+          },
+          {
+            "source": "menu_item",
+            "label": "PINSA BOLOGNA"
+          },
+          {
+            "source": "menu_item",
+            "label": "PINSA FIRENZE"
+          },
+          {
+            "source": "menu_item",
+            "label": "PINSA GENOVA"
+          }
+        ]
+      }
+    ],
+    "steak": [
+      {
+        "restaurant": "Smoky Pit_Meat Restaurant Texas BBQ",
+        "state": "uncertain",
+        "proofs": [
+          {
+            "source": "google_category",
+            "label": "Nhà hàng bít tết"
+          },
+          {
+            "source": "menu_item",
+            "label": "BEEF STEAK WITH GRILLED POTATO"
+          },
+          {
+            "source": "conflict",
+            "label": "Smoky Pit_Meat Restaurant Texas BBQ"
+          }
+        ]
+      },
+      {
+        "restaurant": "MaXi's",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "google_category",
+            "label": "Nhà hàng bít tết"
+          },
+          {
+            "source": "menu_section",
+            "label": "BEEF STEAKS"
+          },
+          {
+            "source": "menu_item",
+            "label": "Ostrich Fillet Steak"
+          },
+          {
+            "source": "menu_item",
+            "label": "Porterhouse Steak"
+          },
+          {
+            "source": "menu_item",
+            "label": "Ribeye Steak"
+          }
+        ]
+      },
+      {
+        "restaurant": "Johnny Steak House 1",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "name",
+            "label": "Johnny Steak House 1"
+          },
+          {
+            "source": "menu_section",
+            "label": "STEAK"
+          },
+          {
+            "source": "menu_item",
+            "label": "Bít Tết Lõi Vai Bò Mỹ"
+          },
+          {
+            "source": "menu_item",
+            "label": "Bít Tết Sườn Chữ T Bò Angus"
+          },
+          {
+            "source": "menu_item",
+            "label": "Bít Tết Tomahawk Bò Angus"
+          }
+        ]
+      }
+    ],
+    "barbecue": [
+      {
+        "restaurant": "Smoky Pit_Meat Restaurant Texas BBQ",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "name",
+            "label": "Smoky Pit_Meat Restaurant Texas BBQ"
+          },
+          {
+            "source": "google_category",
+            "label": "Nhà hàng món nướng"
+          },
+          {
+            "source": "menu_item",
+            "label": "COMBO 3. PORK KNUCKLE, KIMCHI, GRILLED POTATO, SAUCE BBQ & SAUCE ALABAMA"
+          }
+        ]
+      }
+    ],
+    "vegetarian": [
+      {
+        "restaurant": "Kerala Palace Authentic Indian Restaurant",
+        "state": "not_demonstrated",
+        "proofs": [
+          {
+            "source": "menu_section",
+            "label": "VEG CURRIES"
+          },
+          {
+            "source": "menu_section",
+            "label": "VEG.STARTERS"
+          },
+          {
+            "source": "menu_item",
+            "label": "Aloo Gobi Mattar"
+          },
+          {
+            "source": "menu_item",
+            "label": "Aloo Tikki"
+          },
+          {
+            "source": "menu_item",
+            "label": "Bhindi Masala"
+          },
+          {
+            "source": "conflict",
+            "label": "Butter Chicken"
+          }
+        ]
+      }
+    ],
+    "pho": [
+      {
+        "restaurant": "Phở Hát Giang",
+        "state": "confirmed",
+        "proofs": [
+          {
+            "source": "name",
+            "label": "Phở Hát Giang"
+          },
+          {
+            "source": "google_category",
+            "label": "Nhà hàng phở"
+          },
+          {
+            "source": "recorded_specialty",
+            "label": "Phở"
+          },
+          {
+            "source": "menu_item",
+            "label": "Phở"
+          }
+        ]
+      }
+    ]
+  },
+  "proofDishes": [
+    {
+      "restaurant": "Phở Hạnh Phúc",
+      "label": "Phở bắp bò",
+      "families": [
+        "pho"
+      ],
+      "variantOf": "Phở",
+      "originals": [
+        {
+          "name": "PHỞ BẮP BÒ",
+          "category": "Pho",
+          "row": 23
+        }
+      ]
+    },
+    {
+      "restaurant": "Phở Hạnh Phúc",
+      "label": "Phở gầu bò",
+      "families": [
+        "pho"
+      ],
+      "variantOf": "Phở",
+      "originals": [
+        {
+          "name": "PHỞ GẦU BÒ",
+          "category": "Pho",
+          "row": 24
+        }
+      ]
+    },
+    {
+      "restaurant": "The Home Pizza Nha Trang",
+      "label": "Pepperoni",
+      "families": [
+        "pizza"
+      ],
+      "originals": [
+        {
+          "name": "Pepperoni Pizza",
+          "category": null,
+          "row": 8
+        }
+      ]
+    },
+    {
+      "restaurant": "Kerala Palace Authentic Indian Restaurant",
+      "label": "Paneer Butter Masala",
+      "families": [
+        "vegetarian"
+      ],
+      "originals": [
+        {
+          "name": "F1.Paneer Butter Masala",
+          "category": "VEG CURRIES",
+          "row": 8
+        }
+      ]
+    },
+    {
+      "restaurant": "Hủ Tiếu Khô Chay",
+      "label": "Hamburger chay",
+      "families": [
+        "vegetarian"
+      ],
+      "originals": [
+        {
+          "name": "HAMBURGER CHAY",
+          "category": null,
+          "row": 2
+        }
+      ]
+    }
+  ],
+  "optional": [
+    {
+      "query": "Nhà hàng hải sản",
+      "intent": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "restaurants": [
+        "Mai Hương Restaurant - Nha Trang",
+        "Nhà hàng hải sản JJ Seafood",
+        "Luong Son Cang Restaurant",
+        "I Restaurant",
+        "Quán Hải Sản Thanh [person redacted]"
+      ]
+    },
+    {
+      "query": "Fruits de mer frais",
+      "intent": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "restaurants": [
+        "Mai Hương Restaurant - Nha Trang",
+        "Nhà hàng hải sản JJ Seafood",
+        "Luong Son Cang Restaurant",
+        "I Restaurant",
+        "Quán Hải Sản Thanh [person redacted]"
+      ]
+    },
+    {
+      "query": "Tôm nướng",
+      "intent": {
+        "kind": "dish",
+        "family": "seafood",
+        "recipe": "grilled_prawn"
+      },
+      "restaurants": [
+        "Tiệm Phở Khói - Steamy Pho Restaurant",
+        "Nhà hàng hải sản JJ Seafood",
+        "Luong Son Cang Restaurant",
+        "Nhà Xanh",
+        "Little Corner Restaurant",
+        "I Restaurant",
+        "Johnny Steak House 1"
+      ]
+    },
+    {
+      "query": "Crevettes grillées",
+      "intent": {
+        "kind": "dish",
+        "family": "seafood",
+        "recipe": "grilled_prawn"
+      },
+      "restaurants": [
+        "Tiệm Phở Khói - Steamy Pho Restaurant",
+        "Nhà hàng hải sản JJ Seafood",
+        "Luong Son Cang Restaurant",
+        "Nhà Xanh",
+        "Little Corner Restaurant",
+        "I Restaurant",
+        "Johnny Steak House 1"
+      ]
+    },
+    {
+      "query": "Steakhouse",
+      "intent": {
+        "kind": "specialist",
+        "family": "steak"
+      },
+      "restaurants": [
+        "MaXi's",
+        "Norden Steakhouse",
+        "Johnny Steak House 1"
+      ]
+    },
+    {
+      "query": "Bò bít tết",
+      "intent": {
+        "kind": "dish",
+        "family": "steak"
+      },
+      "restaurants": [
+        "HỦ TIẾU CHÂU LINH",
+        "Barrique Nha Trang",
+        "Nhà hàng Green Home",
+        "MaXi's",
+        "Tiệm Phở Khói - Steamy Pho Restaurant",
+        "Norden Steakhouse",
+        "TITO restaurant",
+        "K.HOUSE Restaurant",
+        "Johnny Steak House 1",
+        "Smoky Pit_Meat Restaurant Texas BBQ",
+        "Phở Lý Quốc Sư - Mai Xuân Thưởng"
+      ]
+    },
+    {
+      "query": "Nhà hàng chay",
+      "intent": {
+        "kind": "specialist",
+        "family": "vegetarian"
+      },
+      "restaurants": [
+        "Hủ Tiếu Khô Chay"
+      ]
+    },
+    {
+      "query": "Món chay",
+      "intent": {
+        "kind": "dish",
+        "family": "vegetarian"
+      },
+      "restaurants": [
+        "Kerala Palace Authentic Indian Restaurant",
+        "Hủ Tiếu Khô Chay",
+        "Nhà hàng Nha Trang xưa",
+        "Mắm Restaurant - Hidden Vietnamese Flavors",
+        "Bánh mì Út Thương",
+        "Bottega 26"
+      ]
+    },
+    {
+      "query": "Pizzeria",
+      "intent": {
+        "kind": "specialist",
+        "family": "pizza"
+      },
+      "restaurants": [
+        "The Home Pizza Nha Trang",
+        "MaXi's",
+        "Bottega 26"
+      ]
+    },
+    {
+      "query": "Restaurant de phở",
+      "intent": {
+        "kind": "specialist",
+        "family": "pho"
+      },
+      "restaurants": [
+        "Tiệm Phở Khói - Steamy Pho Restaurant",
+        "Phở Hát Giang",
+        "Phở Hạnh Phúc",
+        "Phở Hồng",
+        "Phở Khô Hưng Huỳnh",
+        "Phở Lộc",
+        "Quán phở 63",
+        "Phở Thìn",
+        "Phở Lý Quốc Sư - Mai Xuân Thưởng"
+      ]
+    },
+    {
+      "query": "Phở bò",
+      "intent": {
+        "kind": "dish",
+        "family": "pho",
+        "recipe": "beef_pho"
+      },
+      "restaurants": [
+        "Tiệm Phở Khói - Steamy Pho Restaurant",
+        "Phở Hạnh Phúc",
+        "Phở Khô Hưng Huỳnh",
+        "Sanh [person redacted]",
+        "Phở Thìn",
+        "Bún chả phố cổ Hà Nội",
+        "Phở Lý Quốc Sư - Mai Xuân Thưởng"
+      ]
+    },
+    {
+      "query": "Pepperoni",
+      "intent": {
+        "kind": "dish",
+        "family": "pizza",
+        "recipe": "pepperoni"
+      },
+      "restaurants": [
+        "The Home Pizza Nha Trang",
+        "MaXi's",
+        "K.HOUSE Restaurant"
+      ]
+    },
+    {
+      "query": "Paneer Butter Masala",
+      "intent": {
+        "kind": "dish",
+        "family": "vegetarian",
+        "recipe": "paneer_butter"
+      },
+      "restaurants": [
+        "Kerala Palace Authentic Indian Restaurant"
+      ]
+    },
+    {
+      "query": "Pizza aux fruits de mer",
+      "intent": {
+        "kind": "menu",
+        "terms": [
+          "pizza hải sản",
+          "seafood pizza",
+          "pizza aux fruits de mer"
+        ]
+      },
+      "restaurants": [
+        "The Home Pizza Nha Trang",
+        "K.HOUSE Restaurant",
+        "Johnny Steak House 1"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "Hải sản",
+      "query": "Hải sản",
+      "time": "2026-12-10T19:00",
+      "intent": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Mì Quảng hải sản",
+              "Mì xào hải sản",
+              "Mực chiên giòn",
+              "Ốc móng tay sốt bơ tỏi",
+              "Rau muống xào ốc móng tay",
+              "Salad tôm bơ",
+              "Sò điệp nướng phô mai",
+              "Tôm chiên bột",
+              "Tôm sốt bơ tỏi"
+            ]
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "ARK CLAM",
+              "Cơm Chiên Hải Sản",
+              "CRAB",
+              "LẨU CÁ MÚ NẤU CHUA",
+              "LẨU CÁ MÚ NẤU NGÓT",
+              "LẨU GHẸ",
+              "LẨU THÁI HẢI SẢN",
+              "MANTIS SHRIMP",
+              "Mì Xào Hải Sản",
+              "MIẾN XÀO GHẸ",
+              "MỰC TƯƠI CHIÊN GIÒN",
+              "OYSTER",
+              "Prawn",
+              "RAZOR CLAM",
+              "SALAD CÁ NGỪ",
+              "SALMON WITH PASSION FRUIT SAUCE",
+              "Shrimp Tempura",
+              "SLIPPER LOBSTER",
+              "SPINY LOBSTER",
+              "SQUID",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "dishes": [
+              "Cá chim nướng mọi",
+              "Cá mú nướng mọi",
+              "Mực cơm chiên giòn",
+              "Mực cơm nướng mọi",
+              "Mực cơm nướng muối ớt",
+              "Mực lá hấp hành",
+              "Mực lá nướng mọi",
+              "Mực lá nướng muối ớt",
+              "Mực lá sốt chanh + ớt xanh",
+              "Mực lá xào sa tế",
+              "Nghêu hải còi hấp mộc",
+              "Nghêu hải còi hấp Thái",
+              "Nghêu hải còi xào sa tế",
+              "Ốc hương hấp sả",
+              "Ốc hương nướng mọi",
+              "Ốc hương rang muối tuyết",
+              "Ốc hương xào bơ tỏi",
+              "Sò điệp nướng mỡ hành",
+              "Sò điệp nướng phô mai Mozza",
+              "Tôm sú nướng muối ớt xanh"
+            ]
+          },
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "dishes": [
+              "Chả Mực",
+              "DĨA CHẢ MỰC",
+              "Mẹt Chả Mực",
+              "Ủ NỤ GHẸ 1",
+              "Ủ NỤ TÔM [person redacted] 1",
+              "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)"
+            ]
+          },
+          {
+            "restaurant": "I Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cơm chiên cá hồi Rong biển",
+              "Cơm chiên thịt ghẹ",
+              "Cua gạch sốt bơ tỏi",
+              "Cua gạch sốt me",
+              "Cua gạch sốt trứng muối",
+              "Gỏi hải sản",
+              "Gỏi mực chua cay",
+              "Gỏi ốc ngũ sơn",
+              "Gỏi sứa",
+              "Gỏi tôm đất thái",
+              "Mực đốt thổ đá",
+              "Nghêu hấp sả",
+              "Nộm sứa nha trang",
+              "Ốc hương sốt bơ tỏi",
+              "Ốc hương sốt trứng muối",
+              "Stir fried glass noodles with crab roe",
+              "Súp hải sản",
+              "Tôm đất nướng xiên",
+              "Tôm hấp muối hạt",
+              "Tôm hùm nướng bơ tỏi",
+              "Tôm sốt thái",
+              "Tuna salad"
+            ]
+          },
+          {
+            "restaurant": "Quán Hải Sản Thanh [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Cháo hải sản",
+              "Cháo hàu",
+              "Cơm Chiên Hải Sản",
+              "Cơm Chiên Tôm",
+              "Gỏi Hải Sản",
+              "Gỏi Hải Sản Rong Nho",
+              "Gỏi Mực",
+              "Gỏi Ốc Đụn (nón)",
+              "Gỏi Sứa",
+              "Gỏi Tôm",
+              "Gỏi Tôm Thái",
+              "Lẩu Cá Chim",
+              "Lẩu Cá Mú",
+              "Lẩu Hải Sản",
+              "Lẩu Mực Lá",
+              "Lẩu Tôm",
+              "Mì Xào Hải Sản",
+              "Mì Xào Mực Lá",
+              "Mì Xào Tôm",
+              "Mực Lá Hấp Gừng",
+              "Mực Măm Nhi",
+              "Mực Mắm Nhĩ",
+              "Ốc móng tay xào rau muống",
+              "Sứa Mắm Nhi",
+              "Sứa Mắm Nhĩ",
+              "Súp Ghẹ, Hải Sản",
+              "Tôm Mắm Nhi",
+              "Tôm Mắm Nhĩ"
+            ]
+          },
+          {
+            "restaurant": "Nem Nướng A Long",
+            "group": "alternative",
+            "dishes": [
+              "Chả cá thu chiên",
+              "Fried Mackerel Grilled Fish"
+            ]
+          }
+        ],
+        "proposed": 8,
+        "presel_ms": 733.67,
+        "total_simulated_ms": 725.76,
+        "provider_request_bytes": 24852,
+        "input_token_estimate": 6845,
+        "simulated_output_tokens": 300,
+        "estimated_usd_simulated": 0.008345
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "ARK CLAM",
+              "Cơm Chiên Hải Sản",
+              "CRAB",
+              "LẨU CÁ MÚ NẤU CHUA",
+              "LẨU CÁ MÚ NẤU NGÓT",
+              "LẨU GHẸ",
+              "LẨU THÁI HẢI SẢN",
+              "MANTIS SHRIMP",
+              "Mì Xào Hải Sản",
+              "MIẾN XÀO GHẸ",
+              "MỰC TƯƠI CHIÊN GIÒN",
+              "OYSTER",
+              "Prawn",
+              "RAZOR CLAM",
+              "SALAD CÁ NGỪ",
+              "SALMON WITH PASSION FRUIT SAUCE",
+              "SEAFOOD STEAMED WITH MUSHROOMS",
+              "Shrimp Tempura",
+              "SLIPPER LOBSTER",
+              "SPINY LOBSTER",
+              "SQUID",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "dishes": [
+              "Cá chim nướng mọi",
+              "Cá mú nướng mọi",
+              "Mực cơm chiên giòn",
+              "Mực cơm nướng mọi",
+              "Mực cơm nướng muối ớt",
+              "Mực lá hấp hành",
+              "Mực lá nướng mọi",
+              "Mực lá nướng muối ớt",
+              "Mực lá sốt chanh + ớt xanh",
+              "Mực lá xào sa tế",
+              "Nghêu hải còi hấp mộc",
+              "Nghêu hải còi hấp Thái",
+              "Nghêu hải còi xào sa tế",
+              "Ốc hương hấp sả",
+              "Ốc hương nướng mọi",
+              "Ốc hương rang muối tuyết",
+              "Ốc hương xào bơ tỏi",
+              "Sò điệp nướng mỡ hành",
+              "Sò điệp nướng phô mai Mozza",
+              "Tôm sú nướng muối ớt xanh"
+            ]
+          },
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "I Restaurant",
+            "group": "main",
+            "dishes": [
+              "Baked oysters",
+              "Cơm chiên cá hồi Rong biển",
+              "Cơm chiên thịt ghẹ",
+              "Cua gạch sốt bơ tỏi",
+              "Cua gạch sốt me",
+              "Cua gạch sốt trứng muối",
+              "Gỏi hải sản",
+              "Gỏi mực chua cay",
+              "Gỏi ốc ngũ sơn",
+              "Gỏi sứa",
+              "Gỏi tôm đất thái",
+              "Mực đốt thổ đá",
+              "Nghêu hấp sả",
+              "Nộm sứa nha trang",
+              "Ốc hương sốt bơ tỏi",
+              "Ốc hương sốt trứng muối",
+              "Stir fried glass noodles with crab roe",
+              "Súp hải sản",
+              "Tôm đất nướng xiên",
+              "Tôm hấp muối hạt",
+              "Tôm hùm nướng bơ tỏi",
+              "Tôm sốt thái",
+              "Tuna salad"
+            ]
+          },
+          {
+            "restaurant": "Quán Hải Sản Thanh [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Cháo hải sản",
+              "Cháo hàu",
+              "Cơm Chiên Hải Sản",
+              "Cơm Chiên Tôm",
+              "Gỏi Hải Sản",
+              "Gỏi Hải Sản Rong Nho",
+              "Gỏi Mực",
+              "Gỏi Ốc Đụn (nón)",
+              "Gỏi Sứa",
+              "Gỏi Tôm",
+              "Gỏi Tôm Thái",
+              "Lẩu Cá Chim",
+              "Lẩu Cá Mú",
+              "Lẩu Hải Sản",
+              "Lẩu Mực Lá",
+              "Lẩu Tôm",
+              "Mì Xào Hải Sản",
+              "Mì Xào Mực Lá",
+              "Mì Xào Tôm",
+              "Mực Lá Hấp Gừng",
+              "Mực Măm Nhi",
+              "Mực Mắm Nhĩ",
+              "Ốc móng tay xào rau muống",
+              "Sứa Mắm Nhi",
+              "Sứa Mắm Nhĩ",
+              "Súp Ghẹ, Hải Sản",
+              "Tôm Mắm Nhi",
+              "Tôm Mắm Nhĩ"
+            ]
+          }
+        ],
+        "proposed": 5,
+        "presel_ms": 178.43,
+        "total_simulated_ms": 199.76,
+        "provider_request_bytes": 20886,
+        "input_token_estimate": 5645,
+        "simulated_output_tokens": 189,
+        "estimated_usd_simulated": 0.00659
+      },
+      "removed": [
+        "NHÀ HÀNG CẢM [person redacted]",
+        "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+        "Nem Nướng A Long"
+      ],
+      "added": [],
+      "historical_dishes": [
+        {
+          "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+          "dish": "Mì Quảng hải sản",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+          "dish": "Mực chiên giòn",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+          "dish": "Sò điệp nướng phô mai",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "LẨU THÁI HẢI SẢN",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "Mì Xào Hải Sản",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "MIẾN XÀO GHẸ",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "dish": "Mực cơm chiên giòn",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "dish": "Sò điệp nướng mỡ hành",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Nhà hàng hải sản JJ Seafood",
+          "dish": "Tôm sú nướng muối ớt xanh",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+          "dish": "Bánh canh cua + mực",
+          "C": "archived_verified",
+          "C_current": false,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+          "dish": "Bánh canh cua + tôm tít",
+          "C": "archived_verified",
+          "C_current": false,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+          "dish": "Bánh canh cua đặc biệt",
+          "C": "archived_verified",
+          "C_current": false,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+          "dish": "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "I Restaurant",
+          "dish": "Cua gạch sốt bơ tỏi",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "I Restaurant",
+          "dish": "Nghêu hấp sả",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "I Restaurant",
+          "dish": "Tôm hùm nướng bơ tỏi",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Luong Son Cang Restaurant",
+          "dish": "Cơm Chiên Hải Sản",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Luong Son Cang Restaurant",
+          "dish": "Mì Xào Hải Sản",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Luong Son Cang Restaurant",
+          "dish": "Tôm thẻ nướng muối ớt",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        }
+      ],
+      "historical_actual_output_tokens": 1231
+    },
+    {
+      "scenario": "Pizza",
+      "query": "Pizza",
+      "time": "2026-12-10T19:00",
+      "intent": {
+        "kind": "dish",
+        "family": "pizza"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "MaXi's",
+            "group": "main",
+            "dishes": [
+              "Pizza Burrata",
+              "Pizza Crudo E Parmigiano",
+              "Pizza Napoli",
+              "Pizza Pepperoni",
+              "Pizza Quattro Formaggi",
+              "Pizza Rustica"
+            ]
+          },
+          {
+            "restaurant": "Bottega 26",
+            "group": "main",
+            "dishes": [
+              "MARGHERITA"
+            ]
+          },
+          {
+            "restaurant": "Bếp Nhà Thu",
+            "group": "main",
+            "dishes": [
+              "Pizza miếng bò phô mai",
+              "Pizza miếng phô mai",
+              "Pizza miếng sốt phô mai",
+              "Pizza miếngé"
+            ]
+          },
+          {
+            "restaurant": "The Home Pizza Nha Trang",
+            "group": "main",
+            "dishes": [
+              "Margherita",
+              "Pizza Cá Hồi",
+              "Pizza Cà Tím",
+              "Pizza Hải Sản Phú Quốc",
+              "Pizza Phô Mai"
+            ]
+          },
+          {
+            "restaurant": "Pinsa De Roma",
+            "group": "main",
+            "dishes": [
+              "PINSA MARGHERITA"
+            ]
+          },
+          {
+            "restaurant": "K.HOUSE Restaurant",
+            "group": "main",
+            "dishes": [
+              "Pizza Bò Bulgogi/Bulgogi Pizza",
+              "Pizza Hải sản/Seafood Pizza",
+              "Pizza Margherita/Маргарита Пицца",
+              "Pizza Táo/Gorgonzola Pizza",
+              "Pizza Xúc Xích Pepperoni/Pepperoni Pizza"
+            ]
+          },
+          {
+            "restaurant": "Johnny Steak House 1",
+            "group": "main",
+            "dishes": [
+              "4 Cheeses Pizza with Honey",
+              "Groud Beef and Cheese Chicago style Pizza",
+              "Johnny Meat-lover and Milano Salami Pizza",
+              "Margherita Pizza",
+              "Signature Nha Trang Seafood Pizza"
+            ]
+          },
+          {
+            "restaurant": "Barrique Nha Trang",
+            "group": "alternative",
+            "dishes": [
+              "Homemade Gnocchi"
+            ]
+          },
+          {
+            "restaurant": "TITO restaurant",
+            "group": "alternative",
+            "dishes": [
+              "Crab Meat Pasta",
+              "Crab Rosé Pasta",
+              "Cream Pasta",
+              "PASTA | ПАСТА | 파스타 | Mì Ý",
+              "Rich Tomato Seafood Pasta",
+              "Seafood Pasta",
+              "Seafood Spaghetti"
+            ]
+          }
+        ],
+        "proposed": 9,
+        "presel_ms": 611.89,
+        "total_simulated_ms": 622.2,
+        "provider_request_bytes": 34776,
+        "input_token_estimate": 8988,
+        "simulated_output_tokens": 331,
+        "estimated_usd_simulated": 0.010643
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Bếp Nhà Thu",
+            "group": "main",
+            "dishes": [
+              "Pizza miếng bò phô mai",
+              "Pizza miếng phô mai",
+              "Pizza miếng sốt phô mai",
+              "Pizza miếngé"
+            ]
+          },
+          {
+            "restaurant": "The Home Pizza Nha Trang",
+            "group": "main",
+            "dishes": [
+              "Ba Rọi Xông [person redacted] & Blue Cheese",
+              "Burrata Parma Ham",
+              "Margherita",
+              "Napoli",
+              "Parma Ham",
+              "Pepperoni",
+              "Pizza Cá Hồi",
+              "Pizza Cà Tím",
+              "Pizza Hải Sản Phú Quốc",
+              "Pizza Phô Mai",
+              "Xúc Xích Ý & 3 Loại Phô Mai"
+            ]
+          },
+          {
+            "restaurant": "MaXi's",
+            "group": "main",
+            "dishes": [
+              "Pizza Burrata",
+              "Pizza Crudo E Parmigiano",
+              "Pizza Napoli",
+              "Pizza Pepperoni",
+              "Pizza Quattro Formaggi",
+              "Pizza Rustica"
+            ]
+          },
+          {
+            "restaurant": "K.HOUSE Restaurant",
+            "group": "main",
+            "dishes": [
+              "Pizza Bò Bulgogi/Bulgogi Pizza",
+              "Pizza Hải sản/Seafood Pizza",
+              "Pizza Margherita/Маргарита Пицца",
+              "Pizza Táo/Gorgonzola Pizza",
+              "Pizza Xúc Xích Pepperoni/Pepperoni Pizza"
+            ]
+          },
+          {
+            "restaurant": "Bottega 26",
+            "group": "main",
+            "dishes": [
+              "FOUR CHEESE",
+              "MARGHERITA",
+              "ROMANA"
+            ]
+          },
+          {
+            "restaurant": "Johnny Steak House 1",
+            "group": "main",
+            "dishes": [
+              "4 Cheeses Pizza with Honey",
+              "Groud Beef and Cheese Chicago style Pizza",
+              "Johnny Meat-lover and Milano Salami Pizza",
+              "Margherita Pizza",
+              "Signature Nha Trang Seafood Pizza"
+            ]
+          }
+        ],
+        "proposed": 6,
+        "presel_ms": 183.24,
+        "total_simulated_ms": 194.93,
+        "provider_request_bytes": 23725,
+        "input_token_estimate": 6060,
+        "simulated_output_tokens": 226,
+        "estimated_usd_simulated": 0.00719
+      },
+      "removed": [
+        "Pinsa De Roma",
+        "Barrique Nha Trang",
+        "TITO restaurant"
+      ],
+      "added": [],
+      "historical_dishes": [
+        {
+          "restaurant": "The Home Pizza Nha Trang",
+          "dish": "Pizza Cá Hồi",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "The Home Pizza Nha Trang",
+          "dish": "Pizza Cà Tím",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "The Home Pizza Nha Trang",
+          "dish": "Pizza Hải Sản Phú Quốc",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "The Home Pizza Nha Trang",
+          "dish": "Pizza Phô Mai",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Pizza Burrata",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Pizza Pepperoni",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Pizza Quattro Formaggi",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bottega 26",
+          "dish": "FOUR CHEESE",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bottega 26",
+          "dish": "MARGHERITA",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Pinsa De Roma",
+          "dish": "PINSA MARGHERITA",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Pinsa De Roma",
+          "dish": "PINSA NAPOLI",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "K.HOUSE Restaurant",
+          "dish": "Pizza Bò Bulgogi/Bulgogi Pizza",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "K.HOUSE Restaurant",
+          "dish": "Pizza Hải sản/Seafood Pizza",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "K.HOUSE Restaurant",
+          "dish": "Pizza Margherita/Маргарита Пицца",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "K.HOUSE Restaurant",
+          "dish": "Pizza Xúc Xích Pepperoni/Pepperoni Pizza",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bếp Nhà Thu",
+          "dish": "Pizza miếng bò phô mai",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bếp Nhà Thu",
+          "dish": "Pizza miếng phô mai",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bếp Nhà Thu",
+          "dish": "Pizza miếng sốt phô mai",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Johnny Steak House 1",
+          "dish": "4 Cheeses Pizza with Honey",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Johnny Steak House 1",
+          "dish": "Margherita Pizza",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Johnny Steak House 1",
+          "dish": "Signature Nha Trang Seafood Pizza",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Barrique Nha Trang",
+          "dish": "Homemade Gnocchi",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "TITO restaurant",
+          "dish": "Crab Rosé Pasta",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "TITO restaurant",
+          "dish": "Rich Tomato Seafood Pasta",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "TITO restaurant",
+          "dish": "Seafood Pasta",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        }
+      ],
+      "historical_actual_output_tokens": 1239
+    },
+    {
+      "scenario": "Steak",
+      "query": "Steak",
+      "time": "2026-12-10T19:00",
+      "intent": {
+        "kind": "dish",
+        "family": "steak"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "MaXi's",
+            "group": "main",
+            "dishes": [
+              "Ostrich Fillet Steak",
+              "Porterhouse Steak",
+              "Ribeye Steak",
+              "Striploin Steak",
+              "T-Bone Steak",
+              "Tenderloin Steak",
+              "Tomahawk",
+              "Top Blade Steak"
+            ]
+          },
+          {
+            "restaurant": "Norden Steakhouse",
+            "group": "main",
+            "dishes": [
+              "Picanha · MS2+ / portion"
+            ]
+          },
+          {
+            "restaurant": "Smoky Pit_Meat Restaurant Texas BBQ",
+            "group": "main",
+            "dishes": [
+              "BEEF STEAK WITH GRILLED POTATO"
+            ]
+          },
+          {
+            "restaurant": "Barrique Nha Trang",
+            "group": "main",
+            "dishes": [
+              "thân nội bò Black Angus kiểu Chateaubriand",
+              "Beef Flank Steak + 120 K"
+            ]
+          },
+          {
+            "restaurant": "HỦ TIẾU CHÂU LINH",
+            "group": "main",
+            "dishes": [
+              "BÒ NÉ (BEEF STEAK SIZZLING)"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng Green Home",
+            "group": "main",
+            "dishes": [
+              "PAN-SEARED HOKUBE STRIPLOIN STEAK"
+            ]
+          },
+          {
+            "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main",
+            "dishes": [
+              "STEAK BÒ SỐT KEM NẮM",
+              "STEAK BÒ SỐT TIÊU ĐEN"
+            ]
+          },
+          {
+            "restaurant": "Shabu Ssam BBQ Restaurant",
+            "group": "alternative",
+            "dishes": [
+              "COMBO THỊT BÒ & HẢI SẢN ĐẶC BIỆT 특선 소고기 & 해산물 세트 Special Beef & Seafood Combo Специальный набор из говядины и морепродуктов 特选牛肉海鲜拼盘",
+              "COMBO THỊT BÒ 2 NGƯỜI 2인용 소고기 세트 Beef Combo for 2 Persons Набор из говядины на 2 человека 双人牛肉套餐"
+            ]
+          },
+          {
+            "restaurant": "Goen Restaurant",
+            "group": "alternative",
+            "dishes": [
+              "Hamburger Steak"
+            ]
+          },
+          {
+            "restaurant": "Nem Nướng Hồng Vũ",
+            "group": "alternative",
+            "dishes": [
+              "Bún thịt bò nướng",
+              "Nem cuộn bò nướng"
+            ]
+          },
+          {
+            "restaurant": "TITO restaurant",
+            "group": "main",
+            "dishes": [
+              "Chop Steak",
+              "Chuck Flap Tail Steak",
+              "Ribeye Steak"
+            ]
+          },
+          {
+            "restaurant": "K.HOUSE Restaurant",
+            "group": "main",
+            "dishes": [
+              "Beef Steak"
+            ]
+          },
+          {
+            "restaurant": "Johnny Steak House 1",
+            "group": "main",
+            "dishes": [
+              "Bít Tết Lõi Vai Bò Mỹ",
+              "Bít Tết Sườn Chữ T Bò Angus",
+              "Bít Tết Tomahawk Bò Angus"
+            ]
+          },
+          {
+            "restaurant": "Phuc An Hill - Restaurant",
+            "group": "main",
+            "dishes": [
+              "Bò Bít Tết Khoai Tây"
+            ]
+          },
+          {
+            "restaurant": "Phở Lý Quốc Sư - Mai Xuân Thưởng",
+            "group": "main",
+            "dishes": [
+              "Bò Bít tết"
+            ]
+          }
+        ],
+        "proposed": 10,
+        "presel_ms": 523.61,
+        "total_simulated_ms": 521.95,
+        "provider_request_bytes": 54667,
+        "input_token_estimate": 15001,
+        "simulated_output_tokens": 364,
+        "estimated_usd_simulated": 0.016821
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Barrique Nha Trang",
+            "group": "main",
+            "dishes": [
+              "thân nội bò Black Angus kiểu Chateaubriand",
+              "Beef Flank Steak + 120 K",
+              "Entrecôte \"TEYS black\" Angus Noir Mb4+ (Australia)",
+              "Faux filet \"SATSUMA\" Wagyu A5+ (Japan)",
+              "La Côte de Boeuf à l'os \"STRANBROKE\" Heritage Wagyu Mb4/5 (Australia)"
+            ]
+          },
+          {
+            "restaurant": "HỦ TIẾU CHÂU LINH",
+            "group": "main",
+            "dishes": [
+              "BÒ NÉ (BEEF STEAK SIZZLING)"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng Green Home",
+            "group": "main",
+            "dishes": [
+              "PAN-SEARED HOKUBE STRIPLOIN STEAK"
+            ]
+          },
+          {
+            "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main",
+            "dishes": [
+              "STEAK BÒ SỐT KEM NẮM",
+              "STEAK BÒ SỐT TIÊU ĐEN"
+            ]
+          },
+          {
+            "restaurant": "MaXi's",
+            "group": "main",
+            "dishes": [
+              "Ostrich Fillet Steak",
+              "Porterhouse Steak",
+              "Ribeye Steak",
+              "Striploin Steak",
+              "T-Bone Steak",
+              "Tenderloin Steak",
+              "Tomahawk",
+              "Top Blade Steak"
+            ]
+          },
+          {
+            "restaurant": "Norden Steakhouse",
+            "group": "main",
+            "dishes": [
+              "Picanha · MS2+ / portion"
+            ]
+          },
+          {
+            "restaurant": "TITO restaurant",
+            "group": "main",
+            "dishes": [
+              "BBQ Pork Ribs",
+              "Chop Steak",
+              "Chuck Flap Tail Steak",
+              "Ribeye Steak",
+              "Special"
+            ]
+          },
+          {
+            "restaurant": "K.HOUSE Restaurant",
+            "group": "main",
+            "dishes": [
+              "Beef Steak"
+            ]
+          },
+          {
+            "restaurant": "Johnny Steak House 1",
+            "group": "main",
+            "dishes": [
+              "Bít Tết Lõi Vai Bò Mỹ",
+              "Bít Tết Sườn Chữ T Bò Angus",
+              "Bít Tết Tomahawk Bò Angus",
+              "Đầu Thăn Ngoại Bò Angus",
+              "Đầu Thăn Ngoại Bò Fuji",
+              "Đầu Thăn Nội Bò Angus",
+              "Đầu Thăn Nội Bò Angus với Tôm Hùm",
+              "Lõi Vai Angus với Bào Ngư Phô Mai Đút Lò",
+              "Thăn Ngoại Bò Fuji"
+            ]
+          },
+          {
+            "restaurant": "Phuc An Hill - Restaurant",
+            "group": "main",
+            "dishes": [
+              "Bò Bít Tết Khoai Tây"
+            ]
+          },
+          {
+            "restaurant": "Smoky Pit_Meat Restaurant Texas BBQ",
+            "group": "main",
+            "dishes": [
+              "BEEF STEAK WITH GRILLED POTATO"
+            ]
+          },
+          {
+            "restaurant": "Phở Lý Quốc Sư - Mai Xuân Thưởng",
+            "group": "main",
+            "dishes": [
+              "Bò Bít tết"
+            ]
+          }
+        ],
+        "proposed": 7,
+        "presel_ms": 254.75,
+        "total_simulated_ms": 250.24,
+        "provider_request_bytes": 47226,
+        "input_token_estimate": 12997,
+        "simulated_output_tokens": 257,
+        "estimated_usd_simulated": 0.014282
+      },
+      "removed": [
+        "Shabu Ssam BBQ Restaurant",
+        "Goen Restaurant",
+        "Nem Nướng Hồng Vũ"
+      ],
+      "added": [],
+      "historical_dishes": [
+        {
+          "restaurant": "MaXi's",
+          "dish": "Porterhouse Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Ribeye Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Striploin Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "T-Bone Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Tenderloin Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Barrique Nha Trang",
+          "dish": "Entrecôte \"TEYS black\" Angus Noir Mb4+ (Australia)",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Barrique Nha Trang",
+          "dish": "Faux filet \"SATSUMA\" Wagyu A5+ (Japan)",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Barrique Nha Trang",
+          "dish": "La Côte de Boeuf à l'os \"STRANBROKE\" Heritage Wagyu Mb4/5 (Australia)",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Norden Steakhouse",
+          "dish": "Picanha · MS2+ / portion",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Nhà hàng Green Home",
+          "dish": "PAN-SEARED HOKUBE STRIPLOIN STEAK",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "TITO restaurant",
+          "dish": "Chop Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "TITO restaurant",
+          "dish": "Chuck Flap Tail Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "TITO restaurant",
+          "dish": "Ribeye Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "K.HOUSE Restaurant",
+          "dish": "Beef Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "dish": "STEAK BÒ SỐT KEM NẮM",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+          "dish": "STEAK BÒ SỐT TIÊU ĐEN",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Shabu Ssam BBQ Restaurant",
+          "dish": "COMBO THỊT BÒ 2 NGƯỜI 2인용 소고기 세트 Beef Combo for 2 Persons Набор из говядины на 2 человека 双人牛肉套餐",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Goen Restaurant",
+          "dish": "Hamburger Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "dish": "Braised Beef Short Ribs",
+          "C": "archived_verified",
+          "C_current": false,
+          "D": "restaurant_not_selected"
+        }
+      ],
+      "historical_actual_output_tokens": 1351
+    },
+    {
+      "scenario": "Món Nhật",
+      "query": "Món Nhật",
+      "time": "2026-12-10T19:00",
+      "intent": {
+        "kind": "dish",
+        "family": "japanese"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "Goen Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cold Udon",
+              "Salmon Sushi Roll",
+              "Sashimi cá hồi",
+              "Tempura Oysters",
+              "Tuna Sashimi Roll",
+              "Udon"
+            ]
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "SASHIMI SỐT THÁI",
+              "SASHIMI SỐT WASABI",
+              "Shrimp Tempura"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng Green Home",
+            "group": "alternative",
+            "dishes": [
+              "HOKUBE BEEF STIR-FRIED BULGOGI SAUCE",
+              "TERIYAKI PAN-SEARED TUNA",
+              "Teriyaki Seabass"
+            ]
+          },
+          {
+            "restaurant": "TITO restaurant",
+            "group": "alternative",
+            "dishes": [
+              "Salmon Tataki Platter",
+              "Salmon Tataki Steak"
+            ]
+          },
+          {
+            "restaurant": "Little Corner Restaurant",
+            "group": "alternative",
+            "dishes": [
+              "Cá chẽm sốt teriyaki",
+              "Ức gà sốt teriyaki"
+            ]
+          },
+          {
+            "restaurant": "Bếp Nhà Thu",
+            "group": "alternative",
+            "dishes": [
+              "COM TRON HAN QUOC"
+            ]
+          },
+          {
+            "restaurant": "MaXi's",
+            "group": "alternative",
+            "dishes": [
+              "Beef Bulgogi with Rice"
+            ]
+          },
+          {
+            "restaurant": "K.HOUSE Restaurant",
+            "group": "alternative",
+            "dishes": [
+              "Com Chien Kimchi Xuc Xich",
+              "Com y thit bo voi sot Bulgogi",
+              "Kimchi Soup",
+              "Pizza Bò Bulgogi/Bulgogi Pizza"
+            ]
+          }
+        ],
+        "proposed": 8,
+        "presel_ms": 642.96,
+        "total_simulated_ms": 657.25,
+        "provider_request_bytes": 32281,
+        "input_token_estimate": 8485,
+        "simulated_output_tokens": 296,
+        "estimated_usd_simulated": 0.009965
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Nhà hàng Green Home",
+            "group": "main",
+            "dishes": [
+              "TERIYAKI PAN-SEARED TUNA",
+              "Teriyaki Seabass"
+            ]
+          },
+          {
+            "restaurant": "Goen Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cold Udon",
+              "Salmon Sushi Roll",
+              "Sashimi cá hồi",
+              "Tempura Oysters",
+              "Tuna Sashimi Roll",
+              "Udon"
+            ]
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "SASHIMI SỐT THÁI",
+              "SASHIMI SỐT WASABI",
+              "Shrimp Tempura"
+            ]
+          },
+          {
+            "restaurant": "TITO restaurant",
+            "group": "main",
+            "dishes": [
+              "Salmon Tataki Platter",
+              "Salmon Tataki Steak"
+            ]
+          },
+          {
+            "restaurant": "Little Corner Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cá chẽm sốt teriyaki",
+              "Ức gà sốt teriyaki"
+            ]
+          }
+        ],
+        "proposed": 5,
+        "presel_ms": 212.31,
+        "total_simulated_ms": 220.48,
+        "provider_request_bytes": 25618,
+        "input_token_estimate": 6615,
+        "simulated_output_tokens": 189,
+        "estimated_usd_simulated": 0.00756
+      },
+      "removed": [
+        "Bếp Nhà Thu",
+        "MaXi's",
+        "K.HOUSE Restaurant"
+      ],
+      "added": [],
+      "historical_dishes": [
+        {
+          "restaurant": "Goen Restaurant",
+          "dish": "Sashimi cá hồi",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Goen Restaurant",
+          "dish": "Salmon Sushi Roll",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Goen Restaurant",
+          "dish": "Cold Udon",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "SASHIMI SỐT WASABI",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "Shrimp Tempura",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Nhà hàng Green Home",
+          "dish": "Teriyaki Seabass",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Nhà hàng Green Home",
+          "dish": "TERIYAKI PAN-SEARED TUNA",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "TITO restaurant",
+          "dish": "Salmon Tataki Platter",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "TITO restaurant",
+          "dish": "Salmon Tataki Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "K.HOUSE Restaurant",
+          "dish": "Kimchi Soup",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "K.HOUSE Restaurant",
+          "dish": "Korean black bean noodles",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Little Corner Restaurant",
+          "dish": "Cá chẽm sốt teriyaki",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Little Corner Restaurant",
+          "dish": "Ức gà sốt teriyaki",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Ribeye Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Spaghetti Bolognese",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Bếp Nhà Thu",
+          "dish": "COM TRON HAN QUOC",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        }
+      ],
+      "historical_actual_output_tokens": 1101
+    },
+    {
+      "scenario": "Món chay",
+      "query": "Món chay",
+      "time": "2026-12-10T19:00",
+      "intent": {
+        "kind": "dish",
+        "family": "vegetarian"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "Hủ Tiếu Khô Chay",
+            "group": "main",
+            "dishes": [
+              "Hủ tiếu khô chay"
+            ]
+          },
+          {
+            "restaurant": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main",
+            "dishes": [
+              "Mix Veg Curry",
+              "Veg Chettinadu",
+              "Veg Korma",
+              "Veg Malai Tikka",
+              "Veg Pakoda",
+              "Veg Pulao",
+              "Veg Samoosa",
+              "Veg Upma",
+              "Veg Vindaloo"
+            ]
+          },
+          {
+            "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main",
+            "dishes": [
+              "Mì xào chay rau nấm"
+            ]
+          },
+          {
+            "restaurant": "Bánh mì Út Thương",
+            "group": "main",
+            "dishes": [
+              "Fried Egg Cheese Vegetarian",
+              "Tofu Vegetarian"
+            ]
+          },
+          {
+            "restaurant": "Bottega 26",
+            "group": "main",
+            "dishes": [
+              "VEGETARIAN CANNELLONI"
+            ]
+          }
+        ],
+        "proposed": 5,
+        "presel_ms": 534.61,
+        "total_simulated_ms": 532.87,
+        "provider_request_bytes": 17564,
+        "input_token_estimate": 4527,
+        "simulated_output_tokens": 183,
+        "estimated_usd_simulated": 0.005442
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main",
+            "dishes": [
+              "Aloo Gobi Mattar",
+              "Aloo Tikki",
+              "Bhindi Masala",
+              "Chana Masala",
+              "Corn Tikki",
+              "Daal Fry",
+              "Daal Makhani",
+              "Daal Palak",
+              "Fried Masala Papado",
+              "Fried Papado",
+              "Gobi Manchurian",
+              "Kadai Paneer",
+              "Mix Veg Curry",
+              "Mushroom Masala",
+              "Onion Bajji",
+              "Palak Paneer",
+              "Paneer Butter Masala",
+              "Paneer Chilli",
+              "Paneer Tikka Masala",
+              "Roasted Masala Papado",
+              "Roasted Papado",
+              "Veg Chettinadu",
+              "Veg Korma",
+              "Veg Malai Tikka",
+              "Veg Pakoda",
+              "Veg Pulao",
+              "Veg Samoosa",
+              "Veg Upma",
+              "Veg Vindaloo"
+            ]
+          },
+          {
+            "restaurant": "Hủ Tiếu Khô Chay",
+            "group": "main",
+            "dishes": [
+              "Hamburger chay",
+              "Hủ tiếu khô chay"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng Nha Trang xưa",
+            "group": "main",
+            "dishes": [
+              "BÁNH BÈO HẤP NÓNG",
+              "CẢI XANH SỐT NẤM",
+              "CANH BÍ ĐỎ ĐẬU PHÒNG",
+              "CANH CHUA",
+              "CANH CHUA RAU MUỐNG",
+              "CANH ĐẬU HŨ NẤM [person redacted]",
+              "CANH NẤM [person redacted] HŨ",
+              "ĐẬU HŨ NON CHIÊN GIÒN",
+              "ĐẬU HŨ RANG MUỐI SẢ",
+              "GỎI BỒN MÙA CHUA CAY",
+              "GỎI CUỐN ĐẬU HŨ, RAU CỦ",
+              "GỎI HOA CHUỐI RAU MÁ",
+              "GỎI NGÓ SEN CHUA CAY",
+              "KHỔ QUA XÀO ĐẬU HŨ",
+              "KHOAI TÂY CHIÊN",
+              "LẨU NẤM [person redacted]",
+              "LẨU THÁI CHUA CAY",
+              "MÌ XÀO NẤM, RAU CỦ",
+              "MIẾN XÀO GIÁ ĐỖ",
+              "NẤM [person redacted] TƯƠNG HỘT",
+              "NẤM [person redacted] THÌA",
+              "RAU MUỐNG XÀO CHAO",
+              "RAU QUANH VƯỜN LUỘC CHẤM [person redacted]",
+              "SA KÊ CHIÊN MÈ",
+              "SALAD DẦU GIẤM",
+              "SÚP ĐẬU HŨ NON, NẤM",
+              "SÚP RONG BIỂN"
+            ]
+          },
+          {
+            "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main",
+            "dishes": [
+              "Bắp nướng mỡ hành",
+              "Bông cải baby xào ruốc Nấm hương",
+              "Cà tím mỡ hành",
+              "Đậu bắp nướng",
+              "Gỏi bưởi nấm hương",
+              "Mì xào chay rau nấm",
+              "Nấm hương",
+              "Xào tỏi"
+            ]
+          },
+          {
+            "restaurant": "Bánh mì Út Thương",
+            "group": "main",
+            "dishes": [
+              "Fried Egg Cheese Vegetarian",
+              "Tofu Vegetarian"
+            ]
+          },
+          {
+            "restaurant": "Bottega 26",
+            "group": "main",
+            "dishes": [
+              "VEGETARIAN CANNELLONI"
+            ]
+          }
+        ],
+        "proposed": 6,
+        "presel_ms": 187.16,
+        "total_simulated_ms": 183.71,
+        "provider_request_bytes": 22937,
+        "input_token_estimate": 6512,
+        "simulated_output_tokens": 224,
+        "estimated_usd_simulated": 0.007632
+      },
+      "removed": [],
+      "added": [
+        "Nhà hàng Nha Trang xưa"
+      ],
+      "historical_dishes": [
+        {
+          "restaurant": "Hủ Tiếu Khô Chay",
+          "dish": "Hủ tiếu khô chay",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Hủ Tiếu Khô Chay",
+          "dish": "Hamburger chay",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "dish": "Veg Korma",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "dish": "Veg Samoosa",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "dish": "Veg Vindaloo",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mắm Restaurant - Hidden Vietnamese Flavors",
+          "dish": "Mì xào chay rau nấm",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bottega 26",
+          "dish": "VEGETARIAN CANNELLONI",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bánh mì Út Thương",
+          "dish": "Tofu Vegetarian",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bánh mì Út Thương",
+          "dish": "Fried Egg Cheese Vegetarian",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        }
+      ],
+      "historical_actual_output_tokens": 773
+    },
+    {
+      "scenario": "Sans catégorie précise",
+      "query": "",
+      "time": "2026-12-10T19:00",
+      "intent": null,
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "Barrique Nha Trang",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "HỦ TIẾU CHÂU LINH",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "Bún Riêu Cô [person redacted]",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "Goen Restaurant",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "MaXi's",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "alternative",
+            "dishes": []
+          },
+          {
+            "restaurant": "Bếp Nhà Thu",
+            "group": "alternative",
+            "dishes": []
+          },
+          {
+            "restaurant": "Norden Steakhouse",
+            "group": "alternative",
+            "dishes": []
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "alternative",
+            "dishes": []
+          }
+        ],
+        "proposed": 10,
+        "presel_ms": 497.12,
+        "total_simulated_ms": 505.54,
+        "provider_request_bytes": 33986,
+        "input_token_estimate": 9079,
+        "simulated_output_tokens": 372,
+        "estimated_usd_simulated": 0.010939
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Barrique Nha Trang",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "HỦ TIẾU CHÂU LINH",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "Bún Riêu Cô [person redacted]",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "Goen Restaurant",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "MaXi's",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "dishes": []
+          },
+          {
+            "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "alternative",
+            "dishes": []
+          },
+          {
+            "restaurant": "Bếp Nhà Thu",
+            "group": "alternative",
+            "dishes": []
+          },
+          {
+            "restaurant": "Norden Steakhouse",
+            "group": "alternative",
+            "dishes": []
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "alternative",
+            "dishes": []
+          }
+        ],
+        "proposed": 10,
+        "presel_ms": 488.06,
+        "total_simulated_ms": 500.25,
+        "provider_request_bytes": 33986,
+        "input_token_estimate": 9079,
+        "simulated_output_tokens": 372,
+        "estimated_usd_simulated": 0.010939
+      },
+      "removed": [],
+      "added": [],
+      "historical_dishes": [
+        {
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "dish": "Butter Chicken",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "dish": "Masala Dosa",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Kerala Palace Authentic Indian Restaurant",
+          "dish": "Tandoori Chicken",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Barrique Nha Trang",
+          "dish": "\"Vol au Vent\" d'Escargots de Bourgogne et Girolles à la crème de Morbier",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Barrique Nha Trang",
+          "dish": "Daube de boeuf Angus braisée \"Bourguignonne\" et écrasé de Pommes de terre",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Barrique Nha Trang",
+          "dish": "Tartare de filet de boeuf Angus et Coeurs d'Artichauts à la Romaine",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Goen Restaurant",
+          "dish": "Hamburger Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Goen Restaurant",
+          "dish": "Salmon Sushi Roll",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Goen Restaurant",
+          "dish": "Sashimi cá hồi",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Lasagne Classic",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Pizza Pepperoni",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Ribeye Steak",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+          "dish": "Bún chả Hà Nội",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+          "dish": "Mì Quảng hải sản",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+          "dish": "Sò điệp nướng phô mai",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "HỦ TIẾU CHÂU LINH",
+          "dish": "BÒ NÉ",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "HỦ TIẾU CHÂU LINH",
+          "dish": "Hủ tiếu 2 tô Đặc biệt : Xương + Tái + Bò viên + Sủi cảo",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "HỦ TIẾU CHÂU LINH",
+          "dish": "Hủ tiếu nước",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Bún Riêu Cô [person redacted]",
+          "dish": "Bún riêu cua",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Norden Steakhouse",
+          "dish": "Beef Tartare / Tartare bò kiểu cổ điển",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Norden Steakhouse",
+          "dish": "Grilled Octopus",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Norden Steakhouse",
+          "dish": "Picanha · MS2+ / portion",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "dish": "Beef Stroganoff Baked Potato",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "dish": "Braised Beef Short Ribs",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+          "dish": "Swedish Salmon Gratin",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "Cơm Chiên Hải Sản",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "LẨU THÁI HẢI SẢN",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "MỰC TƯƠI CHIÊN GIÒN",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        }
+      ],
+      "historical_actual_output_tokens": 1249
+    },
+    {
+      "scenario": "Multicritère",
+      "query": "Hải sản tươi, yên tĩnh, phù hợp gia đình, có máy lạnh",
+      "time": "2026-12-10T19:00",
+      "intent": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "I Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cơm chiên cá hồi Rong biển",
+              "Cơm chiên thịt ghẹ",
+              "Cua gạch sốt bơ tỏi",
+              "Cua gạch sốt me",
+              "Cua gạch sốt trứng muối",
+              "Gỏi hải sản",
+              "Gỏi mực chua cay",
+              "Gỏi ốc ngũ sơn",
+              "Gỏi sứa",
+              "Gỏi tôm đất thái",
+              "Mực đốt thổ đá",
+              "Nghêu hấp sả",
+              "Nộm sứa nha trang",
+              "Ốc hương sốt bơ tỏi",
+              "Ốc hương sốt trứng muối",
+              "Stir fried glass noodles with crab roe",
+              "Súp hải sản",
+              "Tôm đất nướng xiên",
+              "Tôm hấp muối hạt",
+              "Tôm hùm nướng bơ tỏi",
+              "Tôm sốt thái",
+              "Tuna salad"
+            ]
+          },
+          {
+            "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Mì Quảng hải sản",
+              "Mì xào hải sản",
+              "Mực chiên giòn",
+              "Ốc móng tay sốt bơ tỏi",
+              "Rau muống xào ốc móng tay",
+              "Salad tôm bơ",
+              "Sò điệp nướng phô mai",
+              "Tôm chiên bột",
+              "Tôm sốt bơ tỏi"
+            ]
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "ARK CLAM",
+              "Cơm Chiên Hải Sản",
+              "CRAB",
+              "LẨU CÁ MÚ NẤU CHUA",
+              "LẨU CÁ MÚ NẤU NGÓT",
+              "LẨU GHẸ",
+              "LẨU THÁI HẢI SẢN",
+              "MANTIS SHRIMP",
+              "Mì Xào Hải Sản",
+              "MIẾN XÀO GHẸ",
+              "MỰC TƯƠI CHIÊN GIÒN",
+              "OYSTER",
+              "Prawn",
+              "RAZOR CLAM",
+              "SALAD CÁ NGỪ",
+              "SALMON WITH PASSION FRUIT SAUCE",
+              "Shrimp Tempura",
+              "SLIPPER LOBSTER",
+              "SPINY LOBSTER",
+              "SQUID",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "dishes": [
+              "Cá chim nướng mọi",
+              "Cá mú nướng mọi",
+              "Mực cơm chiên giòn",
+              "Mực cơm nướng mọi",
+              "Mực cơm nướng muối ớt",
+              "Mực lá hấp hành",
+              "Mực lá nướng mọi",
+              "Mực lá nướng muối ớt",
+              "Mực lá sốt chanh + ớt xanh",
+              "Mực lá xào sa tế",
+              "Nghêu hải còi hấp mộc",
+              "Nghêu hải còi hấp Thái",
+              "Nghêu hải còi xào sa tế",
+              "Ốc hương hấp sả",
+              "Ốc hương nướng mọi",
+              "Ốc hương rang muối tuyết",
+              "Ốc hương xào bơ tỏi",
+              "Sò điệp nướng mỡ hành",
+              "Sò điệp nướng phô mai Mozza",
+              "Tôm sú nướng muối ớt xanh"
+            ]
+          },
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "dishes": [
+              "Chả Mực",
+              "DĨA CHẢ MỰC",
+              "Mẹt Chả Mực",
+              "Ủ NỤ GHẸ 1",
+              "Ủ NỤ TÔM [person redacted] 1",
+              "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)"
+            ]
+          },
+          {
+            "restaurant": "Quán Hải Sản Thanh [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Cháo hải sản",
+              "Cháo hàu",
+              "Cơm Chiên Hải Sản",
+              "Cơm Chiên Tôm",
+              "Gỏi Hải Sản",
+              "Gỏi Hải Sản Rong Nho",
+              "Gỏi Mực",
+              "Gỏi Ốc Đụn (nón)",
+              "Gỏi Sứa",
+              "Gỏi Tôm",
+              "Gỏi Tôm Thái",
+              "Lẩu Cá Chim",
+              "Lẩu Cá Mú",
+              "Lẩu Hải Sản",
+              "Lẩu Mực Lá",
+              "Lẩu Tôm",
+              "Mì Xào Hải Sản",
+              "Mì Xào Mực Lá",
+              "Mì Xào Tôm",
+              "Mực Lá Hấp Gừng",
+              "Mực Măm Nhi",
+              "Mực Mắm Nhĩ",
+              "Ốc móng tay xào rau muống",
+              "Sứa Mắm Nhi",
+              "Sứa Mắm Nhĩ",
+              "Súp Ghẹ, Hải Sản",
+              "Tôm Mắm Nhi",
+              "Tôm Mắm Nhĩ"
+            ]
+          },
+          {
+            "restaurant": "Nem Nướng A Long",
+            "group": "alternative",
+            "dishes": [
+              "Chả cá thu chiên",
+              "Fried Mackerel Grilled Fish"
+            ]
+          },
+          {
+            "restaurant": "Phở Hát Giang",
+            "group": "alternative",
+            "dishes": []
+          },
+          {
+            "restaurant": "MaXi's",
+            "group": "main",
+            "dishes": [
+              "Seared Tuna Salad",
+              "Tagliatelle al Salmon",
+              "Tuna Sandwich"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng Green Home",
+            "group": "main",
+            "dishes": [
+              "CRISPY FRIED SHRIMP",
+              "FRENCH LOBSTER BISQUE",
+              "FRENCH SHRIMP BISQUE",
+              "GRILLED LOBSTER GARLIC BUTTER / MELTED CHEESE",
+              "GRILLED SQUID & RICE",
+              "SALMON WILD MUSHROOM CREAM SAUCE",
+              "SMOKED SALMON & FETA CHEESE TARTINE",
+              "SWEET & SOUR STIR-FRIED SQUID",
+              "TERIYAKI PAN-SEARED TUNA",
+              "TUNA SALAD"
+            ]
+          }
+        ],
+        "proposed": 9,
+        "presel_ms": 876.27,
+        "total_simulated_ms": 864.17,
+        "provider_request_bytes": 33605,
+        "input_token_estimate": 9370,
+        "simulated_output_tokens": 335,
+        "estimated_usd_simulated": 0.011045
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "I Restaurant",
+            "group": "main",
+            "dishes": [
+              "Baked oysters",
+              "Cơm chiên cá hồi Rong biển",
+              "Cơm chiên thịt ghẹ",
+              "Cua gạch sốt bơ tỏi",
+              "Cua gạch sốt me",
+              "Cua gạch sốt trứng muối",
+              "Gỏi hải sản",
+              "Gỏi mực chua cay",
+              "Gỏi ốc ngũ sơn",
+              "Gỏi sứa",
+              "Gỏi tôm đất thái",
+              "Mực đốt thổ đá",
+              "Nghêu hấp sả",
+              "Nộm sứa nha trang",
+              "Ốc hương sốt bơ tỏi",
+              "Ốc hương sốt trứng muối",
+              "Stir fried glass noodles with crab roe",
+              "Súp hải sản",
+              "Tôm đất nướng xiên",
+              "Tôm hấp muối hạt",
+              "Tôm hùm nướng bơ tỏi",
+              "Tôm sốt thái",
+              "Tuna salad"
+            ]
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "ARK CLAM",
+              "Cơm Chiên Hải Sản",
+              "CRAB",
+              "LẨU CÁ MÚ NẤU CHUA",
+              "LẨU CÁ MÚ NẤU NGÓT",
+              "LẨU GHẸ",
+              "LẨU THÁI HẢI SẢN",
+              "MANTIS SHRIMP",
+              "Mì Xào Hải Sản",
+              "MIẾN XÀO GHẸ",
+              "MỰC TƯƠI CHIÊN GIÒN",
+              "OYSTER",
+              "Prawn",
+              "RAZOR CLAM",
+              "SALAD CÁ NGỪ",
+              "SALMON WITH PASSION FRUIT SAUCE",
+              "SEAFOOD STEAMED WITH MUSHROOMS",
+              "Shrimp Tempura",
+              "SLIPPER LOBSTER",
+              "SPINY LOBSTER",
+              "SQUID",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "dishes": [
+              "Cá chim nướng mọi",
+              "Cá mú nướng mọi",
+              "Mực cơm chiên giòn",
+              "Mực cơm nướng mọi",
+              "Mực cơm nướng muối ớt",
+              "Mực lá hấp hành",
+              "Mực lá nướng mọi",
+              "Mực lá nướng muối ớt",
+              "Mực lá sốt chanh + ớt xanh",
+              "Mực lá xào sa tế",
+              "Nghêu hải còi hấp mộc",
+              "Nghêu hải còi hấp Thái",
+              "Nghêu hải còi xào sa tế",
+              "Ốc hương hấp sả",
+              "Ốc hương nướng mọi",
+              "Ốc hương rang muối tuyết",
+              "Ốc hương xào bơ tỏi",
+              "Sò điệp nướng mỡ hành",
+              "Sò điệp nướng phô mai Mozza",
+              "Tôm sú nướng muối ớt xanh"
+            ]
+          },
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "Quán Hải Sản Thanh [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Cháo hải sản",
+              "Cháo hàu",
+              "Cơm Chiên Hải Sản",
+              "Cơm Chiên Tôm",
+              "Gỏi Hải Sản",
+              "Gỏi Hải Sản Rong Nho",
+              "Gỏi Mực",
+              "Gỏi Ốc Đụn (nón)",
+              "Gỏi Sứa",
+              "Gỏi Tôm",
+              "Gỏi Tôm Thái",
+              "Lẩu Cá Chim",
+              "Lẩu Cá Mú",
+              "Lẩu Hải Sản",
+              "Lẩu Mực Lá",
+              "Lẩu Tôm",
+              "Mì Xào Hải Sản",
+              "Mì Xào Mực Lá",
+              "Mì Xào Tôm",
+              "Mực Lá Hấp Gừng",
+              "Mực Măm Nhi",
+              "Mực Mắm Nhĩ",
+              "Ốc móng tay xào rau muống",
+              "Sứa Mắm Nhi",
+              "Sứa Mắm Nhĩ",
+              "Súp Ghẹ, Hải Sản",
+              "Tôm Mắm Nhi",
+              "Tôm Mắm Nhĩ"
+            ]
+          }
+        ],
+        "proposed": 5,
+        "presel_ms": 219.03,
+        "total_simulated_ms": 231.19,
+        "provider_request_bytes": 21478,
+        "input_token_estimate": 5812,
+        "simulated_output_tokens": 189,
+        "estimated_usd_simulated": 0.006757
+      },
+      "removed": [
+        "NHÀ HÀNG CẢM [person redacted]",
+        "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+        "Nem Nướng A Long",
+        "Phở Hát Giang",
+        "MaXi's",
+        "Nhà hàng Green Home"
+      ],
+      "added": [],
+      "historical_dishes": [
+        {
+          "restaurant": "Nhà hàng Green Home",
+          "dish": "GRILLED PRAWNS",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Nhà hàng Green Home",
+          "dish": "SEAFOOD SPRING ROLLS",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "LẨU GHẸ",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "Mai Hương Restaurant - Nha Trang",
+          "dish": "MỰC TƯƠI CHIÊN GIÒN",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "I Restaurant",
+          "dish": "Cua gạch sốt bơ tỏi",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "I Restaurant",
+          "dish": "Nghêu hấp sả",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "kept"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Seafood Fried Rice",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "MaXi's",
+          "dish": "Stir-fried Egg Noodles with Seafood",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+          "dish": "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+          "dish": "Mì xào hải sản",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+          "dish": "Sò điệp nướng phô mai",
+          "C": "archived_verified",
+          "C_current": true,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+          "dish": "Bánh canh cua + mực",
+          "C": "archived_verified",
+          "C_current": false,
+          "D": "restaurant_not_selected"
+        },
+        {
+          "restaurant": "Bánh Canh [person redacted] - Mai Xuân Thưởng",
+          "dish": "Bánh canh cua + tôm tít",
+          "C": "archived_verified",
+          "C_current": false,
+          "D": "restaurant_not_selected"
+        }
+      ],
+      "historical_actual_output_tokens": 1368
+    },
+    {
+      "scenario": "Recherche 42 · 07:00",
+      "query": "Hải sản tươi",
+      "time": "2026-12-11T07:00",
+      "intent": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "dishes": [
+              "Chả Mực",
+              "DĨA CHẢ MỰC",
+              "Mẹt Chả Mực",
+              "Ủ NỤ GHẸ 1",
+              "Ủ NỤ TÔM [person redacted] 1",
+              "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)"
+            ]
+          },
+          {
+            "restaurant": "Bánh Canh [person redacted] T&N",
+            "group": "main",
+            "dishes": [
+              "Cơm chiên cua đặc biệt T&N",
+              "Lẩu Cua Bầu T&N"
+            ]
+          },
+          {
+            "restaurant": "Bánh Canh [person redacted] Ân",
+            "group": "main",
+            "dishes": [
+              "Bánh canh tôm tít"
+            ]
+          },
+          {
+            "restaurant": "Bún Riêu Cô [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Bún riêu cua"
+            ]
+          },
+          {
+            "restaurant": "The Home Pizza Nha Trang",
+            "group": "main",
+            "dishes": [
+              "Mỳ Hải Sản Cay Phú Quốc",
+              "Pizza Cá Hồi",
+              "Pizza Hải Sản Phú Quốc",
+              "Salad Tôm & Xốt Thảo Mộc"
+            ]
+          },
+          {
+            "restaurant": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main",
+            "dishes": [
+              "HÀU NƯỚNG PHÔ MAI",
+              "MÌ XÀO HẢI SẢN",
+              "MỰC LÁ NƯỚNG BƠ TỎI",
+              "Steamed Squid",
+              "TÔM [person redacted]",
+              "TÔM [person redacted] PHÔ MAI",
+              "TÔM [person redacted] MUỐI",
+              "TÔM [person redacted] TỎI",
+              "TÔM [person redacted] MAI"
+            ]
+          },
+          {
+            "restaurant": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "main",
+            "dishes": [
+              "Salmon Crudo",
+              "Salmon Gravlax Toast",
+              "Salmon Salad",
+              "Shrimp Fruit Salad",
+              "Swedish Salmon Gratin"
+            ]
+          },
+          {
+            "restaurant": "Pinsa De Roma",
+            "group": "main",
+            "dishes": [
+              "Hải sản chiên"
+            ]
+          },
+          {
+            "restaurant": "Tiệm Mì Gia Thành Ký",
+            "group": "main",
+            "dishes": [
+              "Mực",
+              "Mực + tôm",
+              "Tôm",
+              "Tôm - mực"
+            ]
+          },
+          {
+            "restaurant": "Nem nướng, Bún cá - Ngon Ninh Hòa",
+            "group": "main",
+            "dishes": [
+              "Chả cá, cá dầm, lòng, sứa",
+              "Chả cá, cá dầm, sứa",
+              "Lòng + sứa",
+              "Sứa",
+              "Thêm lòng cá / sứa"
+            ]
+          },
+          {
+            "restaurant": "Nhà Xanh",
+            "group": "main",
+            "dishes": [
+              "Ốc Móng Tay Cháy Tỏi",
+              "Ốc Móng Tay Xào Rau Muống",
+              "Sò Điệp 2 Vị",
+              "Sò Điệp Phomai",
+              "Tôm Biển Kho Thịt",
+              "Tôm Hùm Hấp nước dừa",
+              "Tôm Hùm Nướng 2 Vị"
+            ]
+          },
+          {
+            "restaurant": "Bún Chả Cô [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Nem Cua Bể"
+            ]
+          },
+          {
+            "restaurant": "Bánh xèo cô [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Bánh xèo tôm mực"
+            ]
+          },
+          {
+            "restaurant": "Quán Bánh Canh - Bún Cá Hai Cá",
+            "group": "main",
+            "dishes": [
+              "Bún cá chả, chả mực / Bánh canh cá chả, chả mực",
+              "Bún cá, chả, sứa / Bánh canh cá, chả cá, sứa",
+              "Bún chả cá / chả mực",
+              "Bún chả cá, chả mực / Bánh canh chả cá, chả mực",
+              "Bún chả cá, chả sứa / Bánh canh cá, cá",
+              "Bún chả cá, mực / Bánh canh chả cá, mực",
+              "Bún chả mực / Bánh canh chả mực",
+              "Chả cá ngừ",
+              "Đĩa chả mực"
+            ]
+          },
+          {
+            "restaurant": "Quán Quê Hương",
+            "group": "main",
+            "dishes": [
+              "CHÁO HẢI SẢN",
+              "CHÁO TÔM",
+              "GỎI CUỐN TÔM [person redacted]",
+              "MÌ GÓI TÔM",
+              "SÚP BẮP VỚI TÔM",
+              "SÚP BÍ ĐỎ VỚI TÔM",
+              "SÚP HẢI SẢN",
+              "TÔM",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "BUN CHA OBAMA . BUN OC HA NOI",
+            "group": "main",
+            "dishes": [
+              "Bún ốc",
+              "Bún ốc Hà Nội",
+              "Nem vuông cua bể"
+            ]
+          },
+          {
+            "restaurant": "Hủ tiếu Nam Vang Sa Đéc",
+            "group": "main",
+            "dishes": [
+              "Mi Xào Hải Sản"
+            ]
+          },
+          {
+            "restaurant": "Phở Thìn",
+            "group": "main",
+            "dishes": [
+              "BÚN CHẢ QUE TRE - BÚN CHẢ NEM CUA BIỂN"
+            ]
+          },
+          {
+            "restaurant": "Johnny Steak House 1",
+            "group": "main",
+            "dishes": [
+              "CRAWFISH, ALASKA CRAB, LOBSTER, KING PRAWN, SMOKED SAUSAGE",
+              "ALASKA CRAB, LOBSTER, SMOKED SAUSAGE",
+              "CRAWFISH, MUSSELS, SAUSAGE",
+              "KING PRAWN, MUSSELS, SAUSAGE, ALASKA CRAB LEG",
+              "ALASKA CRAB LEGS",
+              "BIG JAPANESE OYSTER 3PCS OR 6 PCS",
+              "Cá Hồi Phi Lê Áp Chảo với Sốt Cam Cay",
+              "Cá Hồi Xông [person redacted] Kiểu Ý với Nụ Bạch Hoa",
+              "Đầu Thăn Nội Bò Angus với Tôm Hùm",
+              "HALF LOBSTER BISQUE SOUP",
+              "MUSSEL",
+              "PRAWN SKEWER",
+              "Salad Cá Hồi với Phô Mai Bào và Sốt Mè Rang",
+              "Salad Cá Ngừ Niçoise",
+              "SEA BASS FISH STEAK",
+              "Tôm Xiên Nướng Sốt Cay Kiểu Ý",
+              "TUNA STEAK"
+            ]
+          }
+        ],
+        "proposed": 7,
+        "presel_ms": 392.58,
+        "total_simulated_ms": 401.47,
+        "provider_request_bytes": 41364,
+        "input_token_estimate": 11357,
+        "simulated_output_tokens": 259,
+        "estimated_usd_simulated": 0.012652
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          }
+        ],
+        "proposed": 1,
+        "presel_ms": 166.5,
+        "total_simulated_ms": 169.14,
+        "provider_request_bytes": 8850,
+        "input_token_estimate": 1995,
+        "simulated_output_tokens": 41,
+        "estimated_usd_simulated": 0.0022
+      },
+      "removed": [
+        "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+        "Bánh Canh [person redacted] T&N",
+        "Bánh Canh [person redacted] Ân",
+        "Bún Riêu Cô [person redacted]",
+        "The Home Pizza Nha Trang",
+        "Tiệm Phở Khói - Steamy Pho Restaurant",
+        "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+        "Pinsa De Roma",
+        "Tiệm Mì Gia Thành Ký",
+        "Nem nướng, Bún cá - Ngon Ninh Hòa",
+        "Nhà Xanh",
+        "Bún Chả Cô [person redacted]",
+        "Bánh xèo cô [person redacted]",
+        "Quán Bánh Canh - Bún Cá Hai Cá",
+        "Quán Quê Hương",
+        "BUN CHA OBAMA . BUN OC HA NOI",
+        "Hủ tiếu Nam Vang Sa Đéc",
+        "Phở Thìn",
+        "Johnny Steak House 1"
+      ],
+      "added": [],
+      "historical_dishes": [],
+      "historical_actual_output_tokens": null
+    },
+    {
+      "scenario": "Recherche 42 · 12:00",
+      "query": "Hải sản tươi",
+      "time": "2026-12-11T12:00",
+      "intent": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Mì Quảng hải sản",
+              "Mì xào hải sản",
+              "Mực chiên giòn",
+              "Ốc móng tay sốt bơ tỏi",
+              "Rau muống xào ốc móng tay",
+              "Salad tôm bơ",
+              "Sò điệp nướng phô mai",
+              "Tôm chiên bột",
+              "Tôm sốt bơ tỏi"
+            ]
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "ARK CLAM",
+              "Cơm Chiên Hải Sản",
+              "CRAB",
+              "LẨU CÁ MÚ NẤU CHUA",
+              "LẨU CÁ MÚ NẤU NGÓT",
+              "LẨU GHẸ",
+              "LẨU THÁI HẢI SẢN",
+              "MANTIS SHRIMP",
+              "Mì Xào Hải Sản",
+              "MIẾN XÀO GHẸ",
+              "MỰC TƯƠI CHIÊN GIÒN",
+              "OYSTER",
+              "Prawn",
+              "RAZOR CLAM",
+              "SALAD CÁ NGỪ",
+              "SALMON WITH PASSION FRUIT SAUCE",
+              "Shrimp Tempura",
+              "SLIPPER LOBSTER",
+              "SPINY LOBSTER",
+              "SQUID",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "dishes": [
+              "Cá chim nướng mọi",
+              "Cá mú nướng mọi",
+              "Mực cơm chiên giòn",
+              "Mực cơm nướng mọi",
+              "Mực cơm nướng muối ớt",
+              "Mực lá hấp hành",
+              "Mực lá nướng mọi",
+              "Mực lá nướng muối ớt",
+              "Mực lá sốt chanh + ớt xanh",
+              "Mực lá xào sa tế",
+              "Nghêu hải còi hấp mộc",
+              "Nghêu hải còi hấp Thái",
+              "Nghêu hải còi xào sa tế",
+              "Ốc hương hấp sả",
+              "Ốc hương nướng mọi",
+              "Ốc hương rang muối tuyết",
+              "Ốc hương xào bơ tỏi",
+              "Sò điệp nướng mỡ hành",
+              "Sò điệp nướng phô mai Mozza",
+              "Tôm sú nướng muối ớt xanh"
+            ]
+          },
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "dishes": [
+              "Chả Mực",
+              "DĨA CHẢ MỰC",
+              "Mẹt Chả Mực",
+              "Ủ NỤ GHẸ 1",
+              "Ủ NỤ TÔM [person redacted] 1",
+              "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)"
+            ]
+          },
+          {
+            "restaurant": "I Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cơm chiên cá hồi Rong biển",
+              "Cơm chiên thịt ghẹ",
+              "Cua gạch sốt bơ tỏi",
+              "Cua gạch sốt me",
+              "Cua gạch sốt trứng muối",
+              "Gỏi hải sản",
+              "Gỏi mực chua cay",
+              "Gỏi ốc ngũ sơn",
+              "Gỏi sứa",
+              "Gỏi tôm đất thái",
+              "Mực đốt thổ đá",
+              "Nghêu hấp sả",
+              "Nộm sứa nha trang",
+              "Ốc hương sốt bơ tỏi",
+              "Ốc hương sốt trứng muối",
+              "Stir fried glass noodles with crab roe",
+              "Súp hải sản",
+              "Tôm đất nướng xiên",
+              "Tôm hấp muối hạt",
+              "Tôm hùm nướng bơ tỏi",
+              "Tôm sốt thái",
+              "Tuna salad"
+            ]
+          },
+          {
+            "restaurant": "Quán Hải Sản Thanh [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Cháo hải sản",
+              "Cháo hàu",
+              "Cơm Chiên Hải Sản",
+              "Cơm Chiên Tôm",
+              "Gỏi Hải Sản",
+              "Gỏi Hải Sản Rong Nho",
+              "Gỏi Mực",
+              "Gỏi Ốc Đụn (nón)",
+              "Gỏi Sứa",
+              "Gỏi Tôm",
+              "Gỏi Tôm Thái",
+              "Lẩu Cá Chim",
+              "Lẩu Cá Mú",
+              "Lẩu Hải Sản",
+              "Lẩu Mực Lá",
+              "Lẩu Tôm",
+              "Mì Xào Hải Sản",
+              "Mì Xào Mực Lá",
+              "Mì Xào Tôm",
+              "Mực Lá Hấp Gừng",
+              "Mực Măm Nhi",
+              "Mực Mắm Nhĩ",
+              "Ốc móng tay xào rau muống",
+              "Sứa Mắm Nhi",
+              "Sứa Mắm Nhĩ",
+              "Súp Ghẹ, Hải Sản",
+              "Tôm Mắm Nhi",
+              "Tôm Mắm Nhĩ"
+            ]
+          },
+          {
+            "restaurant": "Nem Nướng A Long",
+            "group": "alternative",
+            "dishes": [
+              "Chả cá thu chiên",
+              "Fried Mackerel Grilled Fish"
+            ]
+          }
+        ],
+        "proposed": 8,
+        "presel_ms": 776.65,
+        "total_simulated_ms": 770.82,
+        "provider_request_bytes": 24757,
+        "input_token_estimate": 6798,
+        "simulated_output_tokens": 300,
+        "estimated_usd_simulated": 0.008298
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "ARK CLAM",
+              "Cơm Chiên Hải Sản",
+              "CRAB",
+              "LẨU CÁ MÚ NẤU CHUA",
+              "LẨU CÁ MÚ NẤU NGÓT",
+              "LẨU GHẸ",
+              "LẨU THÁI HẢI SẢN",
+              "MANTIS SHRIMP",
+              "Mì Xào Hải Sản",
+              "MIẾN XÀO GHẸ",
+              "MỰC TƯƠI CHIÊN GIÒN",
+              "OYSTER",
+              "Prawn",
+              "RAZOR CLAM",
+              "SALAD CÁ NGỪ",
+              "SALMON WITH PASSION FRUIT SAUCE",
+              "SEAFOOD STEAMED WITH MUSHROOMS",
+              "Shrimp Tempura",
+              "SLIPPER LOBSTER",
+              "SPINY LOBSTER",
+              "SQUID",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "dishes": [
+              "Cá chim nướng mọi",
+              "Cá mú nướng mọi",
+              "Mực cơm chiên giòn",
+              "Mực cơm nướng mọi",
+              "Mực cơm nướng muối ớt",
+              "Mực lá hấp hành",
+              "Mực lá nướng mọi",
+              "Mực lá nướng muối ớt",
+              "Mực lá sốt chanh + ớt xanh",
+              "Mực lá xào sa tế",
+              "Nghêu hải còi hấp mộc",
+              "Nghêu hải còi hấp Thái",
+              "Nghêu hải còi xào sa tế",
+              "Ốc hương hấp sả",
+              "Ốc hương nướng mọi",
+              "Ốc hương rang muối tuyết",
+              "Ốc hương xào bơ tỏi",
+              "Sò điệp nướng mỡ hành",
+              "Sò điệp nướng phô mai Mozza",
+              "Tôm sú nướng muối ớt xanh"
+            ]
+          },
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "I Restaurant",
+            "group": "main",
+            "dishes": [
+              "Baked oysters",
+              "Cơm chiên cá hồi Rong biển",
+              "Cơm chiên thịt ghẹ",
+              "Cua gạch sốt bơ tỏi",
+              "Cua gạch sốt me",
+              "Cua gạch sốt trứng muối",
+              "Gỏi hải sản",
+              "Gỏi mực chua cay",
+              "Gỏi ốc ngũ sơn",
+              "Gỏi sứa",
+              "Gỏi tôm đất thái",
+              "Mực đốt thổ đá",
+              "Nghêu hấp sả",
+              "Nộm sứa nha trang",
+              "Ốc hương sốt bơ tỏi",
+              "Ốc hương sốt trứng muối",
+              "Stir fried glass noodles with crab roe",
+              "Súp hải sản",
+              "Tôm đất nướng xiên",
+              "Tôm hấp muối hạt",
+              "Tôm hùm nướng bơ tỏi",
+              "Tôm sốt thái",
+              "Tuna salad"
+            ]
+          },
+          {
+            "restaurant": "Quán Hải Sản Thanh [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Cháo hải sản",
+              "Cháo hàu",
+              "Cơm Chiên Hải Sản",
+              "Cơm Chiên Tôm",
+              "Gỏi Hải Sản",
+              "Gỏi Hải Sản Rong Nho",
+              "Gỏi Mực",
+              "Gỏi Ốc Đụn (nón)",
+              "Gỏi Sứa",
+              "Gỏi Tôm",
+              "Gỏi Tôm Thái",
+              "Lẩu Cá Chim",
+              "Lẩu Cá Mú",
+              "Lẩu Hải Sản",
+              "Lẩu Mực Lá",
+              "Lẩu Tôm",
+              "Mì Xào Hải Sản",
+              "Mì Xào Mực Lá",
+              "Mì Xào Tôm",
+              "Mực Lá Hấp Gừng",
+              "Mực Măm Nhi",
+              "Mực Mắm Nhĩ",
+              "Ốc móng tay xào rau muống",
+              "Sứa Mắm Nhi",
+              "Sứa Mắm Nhĩ",
+              "Súp Ghẹ, Hải Sản",
+              "Tôm Mắm Nhi",
+              "Tôm Mắm Nhĩ"
+            ]
+          }
+        ],
+        "proposed": 5,
+        "presel_ms": 234.05,
+        "total_simulated_ms": 229.87,
+        "provider_request_bytes": 20829,
+        "input_token_estimate": 5616,
+        "simulated_output_tokens": 189,
+        "estimated_usd_simulated": 0.006561
+      },
+      "removed": [
+        "NHÀ HÀNG CẢM [person redacted]",
+        "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+        "Nem Nướng A Long"
+      ],
+      "added": [],
+      "historical_dishes": [],
+      "historical_actual_output_tokens": null
+    },
+    {
+      "scenario": "Recherche 42 · 19:00",
+      "query": "Hải sản tươi",
+      "time": "2026-12-11T19:00",
+      "intent": {
+        "kind": "specialist",
+        "family": "seafood"
+      },
+      "C": {
+        "candidates": [
+          {
+            "restaurant": "NHÀ HÀNG CẢM [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Mì Quảng hải sản",
+              "Mì xào hải sản",
+              "Mực chiên giòn",
+              "Ốc móng tay sốt bơ tỏi",
+              "Rau muống xào ốc móng tay",
+              "Salad tôm bơ",
+              "Sò điệp nướng phô mai",
+              "Tôm chiên bột",
+              "Tôm sốt bơ tỏi"
+            ]
+          },
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "ARK CLAM",
+              "Cơm Chiên Hải Sản",
+              "CRAB",
+              "LẨU CÁ MÚ NẤU CHUA",
+              "LẨU CÁ MÚ NẤU NGÓT",
+              "LẨU GHẸ",
+              "LẨU THÁI HẢI SẢN",
+              "MANTIS SHRIMP",
+              "Mì Xào Hải Sản",
+              "MIẾN XÀO GHẸ",
+              "MỰC TƯƠI CHIÊN GIÒN",
+              "OYSTER",
+              "Prawn",
+              "RAZOR CLAM",
+              "SALAD CÁ NGỪ",
+              "SALMON WITH PASSION FRUIT SAUCE",
+              "Shrimp Tempura",
+              "SLIPPER LOBSTER",
+              "SPINY LOBSTER",
+              "SQUID",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "dishes": [
+              "Cá chim nướng mọi",
+              "Cá mú nướng mọi",
+              "Mực cơm chiên giòn",
+              "Mực cơm nướng mọi",
+              "Mực cơm nướng muối ớt",
+              "Mực lá hấp hành",
+              "Mực lá nướng mọi",
+              "Mực lá nướng muối ớt",
+              "Mực lá sốt chanh + ớt xanh",
+              "Mực lá xào sa tế",
+              "Nghêu hải còi hấp mộc",
+              "Nghêu hải còi hấp Thái",
+              "Nghêu hải còi xào sa tế",
+              "Ốc hương hấp sả",
+              "Ốc hương nướng mọi",
+              "Ốc hương rang muối tuyết",
+              "Ốc hương xào bơ tỏi",
+              "Sò điệp nướng mỡ hành",
+              "Sò điệp nướng phô mai Mozza",
+              "Tôm sú nướng muối ớt xanh"
+            ]
+          },
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+            "group": "main",
+            "dishes": [
+              "Chả Mực",
+              "DĨA CHẢ MỰC",
+              "Mẹt Chả Mực",
+              "Ủ NỤ GHẸ 1",
+              "Ủ NỤ TÔM [person redacted] 1",
+              "Ú Nu Vip (càng ghẹ, tôm tít, chả mực)"
+            ]
+          },
+          {
+            "restaurant": "I Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cơm chiên cá hồi Rong biển",
+              "Cơm chiên thịt ghẹ",
+              "Cua gạch sốt bơ tỏi",
+              "Cua gạch sốt me",
+              "Cua gạch sốt trứng muối",
+              "Gỏi hải sản",
+              "Gỏi mực chua cay",
+              "Gỏi ốc ngũ sơn",
+              "Gỏi sứa",
+              "Gỏi tôm đất thái",
+              "Mực đốt thổ đá",
+              "Nghêu hấp sả",
+              "Nộm sứa nha trang",
+              "Ốc hương sốt bơ tỏi",
+              "Ốc hương sốt trứng muối",
+              "Stir fried glass noodles with crab roe",
+              "Súp hải sản",
+              "Tôm đất nướng xiên",
+              "Tôm hấp muối hạt",
+              "Tôm hùm nướng bơ tỏi",
+              "Tôm sốt thái",
+              "Tuna salad"
+            ]
+          },
+          {
+            "restaurant": "Quán Hải Sản Thanh [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Cháo hải sản",
+              "Cháo hàu",
+              "Cơm Chiên Hải Sản",
+              "Cơm Chiên Tôm",
+              "Gỏi Hải Sản",
+              "Gỏi Hải Sản Rong Nho",
+              "Gỏi Mực",
+              "Gỏi Ốc Đụn (nón)",
+              "Gỏi Sứa",
+              "Gỏi Tôm",
+              "Gỏi Tôm Thái",
+              "Lẩu Cá Chim",
+              "Lẩu Cá Mú",
+              "Lẩu Hải Sản",
+              "Lẩu Mực Lá",
+              "Lẩu Tôm",
+              "Mì Xào Hải Sản",
+              "Mì Xào Mực Lá",
+              "Mì Xào Tôm",
+              "Mực Lá Hấp Gừng",
+              "Mực Măm Nhi",
+              "Mực Mắm Nhĩ",
+              "Ốc móng tay xào rau muống",
+              "Sứa Mắm Nhi",
+              "Sứa Mắm Nhĩ",
+              "Súp Ghẹ, Hải Sản",
+              "Tôm Mắm Nhi",
+              "Tôm Mắm Nhĩ"
+            ]
+          },
+          {
+            "restaurant": "Nem Nướng A Long",
+            "group": "alternative",
+            "dishes": [
+              "Chả cá thu chiên",
+              "Fried Mackerel Grilled Fish"
+            ]
+          }
+        ],
+        "proposed": 8,
+        "presel_ms": 793.47,
+        "total_simulated_ms": 793.54,
+        "provider_request_bytes": 24757,
+        "input_token_estimate": 6798,
+        "simulated_output_tokens": 300,
+        "estimated_usd_simulated": 0.008298
+      },
+      "D": {
+        "candidates": [
+          {
+            "restaurant": "Mai Hương Restaurant - Nha Trang",
+            "group": "main",
+            "dishes": [
+              "ARK CLAM",
+              "Cơm Chiên Hải Sản",
+              "CRAB",
+              "LẨU CÁ MÚ NẤU CHUA",
+              "LẨU CÁ MÚ NẤU NGÓT",
+              "LẨU GHẸ",
+              "LẨU THÁI HẢI SẢN",
+              "MANTIS SHRIMP",
+              "Mì Xào Hải Sản",
+              "MIẾN XÀO GHẸ",
+              "MỰC TƯƠI CHIÊN GIÒN",
+              "OYSTER",
+              "Prawn",
+              "RAZOR CLAM",
+              "SALAD CÁ NGỪ",
+              "SALMON WITH PASSION FRUIT SAUCE",
+              "SEAFOOD STEAMED WITH MUSHROOMS",
+              "Shrimp Tempura",
+              "SLIPPER LOBSTER",
+              "SPINY LOBSTER",
+              "SQUID",
+              "TÔM [person redacted]"
+            ]
+          },
+          {
+            "restaurant": "Nhà hàng hải sản JJ Seafood",
+            "group": "main",
+            "dishes": [
+              "Cá chim nướng mọi",
+              "Cá mú nướng mọi",
+              "Mực cơm chiên giòn",
+              "Mực cơm nướng mọi",
+              "Mực cơm nướng muối ớt",
+              "Mực lá hấp hành",
+              "Mực lá nướng mọi",
+              "Mực lá nướng muối ớt",
+              "Mực lá sốt chanh + ớt xanh",
+              "Mực lá xào sa tế",
+              "Nghêu hải còi hấp mộc",
+              "Nghêu hải còi hấp Thái",
+              "Nghêu hải còi xào sa tế",
+              "Ốc hương hấp sả",
+              "Ốc hương nướng mọi",
+              "Ốc hương rang muối tuyết",
+              "Ốc hương xào bơ tỏi",
+              "Sò điệp nướng mỡ hành",
+              "Sò điệp nướng phô mai Mozza",
+              "Tôm sú nướng muối ớt xanh"
+            ]
+          },
+          {
+            "restaurant": "Luong Son Cang Restaurant",
+            "group": "main",
+            "dishes": [
+              "Cà Ri Tôm",
+              "Cháo Hải Sản",
+              "Cháo Hàu",
+              "Cháo Mực",
+              "Cháo Nghêu",
+              "Cháo Tôm",
+              "Cơm Chiên Hải Sản",
+              "Cua xanh [person redacted] cháy tỏi",
+              "Cua xanh [person redacted] hấp gừng",
+              "Cua xanh [person redacted] ram me",
+              "Cua Xanh [person redacted] Bơ Tỏi",
+              "Cua xanh [person redacted] sốt cay Việt Nam",
+              "Cua Xanh [person redacted] Singapore",
+              "Cua Xanh [person redacted] Tiêu Đen",
+              "Cua Xanh [person redacted] Trứng Muối",
+              "Cua xanh [person redacted] xào hành gừng",
+              "Giò Quay Tôm",
+              "Mì Xào Hải Sản",
+              "Miến xào cua xanh [person redacted] đặc biệt",
+              "Phô Mai Tôm",
+              "Salad Chà Tôm",
+              "Tôm thẻ nướng muối ớt",
+              "Tôm thẻ sốt bơ tỏi",
+              "Tôm thẻ sốt phô mai",
+              "Tôm thẻ sốt sa tế",
+              "Tôm thẻ sốt tiêu",
+              "Tôm thẻ sốt trứng muối"
+            ]
+          },
+          {
+            "restaurant": "I Restaurant",
+            "group": "main",
+            "dishes": [
+              "Baked oysters",
+              "Cơm chiên cá hồi Rong biển",
+              "Cơm chiên thịt ghẹ",
+              "Cua gạch sốt bơ tỏi",
+              "Cua gạch sốt me",
+              "Cua gạch sốt trứng muối",
+              "Gỏi hải sản",
+              "Gỏi mực chua cay",
+              "Gỏi ốc ngũ sơn",
+              "Gỏi sứa",
+              "Gỏi tôm đất thái",
+              "Mực đốt thổ đá",
+              "Nghêu hấp sả",
+              "Nộm sứa nha trang",
+              "Ốc hương sốt bơ tỏi",
+              "Ốc hương sốt trứng muối",
+              "Stir fried glass noodles with crab roe",
+              "Súp hải sản",
+              "Tôm đất nướng xiên",
+              "Tôm hấp muối hạt",
+              "Tôm hùm nướng bơ tỏi",
+              "Tôm sốt thái",
+              "Tuna salad"
+            ]
+          },
+          {
+            "restaurant": "Quán Hải Sản Thanh [person redacted]",
+            "group": "main",
+            "dishes": [
+              "Cháo hải sản",
+              "Cháo hàu",
+              "Cơm Chiên Hải Sản",
+              "Cơm Chiên Tôm",
+              "Gỏi Hải Sản",
+              "Gỏi Hải Sản Rong Nho",
+              "Gỏi Mực",
+              "Gỏi Ốc Đụn (nón)",
+              "Gỏi Sứa",
+              "Gỏi Tôm",
+              "Gỏi Tôm Thái",
+              "Lẩu Cá Chim",
+              "Lẩu Cá Mú",
+              "Lẩu Hải Sản",
+              "Lẩu Mực Lá",
+              "Lẩu Tôm",
+              "Mì Xào Hải Sản",
+              "Mì Xào Mực Lá",
+              "Mì Xào Tôm",
+              "Mực Lá Hấp Gừng",
+              "Mực Măm Nhi",
+              "Mực Mắm Nhĩ",
+              "Ốc móng tay xào rau muống",
+              "Sứa Mắm Nhi",
+              "Sứa Mắm Nhĩ",
+              "Súp Ghẹ, Hải Sản",
+              "Tôm Mắm Nhi",
+              "Tôm Mắm Nhĩ"
+            ]
+          }
+        ],
+        "proposed": 5,
+        "presel_ms": 252.2,
+        "total_simulated_ms": 232.91,
+        "provider_request_bytes": 20829,
+        "input_token_estimate": 5616,
+        "simulated_output_tokens": 189,
+        "estimated_usd_simulated": 0.006561
+      },
+      "removed": [
+        "NHÀ HÀNG CẢM [person redacted]",
+        "Bánh Canh [person redacted] Miền Biển - CN2 Thái Nguyên",
+        "Nem Nướng A Long"
+      ],
+      "added": [],
+      "historical_dishes": [],
+      "historical_actual_output_tokens": null
+    }
+  ],
+  "historical_dishes": {
+    "count": 129,
+    "counts": {
+      "restaurant_not_selected": 30,
+      "kept": 99
+    }
+  }
+}

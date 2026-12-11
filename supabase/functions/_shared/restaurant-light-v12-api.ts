@@ -1,5 +1,6 @@
 import { prepare, providerRequest, readSearch, results, searchIdentity, validatedChoices, version, type Catalogue, type V12InputFormat } from './restaurant-light-v12.ts'
 import type { CatalogueRead } from './restaurant-light-v12-catalogue.ts'
+import { lightV12DCache } from './restaurant-light-v12-d.ts'
 
 type Audience = {kind:'home'; organization:string} | {kind:'helpeat'}
 type Identity = {user:string; scope:string; organization:string | null}
@@ -16,6 +17,7 @@ type Options = {
   testInputFormat?:V12InputFormat
   testConciseReason?:boolean
   testCatalogueV14?:boolean
+  testSpecialtyD?:boolean
   publicHelpeat?:boolean
   recordTiming?:(value:Record<string,unknown>)=>void
   prices?:{input:number; cached:number; output:number}
@@ -47,9 +49,11 @@ export function restaurantV12Handler(options: Options) {
   const http = options.http ?? fetch
   const now = options.now ?? (()=>new Date())
   const v14 = options.publicHelpeat === true || options.channel === 'test' && options.testCatalogueV14 === true
+  const specialtyD = !options.publicHelpeat && v14 && options.channel==='test' && options.testSpecialtyD===true
   const format = v14 ? 'compact_v1' : options.channel === 'test' ? options.testInputFormat : undefined
   const conciseReason = options.channel === 'test' && options.testConciseReason === true
-  const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null, v14 ? 'menu-v14-c-3' : null].filter(Boolean).join(':')
+  const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null,
+    v14 ? specialtyD ? lightV12DCache : 'menu-v14-c-3' : null].filter(Boolean).join(':')
   const headers = {'Access-Control-Allow-Origin':options.origin ?? 'https://ngpcao-spec.github.io',
     'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization,apikey,x-client-info,content-type',
     'Cache-Control':'no-store','Vary':'Origin',
@@ -118,7 +122,7 @@ export function restaurantV12Handler(options: Options) {
         trace ? read=>{catalogueRead=read} : undefined)
       const preparationStarted = performance.now()
       const p = prepare(catalogue,search,search.visitDateTime ? received : now(),raw.client,v14?'menu_v14':'legacy',
-        {refined:v14})
+        {refined:v14,specialtyD})
       stage('preselection_ms',preparationStarted)
       visit = p.visit.display
       audit.candidates = p.candidates.map(c=>c.card.id)
