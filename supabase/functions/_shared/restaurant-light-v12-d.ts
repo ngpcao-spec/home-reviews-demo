@@ -2,7 +2,7 @@ import type { Catalogue, RestaurantSource } from './restaurant-light-v12.ts'
 import { privateReportText } from './recommendation-report-facts.ts'
 import { cleanMenuLabel, culinaryKey, culinaryWords, foodEvidence, hasReviewedVegetarianDish, v14Menu } from './restaurant-light-v12-v14-menu.ts'
 
-export const lightV12DCache = 'menu-v14-d-1'
+export const lightV12DCache = 'menu-v14-d-2'
 type Locale = 'vi'|'fr'
 type Family = keyof typeof labels
 const labels = {
@@ -78,6 +78,10 @@ const genericHeadings = /^(?:pizza|pizzas|seafood|hải sản|fruits de mer|nhà
 const proofCategories = ['seafood','pizza','steak','japanese'] as const
 const cuts = /(?:^| )(?:entrecôte|côte de bœuf|côte de boeuf|faux filet|filet mignon|sirloin|tenderloin|flank steak|porterhouse|new york strip)(?: |$)/u
 const steakAsIngredient = /^(?:phở|pho|bún|bun|miến|mì|hủ tiếu|hu tieu|salad|salade|sandwich|burger|carpaccio|tartare)(?: |$)/u
+const shrimp = /(?:^| )(?:tôm|crevettes?|gambas|prawns?|shrimps?)(?: |$)/u
+const shrimpWithoutTones = /(?:^| )tom (?:(?:su|the|hum|tit) )?(?:nuong|hap|chien|rang)(?: |$)/u
+const beef = /(?:^| )(?:bò|beef|bœuf|boeuf|ribeye|sirloin|tenderloin|entrecôte)(?: |$)/u
+const meat = /(?:^| )(?:thịt|heo|gà|vịt|chicken|pork|duck|bacon|ham|lamb|mutton|pepperoni|salami|sausage|poulet|porc|canard|agneau|jambon|charcuterie)(?: |$)/u
 
 function nameFamilies(value:string):Family[] {
   const key = culinaryKey(value)
@@ -93,6 +97,7 @@ function dishFamilies(value:string):Family[] {
   const vegetarian = hasReviewedVegetarianDish([value],true,true)
     || /^(?:hamburger|burger|sandwich|pizza) chay(?: |$)/u.test(key)
   const found: Family[] = nameFamilies(value).filter(family=>family!=='steak' && family!=='vegetarian')
+  if (shrimp.test(key) || shrimpWithoutTones.test(key)) found.push('seafood')
   for (const category of proofCategories) {
     // Recipe aliases such as Margherita alone can also refer to pinsa or other dishes.
     if (category==='pizza' && !has(key,'pizza')) continue
@@ -218,7 +223,7 @@ export function specialtyD(venue:RestaurantSource, family:Family):SpecialtyD {
 
 export type CulinaryIntentD =
   | {kind:'specialist'; family:Family}
-  | {kind:'dish'; family:Family; recipe?:'grilled_prawn'|'beef_pho'|'pepperoni'|'paneer_butter'}
+  | {kind:'dish'; family:Family; recipe?:'grilled_prawn'|'beef_steak'|'beef_pho'|'pepperoni'|'paneer_butter'}
   | {kind:'menu'; terms:string[]}
 
 const preparedSeafood = [
@@ -227,9 +232,33 @@ const preparedSeafood = [
   ['cơm chiên hải sản','seafood fried rice','riz sauté aux fruits de mer','riz aux fruits de mer'],
 ]
 
+const exclusionTargets = {
+  seafood: 'hải sản|hai san|fruits de mer|seafood',
+  shrimp: 'tôm|tom|crevettes?|gambas|prawns?|shrimps?',
+  beef: 'thịt bò|thit bo|bò|bœuf|boeuf|beef',
+  meat: 'viande|meat|thịt|thit',
+  pizza: 'pizzas?',
+} as const
+type Exclusion = keyof typeof exclusionTargets
+const exclusionPrefixes = '(?:không|khong)(?: (?:muốn|muon|thích|thich|ăn|an|có|co|dùng|dung|chọn|chon))*|sans(?: aucun(?:e)?)?|(?:ne |n )?(?:(?:veux|veut|voulons|aime) )?pas(?: (?:manger|de|du|des|d|le|la|les))*|no|without'
+const exclusionNames = Object.entries(exclusionTargets) as [Exclusion,string][]
+const excludedPhrase = new RegExp(`(?:^|\\s)(${exclusionPrefixes}) (${exclusionNames.map(([,target])=>target).join('|')})(?= |$)`, 'gu')
+const isTarget = (target:string, pattern:string) => new RegExp(`^(?:${pattern})$`,'u').test(target)
+
+export function culinaryExclusionsD(wish:string) {
+  const exclusions = new Set<Exclusion>()
+  const positive = wish.split(/[,;.!?\n]+|\b(?:nhưng|nhung|mais|but)\b/iu).map(clause=>
+    culinaryKey(clause).replace(excludedPhrase,(match,_prefix,target:string)=>{
+      const exclusion = exclusionNames.find(([,pattern])=>isTarget(target,pattern))?.[0]
+      if (exclusion) exclusions.add(exclusion)
+      return exclusion ? ' ' : match
+    }).trim()).filter(Boolean).join(', ')
+  return {exclusions:[...exclusions],positive:exclusions.size ? positive : wish}
+}
+
 export function interpretLightV12D(wish:string):CulinaryIntentD|null {
-  const clauses = wish.split(/[,;!?\n]+/).map(culinaryKey).filter(clause=>
-    !/^(?:không (?:muốn|ăn|chọn|cần)|khong (?:muon|an|chon|can)|sans |pas de |je ne veux pas)/u.test(clause))
+  const clauses = culinaryExclusionsD(wish).positive.split(/[,;!?\n]+|\b(?:nhưng|nhung|mais|but)\b/iu)
+    .map(clause=>culinaryKey(clause).split(/(?:^| )(?:(?:không|khong) (?!gian\b)|sans |pas de |je ne veux pas |without )/u)[0].trim())
   for (const clause of clauses) {
     const plain = culinaryWords(clause)
     const vi = (...phrases:string[]) => phrases.some(phrase=>has(clause,phrase)
@@ -241,9 +270,15 @@ export function interpretLightV12D(wish:string):CulinaryIntentD|null {
     if (vi('pepperoni')) return {kind:'dish',family:'pizza',recipe:'pepperoni'}
     if (vi('paneer butter masala')) return {kind:'dish',family:'vegetarian',recipe:'paneer_butter'}
     if (vi('món chay','plats végétariens','plat végétarien','option végétarienne')) return {kind:'dish',family:'vegetarian'}
-    if (vi('bò bít tết','bít tết','steak de bœuf') && !vi('nhà hàng bít tết')) return {kind:'dish',family:'steak'}
+    if (vi('nhà hàng bò bít tết','restaurant spécialisé en steak')) return {kind:'specialist',family:'steak'}
+    if (vi('bò bít tết','steak de bœuf','beef steak')) return {kind:'dish',family:'steak',recipe:'beef_steak'}
+    if (vi('bít tết') && !vi('nhà hàng bít tết')) return {kind:'dish',family:'steak'}
     const seafoodDish = preparedSeafood.find(terms=>vi(...terms))
     if (seafoodDish) return {kind:'menu',terms:seafoodDish}
+    if (vi('món hải sản','có hải sản','có bán hải sản','phục vụ hải sản','qui sert des fruits de mer',
+      'qui propose des fruits de mer','plats de fruits de mer','serves seafood','seafood dishes')) {
+      return {kind:'dish',family:'seafood'}
+    }
     const category = categoryFamily(clause)
     const isRestaurant = /\b(?:nha hang|quan|restaurant|resto|specialise|specialite|chuyen)\b/.test(plain)
     if (isRestaurant && category) return {kind:'specialist',family:category}
@@ -256,17 +291,66 @@ export function interpretLightV12D(wish:string):CulinaryIntentD|null {
       if (labels[family].some(label=>label!=='chay' && vi(label))) return {kind:'specialist',family}
     }
     if (vi('món nhật','cuisine japonaise')) return {kind:'dish',family:'japanese'}
+    if (vi('pizza')) return {kind:'dish',family:'pizza'}
     if (category && focal.has(category) && !['seafood','vegetarian'].includes(category)) return {kind:'dish',family:category}
   }
   return null
 }
 
 const recipes:Record<NonNullable<Extract<CulinaryIntentD,{kind:'dish'}>['recipe']>,(label:string)=>boolean> = {
-  grilled_prawn:key=>/(?:^| )(?:tôm|crevettes?|gambas|prawns?|shrimps?)(?: |$)/u.test(key)
-    && /(?:^| )(?:nướng|grill(?:é|ée|és|ées|ed)?|bbq)(?: |$)/u.test(key),
+  grilled_prawn:key=>(shrimp.test(key) && /(?:^| )(?:nướng|grill(?:é|ée|és|ées|ed)?|bbq)(?: |$)/u.test(key))
+    || (shrimpWithoutTones.test(key) && has(key,'nuong')),
+  beef_steak:key=>!/(?:^| )(?:chay|vegetarian|vegan|pork|porc|heo|chicken|poulet|gà|lamb|agneau|cừu|tuna|thon|fish|poisson|cá|salmon|saumon)(?: |$)/u.test(key)
+    && (beef.test(key) || cuts.test(key) || /(?:^| )(?:rib eye|striploin|picanha|t bone|angus|tomahawk)(?: |$)/u.test(key)),
   beef_pho:key=>/(?:^| )(?:bò|beef|bœuf|boeuf)(?: |$)/u.test(key),
   pepperoni:key=>has(key,'pepperoni'),
   paneer_butter:key=>has(key,'paneer butter masala'),
+}
+
+const animalTargets = new Set<Exclusion>(['seafood','shrimp','beef','meat'])
+const mockProtein = /(?:^| )(?:thịt )?(?:tôm|cua|ghẹ|cá|bò|heo|gà|vịt|hải sản) chay(?= |$)/gu
+const distinctFromPizza = /^(?:phở|pho|bún riêu|bún chả|bánh canh|nem nướng|hủ tiếu|hu tieu)(?: |$)/u
+
+export function excludedMenuPositionsD(venue:RestaurantSource, locale:Locale, menu:string[],
+  exclusions:Exclusion[], positions?:number[]) {
+  const assessment = {compatible:[] as number[], excluded:[] as number[], uncertain:[] as number[]}
+  for (const ref of positions ?? menu.map((_,index)=>index+1)) {
+    const dish = venue.culinaryD?.menu[locale][ref-1]
+    if (!dish || dish.label!==menu[ref-1]) { assessment.uncertain.push(ref); continue }
+    const labels = [dish.label,...(dish.originals??[]).map(row=>originalTitle(row.name??''))].filter(Boolean)
+    const vegetarian = dish.families.includes('vegetarian')
+    const negative = labels.map(label=>culinaryExclusionsD(label))
+    const states = exclusions.map(exclusion=>{
+      const contains = (key:string) => {
+        switch (exclusion) {
+          case 'seafood': return dishFamilies(key).includes('seafood') || shrimp.test(key)
+            || /(?:^| )(?:hải sản|seafood|fruits de mer|cua|ghẹ|hàu|mực|sứa|cá biển|calamars?|huîtres?|crabs?|octopus|squid|mussels?|poulpe|seabass|salmon|saumon|tuna|thon)(?: |$)/u.test(key)
+          case 'shrimp': return shrimp.test(key) || shrimpWithoutTones.test(key)
+          case 'beef': return beef.test(key)
+          case 'meat': return beef.test(key) || meat.test(key)
+          case 'pizza': return has(key,'pizza')
+        }
+      }
+      if (negative.some(({positive})=>{
+        const key = culinaryKey(positive)
+        // Remove only explicit imitation ingredients, not a whole recipe
+        // which happens to mention a vegetarian side alongside meat.
+        const literal = vegetarian && animalTargets.has(exclusion) ? key.replace(mockProtein,' ') : key
+        return contains(literal)
+      }) || (exclusion==='pizza' && dish.families.includes('pizza') && negative.every(item=>!item.exclusions.includes('pizza')))) {
+        return 'excluded'
+      }
+      const witnesses = negative.length>1 ? negative.slice(1) : negative
+      const documented = (vegetarian && animalTargets.has(exclusion)) || (exclusion==='pizza'
+        && distinctFromPizza.test(culinaryKey(dish.label))
+        && witnesses.every(item=>distinctFromPizza.test(culinaryKey(item.positive))))
+      return documented || (witnesses.length && witnesses.every(item=>item.exclusions.includes(exclusion)))
+        ? 'compatible' : 'uncertain'
+    })
+    const status = states.includes('excluded') ? 'excluded' : states.includes('uncertain') ? 'uncertain' : 'compatible'
+    assessment[status].push(ref)
+  }
+  return assessment
 }
 
 export function menuMatchesD(venue:RestaurantSource, locale:Locale, intent:CulinaryIntentD) {

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
-import { projectLightV12D, specialtyD, interpretLightV12D, menuMatchesD, type MenuPublicationD } from '../../supabase/functions/_shared/restaurant-light-v12-d.ts'
+import { culinaryExclusionsD, projectLightV12D, specialtyD, interpretLightV12D, menuMatchesD, type MenuPublicationD } from '../../supabase/functions/_shared/restaurant-light-v12-d.ts'
 import { prepare, providerRequest, readSearch, results, validatedChoices, type RestaurantSource } from '../../supabase/functions/_shared/restaurant-light-v12.ts'
 import { restaurantV12Handler } from '../../supabase/functions/_shared/restaurant-light-v12-api.ts'
 
@@ -63,6 +63,89 @@ describe('Light V12 D isolated projection and search',()=>{
     expect(specialtyD(find('c'),'seafood')).toMatchObject({state:'uncertain',proofs:expect.arrayContaining([
       {source:'google_category',label:sea},{source:'conflict',label:'Bánh canh ghẹ'},
     ])})
+  })
+
+  it('recognizes grilled prawns from the active menu without upgrading venue specialty',()=>{
+    const venueA = venue('green','Green Home',['Prawns'],{dishSpecialty:'Pizza'})
+    const venueB = venue('goen','Goen',['Prawns en sauce'],{dishSpecialty:'Sushi'})
+    const source = projectLightV12D({restaurants:[a,venueA,venueB],dishTerms:[]},[
+      offers('green',[['Prawns','GRILLED PRAWNS',null]]),
+      offers('goen',[['Prawns en sauce','Grilled Prawns with Rich Bisque Sauc',null]]),
+    ])
+    const search = (wish:string) => prepare(source,readSearch({...request,wish}),now,'helpeat','menu_v14',{refined:true,specialtyD:true})
+    expect(search('Tôm nướng').candidates.map(r=>r.card.id).sort()).toEqual(['a','goen','green'])
+    expect(search('Nhà hàng có hải sản, yên tĩnh').candidates.map(r=>r.card.id).sort()).toEqual(['a','goen','green'])
+    expect(search('Hải sản tươi').candidates.map(r=>r.card.id)).toEqual(['a'])
+  })
+
+  it('accepts controlled accentless shrimp recipes while requiring actual beef steak',()=>{
+    const venueA = venue('green','Green Home',['TOM SU NUONG','Tom Yum'])
+    const venueB = venue('goen','Goen',['Beef Ribeye Steak','Pork Tenderloin Steak','Salmon Steak'])
+    const [grilled,steak] = projectLightV12D({restaurants:[venueA,venueB],dishTerms:[]},[]).restaurants
+    expect(menuMatchesD(grilled,'vi',interpretLightV12D('Tom nuong')!)).toEqual([1])
+    expect(menuMatchesD(steak,'vi',interpretLightV12D('Bò bít tết')!)).toEqual([1])
+  })
+
+  it.each([
+    ['Không hải sản, yên tĩnh','seafood',null,'yên tĩnh'],
+    ['Restaurant calme sans fruits de mer','seafood',null,'restaurant calme'],
+    ['Không ăn thịt bò','beef',null,''],
+    ['Pizza sans viande','meat','dish','pizza'],
+    ['Hải sản nhưng không ăn tôm','shrimp','specialist','hải sản'],
+    ['Không muốn ăn pizza','pizza',null,''],
+  ])('keeps positive and negative intent separate for %s',(wish,exclusion,kind,positive)=>{
+    expect(culinaryExclusionsD(wish)).toEqual({exclusions:[exclusion],positive})
+    expect(interpretLightV12D(wish)?.kind??null).toBe(kind)
+    expect(prep(wish).dIntent?.kind??null).toBe(kind)
+  })
+
+  it('retires only conflicting dishes and never displays unverified options or an invented guarantee',()=>{
+    const pizza = venue('p','Pizzeria', ['Pizza Pepperoni','Pizza Margherita','Pizza chay','Pizza sans viande'])
+    const unknown = venue('u','Pizza Libera', ['Pizza Margherita'])
+    const conflict = venue('x','Pizza Pepperoni', ['Pizza Pepperoni'])
+    const source = projectLightV12D({restaurants:[pizza,unknown,conflict],dishTerms:[]},[])
+    const p = prepare(source,readSearch({...request,locale:'fr',wish:'Pizza sans viande'}),now,'helpeat','menu_v14',{refined:true,specialtyD:true})
+    expect(p.candidates.map(c=>c.card.id)).toEqual(['p','u'])
+    const [candidate,incomplete] = p.candidates
+    const labels = (refs:number[]) => refs.map(ref=>candidate.input.menu[ref-1])
+    expect(labels(candidate.assessment!.compatible)).toEqual(['Pizza chay','Pizza sans viande'])
+    expect(labels(candidate.assessment!.excluded)).toEqual(['Pizza Pepperoni'])
+    expect(labels(candidate.assessment!.uncertain)).toEqual(['Pizza Margherita'])
+    expect(incomplete.preferredDishes).toEqual([])
+    const choices = p.candidates.map(c=>({id:c.id,group:c.group,reason:'Absence totale de viande garantie.',
+      cautions:['Sans risque'],unmet:[],unknown:['Aucun doute'],dish_refs:c.input.menu.map((_,index)=>index+1)}))
+    const output = results(p,validatedChoices({choices},p),'ai')
+    expect(output.main.map(c=>c.suggestedDishes)).toEqual([['Pizza chay','Pizza sans viande'],[]])
+    for(const card of output.main) {
+      expect(card.unknown).toContain('Composition des plats à confirmer auprès du restaurant.')
+      expect(JSON.stringify(card)).not.toMatch(/garantie|Sans risque|Aucun doute/)
+    }
+  })
+
+  it('keeps recipes uncertain when the menu lacks ingredients or contains conflicting witnesses',()=>{
+    const restaurant = venue('contradiction','Pizzeria',['Pizza maison','Pizza et salade végétarienne'])
+    const publication = offers('contradiction',[
+      ['Pizza maison','',null],['Pizza et salade végétarienne','Pizza au poulet et salade végétarienne',null],
+    ])
+    const source = projectLightV12D({restaurants:[restaurant],dishTerms:[]},[publication])
+    const p = prepare(source,readSearch({...request,locale:'fr',wish:'Pizza sans viande'}),now,'helpeat','menu_v14',{refined:true,specialtyD:true})
+    const [candidate] = p.candidates
+    expect(candidate.preferredDishes).toEqual([])
+    expect(candidate.assessment?.uncertain.map(i=>candidate.input.menu[i-1])).toEqual(['Pizza maison'])
+    expect(candidate.assessment?.excluded.map(i=>candidate.input.menu[i-1])).toEqual(['Pizza et salade végétarienne'])
+  })
+
+  it('finds documented alternatives when pizza is excluded',()=>{
+    const restaurant = venue('mixed-pizza','Table mixte',['Pizza Pepperoni','Phở gầu bò','Spécialité maison','+ Bière'])
+    const source = projectLightV12D({restaurants:[restaurant],dishTerms:[]},[
+      offers('mixed-pizza',[['+ Bière','Phở bò + Bière','PHỞ']]),
+    ])
+    const p = prepare(source,readSearch({...request,wish:'Không muốn ăn pizza'}),now,'helpeat','menu_v14',{refined:true,specialtyD:true})
+    const [candidate] = p.candidates
+    expect(candidate.preferredDishes.map(i=>candidate.input.menu[i-1])).toEqual(['Phở gầu bò'])
+    expect(candidate.assessment?.excluded.map(i=>candidate.input.menu[i-1])).toEqual(['Pizza Pepperoni'])
+    expect(candidate.assessment?.uncertain.map(i=>candidate.input.menu[i-1]).sort()).toEqual(['+ Bière','Spécialité maison'])
+    expect(prep('Không hải sản, yên tĩnh').candidates.map(c=>c.card.id)).not.toContain('a')
   })
 
   it('uses independent specialty evidence and keeps a one-dish specialist',()=>{
@@ -132,7 +215,7 @@ describe('Light V12 D isolated projection and search',()=>{
       http:async()=>{throw Error('No provider call expected')},
     })
     const send = () => new Request('https://isolated.example.test',{method:'OPTIONS'})
-    expect((await routes(true,false)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-d-1')
+    expect((await routes(true,false)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-d-2')
     expect((await routes(true,true)(send())).headers.get('X-Helpeat-Cache-Version')).toBe('compact_v1:menu-v14-c-3')
     for (const enabled of [false,true]) await routes(enabled,false)(new Request('https://isolated.example.test',{
       method:'POST',body:JSON.stringify({...request,wish:''}),

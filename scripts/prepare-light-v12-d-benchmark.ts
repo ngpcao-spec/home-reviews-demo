@@ -48,27 +48,26 @@ const referenceResponse = (p:PreparedV12) => {
   }))},p)
   return choices ? results(p,choices,'fixture') : results(p,null,'fixture')
 }
-const noCuisine = [
-  {wish:'',locale:'vi',party:2,expectEqual:true},
-  {wish:'yên tĩnh, có máy lạnh',locale:'vi',party:2,expectEqual:true},
-  {wish:'quán cho 4 người, có phòng riêng',locale:'vi',party:4,expectEqual:true},
-  {wish:'Restaurant calme avec une terrasse',locale:'fr',party:2,expectEqual:true},
-  {wish:'bonne ambiance, terrasse ouverte',locale:'fr',party:2,expectEqual:true},
-  {wish:'sans fruits de mer, calme',locale:'fr',party:2,expectEqual:true},
-  {wish:'quán yên tĩnh, không ăn hải sản',locale:'vi',party:2,expectEqual:true},
-  {wish:'không hải sản, yên tĩnh',locale:'vi',party:2,expectEqual:false},
-  {wish:'Restaurant calme sans fruits de mer',locale:'fr',party:2,expectEqual:false},
-] as const
-const checks = noCuisine.map(row=>{
+const checks = ([
+  {wish:'',locale:'vi',party:2},
+  {wish:'yên tĩnh, có máy lạnh',locale:'vi',party:2},
+  {wish:'quán cho 4 người, có phòng riêng',locale:'vi',party:4},
+  {wish:'Restaurant calme avec une terrasse',locale:'fr',party:2},
+  {wish:'bonne ambiance, terrasse ouverte',locale:'fr',party:2},
+  {wish:'sans fruits de mer, calme',locale:'fr',party:2,exclusion:'seafood'},
+  {wish:'quán yên tĩnh, không ăn hải sản',locale:'vi',party:2,exclusion:'seafood'},
+  {wish:'không hải sản, yên tĩnh',locale:'vi',party:2,exclusion:'seafood'},
+  {wish:'Restaurant calme sans fruits de mer',locale:'fr',party:2,exclusion:'seafood'},
+] as const).map(row=>{
   const {plans,requests}=providers(row.wish,row.locale,row.party)
   const requestEqual=json(requests[0])===json(requests[1])
   const rankingEqual=json(plans[0].candidates.map(x=>[x.card.id,x.group]))===json(plans[1].candidates.map(x=>[x.card.id,x.group]))
   const responseEqual=json(referenceResponse(plans[0]))===json(referenceResponse(plans[1]))
-  assert.equal(requestEqual,row.expectEqual,row.wish)
-  assert.equal(rankingEqual,row.expectEqual,row.wish)
-  assert.equal(responseEqual,row.expectEqual,row.wish)
+  assert.equal(plans[1].dIntent,null,row.wish)
+  if ('exclusion' in row) assert.deepEqual(plans[1].dExclusions,[row.exclusion],row.wish)
+  else assert.ok(requestEqual && rankingEqual && responseEqual,row.wish)
   return {wish:row.wish,language:row.locale,party:row.party,request_equal:requestEqual,ranking_equal:rankingEqual,
-    simulated_response_equal:responseEqual,intent_d:plans[1].dIntent,candidates:plans.map(p=>p.candidates.length)}
+    simulated_response_equal:responseEqual,intent_d:plans[1].dIntent,exclusions_d:plans[1].dExclusions,candidates:plans.map(p=>p.candidates.length)}
 })
 mkdirSync(privateDirectory,{recursive:true})
 const manifest = profiles.map(({wish,purpose},i)=>{

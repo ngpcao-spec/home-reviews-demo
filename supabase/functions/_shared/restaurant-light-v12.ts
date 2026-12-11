@@ -8,7 +8,7 @@ import { privateReportText } from './recommendation-report-facts.ts'
 import { compactProviderInput } from './restaurant-light-v12-compact.ts'
 import { ambiguousPlainCulinaryWords, cleanMenuLabel, culinaryKey, culinaryWords, foodEvidence, foodTiers, hasReviewedVegetarianDish, hasVegetarianDish, hasVietnameseVegetarianPhrase, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
 import { candidatesWithDocumentedWishes, compareRelatedMenus, cuisineGroups, mergeCautions, relatedMenuLabels, relevantCautions, variedDiscovery } from './restaurant-light-v12-v14-refined.ts'
-import { interpretLightV12D, menuMatchesD, specialtyD, type CulinaryIntentD, type CulinaryProjectionD } from './restaurant-light-v12-d.ts'
+import { culinaryExclusionsD, excludedMenuPositionsD, interpretLightV12D, menuMatchesD, specialtyD, type CulinaryIntentD, type CulinaryProjectionD } from './restaurant-light-v12-d.ts'
 
 export const version = 'recommendation-ai-light-v12'
 const recommendationLimits = {
@@ -340,14 +340,17 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
   const menus = audience === 'helpeat' && format === 'menu_v14'
     ? new Map(catalogue.restaurants.map(r=>[r.id,v14Menu(r,search.locale,safeText,accentSensitive)])) : undefined
   const refined = Boolean(menus && simulation.refined)
-  const intent = interpret(search,catalogue,menus,accentSensitive)
   const versionD = refined && simulation.specialtyD===true
+  const culinaryWish = versionD ? culinaryExclusionsD(search.wish) : {exclusions:[],positive:search.wish}
+  const dExclusions = culinaryWish.exclusions
+  const intent = interpret({...search,wish:culinaryWish.positive},catalogue,menus,accentSensitive)
   const termKeys = versionD ? intent.soft.dish.filter(dish=>!intent.soft.categories.includes(v14Category(dish.label,true)))
     .flatMap(dish=>[dish.key,dish.label]) : []
   const dIntent: CulinaryIntentD|null = versionD
-    ? interpretLightV12D(search.wish) ?? (termKeys.length?{kind:'menu',terms:uniq(termKeys)}:null) : null
+    ? interpretLightV12D(culinaryWish.positive) ?? (termKeys.length?{kind:'menu',terms:uniq(termKeys)}:null) : null
+  const dCulinary = dIntent!==null || dExclusions.length>0
   const sought = dIntent!==null || intent.soft.dish.length > 0 || intent.soft.categories.length > 0
-  const discovery = !sought && !intent.desires.length
+  const discovery = !sought && !intent.desires.length && !dExclusions.length
   const plantBased = intent.soft.categories.includes('vegetarian')
     || intent.desires.some(wish=>wish.expected && ['vegetarian_options','vegan_options'].includes(wish.feature))
   const zones = uniq(catalogue.restaurants.flatMap(r=>list(r.zones).slice(0,3))).sort()
@@ -366,11 +369,16 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
       raw.culinaryD?.menu[search.locale][ref-1]?.label===menu?.menu[ref-1]) : undefined
     if (dIntent && (dIntent.kind==='specialist'
       ? specialtyD(raw,dIntent.family).state!=='confirmed' : !dPositions?.length)) return []
+    const assessment = dExclusions.length ? excludedMenuPositionsD(raw,search.locale,menu?.menu ?? [],dExclusions,dPositions) : undefined
+    const conflictingSpecialty = dExclusions.some(exclusion=>
+      (exclusion==='seafood' || exclusion==='pizza') && specialtyD(raw,exclusion).state==='confirmed')
+    if (assessment && !assessment.compatible.length
+      && (conflictingSpecialty || (assessment.excluded.length && !assessment.uncertain.length))) return []
     const r = enrich(raw,audience==='helpeat')
     const reviewedMenu = simulation.verifyCulinaryEvidence || refined ? menu?.published : undefined
     const evidence = (query: typeof intent.soft) => foodEvidence(r,menu?.lookup ?? [],query,
       label=>v14Category(label,accentSensitive),reviewedMenu,refined,accentSensitive)
-    const documentedVegetarian = (versionD && raw.culinaryD?.menu[search.locale].some(item=>item.families.includes('vegetarian')))
+    const documentedVegetarian = (dCulinary && raw.culinaryD?.menu[search.locale].some(item=>item.families.includes('vegetarian')))
       || menu && (reviewedMenu
       ? hasReviewedVegetarianDish(menu.menu,refined,accentSensitive) : hasVegetarianDish(menu.menu.map(words)))
     const wishState = (wish: Wish, strict = false) => {
@@ -395,9 +403,10 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
     const related = refined && sought ? relatedMenuLabels(intent.soft.categories,menu?.published ?? [],accentSensitive) : []
     const declaredCuisines = refined ? list(r.cuisines) : []
     const cuisines = refined ? cuisineGroups(declaredCuisines,r.specialties,menu?.published ?? [],accentSensitive) : []
-    return [{ r,hours,distance,match,statuses,confirmed,contradicted,groupFit,menu,proof,related,cuisines,declaredCuisines,dPositions,
+    return [{ r,hours,distance,match,statuses,confirmed,contradicted,groupFit,menu,proof,related,cuisines,declaredCuisines,dPositions,assessment,
       foodTier:evidenceIndex < 0 ? null : foodTiers[evidenceIndex] }]
   }).sort((a,b)=>b.match-a.match || b.confirmed-a.confirmed || a.contradicted-b.contradicted
+    || Number(Boolean(b.assessment?.compatible.length))-Number(Boolean(a.assessment?.compatible.length))
     || (b.r.score ?? -1)-(a.r.score ?? -1) || b.groupFit-a.groupFit
     || (a.distance ?? Infinity)-(b.distance ?? Infinity) || a.r.id.localeCompare(b.r.id))
   const uniqueVenues = new Set<string>()
@@ -494,11 +503,11 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
         evidenceDishes.add(name)
       }
     }
-    const preferredDishes = c.dPositions ?? (refined && evidenceDishes.size
+    const preferredDishes = c.assessment?.compatible ?? c.dPositions ?? (refined && evidenceDishes.size
       ? input.menu.flatMap((label,index)=>evidenceDishes.has(keyOf(label)) ? [index+1] : []) : []
     )
     return { id:ids.get(r.id)!, group, card, input, hoursTimezone:r.hours?.timezone, foodTier:c.foodTier, menuStats:c.menu,
-      alternativeEvidence:c.related,cuisines:c.cuisines,wishCoverage:coverage.includes(c),preferredDishes,
+      alternativeEvidence:c.related,cuisines:c.cuisines,wishCoverage:coverage.includes(c),preferredDishes,assessment:c.assessment,
       limitations: {unknown:labels('unknown'),unmet:labels('unmet')} }
   })
   const localArea = search.mode === 'gps' ? {mode:'around_me',radius_km:radius} : {mode:'area',zone:search.zone}
@@ -507,13 +516,14 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
   const foodMatches = menus ? available.flatMap(c=>c.proof && c.foodTier ? [{
     id:c.r.id,name:safeText(c.r.name),tier:c.foodTier,evidence:c.proof,
   }] : []) : undefined
-  return { search, visit, radius, zones, candidates, mainCount, altCount, limits, refined,versionD,dIntent,unresolved:intent.unresolved,
+  return { search, visit, radius, zones, candidates, mainCount, altCount, limits, refined,versionD,dIntent,dExclusions,dCulinary,unresolved:intent.unresolved,
     foodEvidence:foodEvidenceByTier, foodMatches,
     eligibleCount:refined && !discovery ? uniqueRanked.filter(c=>isDirect(c)||isRelated(c)).length
       : audience==='helpeat'?uniqueRanked.length:candidates.length,
     input:{ engine:version, light_sheet:LIGHT_SHEET_VERSION, language:search.locale, wish:search.wish,
       party:search.party, meal:{mode:search.moment,local:visit.context,timezone:'Asia/Ho_Chi_Minh'},area:localArea,
       allocation:{main:mainCount,alternative:altCount},
+      ...(dExclusions.length ? {culinary_exclusions:dExclusions} : {}),
       ...(candidates.some(c=>c.input.report?.analyzed_at) ? {
         review_observations: 'These observations describe reviews analyzed as of each report date. They do not guarantee current conditions.',
       } : {}), candidates:candidates.map(c=>c.input) } }
@@ -529,7 +539,8 @@ export function providerRequest(p: PreparedV12, variant: 'sol' | 'terra' = 'sol'
     '\nGive one concise sentence explaining why this restaurant fits this request. Avoid repeating the score, distance or hours unless essential to the fit. Keep relevant cautions and material uncertainty in their dedicated fields.' : '')
     + (v14 ? '\nSuggest dishes using dish_refs: each is the one-based position in the selected restaurant’s m list, regardless of whether its value is a dictionary index or a literal label. Use only positions from that restaurant, without duplicates. Return [] if no suitable documented dish is available. A general menu label or category does not establish a dish. Include dish suggestions only through these references and never infer ingredients or availability.' : '')
     + (p.refined ? '\nExplain the documented link of each alternative to the request. Prefer the menu positions marked by dm and other dishes with a clear link to the wish. For an alternative with dm, start with a marked dish and explain the connection without treating a related cuisine as the requested cuisine. Include wish-related cautions marked by wc without repeating the same observation. Attribute review observations and treat listed live music as a venue feature with an unknown schedule.' : '')
-    + (p.dIntent ? '\nFor this culinary request, suggest only dish positions listed in dm. If dm is absent or empty, return an empty dish_refs list. A dish does not establish a venue specialty. A seafood listing or dish does not establish current freshness.' : '')
+    + (p.dCulinary ? '\nFor this culinary request, suggest only dish positions listed in dm. If dm is absent or empty, return an empty dish_refs list. A dish does not establish a venue specialty. A seafood listing or dish does not establish current freshness.' : '')
+    + (p.dExclusions.length ? '\nTreat culinary_exclusions as exclusions, never as positive cuisine requests. dm identifies options documented on the menu in relation to those exclusions; an unmarked dish has no such evidence. Do not assert ingredient absence or cross-contact safety.' : '')
   return {
     model:v14||variant==='terra'?'gpt-6.1-terra':RECOMMENDATION_AI_MODEL,
     reasoning:{effort:v14?'medium':variant==='terra'?'high':'low'},
@@ -560,21 +571,21 @@ export function validatedChoices(raw: unknown, p: PreparedV12): Choice[] | null 
     const cautions = summary(item.cautions), unknown = summary(item.unknown), unmet = summary(item.unmet)
     if (!cautions || !unknown || !unmet) return null
     const dishRefs = item.dish_refs
-    if (p.foodEvidence && !p.versionD && (!Array.isArray(dishRefs) || dishRefs.length > candidate.input.menu.length
+    if (p.foodEvidence && !p.dCulinary && (!Array.isArray(dishRefs) || dishRefs.length > candidate.input.menu.length
       || dishRefs.some(ref=>!Number.isSafeInteger(ref) || ref < 1 || ref > candidate.input.menu.length)
       || new Set(dishRefs).size !== dishRefs.length)) return null
     used.add(candidate.id)
     cleaned.push({id:candidate.id,group:candidate.group,reason:safeText(item.reason),cautions,unknown,unmet,
-      ...(p.foodEvidence ? {dish_refs:p.versionD ? checkedDishRefsD(dishRefs,candidate,p.dIntent!==null) : dishRefs} : {})})
+      ...(p.foodEvidence ? {dish_refs:p.dCulinary ? checkedDishRefsD(dishRefs,candidate) : dishRefs} : {})})
   }
   if (cleaned.filter(c=>c.group==='main').length > p.mainCount || cleaned.filter(c=>c.group==='alternative').length > p.altCount) return null
   return cleaned
 }
 
-function checkedDishRefsD(refs:unknown,candidate:PreparedV12['candidates'][number],strict:boolean) {
+function checkedDishRefsD(refs:unknown,candidate:PreparedV12['candidates'][number]) {
   if (!Array.isArray(refs)) return []
   return [...new Set<number>(refs.filter(ref=>Number.isSafeInteger(ref) && ref > 0 && ref <= candidate.input.menu.length
-    && (!strict || candidate.preferredDishes.includes(ref))))]
+    && candidate.preferredDishes.includes(ref)))]
 }
 
 export function results(p: PreparedV12, choices: Choice[] | null, source: string) {
@@ -591,9 +602,11 @@ export function results(p: PreparedV12, choices: Choice[] | null, source: string
       ...related.reviewIndices.map(index=>c.input.report!.negative[index].text)
         .map(text=>(p.search.locale === 'fr' ? 'Avis HOME Reviews · ' : 'Đánh giá HOME Reviews · ')+text),
     ] : []
-    const cautions = p.refined ? mergeCautions(documentedCautions,detail.cautions ?? []) : detail.cautions ?? []
-    const selectedDishes = p.versionD ? checkedDishRefsD(detail.dish_refs,c,p.dIntent!==null) : detail.dish_refs ?? []
-    const preferAlternative = !p.versionD && c.group==='alternative' && c.preferredDishes.length > 0 && selectedDishes.length > 0
+    const hasExclusion = p.dExclusions.length>0
+    const cautions = hasExclusion ? mergeCautions(documentedCautions,[])
+      : p.refined ? mergeCautions(documentedCautions,detail.cautions ?? []) : detail.cautions ?? []
+    const selectedDishes = p.dCulinary ? checkedDishRefsD(detail.dish_refs,c) : detail.dish_refs ?? []
+    const preferAlternative = !p.dCulinary && c.group==='alternative' && c.preferredDishes.length > 0 && selectedDishes.length > 0
     const relevantDishes = preferAlternative ? selectedDishes.filter(ref=>c.preferredDishes.includes(ref)) : []
     const replaced = preferAlternative && !relevantDishes.length
     const dishRefs = replaced ? c.preferredDishes.slice(0,1) : preferAlternative
@@ -601,6 +614,12 @@ export function results(p: PreparedV12, choices: Choice[] | null, source: string
       : selectedDishes
     const suggestedDishes = dishRefs.map(ref=>c.input.menu[ref-1])
     let reason = detail.reason ?? null
+    const composition = p.search.locale==='fr' ? 'Composition des plats à confirmer auprès du restaurant.'
+      : 'Cần xác nhận thành phần món ăn với nhà hàng.'
+    if (hasExclusion) {
+      reason = suggestedDishes.length ? (p.search.locale==='fr' ? 'Le menu documente les options indiquées.'
+        : 'Thực đơn có ghi các lựa chọn được gợi ý.') : composition
+    }
     if (reason && p.dIntent?.kind==='specialist' && p.dIntent.family==='seafood'
       && /\b(?:tuoi|frais|fraiche(?:s|ur)?|fresh(?:ness)?)\b/.test(words(reason))) {
       reason = p.search.locale==='fr' ? 'Établissement identifié comme spécialiste des fruits de mer.'
@@ -613,8 +632,8 @@ export function results(p: PreparedV12, choices: Choice[] | null, source: string
     }
     return { ...c.card, group:c.group, match:c.input.culinary_match, reason,
       ...(p.foodEvidence ? {suggestedDishes} : {}),
-      cautions,unknown:uniq([...c.limitations.unknown,...(detail.unknown ?? [])]),
-      unmet:uniq([...c.limitations.unmet,...(detail.unmet ?? [])]) }
+      cautions,unknown:uniq([...c.limitations.unknown,...(hasExclusion ? [composition] : detail.unknown ?? [])]),
+      unmet:uniq([...c.limitations.unmet,...(hasExclusion ? [] : detail.unmet ?? [])]) }
   })
   return { version,source,zones:p.zones,radius:p.radius,moment:p.visit.display,unresolved:p.unresolved,
     main:visible.filter(c=>c.group==='main'),alternatives:visible.filter(c=>c.group==='alternative'),
