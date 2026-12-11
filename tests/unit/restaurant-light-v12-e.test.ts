@@ -10,7 +10,7 @@ const report = {date:'2026-11-08T03:00:00Z',freshness:'corpus_changed'}
 const note = (text:string,category='ambiance') => ({text,category,reviews:1})
 const assess = (wish:string,source:Parameters<typeof compileCriterionProofsE>[0]) => {
   const criteria = criteriaE(wish).values
-  return assessCriteriaE(criteria,compileCriterionProofsE(source,criteria.map(c=>c.feature)),visit,now.toISOString())
+  return assessCriteriaE(criteria,compileCriterionProofsE(source,criteria.map(c=>c.feature)),visit)
 }
 const catalogue:Catalogue = {dishTerms:[],restaurants:[
   {id:'with-cozy',name:'NHÀ HÀNG CẢM ĐỘNG',zones:['Nha Trang'],features:{cozy:{value:true,observed_at:'2026-12-09T02:00:00Z'},quiet:true,live_music:false}},
@@ -66,15 +66,18 @@ describe('Light V12 E',()=>{
     }})[0].evidence[0]).toMatchObject({source:'home_reviews',usable:true,date:report.date,value:true,freshness:'corpus_changed'})
   })
 
-  it('records contradictions and historical evidence separately',()=>{
+  it('preserves report dates without expiring or downweighting any criterion',()=>{
     const source = {flags:{quiet:true},report,notes:{positive:[],negative:[note('Nhà hàng ồn ào sau 18h.')]}}
     expect(assess('Yên tĩnh',source)[0].state).toBe('conflicted')
     expect(assessCriteriaE(criteriaE('Yên tĩnh').values,compileCriterionProofsE(source,['quiet']),
-      '2026-12-11T04:00:00Z',now.toISOString())[0].state).toBe('confirmed')
+      '2026-12-11T04:00:00Z')[0].state).toBe('confirmed')
     const old = assess('Vue mer',{flags:{},report:{...report,date:'2026-01-01T00:00:00Z'},
       notes:{positive:[note('Vue mer depuis la salle.')],negative:[]}})[0]
-    expect(old.state).toBe('unknown')
-    expect(old.evidence[0]).toMatchObject({source:'home_reviews',usable:false})
+    expect(old.state).toBe('confirmed')
+    expect(old.evidence[0]).toMatchObject({source:'home_reviews',usable:true,date:'2026-01-01T00:00:00Z'})
+    expect(assess('Yên tĩnh',{...source,report:{...report,date:'2025-01-01T00:00:00Z'}})[0].state).toBe('conflicted')
+    expect(assess('Ấm cúng',{flags:{},report:{...report,date:'2025-01-01T00:00:00Z'},
+      notes:{positive:[note('Không gian ấm cúng.')],negative:[]}})[0].state).toBe('confirmed')
     expect(assess('Vue mer',{flags:{},report,notes:{positive:[note('Vue mer à proximité.')],negative:[]}})[0].state).toBe('unknown')
     expect(assess('Calme',{flags:{},report,notes:{positive:[note('Le restaurant n’est pas toujours calme.')],negative:[]}})[0].state).toBe('unknown')
   })
@@ -165,7 +168,7 @@ describe('Light V12 E',()=>{
     const req = ()=>new Request('https://example.test',{method:'POST',body:JSON.stringify(body('Nhà hàng ấm cúng'))})
     const e = await handler(false)(req())
     const d = await handler(true)(req())
-    expect(e.headers.get('X-Helpeat-Cache-Version')).toContain('menu-v14-e-1')
+    expect(e.headers.get('X-Helpeat-Cache-Version')).toContain('menu-v14-e-2')
     expect(d.headers.get('X-Helpeat-Cache-Version')).toContain('menu-v14-d-')
     expect((await e.json()).main).toHaveLength(1)
     expect((await d.json()).main.length).toBeGreaterThan(1)

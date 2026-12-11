@@ -13,15 +13,22 @@ const endpoint = 'helpeat-qual-20261127'
 const budget = 500_000 // Millionths of a US dollar.
 const prices = {input:1,cached:0.05,write30m:1.25,write12h:2.5,output:5}
 const manifest = read('manifest.json')
+const variantE = manifest.protocol==='light-v12-de'
 assert.equal(manifest.model,'gpt-6.1-terra')
 assert.equal(manifest.reasoning,'medium')
-assert.deepEqual(manifest.cases.map(row=>row.wish),['Hải sản tươi','Tôm nướng','Pizza','Nhà hàng chay','Nhà hàng yên tĩnh'])
+assert.deepEqual(manifest.cases.map(row=>row.wish),variantE
+  ? ['Nhà hàng ấm cúng','Nhà hàng yên tĩnh','Hải sản tươi, không gian ấm cúng','Tôm nướng, nhà hàng yên tĩnh','']
+  : ['Hải sản tươi','Tôm nướng','Pizza','Nhà hàng chay','Nhà hàng yên tĩnh'])
 const cases = manifest.cases.flatMap(row=>row.order.map(variant=>{
   const t = row.variants.find(test=>test.variant===variant)
   const body = readFileSync(path(t.filename),'utf8')
   assert.equal(sha(body),t.request_sha256)
   const request = JSON.parse(body)
   assert.equal(request.service_tier,'default')
+  assert.equal(request.model,manifest.model)
+  assert.equal(request.reasoning.effort,manifest.reasoning)
+  assert.ok(!request.prompt_cache_options || request.prompt_cache_options.ttl==='30m')
+  assert.ok(!request.prompt_cache_retention)
   assert.equal(request.max_output_tokens,t.output_tokens_max)
   assert.equal(request.store,false)
   assert.ok(t.candidates.length>0 && t.candidates.length<=20)

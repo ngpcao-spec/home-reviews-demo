@@ -427,7 +427,7 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
     const projected = precalculated?.get(raw)
     const r = projected?.venue ?? enrich(raw,audience==='helpeat')
     const criteriaEvidence = criteria.length
-      ? assessCriteriaE(criteria,projected?.proofs ?? venueProofsE(raw,r,featureKeys),visit.instant,now.toISOString()) : []
+      ? assessCriteriaE(criteria,projected?.proofs ?? venueProofsE(raw,r,featureKeys),visit.instant) : []
     if (criteriaEvidence.some(c=>c.strength!=='optional' && c.state!=='confirmed')) return record(raw,'criterion_unconfirmed',criteriaEvidence)
     const reviewedMenu = simulation.verifyCulinaryEvidence || refined ? menu?.published : undefined
     const evidence = (query: typeof intent.soft) => foodEvidence(r,menu?.lookup ?? [],query,

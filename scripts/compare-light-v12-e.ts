@@ -74,7 +74,7 @@ const cozy = criteriaE(cases[0]).values
 const main = runs[0]
 const assessment = [...projection.venues.entries()].map(([r,x])=>({id:r.id,restaurant:r.name,
   decision:main.audit?.find(a=>a.id===r.id)?.decision,
-  ...assessCriteriaE(cozy,x.proofs,'2026-12-11T12:00:00Z',now.toISOString())[0]}))
+  ...assessCriteriaE(cozy,x.proofs,'2026-12-11T12:00:00Z')[0]}))
 const result = {
   source:{sha256:createHash('sha256').update(raw).digest('hex'),observedAt:source.observed_at,
     readOnly:source.read_only,catalogueSource:source.catalogue_source,entries:catalogue.restaurants.length,

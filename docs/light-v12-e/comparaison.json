@@ -15,7 +15,7 @@
     "clock": "2026-12-11T06:36:42.000Z",
     "repeats": 3
   },
-  "projectionMs": 1597.81,
+  "projectionMs": 908.48,
   "tokenizer": "o200k_base; instructions + input + response format, excluding protocol overhead",
   "assessmentCozy": [
     {
@@ -1736,7 +1736,7 @@
       "d": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 773.59,
+        "preparationMs": 430.77,
         "bytes": 33866,
         "tokens": 9020,
         "candidates": [
@@ -1822,8 +1822,8 @@
       "e": {
         "candidateCount": 19,
         "recommendationCeiling": 10,
-        "preparationMs": 762.6,
-        "projectedPreparationMs": 252.71,
+        "preparationMs": 470.73,
+        "projectedPreparationMs": 145.41,
         "bytes": 85754,
         "tokens": 24021,
         "candidates": [
@@ -4844,7 +4844,7 @@
       "d": {
         "candidateCount": 10,
         "recommendationCeiling": 7,
-        "preparationMs": 518.59,
+        "preparationMs": 463.99,
         "bytes": 43439,
         "tokens": 11383,
         "candidates": [
@@ -4923,8 +4923,8 @@
       "e": {
         "candidateCount": 9,
         "recommendationCeiling": 9,
-        "preparationMs": 502.97,
-        "projectedPreparationMs": 156.78,
+        "preparationMs": 435.56,
+        "projectedPreparationMs": 135.46,
         "bytes": 40329,
         "tokens": 10846,
         "candidates": [
@@ -7359,7 +7359,7 @@
       "d": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 516.96,
+        "preparationMs": 495.76,
         "bytes": 33867,
         "tokens": 9020,
         "candidates": [
@@ -7445,8 +7445,8 @@
       "e": {
         "candidateCount": 3,
         "recommendationCeiling": 3,
-        "preparationMs": 474.34,
-        "projectedPreparationMs": 151.37,
+        "preparationMs": 422.63,
+        "projectedPreparationMs": 137.01,
         "bytes": 18041,
         "tokens": 4948,
         "candidates": [
@@ -9348,7 +9348,7 @@
       "d": {
         "candidateCount": 1,
         "recommendationCeiling": 1,
-        "preparationMs": 556.84,
+        "preparationMs": 493.94,
         "bytes": 8932,
         "tokens": 1972,
         "candidates": [
@@ -9364,8 +9364,8 @@
       "e": {
         "candidateCount": 1,
         "recommendationCeiling": 1,
-        "preparationMs": 468.33,
-        "projectedPreparationMs": 148.2,
+        "preparationMs": 430.74,
+        "projectedPreparationMs": 130.87,
         "bytes": 9739,
         "tokens": 2081,
         "candidates": [
@@ -11217,7 +11217,7 @@
       "d": {
         "candidateCount": 9,
         "recommendationCeiling": 7,
-        "preparationMs": 560.52,
+        "preparationMs": 522.82,
         "bytes": 37254,
         "tokens": 10368,
         "candidates": [
@@ -11289,8 +11289,8 @@
       "e": {
         "candidateCount": 9,
         "recommendationCeiling": 9,
-        "preparationMs": 509.46,
-        "projectedPreparationMs": 166.81,
+        "preparationMs": 437.39,
+        "projectedPreparationMs": 141.81,
         "bytes": 38830,
         "tokens": 10817,
         "candidates": [
@@ -13337,7 +13337,7 @@
       "d": {
         "candidateCount": 3,
         "recommendationCeiling": 3,
-        "preparationMs": 524.99,
+        "preparationMs": 485.65,
         "bytes": 15960,
         "tokens": 3968,
         "candidates": [
@@ -13367,8 +13367,8 @@
       "e": {
         "candidateCount": 3,
         "recommendationCeiling": 3,
-        "preparationMs": 519.61,
-        "projectedPreparationMs": 152.03,
+        "preparationMs": 435.03,
+        "projectedPreparationMs": 135.65,
         "bytes": 17956,
         "tokens": 4403,
         "candidates": [
@@ -15587,7 +15587,7 @@
       "d": {
         "candidateCount": 5,
         "recommendationCeiling": 5,
-        "preparationMs": 260.91,
+        "preparationMs": 212.67,
         "bytes": 21161,
         "tokens": 5731,
         "candidates": [
@@ -15631,8 +15631,8 @@
       "e": {
         "candidateCount": 2,
         "recommendationCeiling": 2,
-        "preparationMs": 201.03,
-        "projectedPreparationMs": 175.35,
+        "preparationMs": 192.92,
+        "projectedPreparationMs": 155.12,
         "bytes": 14879,
         "tokens": 3733,
         "candidates": [
@@ -16508,7 +16508,7 @@
       "d": {
         "candidateCount": 9,
         "recommendationCeiling": 7,
-        "preparationMs": 292.84,
+        "preparationMs": 214.85,
         "bytes": 36096,
         "tokens": 9793,
         "candidates": [
@@ -16580,8 +16580,8 @@
       "e": {
         "candidateCount": 4,
         "recommendationCeiling": 4,
-        "preparationMs": 257.59,
-        "projectedPreparationMs": 171.83,
+        "preparationMs": 218.2,
+        "projectedPreparationMs": 163.52,
         "bytes": 23595,
         "tokens": 6166,
         "candidates": [
@@ -17686,7 +17686,7 @@
       "d": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 549.05,
+        "preparationMs": 455.4,
         "bytes": 33869,
         "tokens": 9017,
         "candidates": [
@@ -17772,8 +17772,8 @@
       "e": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 564.65,
-        "projectedPreparationMs": 218.49,
+        "preparationMs": 496.57,
+        "projectedPreparationMs": 205.11,
         "bytes": 33869,
         "tokens": 9017,
         "candidates": [
@@ -18599,7 +18599,7 @@
       "d": {
         "candidateCount": 0,
         "recommendationCeiling": 0,
-        "preparationMs": 513.76,
+        "preparationMs": 476.81,
         "bytes": 0,
         "tokens": 0,
         "candidates": []
@@ -18607,8 +18607,8 @@
       "e": {
         "candidateCount": 0,
         "recommendationCeiling": 0,
-        "preparationMs": 476.54,
-        "projectedPreparationMs": 154.78,
+        "preparationMs": 427.19,
+        "projectedPreparationMs": 131.63,
         "bytes": 0,
         "tokens": 0,
         "candidates": []
@@ -20369,7 +20369,7 @@
       "d": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 577.88,
+        "preparationMs": 479.51,
         "bytes": 33866,
         "tokens": 9015,
         "candidates": [
@@ -20455,8 +20455,8 @@
       "e": {
         "candidateCount": 19,
         "recommendationCeiling": 10,
-        "preparationMs": 592.56,
-        "projectedPreparationMs": 195.88,
+        "preparationMs": 464.68,
+        "projectedPreparationMs": 167.65,
         "bytes": 85726,
         "tokens": 24008,
         "candidates": [
@@ -23482,7 +23482,7 @@
       "d": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 536.82,
+        "preparationMs": 610.37,
         "bytes": 33883,
         "tokens": 9019,
         "candidates": [
@@ -23568,8 +23568,8 @@
       "e": {
         "candidateCount": 9,
         "recommendationCeiling": 9,
-        "preparationMs": 533.24,
-        "projectedPreparationMs": 181.72,
+        "preparationMs": 508.66,
+        "projectedPreparationMs": 165.1,
         "bytes": 41074,
         "tokens": 11074,
         "candidates": [
@@ -27422,7 +27422,7 @@
       "d": {
         "candidateCount": 9,
         "recommendationCeiling": 7,
-        "preparationMs": 504.98,
+        "preparationMs": 529.12,
         "bytes": 37251,
         "tokens": 10365,
         "candidates": [
@@ -27494,8 +27494,8 @@
       "e": {
         "candidateCount": 9,
         "recommendationCeiling": 9,
-        "preparationMs": 490.13,
-        "projectedPreparationMs": 163.97,
+        "preparationMs": 525.19,
+        "projectedPreparationMs": 168.41,
         "bytes": 38754,
         "tokens": 10787,
         "candidates": [
@@ -29542,7 +29542,7 @@
       "d": {
         "candidateCount": 6,
         "recommendationCeiling": 6,
-        "preparationMs": 552.89,
+        "preparationMs": 547.27,
         "bytes": 27559,
         "tokens": 7686,
         "candidates": [
@@ -29593,8 +29593,8 @@
       "e": {
         "candidateCount": 6,
         "recommendationCeiling": 6,
-        "preparationMs": 488.52,
-        "projectedPreparationMs": 161.55,
+        "preparationMs": 528.07,
+        "projectedPreparationMs": 163.91,
         "bytes": 28815,
         "tokens": 8023,
         "candidates": [
@@ -31513,7 +31513,7 @@
       "d": {
         "candidateCount": 6,
         "recommendationCeiling": 6,
-        "preparationMs": 488.43,
+        "preparationMs": 533.9,
         "bytes": 27557,
         "tokens": 7685,
         "candidates": [
@@ -31564,8 +31564,8 @@
       "e": {
         "candidateCount": 0,
         "recommendationCeiling": 0,
-        "preparationMs": 476.86,
-        "projectedPreparationMs": 145.84,
+        "preparationMs": 478.69,
+        "projectedPreparationMs": 150.45,
         "bytes": 0,
         "tokens": 0,
         "candidates": []
@@ -33363,7 +33363,7 @@
       "d": {
         "candidateCount": 6,
         "recommendationCeiling": 6,
-        "preparationMs": 245.15,
+        "preparationMs": 246.15,
         "bytes": 23850,
         "tokens": 6059,
         "candidates": [
@@ -33414,8 +33414,8 @@
       "e": {
         "candidateCount": 6,
         "recommendationCeiling": 6,
-        "preparationMs": 235.52,
-        "projectedPreparationMs": 184.2,
+        "preparationMs": 233.47,
+        "projectedPreparationMs": 178.35,
         "bytes": 23850,
         "tokens": 6059,
         "candidates": [
@@ -34200,7 +34200,7 @@
       "d": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 536.32,
+        "preparationMs": 544.72,
         "bytes": 33866,
         "tokens": 9018,
         "candidates": [
@@ -34286,8 +34286,8 @@
       "e": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 551.46,
-        "projectedPreparationMs": 204.37,
+        "preparationMs": 570.27,
+        "projectedPreparationMs": 215.77,
         "bytes": 33866,
         "tokens": 9018,
         "candidates": [
@@ -35107,7 +35107,7 @@
       "d": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 517.05,
+        "preparationMs": 532.27,
         "bytes": 33845,
         "tokens": 9012,
         "candidates": [
@@ -35193,8 +35193,8 @@
       "e": {
         "candidateCount": 11,
         "recommendationCeiling": 10,
-        "preparationMs": 534.87,
-        "projectedPreparationMs": 207.89,
+        "preparationMs": 535.44,
+        "projectedPreparationMs": 201.6,
         "bytes": 33845,
         "tokens": 9012,
         "candidates": [

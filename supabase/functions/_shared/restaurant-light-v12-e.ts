@@ -2,8 +2,7 @@ import { PLACE_FEATURES, placeKey } from './google-place-taxonomy.ts'
 import { privateContactText, privateReportText } from './recommendation-report-facts.ts'
 import { featureScopeApplies, reportFeatureSignals, type FeatureScope } from './report-feature-evidence.ts'
 
-export const lightV12ECache = 'menu-v14-e-1'
-export const REPORT_MAX_AGE_DAYS_E = 90
+export const lightV12ECache = 'menu-v14-e-2'
 
 const additions: Record<string, string[]> = {
   cozy:['ambiance chaleureuse','chaleureuse','ambiance cosy','ấm áp','không gian ấm cúng'],
@@ -190,17 +189,13 @@ export function compileCriterionProofsE(source:VenueCriterionSourceE, features:I
   return index
 }
 
-export function assessCriteriaE(criteria:CriterionE[],index:ReturnType<typeof compileCriterionProofsE>,instant:string, analyzedAt=instant):AssessmentE[] {
+export function assessCriteriaE(criteria:CriterionE[],index:ReturnType<typeof compileCriterionProofsE>,instant:string):AssessmentE[] {
   return criteria.map(criterion=>{
     // A venue's live music flag documents the offering. It does not document an event on this visit.
     const scheduled = criterion.feature==='live_music' && criterion.expected
-    const evidence = (index.get(criterion.feature) ?? []).map(proof=>{
-      const age = Date.parse(instant)-Date.parse(proof.date ?? '')
-      const usable = (proof.date===null || Date.parse(proof.date)<=Date.parse(analyzedAt)) && (proof.source==='google_maps'
-        || (age>=0 && age<=REPORT_MAX_AGE_DAYS_E*86_400_000
-          && featureScopeApplies(proof.scope!,{instant,timezone:'Asia/Ho_Chi_Minh'})===true))
-      return {...proof,usable}
-    })
+    const evidence = (index.get(criterion.feature) ?? []).map(proof=>({...proof,
+      usable:!proof.scope || featureScopeApplies(proof.scope,{instant,timezone:'Asia/Ho_Chi_Minh'})===true,
+    }))
     const current = evidence.filter(proof=>proof.usable).map(proof=>proof.value)
     const supports = current.includes(criterion.expected), contradicts = current.includes(!criterion.expected)
     const state = current.includes('conflicted') || supports && contradicts ? 'conflicted'
