@@ -9,7 +9,7 @@ import { compactProviderInput } from './restaurant-light-v12-compact.ts'
 import { ambiguousPlainCulinaryWords, cleanMenuLabel, culinaryKey, culinaryWords, foodEvidence, foodTiers, hasReviewedVegetarianDish, hasVegetarianDish, hasVietnameseVegetarianPhrase, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
 import { candidatesWithDocumentedWishes, compareRelatedMenus, cuisineGroups, mergeCautions, relatedMenuLabels, relevantCautions, variedDiscovery } from './restaurant-light-v12-v14-refined.ts'
 import { culinaryExclusionsD, excludedMenuPositionsD, interpretLightV12D, menuMatchesD, safeMenuTextD, specialtyD, type CulinaryIntentD, type CulinaryProjectionD } from './restaurant-light-v12-d.ts'
-import { outingNarrativeD, outingUnknownD } from './restaurant-light-v12-d-presentation.ts'
+import { outingNarrativeD, outingUnknownD, publicOutingJustification } from './restaurant-light-v12-d-presentation.ts'
 import { assessCriteriaE, compileCriterionProofsE, criteriaE, criterionLabelE, liveMusicNoteE, venueReasonE,
   withoutLiveMusicClaimE, type AssessmentE } from './restaurant-light-v12-e.ts'
 
@@ -460,7 +460,9 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
     const declaredCuisines = refined ? list(r.cuisines) : []
     const cuisines = refined ? cuisineGroups(declaredCuisines,r.specialties,menu?.published ?? [],accentSensitive) : []
     record(raw,'eligible',criteriaEvidence)
-    return [{ r,hours,distance,match,statuses,confirmed,contradicted,groupFit,menu,proof,related,cuisines,declaredCuisines,dPositions,assessment,criteriaEvidence,
+    const assessPresentationCriteria = versionE ? (claims:typeof criteria) => assessCriteriaE(claims,
+      projected?.proofs ?? venueProofsE(raw,r,new Set(claims.map(criterion=>criterion.feature))),visit.instant) : undefined
+    return [{ r,hours,distance,match,statuses,confirmed,contradicted,groupFit,menu,proof,related,cuisines,declaredCuisines,dPositions,assessment,criteriaEvidence,assessPresentationCriteria,
       foodTier:evidenceIndex < 0 ? null : foodTiers[evidenceIndex] }]
   }).sort((a,b)=>b.match-a.match || b.confirmed-a.confirmed || a.contradicted-b.contradicted
     || Number(Boolean(b.assessment?.compatible.length))-Number(Boolean(a.assessment?.compatible.length))
@@ -577,7 +579,8 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
     )
     const music = c.criteriaEvidence.find(criterion=>criterion.feature==='live_music' && criterion.state==='confirmed')
     const musicNote = music ? liveMusicNoteE(search.locale,music.expected) : null
-    return { id:ids.get(r.id)!, group, card, input, officialTitle, criteriaEvidence:c.criteriaEvidence,musicNote,
+    return { id:ids.get(r.id)!, group, card, input, officialTitle, criteriaEvidence:c.criteriaEvidence,
+      assessPresentationCriteria:c.assessPresentationCriteria,musicNote,
       hoursTimezone:r.hours?.timezone, foodTier:c.foodTier, menuStats:c.menu,
       alternativeEvidence:c.related,cuisines:c.cuisines,wishCoverage:coverage.includes(c),preferredDishes,assessment:c.assessment,
       limitations: {unknown:[...labels('unknown'),...(musicNote && music?.scheduled ? [musicNote] : [])],unmet:labels('unmet')} }
@@ -665,12 +668,14 @@ function checkedDishRefsD(refs:unknown,candidate:PreparedV12['candidates'][numbe
     && candidate.preferredDishes.includes(ref)))]
 }
 
-export function results(p: PreparedV12, choices: Choice[] | null, source: string) {
+export function results(p: PreparedV12, choices: Choice[] | null, source: string, publicJustifications = false) {
   const byGroup = (group: Group, count: number) => p.candidates.filter(c=>c.group===group).slice(0,count).map(c=>({id:c.id,group}))
   const picks = choices ?? [...byGroup('main',p.mainCount),...byGroup('alternative',p.altCount)]
   const visible = picks.map(pick=>{
     const c = p.candidates.find(c=>c.id===pick.id)!
     const detail = pick as Partial<Choice>
+    const presentation = publicJustifications && choices ? publicOutingJustification(p,c,detail.reason) : null
+    const cleanNotes = (notes:string[]) => presentation ? notes.map(presentation.clean).filter(Boolean) : notes
     const related = c.input.wish_cautions
     const documentedCautions = related ? [
       ...(related.liveMusic ? [p.search.locale === 'fr'
@@ -705,14 +710,17 @@ export function results(p: PreparedV12, choices: Choice[] | null, source: string
       reason = p.search.locale==='fr' ? `Une autre piste avec ${dish}, qui figure sur la carte.`
         : `Một lựa chọn khác với ${dish} có trong thực đơn.`
     }
+    if (presentation && reason) reason = presentation.clean(reason) || null
     const narrative = p.dCulinary ? outingNarrativeD(p,c,reason,cautions,suggestedDishes) : {reason,cautions,caution:null}
-    const reportedUnknown = hasExclusion ? [composition] : guardsMusic
-      ? (detail.unknown ?? []).map(withoutLiveMusicClaimE).filter(Boolean) : detail.unknown ?? []
-    const unknown = p.dCulinary ? outingUnknownD(reportedUnknown,suggestedDishes,narrative.caution) : reportedUnknown
-    return { ...c.card, group:c.group, match:c.input.culinary_match, reason:narrative.reason,
+    const reportedUnknown = cleanNotes(hasExclusion ? [composition] : guardsMusic
+      ? (detail.unknown ?? []).map(withoutLiveMusicClaimE).filter(Boolean) : detail.unknown ?? [])
+    const unknown = p.dCulinary ? outingUnknownD(reportedUnknown,suggestedDishes,presentation?.manageFreshness?null:narrative.caution) : reportedUnknown
+    const publicReason = presentation && [narrative.reason,...presentation.facts].filter((text):text is string=>Boolean(text))
+      .map(text=>/[.!?][”»]?$/u.test(text)?text:text+'.').join(' ')
+    return { ...c.card, group:c.group, match:c.input.culinary_match, reason:publicReason ?? narrative.reason,
       ...(p.foodEvidence ? {suggestedDishes} : {}),
       cautions:narrative.cautions,unknown:uniq([...c.limitations.unknown,...unknown]),
-      unmet:uniq([...c.limitations.unmet,...(hasExclusion ? [] : guardsMusic
+      unmet:uniq([...c.limitations.unmet,...cleanNotes(hasExclusion ? [] : guardsMusic
         ? (detail.unmet ?? []).map(withoutLiveMusicClaimE).filter(Boolean) : detail.unmet ?? [])]) }
   })
   return { version,source,zones:p.zones,radius:p.radius,moment:p.visit.display,unresolved:p.unresolved,

@@ -253,6 +253,23 @@ describe('Light V12 D isolated projection and search',()=>{
     expect(card.unknown).toContain('Chưa xác nhận độ tươi tại thời điểm dùng bữa.')
   })
 
+  it('shows the public freshness caveat without depending on the model or the review age',()=>{
+    const p = prep('Hải sản tươi')
+    const [candidate] = p.candidates
+    candidate.input.report={analyzed_at:'2025-01-01',positive:[{category:'quality',text:'Một khách khen tôm tươi.',reviews:1}],negative:[]}
+    const raw = {choices:[{id:candidate.id,group:candidate.group,reason:'Thực đơn đa dạng.',
+      cautions:[],unknown:[],unmet:[],dish_refs:[2]}]}
+    const choices = validatedChoices(raw,p)
+    const [card] = results(p,choices,'cache',true).main
+    expect(card.reason).toContain('Trong các đánh giá đã được HOME Reviews phân tích có ghi: “Một khách khen tôm tươi.”')
+    expect(card.reason?.match(/Cần xác nhận độ tươi\./gu)).toHaveLength(1)
+    expect(card.unknown).not.toContain('Cần xác nhận độ tươi.')
+    candidate.input.report=undefined
+    const [withoutSource] = results(p,choices,'cache',true).main
+    expect(withoutSource.reason).toContain('Cần xác nhận độ tươi.')
+    expect(withoutSource.reason).not.toContain('HOME Reviews')
+  })
+
   it('rejects a bare shrimp label as a cooked preparation and does not suggest it as a specific seafood dish',()=>{
     const r = venue('bare','Quán Hải Sản',['Prawn','Tôm sú nướng'],{categoryLabels:[sea]})
     const [projectedVenue] = projectLightV12D({restaurants:[r],dishTerms:[]},[]).restaurants

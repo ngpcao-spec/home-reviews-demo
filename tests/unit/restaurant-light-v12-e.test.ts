@@ -159,6 +159,55 @@ describe('Light V12 E',()=>{
     expect(results(p,validatedChoices(raw,p),'ai').main[0].reason).toBe('Thông tin hiện có cho biết địa điểm không có nhạc sống.')
   })
 
+  it.each([
+    ['vi',1140,'Bắt đầu mở cửa lúc 19:00 theo lịch.'],
+    ['vi',600,'Đang mở cửa lúc 19:00 theo lịch.'],
+    ['fr',1140,'Ouvre à 19 h selon les horaires publiés.'],
+    ['fr',600,'Ouvert à 19 h selon les horaires publiés.'],
+    ['fr',null,'Horaires à confirmer.'],
+  ] as const)('formats %s visit hours from a local interval starting at %s',async(locale,start,expected)=>{
+    const input = {...body('Nhà hàng ấm cúng'),locale}
+    const resting = catalogue.restaurants[0]
+    const hours = start===null ? undefined : {timezone:'Asia/Ho_Chi_Minh',weekly:[
+      {day:5,label:'',raw:'',status:'parsed' as const,intervals:[{start,end:1320}]},
+    ]} as typeof resting.hours
+    const frozen = {...catalogue,restaurants:[{...resting,hours}]}
+    const raw = {choices:[{id:'r1',group:'main',reason:'Un dîner à deux; selon HOME Reviews le cadre est chaleureux. Ouvre à 20 h.',
+      cautions:[],unknown:[],unmet:[],dish_refs:[]}]}
+    const http = vi.fn(async(_url:string|URL|Request,options?:RequestInit)=>{
+      const sent = JSON.parse(String(options!.body))
+      expect(sent.reasoning.effort).toBe('medium')
+      return Response.json({status:'completed',model:sent.model,output:[{content:[{type:'output_text',text:JSON.stringify(raw)}]}]})
+    })
+    const handler = restaurantV12Handler({publicHelpeat:true,publicSpecialtyD:true,publicCriteriaE:true,now:()=>now,
+      catalogue:async()=>frozen,authorize:async()=>({user:'fixture',scope:'helpeat',organization:null}),
+      providerKey:()=>'fixture',reserve:async()=>({state:'reserved',id:'fixture'}),finish:async()=>{},http})
+    const response = await handler(new Request('https://example.test',{method:'POST',body:JSON.stringify(input)}))
+    expect(response.status).toBe(200)
+    const result = await response.json()
+    expect(result.source).toBe('ai')
+    expect(result.main[0].reason).toBe(`Un dîner à deux. ${expected} ${locale==='fr'?'Chaleureux':'Ấm cúng'} (Google Maps).`)
+    expect(http).toHaveBeenCalledOnce()
+  })
+
+  it('uses venue evidence for a free-text amenity even when the user did not request it',()=>{
+    const [known, , unknown] = catalogue.restaurants
+    const projected:Catalogue = {...catalogue,restaurants:[
+      {...known,features:{outdoor_seating:true}},unknown,
+    ]}
+    const p = prepare(projected,readSearch(body('Nhà hàng'),true),now,'helpeat','menu_v14',
+      {refined:true,specialtyD:true,criteriaE:true})
+    const choices = validatedChoices({choices:p.candidates.map(c=>({
+      id:c.id,group:c.group,reason:'Gợi ý cho hai người, mở từ 20:00. HOME Reviews ghi nhận chỗ ngồi ngoài trời.',
+      cautions:[],unknown:[],unmet:[],dish_refs:[],
+    }))},p)
+    const result = results(p,choices,'cache',true)
+    const cards = [...result.main,...result.alternatives]
+    expect(cards.find(c=>c.id===known.id)?.reason).toBe(
+      'Gợi ý cho hai người. Cần xác nhận giờ mở cửa. Chỗ ngồi ngoài trời (Google Maps).')
+    expect(cards.find(c=>c.id===unknown.id)?.reason).toBe('Gợi ý cho hai người. Cần xác nhận giờ mở cửa.')
+  })
+
   it('uses an isolated E cache on the explicitly enabled public and test handlers',async()=>{
     const http = vi.fn(async()=>{ throw Error('unexpected network') })
     const handler = (publicHelpeat:boolean,publicCriteriaE=false,publicSpecialtyD=true) => restaurantV12Handler({

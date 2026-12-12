@@ -136,7 +136,7 @@ export function restaurantV12Handler(options: Options) {
       audit.reportCount = p.candidates.filter(c=>c.input.report).length
       const respond = async (choices:ReturnType<typeof validatedChoices>,source:string,error:string|null=null,
         metrics?:Record<string,unknown>) => {
-        const payload = results(p,choices,source)
+        const payload = results(p,choices,source,options.publicHelpeat===true && criteriaE)
         await record(source,[...payload.main,...payload.alternatives].map(x=>x.id),error,metrics)
         return reply(payload)
       }
