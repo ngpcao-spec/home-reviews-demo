@@ -16,7 +16,7 @@ export function createRestaurantLightV12Edge({
   return restaurantV12Handler({
     async authorize(request,audience) {
       const context = await requireUser(request)
-      if (!pilotIds.has(context.user.id)) throw Error('FORBIDDEN')
+      if (!publicHelpeat && !pilotIds.has(context.user.id)) throw Error('FORBIDDEN')
       if (audience.kind==='home') {
         if (test || publicHelpeat) throw Error('FORBIDDEN')
         await assertMembership(context.client,context.user.id,audience.organization,['owner','admin','manager'])
