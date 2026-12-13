@@ -1,5 +1,5 @@
 import { AlertTriangle, MessageSquareText, Sparkles, Star } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { analyticsSession, resolveAnalyticsSelection, type AnalyticsMode, type AnalyticsSelection } from '../lib/analytics-cache'
 import { useAnalyticsScroll } from '../lib/use-analytics-scroll'
@@ -47,7 +47,8 @@ export function AnalyticsPage() {
 function ReportPage() {
   const { reviews, establishments, demoMode, preferredLanguage, currentUser } = useApp()
   const { messages, language } = useI18n()
-  const cache = analyticsSession(currentUser.id ?? currentUser.email)
+  const account = currentUser.id ?? currentUser.email
+  const cache = analyticsSession(account)
   const snapshot = useSyncExternalStore(cache.subscribe,cache.getSnapshot)
   const [searchParams,setSearchParams] = useSearchParams()
   const pendingSelection=useRef<AnalyticsSelection | null>(null)
@@ -55,7 +56,7 @@ function ReportPage() {
   const {establishmentId:resolvedEstablishmentId,mode:periodMode}=selection
   const [requestVersion, setRequestVersion] = useState(0)
   const [demoFeedback, setDemoFeedback] = useState<HistoricalFeedback>(null)
-  const generation = useHistoricalGeneration(cache, currentUser.id ?? currentUser.email, resolvedEstablishmentId, preferredLanguage,
+  const generation = useHistoricalGeneration(cache, account, resolvedEstablishmentId, preferredLanguage,
     !demoMode && periodMode === 'historical', establishments.find(item=>item.id===resolvedEstablishmentId)?.reviewReload?.completedAt)
   const historicalGenerating = generation.phase === 'generating' || generation.phase === 'paused'
   const historicalFailed = generation.phase === 'failed'
@@ -152,7 +153,16 @@ function ReportPage() {
 
   const visibleReport = demoReport ?? cachedReport ?? null
   const visibleHistoricalReport = demoHistoricalReport ?? cachedHistoricalReport ?? null
-  useAnalyticsScroll(cache,selected?`${selected.id}:${periodMode}:${preferredLanguage}`:'',Boolean(periodMode==='historical'?visibleHistoricalReport:visibleReport))
+  const historicalReadKey = JSON.stringify([account, historicalCacheKey, selected?.reviewReload?.completedAt,
+    searchParams.get('comparison'), searchParams.get('shared_report'), searchParams.get('variant')])
+  const [readyHistoricalReport, setReadyHistoricalReport] = useState<string | null>(null)
+  const onHistoricalReportReady = useCallback((ready: boolean) => {
+    setReadyHistoricalReport(ready ? historicalReadKey : null)
+  }, [historicalReadKey])
+  const scrollReady = periodMode === 'historical' && !demoMode
+    ? readyHistoricalReport === historicalReadKey
+    : Boolean(periodMode === 'historical' ? visibleHistoricalReport : visibleReport)
+  useAnalyticsScroll(cache, selected ? `${selected.id}:${periodMode}:${preferredLanguage}` : '', scrollReady)
   const periodLabel = visibleReport ? formatWeeklyPeriod(visibleReport.periodStart, visibleReport.periodEnd, language) : ''
   const number = new Intl.NumberFormat(language === 'vi' ? 'vi-VN' : 'fr-FR')
 
@@ -195,7 +205,7 @@ function ReportPage() {
     {loading && <section className="weekly-report-state card" data-testid="analytics-initial-loading" aria-live="polite"><span className="weekly-report-spinner"/><p>{messages.reputation.loadingReport}</p></section>}
     {visibleError && <section className="weekly-report-state card" role="alert"><AlertTriangle/><p>{visibleError}</p><button className="secondary-button" onClick={() => setRequestVersion((value) => value + 1)}>{messages.common.retry}</button></section>}
 
-    {selected && periodMode === 'historical' && <CurrentReports key={`${currentUser.id??currentUser.email}:${selected.id}:${preferredLanguage}`} current={visibleHistoricalReport} account={currentUser.id??currentUser.email} establishmentId={selected.id} languageKey={preferredLanguage} reloadCompletedAt={selected.reviewReload?.completedAt} generating={historicalGenerating} generationRevision={`${generation.phase}:${generation.run?.generation_id??""}`} generationAction={historicalAction} enabled={!demoMode&&!!supabase}><div className="weekly-report historical-report">
+    {selected && periodMode === 'historical' && <CurrentReports key={`${account}:${selected.id}:${preferredLanguage}`} current={visibleHistoricalReport} account={account} establishmentId={selected.id} languageKey={preferredLanguage} reloadCompletedAt={selected.reviewReload?.completedAt} generating={historicalGenerating} generationRevision={`${generation.phase}:${generation.run?.generation_id??""}`} generationAction={historicalAction} enabled={!demoMode&&!!supabase} onReportReady={onHistoricalReportReady}><div className="weekly-report historical-report">
       <section className="weekly-report-hero card">
         {!visibleHistoricalReport?.consultant && <EstablishmentAvatar id={selected.id} name={selected.name} photoUrl={selected.photoUrl} large />}
         <div>

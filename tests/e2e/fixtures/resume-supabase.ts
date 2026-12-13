@@ -64,10 +64,11 @@ class Query implements PromiseLike<{data: unknown;error:null}> {
     const fixture=notificationFixture()
     const data=this.table==='establishments'?[{...place(this.account),...(fixture&&this.account==='account-a'?{name:fixture.name}:{})}]
       :this.table==='organizations'?[{id:`org-${this.account}`,monitoring_interval_hours:12}]
-      :this.table==='profiles'?{preferred_language:reviewLanguage(),notification_onboarding_seen:true,notification_permission_status:'denied'}
+      :this.table==='profiles'?{preferred_language:reviewLanguage()}
+      :this.table==='notification_preferences'?{notification_onboarding_seen:true,notification_permission_status:'denied'}
       :this.table==='reviews'?this.selectedReviews()
       :this.table==='notifications' && fixture && this.account==='account-a'?fixture.notifications.map((item:Record<string,unknown>)=>({organization_id:`org-${this.account}`,user_id:this.account,...item}))
-      :this.table==='historical_establishment_reports'?report(this.account):[]
+      :this.table==='historical_establishment_reports'?localStorage.getItem('resume-current-only')==='true'?null:report(this.account):[]
     return {data,error:null}
   }
   selectedReviews(){
@@ -140,6 +141,12 @@ export const supabase={
       return{data:{run:resumeHarness.run},error:null}
     }
     if(name==='parallel-reports' && options?.body.action==='read_current'){
+      if(!navigator.onLine || localStorage.getItem('resume-offline')==='true')return{data:null,error:new Error('offline')}
+      if(localStorage.getItem('resume-current-only')==='true'){
+        const {parallelPresentationRow}=await import('../../fixtures/parallel-presentation')
+        const language=reviewLanguage()==='fr'?'fr':'vi'
+        return{data:{routing:{engine:'jev_sol_v2'},legacy_report:null,versions:[],experimental:parallelPresentationRow(language),run:null,tasks:[]},error:null}
+      }
       return {data:{routing:{engine:'sol_legacy'},legacy_report:report(user().id),versions:[],experimental:null,run:null,tasks:[]},error:null}
     }
     if(name==='generate-historical-report' && resumeHarness.run?.status==='failed' && typeof options?.body.request_id==='string'){

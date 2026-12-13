@@ -1,4 +1,4 @@
-import {useEffect,type ReactNode} from 'react'
+import {useEffect,useLayoutEffect,type ReactNode} from 'react'
 import {useQuery} from '@tanstack/react-query'
 import {useSearchParams} from 'react-router-dom'
 import {useI18n} from '../i18n'
@@ -22,9 +22,9 @@ export interface CurrentReportsView {
  request_run?:HistoricalRun|null;
  experimental:ParallelView['experimental'];run:ParallelView['run'];tasks:ParallelView['tasks'];operation:unknown
 }
-export function CurrentReports({establishmentId,account,enabled,languageKey,current,generating,generationRevision,generationAction,children,reloadCompletedAt}:{
+export function CurrentReports({establishmentId,account,enabled,languageKey,current,generating,generationRevision,generationAction,children,reloadCompletedAt,onReportReady}:{
  establishmentId:string;account:string;enabled:boolean;languageKey:string|null;current:HistoricalReport|null;generating:boolean;generationRevision?:string;
- generationAction:ReactNode|((hasReport:boolean)=>ReactNode);children:ReactNode;reloadCompletedAt?:string}){
+ generationAction:ReactNode|((hasReport:boolean)=>ReactNode);children:ReactNode;reloadCompletedAt?:string;onReportReady?:(ready:boolean)=>void}){
  const {language}=useI18n(),fr=language==='fr',[params,setParams]=useSearchParams(),comparison=params.get('comparison')??'';
  const sharedReport=params.get('shared_report')??'';
  const q=useQuery<CurrentReportsView>({queryKey:['current-reports',account,establishmentId,languageKey,comparison,...(sharedReport?[sharedReport]:[]),...(reloadCompletedAt?[reloadCompletedAt]:[])],enabled:enabled&&!!languageKey,retry:false,
@@ -51,6 +51,8 @@ export function CurrentReports({establishmentId,account,enabled,languageKey,curr
  const legacyReport=legacy?.consultant?<ConsultantReport report={legacy.consultant} summaryFirst/>:legacy?<ReputationReport report={legacy} summaryFirst/>:children;
  const meta=(source:NonNullable<typeof row>)=><dl className="parallel-metadata" data-report-id={source.id} data-source-run-id={source.current_source_run_id??undefined}><div><dt>{fr?'Généré le':'Ngày tạo'}</dt><dd>{date(source.generated_at)}</dd></div><div><dt>{fr?'Avis du corpus daté':'Đánh giá trong bộ dữ liệu đã chốt'}</dt><dd>{source.statistics?.scope.source_reviews??source.source_reviews.length}</dd></div><div><dt>{fr?'Textes analysés à cette date':'Nội dung đã phân tích tại thời điểm đó'}</dt><dd>{source.statistics?.scope.analysed_text_reviews??'—'} / {retention?.scope?.review_count??source.source_reviews.length}</dd></div><div><dt>{fr?'État du rapport disponible':'Trạng thái báo cáo hiện có'}</dt><dd>{retention?.scope?.stale?(fr?'À actualiser':'Cần cập nhật'):statuses[source.state]??source.state}</dd></div></dl>;
  const hasReport=v2||sharedAvailable?!!row?.derived_report?.report:!!legacy;
+ const reportReady=Boolean(data&&(archive?(comparison?row?.derived_report?.report:legacy):hasReport));
+ useLayoutEffect(()=>onReportReady?.(reportReady),[onReportReady,reportReady]);
  const action=typeof generationAction==='function'?generationAction(hasReport):generationAction;
  if(!enabled&&!data)return <>{action}{children}</>;
  return <div className="analysis-report-first">

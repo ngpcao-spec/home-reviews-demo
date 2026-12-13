@@ -2,12 +2,18 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { useLayoutEffect, type ComponentProps } from 'react'
 import { I18nProvider } from '../i18n'
 import { AnalyticsPage } from './AnalyticsPage'
 import { resetAnalyticsCache } from '../lib/analytics-cache'
+import type { CurrentReports } from '../components/CurrentReports'
 // This suite covers navigation/cache and the manual generation controller.
 // Server-authorized current report visibility is covered by CurrentReports.test.
-vi.mock('../components/CurrentReports',()=>({CurrentReports:({generationAction,children}:{generationAction:React.ReactNode|((exists?:boolean)=>React.ReactNode);children:React.ReactNode})=><>{typeof generationAction==='function'?generationAction():generationAction}{children}</>}))
+vi.mock('../components/CurrentReports',()=>({CurrentReports:({generationAction,children,current,onReportReady}:ComponentProps<typeof CurrentReports>)=>{
+  const ready=Boolean(current)
+  useLayoutEffect(()=>onReportReady?.(ready),[onReportReady,ready])
+  return <>{typeof generationAction==='function'?generationAction(ready):generationAction}{children}</>
+}}))
 
 const mocks = vi.hoisted(() => ({
   invoke: vi.fn(),
