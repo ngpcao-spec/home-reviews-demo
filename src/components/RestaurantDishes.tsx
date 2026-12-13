@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {useI18n} from '../i18n'
-import {dishRpc,readDishes,type DishName,type DishProfile} from '../lib/restaurant-dishes'
+import {dishRpc,readDishes,type DishIllustration,type DishName,type DishProfile} from '../lib/restaurant-dishes'
 import './RestaurantDishes.css'
 
 const reasons:Record<string,[string,string]> = {
@@ -25,9 +25,10 @@ export function RestaurantDishes({establishmentId,menuVersion}:{establishmentId:
  const [loaded,setLoaded]=useState<{scope:string;profile:DishProfile}>(),[names,setNames]=useState<DishName[]>([])
  const [open,setOpen]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false),[retry,setRetry]=useState(0)
  const [selected,setSelected]=useState(''),[newName,setNewName]=useState(''),[parent,setParent]=useState('')
+ const [imageEdit,setImageEdit]=useState<{dishId:string;referenceId:string}|null>(null)
  const lock=useRef(false),epoch=useRef({value:0}).current,profile=loaded?.scope===establishmentId?loaded.profile:undefined
  useEffect(()=>{
-  epoch.value++;setBusy(false);setOpen(false);setError('');setSelected('');setNewName('');setParent('')
+  epoch.value++;setBusy(false);setOpen(false);setError('');setSelected('');setNewName('');setParent('');setImageEdit(null)
   return()=>{epoch.value++}
  },[establishmentId,retry,epoch])
  useEffect(()=>{
@@ -48,20 +49,31 @@ export function RestaurantDishes({establishmentId,menuVersion}:{establishmentId:
   return()=>{gone=true;window.clearTimeout(timer)}
  },[establishmentId,menuVersion,retry])
  const status=(s:string)=>s==='confirmed'?(vi?'Đã xác nhận':'Confirmée'):(vi?'Đề xuất':'Proposée')
+ function illustrationLabel(dishId:string,value:DishIllustration){
+  if(value.status==='shared'){
+   const sameDish=value.referenceId===dishId
+   return (sameDish?(vi?'Món tham chiếu cho hình minh họa · ':'Référence pour l’illustration · ')
+    :(vi?'Hình minh họa dùng chung với ':'Illustration commune avec '))+value.referenceName
+  }
+  if(value?.status==='independent')return vi?'Hình minh họa riêng':'Illustration indépendante'
+  if(value?.status==='review')return vi?'Cần kiểm tra hình minh họa':'Rattachement d’illustration à vérifier'
+ }
  async function edit(){
   setOpen(!open)
   if(!open)try{setNames(await dishRpc<DishName[]>('list_dish_names'))}catch{setError('read')}
  }
- async function save(action:'specialty'|'add'|'confirm'|'remove',id:string|null,create=false){
+ async function save(action:'specialty'|'add'|'confirm'|'remove'|'image_reference',id:string|null,create=false){
   if(!profile?.canEdit||lock.current)return
   lock.current=true;setBusy(true);setError('');const version=epoch.value
   try{
    const updated=await dishRpc<DishProfile>('edit_restaurant_dishes',{p_establishment:establishmentId,p_revision:profile.revision,p_action:action,p_dish:id,
-    ...(create?{p_name:newName.trim(),p_parent:parent||null}:{})})
+    ...(create?{p_name:newName.trim(),p_parent:parent||null}:{}),
+    ...(action==='image_reference'&&imageEdit?{p_parent:imageEdit.referenceId==='independent'?null:imageEdit.referenceId}:{})})
    if(version===epoch.value){
     setLoaded(current=>current?.scope===establishmentId&&current.profile.revision>updated.revision
      ?current:{scope:establishmentId,profile:updated})
     setNewName('');setSelected('')
+    if(action==='image_reference')setImageEdit(null)
    }
   }catch(e){if(version===epoch.value)setError(e instanceof Error&&e.message==='DISH_CONFLICT'?'conflict':'save')}
   finally{lock.current=false;if(version===epoch.value)setBusy(false)}
@@ -90,6 +102,7 @@ export function RestaurantDishes({establishmentId,menuVersion}:{establishmentId:
    {profile.associations.length===0&&<p>{vi?'Chưa xác định được món ăn.':'Aucun plat identifié avec suffisamment de précision.'}</p>}
    <ul>{profile.associations.map(a=><li key={a.id}><strong>{a.name}</strong><small>{status(a.status)} · {a.origin==='manual'?(vi?'Thủ công':'Manuelle'):(vi?'Tự động':'Automatique')}</small>
     {a.parentName&&<small>{vi?'Biến thể của':'Variante de'} {a.parentName}</small>}
+    {a.illustration&&<small>{illustrationLabel(a.id,a.illustration)}</small>}
     <details><summary>{vi?'Nguồn và căn cứ':'Sources et justificatifs'} ({a.evidence.length})</summary>{a.evidence.map((e,i)=><div className="dish-evidence" key={i}>
      <p>{e.name}{e.section&&<> · {e.section}</>}</p>
      <small>{e.reason==='manual_confirmation'?(vi?'Xác nhận thủ công':'Confirmation manuelle'):e.reason==='ai_menu_classification'?(vi?'AI phân loại theo thực đơn':'Classement IA d’après le menu'):e.reason==='explicit_menu_context'?(vi?'Diễn giải theo mục thực đơn':'Interprétation selon la rubrique du menu'):(vi?'Tên món ghi rõ trên thực đơn':'Nom explicite dans le menu')}</small>
@@ -113,7 +126,29 @@ export function RestaurantDishes({establishmentId,menuVersion}:{establishmentId:
    </details>
    {profile.specialty&&<div className="dish-actions"><button className="secondary-button" disabled={busy} onClick={()=>void save('specialty',profile.specialty!.id)}>{vi?'Xác nhận đặc sản':'Confirmer la spécialité'}</button><button className="text-button" disabled={busy} onClick={()=>void save('specialty',null)}>{vi?'Không có đặc sản chính':'Aucune spécialité principale'}</button></div>}
    {(nameProposal||unverified)&&<button className="text-button" disabled={busy} onClick={()=>void save('specialty',null)}>{vi?'Không có đặc sản chính':'Aucune spécialité principale'}</button>}
-   <ul>{profile.associations.map(a=><li key={a.id}><strong>{a.name}</strong><small>{status(a.status)} · {a.origin==='manual'?(vi?'Thủ công':'Manuelle'):(vi?'Tự động':'Automatique')}</small>{a.parentName&&<small>{vi?'Biến thể của':'Variante de'} {a.parentName}</small>}<div className="dish-actions">{a.status==='proposed'&&<button className="text-button" disabled={busy} onClick={()=>void save('confirm',a.id)}>{vi?'Xác nhận':'Confirmer'}</button>}<button className="text-button" disabled={busy} onClick={()=>void save('remove',a.id)}>{vi?'Bỏ liên kết':'Retirer l’association'}</button><button className="text-button" disabled={busy} onClick={()=>void save('specialty',a.id)}>{vi?'Đặt làm đặc sản':'Définir comme spécialité'}</button></div></li>)}</ul>
+   <ul>{profile.associations.map(a=><li key={a.id}><strong>{a.name}</strong><small>{status(a.status)} · {a.origin==='manual'?(vi?'Thủ công':'Manuelle'):(vi?'Tự động':'Automatique')}</small>{a.parentName&&<small>{vi?'Biến thể của':'Variante de'} {a.parentName}</small>}
+    {a.illustration&&<small>{illustrationLabel(a.id,a.illustration)}</small>}
+    <div className="dish-actions">
+     {a.status==='proposed'&&<button className="text-button" disabled={busy} onClick={()=>void save('confirm',a.id)}>{vi?'Xác nhận':'Confirmer'}</button>}
+     <button className="text-button" disabled={busy} onClick={()=>void save('remove',a.id)}>{vi?'Bỏ liên kết':'Retirer l’association'}</button>
+     <button className="text-button" disabled={busy} onClick={()=>void save('specialty',a.id)}>{vi?'Đặt làm đặc sản':'Définir comme spécialité'}</button>
+     <button className="text-button" disabled={busy} aria-expanded={imageEdit?.dishId===a.id} onClick={()=>setImageEdit(
+      imageEdit?.dishId===a.id?null:{dishId:a.id,referenceId:a.illustration?.status==='shared'&&a.illustration.referenceId!==a.id?a.illustration.referenceId:''}
+     )}>{vi?'Sửa liên kết hình minh họa':'Modifier le rattachement d’illustration'}</button>
+    </div>
+    {imageEdit?.dishId===a.id&&<>
+     <label>{vi?'Món tham chiếu (cùng cách chế biến)':'Plat de référence (même préparation)'}
+      <select value={imageEdit.referenceId} disabled={busy} onChange={e=>setImageEdit({dishId:a.id,referenceId:e.target.value})}>
+       <option value="">—</option>
+       <option value="independent">{vi?'Không dùng chung hình':'Aucun partage d’illustration'}</option>
+       {names.filter(n=>n.id!==a.id).map(n=><option value={n.id} key={n.id}>{n.name}</option>)}
+      </select>
+     </label>
+     <button className="secondary-button" disabled={busy||!imageEdit.referenceId} onClick={()=>void save('image_reference',a.id)}>
+      {vi?'Lưu liên kết':'Enregistrer le rattachement'}
+     </button>
+    </>}
+   </li>)}</ul>
   </div>}
   {error&&<div role="alert"><p>{error==='conflict'?(vi?'Thông tin đã thay đổi. Tải lại trước khi sửa.':'Ces associations ont changé. Rechargez-les avant de corriger.'):(vi?'Không thể tải hoặc lưu các món.':'Impossible de charger ou d’enregistrer les plats.')}</p><button className="text-button" onClick={()=>setRetry(x=>x+1)}>{vi?'Tải lại':'Recharger'}</button></div>}
  </section>

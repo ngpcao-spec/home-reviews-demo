@@ -1,7 +1,10 @@
 import {supabase} from './supabase'
 export type DishName={id:string;name:string;parentId:string|null}
 export type DishEvidence={runId?:string;sourceRow?:number;name?:string;section?:string;restaurantName?:string;photo?:string;collectedAt?:string;reason?:string}
-export type DishAssociation=DishName & {parentName:string|null;status:'proposed'|'confirmed';origin:'automatic'|'manual';evidence:DishEvidence[]}
+export type DishIllustration=
+ | {status:'shared';referenceId:string;referenceName:string}
+ | {status:'independent'|'review'}
+export type DishAssociation=DishName & {parentName:string|null;status:'proposed'|'confirmed';origin:'automatic'|'manual';evidence:DishEvidence[];illustration?:DishIllustration}
 export type DishProfile={
  revision:number;shared:boolean;canEdit:boolean
  specialty:{id:string;name:string;status:'proposed'|'confirmed';origin:'automatic'|'manual';evidence:unknown}|null
