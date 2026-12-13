@@ -4,7 +4,7 @@ import { useApp } from '../app/AppContext'
 import { savedRoute, saveRoute } from '../lib/navigation-state'
 
 export function NavigationResume() {
-  const { currentUser, establishments, reviews } = useApp()
+  const { currentUser, establishments } = useApp()
   const location = useLocation(), navigate = useNavigate()
   const initialized = useRef<string | undefined>(undefined)
   useLayoutEffect(() => {
@@ -17,13 +17,12 @@ export function NavigationResume() {
       // Explicit notification links and auth recovery URLs always win.
       if (route === '/' && !location.hash && saved && saved !== '/') {
         const place = saved.match(/^\/etablissements\/([^?]+)/)?.[1]
-        const review = saved.match(/^\/avis\/([^?]+)/)?.[1]
-        if ((!place || establishments.some(e => e.id === place)) && (!review || reviews.some(r => r.id === review))) {
+        if (!place || establishments.some(e => e.id === place)) {
           navigate(saved, { replace: true }); return
         }
       }
     }
     saveRoute(userId, route)
-  }, [currentUser.id, establishments, reviews, location, navigate])
+  }, [currentUser.id, establishments, location, navigate])
   return null
 }

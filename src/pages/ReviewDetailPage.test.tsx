@@ -1,5 +1,6 @@
 import userEvent from '@testing-library/user-event'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, screen } from '@testing-library/react'
+import { render } from '../test/render-with-queries'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ReviewDetailPage } from './ReviewDetailPage'

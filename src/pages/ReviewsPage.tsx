@@ -1,17 +1,19 @@
 import { Filter, Inbox } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useApp } from '../app/AppContext'
 import { ReviewRow } from '../components/reviews/ReviewRow'
 import { BrandHeader } from '../components/ui/BrandHeader'
 import { EmptyState } from '../components/ui/Loading'
-import type { Review } from '../types/domain'
-import { attentionReviews, nextVisibleReviewCount, REVIEWS_PAGE_SIZE, visibleReviewBatch } from '../lib/review-list'
+import { nextVisibleReviewCount, REVIEWS_PAGE_SIZE, visibleReviewBatch } from '../lib/review-list'
+import { overviewFromCachedReviews } from '../lib/review-read'
+import { useReviewFeed } from '../lib/use-review-reads'
+import { ReviewReadState } from '../components/ReviewReadState'
 import { useI18n } from '../i18n'
 import { readUiState, saveUiState } from '../lib/navigation-state'
 
 export function ReviewsPage() {
-  const { reviews, establishments, currentUser } = useApp()
+  const { reviews, reviewOverview, establishments, currentUser } = useApp()
   const { messages } = useI18n()
   const tabs = [{ key: 'to_process', label: messages.reviews.toProcess }, { key: 'processed', label: messages.reviews.processed }, { key: 'all', label: messages.reviews.all }] as const
   const [params, setParams] = useSearchParams()
@@ -37,28 +39,33 @@ export function ReviewsPage() {
   const rating = ['1','2','3','4'].includes(params.get('note') ?? '') ? params.get('note')! : 'all'
   const setRating = (value: string) => setFilter('note',value)
   const [visibleCount, setVisibleCount] = useState(REVIEWS_PAGE_SIZE)
-  const attention = useMemo(() => attentionReviews(reviews), [reviews])
-  const displayed = useMemo(() => attention
-    .filter((review) => (tab === 'all' || review.status === tab)
-      && (establishment === 'all' || review.establishmentId === establishment)
-      && (rating === 'all' || review.rating === Number(rating)))
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()),
-  [attention, tab, establishment, rating])
-  const pendingCount = attention.filter((review) => review.status === 'to_process').length
-  const visibleReviews = visibleReviewBatch(displayed, visibleCount)
+  const feed = useReviewFeed({ kind: 'attention', status: tab,
+    establishmentId: establishment === 'all' ? undefined : establishment,
+    rating: rating === 'all' ? undefined : Number(rating),
+  })
+  const allCounts = Object.values(reviewOverview ?? overviewFromCachedReviews(reviews))
+  const counts = {
+    all: allCounts.reduce((sum, value) => sum + value.attention_total, 0),
+    to_process: allCounts.reduce((sum, value) => sum + value.attention_pending, 0),
+    processed: allCounts.reduce((sum, value) => sum + value.attention_processed, 0),
+  }
+  const visibleReviews = feed.local ? visibleReviewBatch(feed.rows, visibleCount) : feed.rows
+  const hasMore = feed.local ? visibleCount < feed.rows.length : feed.hasMore
 
   return <><BrandHeader />
-    <section className="reference-intro reviews-intro"><div><h1>{messages.reviews.title} ({pendingCount})</h1><p>{messages.reviews.intro}</p></div><button className={`bare-icon ${filtersOpen ? 'active-filter' : ''}`} onClick={() => setFiltersOpen(!filtersOpen)} aria-label={messages.reviews.filters}><Filter/></button></section>
-    <div className="segmented-control" role="tablist">{tabs.map((item) => <button role="tab" aria-selected={tab===item.key} className={tab===item.key?'active':''} key={item.key} onClick={() => { setTab(item.key); setVisibleCount(REVIEWS_PAGE_SIZE) }}>{item.label}<span>{item.key === 'all' ? attention.length : attention.filter((review)=>review.status===item.key).length}</span></button>)}</div>
+    <section className="reference-intro reviews-intro"><div><h1>{messages.reviews.title} ({counts.to_process})</h1><p>{messages.reviews.intro}</p></div><button className={`bare-icon ${filtersOpen ? 'active-filter' : ''}`} onClick={() => setFiltersOpen(!filtersOpen)} aria-label={messages.reviews.filters}><Filter/></button></section>
+    <div className="segmented-control" role="tablist">{tabs.map((item) => <button role="tab" aria-selected={tab===item.key} className={tab===item.key?'active':''} key={item.key} onClick={() => { setTab(item.key); setVisibleCount(REVIEWS_PAGE_SIZE) }}>{item.label}<span>{counts[item.key]}</span></button>)}</div>
     {filtersOpen && <div className="filter-panel card"><label>{messages.reviews.establishment}<select value={establishment} onChange={(event) => { setEstablishment(event.target.value); setVisibleCount(REVIEWS_PAGE_SIZE) }}><option value="all">{messages.reviews.allEstablishments}</option>{establishments.map((item)=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label><label>{messages.reviews.rating}<select value={rating} onChange={(event) => { setRating(event.target.value); setVisibleCount(REVIEWS_PAGE_SIZE) }}><option value="all">{messages.reviews.allRatings}</option>{[1,2,3,4].map((value)=><option key={value} value={value}>{value} {messages.reviews.star}</option>)}</select></label></div>}
-    {displayed.length ? <>
-      {visibleReviews.map((review: Review) => <ReviewRow review={review} key={review.id}/>)}
-      {visibleCount < displayed.length && <button
+    {visibleReviews.length ? <>
+      {visibleReviews.map((review) => <ReviewRow review={review} key={review.id}/>)}
+      {feed.failed && <ReviewReadState retry={feed.retry}/>}
+      {hasMore && !feed.failed && <button
         className="secondary-button full-width"
-        onClick={() => setVisibleCount((current) => nextVisibleReviewCount(displayed.length, current))}
+        disabled={feed.loadingMore}
+        onClick={() => feed.local ? setVisibleCount(current => nextVisibleReviewCount(feed.rows.length, current)) : feed.loadMore()}
       >
         {messages.reviews.loadMore}
       </button>}
-    </> : <EmptyState icon={<Inbox/>} title={messages.reviews.empty} body={tab === 'to_process' ? messages.reviews.emptyPending : messages.reviews.emptyFilters}/>}
+    </> : feed.loading || feed.failed ? <ReviewReadState loading={feed.loading} retry={feed.retry}/> : <EmptyState icon={<Inbox/>} title={messages.reviews.empty} body={tab === 'to_process' ? messages.reviews.emptyPending : messages.reviews.emptyFilters}/>}
   </>
 }

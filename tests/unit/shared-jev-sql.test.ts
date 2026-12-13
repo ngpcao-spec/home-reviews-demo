@@ -298,7 +298,8 @@ describe('manual report lifecycle, isolated database and simulated providers',()
   await db.exec(sql.slice(start,sql.indexOf('$$;',start)+3));
   const readMaintenance=()=>q("select pg_get_functiondef('public.maintain_recent_review_corpora()'::regprocedure) as definition");
   const maintenance=await readMaintenance();
-  await db.exec(readFileSync('supabase/migrations/20261201152425_manual_report_attempt_lifecycle.sql','utf8'));
+  // The migration matches multiline SQL from pg_get_functiondef verbatim.
+  await db.exec(readFileSync('supabase/migrations/20261201152425_manual_report_attempt_lifecycle.sql','utf8').replaceAll('\r\n','\n'));
   expect(await readMaintenance()).toEqual(maintenance);
   await db.exec("insert into public.report_pipeline_settings(id,engine,jev_transport) values(true,'jev_sol_v2','batch_initial_v1');set local role service_role");
  });

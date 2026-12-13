@@ -5,17 +5,20 @@ import { EmptyState } from '../components/ui/Loading'
 import { PageHeader } from '../components/ui/PageHeader'
 import { relativeTime } from '../lib/format'
 import { useI18n } from '../i18n'
+import { useNotificationReviewPreviews } from '../lib/use-review-reads'
 import {ReviewDisplayText} from '../components/reviews/ReviewDisplayText'
 
 export function NotificationsPage() {
-  const { notifications, establishments, reviews, markNotificationRead, markAllNotificationsRead } = useApp()
+  const { notifications, establishments, markNotificationRead, markAllNotificationsRead } = useApp()
+  const reviewIds = [...new Set(notifications.flatMap(item => item.reviewId ? [item.reviewId] : []))].sort()
+  const reviews = useNotificationReviewPreviews(reviewIds)
   const navigate = useNavigate()
   const { messages } = useI18n()
   const sorted = [...notifications].sort((a, b) => Number(Boolean(a.readAt)) - Number(Boolean(b.readAt))
     || new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
 
-  const openNotification = async (notificationId: string, reviewId?: string, establishmentId?: string) => {
-    await markNotificationRead(notificationId)
+  const openNotification = (notificationId: string, reviewId?: string, establishmentId?: string) => {
+    void markNotificationRead(notificationId)
     if (reviewId) navigate(`/avis/${reviewId}`)
     else if (establishmentId) navigate(`/etablissements/${establishmentId}`)
   }
@@ -32,7 +35,7 @@ export function NotificationsPage() {
       return <button
         key={item.id}
         className={`notification-item card ${item.readAt ? 'read' : ''}`}
-        onClick={() => void openNotification(item.id, item.reviewId, item.establishmentId)}
+        onClick={() => openNotification(item.id, item.reviewId, item.establishmentId)}
       >
         <span className={`notification-severity ${item.severity}`}><Bell size={18} /></span>
         <span>

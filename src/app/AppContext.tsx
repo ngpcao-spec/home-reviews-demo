@@ -8,7 +8,10 @@ import { cacheGeneration, purgeAppCache, readAppCache, writeAppCache } from '../
 import { clearNavigationState } from '../lib/navigation-state'
 import { RefreshGate } from '../lib/refresh-gate'
 import { nextSyncAtFromLastSync } from '../lib/monitoring-schedule'
-import { localizedReviewText,type ReviewTranslationLanguage } from '../lib/review-translation'
+import {
+  EMPTY_REVIEW_COUNTERS, EMPTY_REVIEW_READ_CACHE, overviewFromCachedReviews,
+  readReviewDetail, readReviewOverview, type ReviewOverview, type ReviewReadCache, type ReviewReads,
+} from '../lib/review-read'
 import {authStartupRecovery} from '../lib/auth-session'
 import { MockReviewProvider, type PlaceCandidate } from '../services/review-provider'
 import type { AppNotification, Establishment, PreferredLanguage, Review, ReviewAction, ReviewStatus } from '../types/domain'
@@ -56,6 +59,12 @@ interface AppContextValue {
   establishments: Establishment[]
   initialImportJobs: InitialImportJob[]
   reviews: Review[]
+  reviewOverview: ReviewOverview
+  reviewReads: ReviewReadCache
+  legacyReviewSnapshot: boolean
+  reviewRevision: number
+  rememberReviewRead: <K extends keyof ReviewReads>(kind: K, key: string, read: () => Promise<ReviewReads[K]>) => Promise<ReviewReads[K]>
+  loadReviewDetail: (id: string, language: PreferredLanguage) => Promise<Review | null>
   notifications: AppNotification[]
   actions: ReviewAction[]
   toasts: ToastMessage[]
@@ -138,61 +147,6 @@ interface InitialImportJobRow {
   result: AddEstablishmentResult | null
   created_at: string
   updated_at: string
-}
-
-interface ReviewRow {
-  id: string
-  organization_id: string
-  establishment_id: string
-  external_review_id: string
-  author_name: string
-  rating: number
-  text: string
-  original_text: string
-  review_detailed_rating: Record<string, unknown> | null
-  review_context: Record<string, unknown> | null
-  original_language: string | null
-  review_translations: Array<{ language: ReviewTranslationLanguage; translated_text: string }> | null
-  language: string | null
-  published_at: string | null
-  created_at: string
-  review_url: string | null
-  historical_import: boolean
-  requires_attention: boolean
-  has_negative_feedback: boolean | null
-  negative_feedback_summary: string | null
-  negative_feedback_checked_at: string | null
-  status: ReviewStatus
-  ai_suggested_reply: string | null
-  ai_suggested_reply_language: string | null
-  reply_draft_text: string | null
-  reply_draft_language: string | null
-  reply_draft_updated_at: string | null
-  reply_draft_version: number
-  translated_reply_text: string | null
-  translated_reply_language: string | null
-  translated_from_draft_updated_at: string | null
-  translated_from_draft_version: number | null
-  translated_reply_at: string | null
-  ai_detected_language: string | null
-  ai_analyzed_at: string | null
-  ai_status: 'pending' | 'completed' | 'failed' | null
-  ai_error: string | null
-  review_reply_drafts: LocalizedReplyDraftRow[] | null
-}
-
-interface LocalizedReplyDraftRow {
-  language: PreferredLanguage
-  ai_suggested_reply: string | null
-  draft_text: string | null
-  draft_updated_at: string | null
-  draft_version: number
-  translated_reply_text: string | null
-  translated_reply_language: string | null
-  translated_from_draft_version: number | null
-  translated_at: string | null
-  ai_status: 'pending' | 'processing' | 'completed' | 'failed'
-  ai_error: string | null
 }
 
 interface NotificationRow {
@@ -283,13 +237,15 @@ interface ProfileRow {
   preferred_language: PreferredLanguage | null
 }
 
+function reviewAccessKey(organizations: string[], establishments: string[], language: PreferredLanguage | null) {
+  return JSON.stringify([[...organizations].sort(), [...establishments].sort(), language])
+}
+
 const AppContext = createContext<AppContextValue | null>(null)
 const mockProvider = new MockReviewProvider()
 const STORAGE_KEY = 'home-reviews-demo-v1'
 const allowDemo = import.meta.env.DEV || import.meta.env.MODE === 'test' || import.meta.env.VITE_DEMO_MODE === 'true'
-const REVIEW_SELECT = 'id,organization_id,establishment_id,external_review_id,author_name,rating,text,original_text,review_detailed_rating,review_context,original_language,language,published_at,created_at,review_url,historical_import,requires_attention,has_negative_feedback,negative_feedback_summary,negative_feedback_checked_at,status,ai_suggested_reply,ai_suggested_reply_language,reply_draft_text,reply_draft_language,reply_draft_updated_at,reply_draft_version,translated_reply_text,translated_reply_language,translated_from_draft_updated_at,translated_from_draft_version,translated_reply_at,ai_detected_language,ai_analyzed_at,ai_status,ai_error,review_reply_drafts(language,ai_suggested_reply,draft_text,draft_updated_at,draft_version,translated_reply_text,translated_reply_language,translated_from_draft_version,translated_at,ai_status,ai_error)'
-const REVIEW_LOAD_PAGE_SIZE = 500
-
+const REVIEW_CACHE_LIMIT = 40
 type StoredState = { establishments: Establishment[]; reviews: Review[]; notifications: AppNotification[]; actions: ReviewAction[] }
 const emptyState: StoredState = { establishments: [], reviews: [], notifications: [], actions: [] }
 
@@ -356,55 +312,6 @@ function mapInitialImportJob(row: InitialImportJobRow): InitialImportJob {
   }
 }
 
-function mapReview(row: ReviewRow, preferredLanguage: PreferredLanguage): Review {
-  const actionable = row.rating <= 3 || (row.rating === 4 && row.has_negative_feedback === true)
-  const status = actionable && row.status === 'new' ? 'to_process' : row.status
-  // Display translations are fetched lazily with a verified original-text hash.
-  // Provider English remains available exclusively to the unchanged analysis path.
-  const localized = localizedReviewText(row.original_text || row.text, null, preferredLanguage)
-  const localizedReply = row.review_reply_drafts?.find((draft) => draft.language === preferredLanguage)
-  const hasLocalizedReply = Boolean(localizedReply?.draft_text && localizedReply.ai_status === 'completed')
-  return {
-    id: row.id,
-    organizationId: row.organization_id,
-    establishmentId: row.establishment_id,
-    externalReviewId: row.external_review_id,
-    authorName: row.author_name,
-    rating: row.rating,
-    reviewText: localized.displayText,
-    originalText: localized.originalText,
-    translatedText: localized.translatedText,
-    reviewDetailedRating: row.review_detailed_rating,
-    reviewContext: row.review_context,
-    reviewLanguage: row.original_language ?? row.language ?? 'fr',
-    publishedAt: row.published_at ?? row.created_at,
-    hasGooglePublicationDate: Boolean(row.published_at),
-    sourceUrl: row.review_url ?? '',
-    isHistoricalImport: row.historical_import,
-    requiresAction: actionable,
-    hasNegativeFeedback: row.has_negative_feedback === true,
-    negativeFeedbackSummary: row.negative_feedback_summary ?? undefined,
-    negativeFeedbackCheckedAt: row.negative_feedback_checked_at ?? undefined,
-    status,
-    aiSuggestedReply: localizedReply?.ai_suggested_reply ?? undefined,
-    aiSuggestedReplyLanguage: localizedReply?.language,
-    replyDraftText: localizedReply?.draft_text ?? undefined,
-    replyDraftLanguage: localizedReply?.language,
-    replyDraftUpdatedAt: localizedReply?.draft_updated_at ?? undefined,
-    replyDraftVersion: localizedReply?.draft_version ?? 0,
-    translatedReplyText: localizedReply?.translated_reply_text ?? undefined,
-    translatedReplyLanguage: localizedReply?.translated_reply_language ?? undefined,
-    translatedFromDraftVersion: localizedReply?.translated_from_draft_version ?? undefined,
-    translatedReplyAt: localizedReply?.translated_at ?? undefined,
-    hasLocalizedReply,
-    hasLegacyCompletedAnalysis: row.ai_status === 'completed',
-    aiDetectedLanguage: row.ai_detected_language ?? undefined,
-    aiAnalyzedAt: row.ai_analyzed_at ?? undefined,
-    aiStatus: localizedReply?.ai_status ?? (row.ai_status === 'completed' ? 'pending' : row.ai_status ?? undefined),
-    aiError: localizedReply?.ai_error ?? undefined,
-  }
-}
-
 function mapNotification(row: NotificationRow): AppNotification {
   return {
     id: row.id,
@@ -419,21 +326,6 @@ function mapNotification(row: NotificationRow): AppNotification {
     readAt: row.read_at ?? undefined,
     pushStatus: row.push_status,
     createdAt: row.created_at,
-  }
-}
-
-async function fetchAllReviewRows() {
-  if (!supabase) return { data: [] as ReviewRow[], error: new Error('SUPABASE_NOT_CONFIGURED') }
-  const rows: ReviewRow[] = []
-  for (let from = 0; ; from += REVIEW_LOAD_PAGE_SIZE) {
-    const result = await supabase
-      .from('reviews')
-      .select(REVIEW_SELECT)
-      .order('published_at', { ascending: false, nullsFirst: false })
-      .range(from, from + REVIEW_LOAD_PAGE_SIZE - 1)
-    if (result.error) return { data: [] as ReviewRow[], error: result.error }
-    rows.push(...(result.data as ReviewRow[]))
-    if (result.data.length < REVIEW_LOAD_PAGE_SIZE) return { data: rows, error: null }
   }
 }
 
@@ -462,7 +354,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [preferredLanguage, setPreferredLanguage] = useState<PreferredLanguage | null>(allowDemo ? 'fr' : null)
   const [establishments, setEstablishments] = useState(initial.establishments)
   const [initialImportJobs, setInitialImportJobs] = useState<InitialImportJob[]>([])
+  // Demo reviews, or authenticated detail snapshots already read on this device.
   const [reviews, setReviews] = useState(initial.reviews)
+  const [reviewOverview, setReviewOverview] = useState<ReviewOverview>({})
+  const [reviewReads, setReviewReads] = useState(EMPTY_REVIEW_READ_CACHE)
+  const [legacyReviewSnapshot, setLegacyReviewSnapshot] = useState(false)
+  const [reviewRevision, setReviewRevision] = useState(0)
   const [notifications, setNotifications] = useState(initial.notifications)
   const [actions, setActions] = useState(initial.actions)
   const [toasts, setToasts] = useState<ToastMessage[]>([])
@@ -471,6 +368,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const organizationIds = useRef<string[]>([])
   const refreshGate = useRef(new RefreshGate())
   const authEpoch = useRef(0)
+  const reviewReadEpoch = useRef(0)
+  const reviewAccess = useRef<string | null>(null)
+  const activeReviewLanguage = useRef<PreferredLanguage | null>(null)
+  const cachedLegacyReviews = useRef(false)
+  const reloadVersions = useRef(new Map<string, string>())
+  const draftWrites = useRef(new Map<string, number>())
   const demoMode = !authUser && allowDemo
   const authUserId = authUser?.id
 
@@ -479,6 +382,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setToasts((items) => [...items, { id, text }])
     window.setTimeout(() => setToasts((items) => items.filter((item) => item.id !== id)), 2800)
   }, [])
+
+  const rememberReviewRead = useCallback(async <K extends keyof ReviewReads,>(kind: K, key: string, read: () => Promise<ReviewReads[K]>) => {
+    const epoch = reviewReadEpoch.current
+    if (!authUserId || activeUser.current !== authUserId) throw new Error('REVIEW_SCOPE_CHANGED')
+    const data = await read()
+    if (activeUser.current !== authUserId || reviewReadEpoch.current !== epoch) throw new Error('REVIEW_SCOPE_CHANGED')
+    setReviewReads(cache => {
+      const entries = Object.entries(cache[kind]).filter(([previous]) => previous !== key)
+      const limit = kind === 'previews' ? 2 : REVIEW_CACHE_LIMIT
+      return { ...cache, [kind]: Object.fromEntries([...entries.slice(1 - limit), [key, data]]) }
+    })
+    return data
+  }, [authUserId])
+
+  const loadReviewDetail = useCallback(async (id: string, language: PreferredLanguage) => {
+    const epoch = reviewReadEpoch.current
+    const written = draftWrites.current.get(id)
+    if (!authUserId || activeUser.current !== authUserId || activeReviewLanguage.current !== language) throw new Error('REVIEW_SCOPE_CHANGED')
+    const row = await readReviewDetail(id, language)
+    if (activeUser.current !== authUserId || reviewReadEpoch.current !== epoch) throw new Error('REVIEW_SCOPE_CHANGED')
+    if (draftWrites.current.get(id) === written) {
+      setReviews(items => {
+        const others = items.filter(item => item.id !== id)
+        if (!row) return others
+        return [...(cachedLegacyReviews.current ? others : others.slice(1 - REVIEW_CACHE_LIMIT)), row]
+      })
+    }
+    return row
+  }, [authUserId])
 
   const loadRealData = useCallback(async (options?: { background?: boolean; foreground?: boolean }) => {
     const userId = authUser?.id
@@ -501,9 +433,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const onboardingClient = supabase
     const loadOrganizations = () => onboardingClient.from('organizations').select('id,monitoring_interval_hours')
     const loadProfile = () => onboardingClient.from('profiles').select('preferred_language').eq('user_id', userId).maybeSingle()
-    const [establishmentsResult, reviewsResult, notificationsResult, initialOrganizations, initialProfile, initialImportsResult] = await Promise.all([
+    const [establishmentsResult, overview, notificationsResult, initialOrganizations, initialProfile, initialImportsResult] = await Promise.all([
       supabase.from('establishments').select('id,organization_id,name,address,google_maps_url,photo_url,rating,total_reviews,active,last_sync_at,next_sync_at,sync_status,initial_import_job_id,review_collection_status,review_collection_expected,review_collection_unique,review_collection_checked_at,review_reload_job_id,review_reload_request_id,review_reload_status,review_reload_count,review_reload_completed_at').eq('active', true).order('created_at'),
-      fetchAllReviewRows(),
+      readReviewOverview(),
       supabase.from('notifications').select('id,organization_id,user_id,review_id,establishment_id,type,title,body,read_at,push_status,created_at').order('created_at', { ascending: false }).limit(100),
       loadOrganizations(),
       loadProfile(),
@@ -525,7 +457,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setDataLoading(false)
       setDataReady(true)
     }
-    if (establishmentsResult.error || reviewsResult.error || notificationsResult.error || organizationResult.error || profileResult.error || initialImportsResult.error) {
+    if (establishmentsResult.error || notificationsResult.error || organizationResult.error || profileResult.error || initialImportsResult.error) {
       if (background) {
         // Keep the last usable screen, including when offline.
       } else {
@@ -537,21 +469,43 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       return
     }
+    const rows = establishmentsResult.data as EstablishmentRow[]
     organizationIds.current = (organizationResult.data as Array<{ id: string }>).map(org => org.id)
-    analyticsSession(userId).configure(userId, organizationIds.current, (establishmentsResult.data as EstablishmentRow[]).map(e => e.id))
-    for (const row of establishmentsResult.data as EstablishmentRow[]) {
-      if (row.review_reload_completed_at) analyticsSession(userId).invalidateBefore(row.id, row.review_reload_completed_at)
+    const profile = profileResult.data as ProfileRow | null
+    const language = profile?.preferred_language ?? null
+    const access = reviewAccessKey(organizationIds.current, rows.map(row => row.id), language)
+    const changed = reviewAccess.current !== null && reviewAccess.current !== access
+    const reloaded = new Set(rows.filter(row => row.review_reload_completed_at &&
+      reloadVersions.current.get(row.id) !== row.review_reload_completed_at).map(row => row.id))
+    reviewAccess.current = access
+    activeReviewLanguage.current = language
+    if (changed || reloaded.size || cachedLegacyReviews.current) {
+      reviewReadEpoch.current += 1
+      setReviewReads(EMPTY_REVIEW_READ_CACHE)
+      if (changed || cachedLegacyReviews.current) setReviews([])
+      else setReviews(items => items.filter(row => !reloaded.has(row.establishmentId)))
+      cachedLegacyReviews.current = false
+      setLegacyReviewSnapshot(false)
+    }
+    analyticsSession(userId).configure(userId, organizationIds.current, rows.map(row => row.id))
+    reloadVersions.current.clear()
+    for (const row of rows) {
+      if (!row.review_reload_completed_at) continue
+      reloadVersions.current.set(row.id, row.review_reload_completed_at)
+      analyticsSession(userId).invalidateBefore(row.id, row.review_reload_completed_at)
     }
     readyUser.current = userId
     setDataReady(true)
     setDataLoading(false)
     setDataError(null)
-    setEstablishments((establishmentsResult.data as EstablishmentRow[]).map(row=>{const e=mapEstablishment(row),corpus=(reviewsResult.data as ReviewRow[]).filter(r=>r.establishment_id===row.id);return {...e,currentRating:corpus.length?corpus.reduce((n,r)=>n+r.rating,0)/corpus.length:0,currentReviewCount:corpus.length}}))
+    setReviewOverview(overview)
+    setReviewRevision(revision => revision + 1)
+    setEstablishments(rows.map(row => {
+      const counts = overview[row.id] ?? EMPTY_REVIEW_COUNTERS
+      return { ...mapEstablishment(row), currentRating: counts.average_rating, currentReviewCount: counts.review_count }
+    }))
     setInitialImportJobs((initialImportsResult.data as InitialImportJobRow[]).map(mapInitialImportJob))
-    const profile = profileResult.data as ProfileRow | null
-    const language = profile?.preferred_language === 'vi' ? 'vi' : 'fr'
-    setPreferredLanguage(profile?.preferred_language ?? null)
-    setReviews((reviewsResult.data as ReviewRow[]).map((row) => mapReview(row, language)))
+    setPreferredLanguage(language)
     setNotifications((notificationsResult.data as NotificationRow[])
       .filter(row => organizationIds.current.includes(row.organization_id)).map(mapNotification))
     setActions([])
@@ -581,6 +535,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         authEpoch.current += 1
         readyUser.current = null
         organizationIds.current = []
+        reviewReadEpoch.current += 1
+        reviewAccess.current = null
+        activeReviewLanguage.current = null
+        cachedLegacyReviews.current = false
+        reloadVersions.current.clear()
+        draftWrites.current.clear()
+        setReviewOverview({}); setReviewReads(EMPTY_REVIEW_READ_CACHE); setLegacyReviewSnapshot(false)
         refreshGate.current = new RefreshGate()
         resetAnalyticsCache()
         if (previous) { void purgeAppCache(previous); clearNavigationState(previous) }
@@ -620,6 +581,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
           if (cached && readyUser.current !== userId) {
             organizationIds.current = cached.organizationIds
             const data = cached.data
+            reviewAccess.current = reviewAccessKey(cached.organizationIds, data.establishments.map(e => e.id), data.preferredLanguage)
+            reloadVersions.current = new Map(data.establishments.flatMap(e => e.reviewReload?.completedAt ? [[e.id, e.reviewReload.completedAt]] : []))
+            setReviewOverview(data.reviewOverview ?? overviewFromCachedReviews(data.reviews))
+            setReviewReads(data.reviewReads ?? EMPTY_REVIEW_READ_CACHE)
+            cachedLegacyReviews.current = data.legacyReviewSnapshot ?? !data.reviewOverview
+            setLegacyReviewSnapshot(cachedLegacyReviews.current)
+            activeReviewLanguage.current = data.preferredLanguage
             analyticsSession(userId).configure(userId, cached.organizationIds, data.establishments.map(e => e.id), cached.analytics)
             setEstablishments(data.establishments); setReviews(data.reviews); setNotifications(data.notifications)
             setInitialImportJobs(data.initialImportJobs); setMonitoringIntervalHours(data.monitoringIntervalHours)
@@ -652,9 +620,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const userId = authUser?.id
     if (!userId || readyUser.current !== userId || activeUser.current !== userId) return
     void writeAppCache(userId, organizationIds.current, {
-      establishments, reviews, notifications, initialImportJobs, monitoringIntervalHours, preferredLanguage,
+      establishments, reviews, reviewOverview, reviewReads, legacyReviewSnapshot,
+      notifications, initialImportJobs, monitoringIntervalHours, preferredLanguage,
     }, cacheGeneration(userId))
-  }, [authUser?.id, establishments, reviews, notifications, initialImportJobs, monitoringIntervalHours, preferredLanguage])
+  }, [authUser?.id, establishments, reviews, reviewOverview, reviewReads, legacyReviewSnapshot, notifications, initialImportJobs, monitoringIntervalHours, preferredLanguage])
 
   useEffect(() => {
     if (demoMode) localStorage.setItem(STORAGE_KEY, JSON.stringify({ establishments, reviews, notifications, actions }))
@@ -706,10 +675,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       : review))
     if (!demoMode && supabase) {
       void supabase.from('reviews').update({ status }).eq('id', reviewId).then(({ error }) => {
-        if (error) {
-          pushToast('La modification n’a pas pu être enregistrée')
-          void loadRealData()
-        }
+        if (error) pushToast('La modification n’a pas pu être enregistrée')
+        void loadRealData()
       })
     }
   }
@@ -727,9 +694,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }
 
   const generateResponse = async (reviewId: string) => {
-    const review = reviews.find((item) => item.id === reviewId)
-    if (!review) throw new Error('REVIEW_NOT_FOUND')
     if (demoMode) {
+      const review = reviews.find((item) => item.id === reviewId)
+      if (!review) throw new Error('REVIEW_NOT_FOUND')
       await new Promise((resolve) => setTimeout(resolve, 650))
       const response = review.aiSuggestedReply ?? `Bonjour, merci d’avoir pris le temps de partager votre expérience. Nous sommes désolés qu’elle n’ait pas été à la hauteur de vos attentes et prenons votre retour au sérieux.`
       const now = new Date().toISOString()
@@ -746,12 +713,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       logAction(reviewId, 'response_generated')
       return response
     }
-    if (!supabase || !authUser) throw new Error('UNAUTHORIZED')
+    if (!supabase || !authUser || activeUser.current !== authUser.id || activeReviewLanguage.current !== preferredLanguage) throw new Error('UNAUTHORIZED')
+    const epoch = reviewReadEpoch.current
     const { data, error } = await supabase.functions.invoke<AnalyzePayload>('analyze-review', {
       body: { review_id: reviewId, regenerate: true },
     })
     if (error || !data?.ai_suggested_reply) throw new Error(await functionErrorCode(error, data))
-    await loadRealData()
+    if (reviewReadEpoch.current !== epoch) throw new Error('REVIEW_SCOPE_CHANGED')
+    // A failed display refresh does not change the result of a completed generation.
+    await loadReviewDetail(reviewId, preferredLanguage ?? 'fr').catch(() => undefined)
     return data.ai_suggested_reply
   }
 
@@ -770,7 +740,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       } : item))
       return version
     }
-    if (!supabase || !authUser) throw new Error('UNAUTHORIZED')
+    if (!supabase || !authUser || activeUser.current !== authUser.id || activeReviewLanguage.current !== preferredLanguage) throw new Error('UNAUTHORIZED')
+    const epoch = reviewReadEpoch.current
     const { data, error } = await supabase.functions.invoke<SaveReplyDraftPayload>('save-reply-draft', {
       body: { review_id: reviewId, draft_text: text },
     })
@@ -778,6 +749,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       throw new Error(await functionErrorCode(error, data))
     }
     const saved = data
+    if (reviewReadEpoch.current !== epoch) throw new Error('REVIEW_SCOPE_CHANGED')
+    draftWrites.current.set(reviewId, (draftWrites.current.get(reviewId) ?? 0) + 1)
     setReviews((items) => items.map((item) => item.id === reviewId ? {
       ...item,
       replyDraftText: saved.reply_draft_text,
@@ -803,13 +776,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       } : item))
       return
     }
-    if (!supabase || !authUser) throw new Error('UNAUTHORIZED')
+    if (!supabase || !authUser || activeUser.current !== authUser.id || activeReviewLanguage.current !== preferredLanguage) throw new Error('UNAUTHORIZED')
+    const epoch = reviewReadEpoch.current
     const { data, error } = await supabase.functions.invoke<TranslateReplyPayload>('translate-reply', {
       body: { review_id: reviewId, draft_version: draftVersion },
     })
     if (error || !data) throw new Error(await functionErrorCode(error, data))
     if (data.translation_required === false) return
     if (!data.translated_reply_text) throw new Error(data.error ?? 'REPLY_TRANSLATION_FAILED')
+    if (reviewReadEpoch.current !== epoch) throw new Error('REVIEW_SCOPE_CHANGED')
+    draftWrites.current.set(reviewId, (draftWrites.current.get(reviewId) ?? 0) + 1)
     setReviews((items) => items.map((item) => item.id === reviewId ? {
       ...item,
       translatedReplyText: data.translated_reply_text,
@@ -823,7 +799,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const markNotificationRead = async (id: string) => {
     const readAt = new Date().toISOString()
     setNotifications((items) => items.map((item) => item.id === id ? { ...item, readAt } : item))
-    if (!demoMode && supabase) {
+    if (!demoMode && supabase && navigator.onLine) {
       const { error } = await supabase.from('notifications').update({ read_at: readAt }).eq('id', id).is('read_at', null)
       if (error) {
         pushToast('Impossible de marquer la notification comme lue')
@@ -975,6 +951,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const { data, error } = await supabase.rpc('remove_establishment_subscription', {p_establishment:id})
       if (error) throw error
       if (!data) throw new Error('ESTABLISHMENT_NOT_FOUND_OR_FORBIDDEN')
+      if (activeUser.current !== authUser.id) return
+      reviewReadEpoch.current += 1
+      setReviewReads(EMPTY_REVIEW_READ_CACHE)
+      setReviewOverview(counts => {
+        const remaining = { ...counts }
+        delete remaining[id]
+        return remaining
+      })
+      setReviewRevision(revision => revision + 1)
     }
     setEstablishments((items) => items.filter((item) => item.id !== id))
     setReviews((items) => items.filter((item) => item.establishmentId !== id))
@@ -1040,6 +1025,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
       .update({ preferred_language: language })
       .eq('user_id', authUser.id)
     if (error) throw error
+    if (activeUser.current !== authUser.id) return
+    if (activeReviewLanguage.current !== language) {
+      activeReviewLanguage.current = language
+      reviewAccess.current = reviewAccessKey(organizationIds.current, establishments.map(e => e.id), language)
+      reviewReadEpoch.current += 1
+      setReviews([])
+      setReviewReads(EMPTY_REVIEW_READ_CACHE)
+      setReviewRevision(revision => revision + 1)
+      cachedLegacyReviews.current = false
+      setLegacyReviewSnapshot(false)
+    }
     setPreferredLanguage(language)
     await loadRealData({ background: true })
   }
@@ -1063,7 +1059,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }
 
   const value: AppContextValue = {
-    establishments, initialImportJobs, reviews, notifications, actions, toasts, demoMode, authReady, isAuthenticated: Boolean(authUser), dataLoading, dataReady, dataError, passwordRecovery, monitoringIntervalHours, preferredLanguage, currentUser,
+    establishments, initialImportJobs, reviews, reviewOverview: demoMode ? overviewFromCachedReviews(reviews) : reviewOverview,
+    reviewReads, legacyReviewSnapshot, reviewRevision, rememberReviewRead, loadReviewDetail,
+    notifications, actions, toasts, demoMode, authReady, isAuthenticated: Boolean(authUser), dataLoading, dataReady, dataError, passwordRecovery, monitoringIntervalHours, preferredLanguage, currentUser,
     plan: demoPlan, aiUsage: demoMode ? actions.filter((action) => action.actionType === 'response_generated').length + 38 : actions.filter((action) => action.actionType === 'response_generated').length,
     markProcessed, reopenReview, generateResponse, saveReplyDraft, translateReply, logAction, markNotificationRead, markAllNotificationsRead,
     resolveEstablishment, addEstablishment, retryEstablishmentImport, reloadEstablishmentReviews, acknowledgeInitialImport, refreshInitialImports, refreshEstablishment, toggleMonitoring, removeEstablishment,

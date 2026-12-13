@@ -5,16 +5,17 @@ import { useApp } from '../app/AppContext'
 import { ReviewRow } from '../components/reviews/ReviewRow'
 import { BrandHeader } from '../components/ui/BrandHeader'
 import { PageHeader } from '../components/ui/PageHeader'
-import { isNegativeReview, recentNegativeReviews } from '../lib/review-list'
+import { useReviewFeed } from '../lib/use-review-reads'
+import { ReviewReadState } from '../components/ReviewReadState'
 import { useI18n } from '../i18n'
 
 export function HomePage() {
   const navigate = useNavigate()
-  const { establishments, reviews, demoMode, injectNegativeReview } = useApp()
+  const { establishments, reviewOverview, demoMode, injectNegativeReview } = useApp()
   const { messages } = useI18n()
   const active = establishments.filter((item) => item.isActive)
-  const pending = reviews.filter((item) => isNegativeReview(item) && item.status === 'to_process')
-  const latestNegative = recentNegativeReviews(reviews)
+  const pending = active.reduce((total, item) => total + (reviewOverview[item.id]?.negative_pending ?? 0), 0)
+  const recent = useReviewFeed({ kind: 'negative', status: 'all' }, active.length > 0)
   const corpusCount=active.reduce((sum,item)=>sum+item.currentReviewCount,0)
   const weightedRating = corpusCount ? active.reduce((sum, item) => sum + item.currentRating * item.currentReviewCount, 0) / corpusCount : 0
   const activeIds = active.map((item) => item.id).join('|')
@@ -103,7 +104,7 @@ export function HomePage() {
                   {photo ? <img src={photo} alt="" loading={isCurrent ? 'eager' : 'lazy'} /> : <span className="featured-photo-placeholder" aria-hidden="true"><Building2 /></span>}
                   <span className="featured-overlay" />
                   {active.length > 1 && <span className="featured-position">{index + 1} / {active.length}</span>}
-                  <span className="featured-copy"><strong>{establishment.name}</strong><span><Star fill="currentColor" /> {establishment.currentRating.toFixed(1)} <small>({establishment.currentReviewCount} {messages.common.reviews})</small></span><em>{pending.filter((item) => item.establishmentId === establishment.id).length} {messages.home.toProcess}</em></span>
+                  <span className="featured-copy"><strong>{establishment.name}</strong><span><Star fill="currentColor" /> {establishment.currentRating.toFixed(1)} <small>({establishment.currentReviewCount} {messages.common.reviews})</small></span><em>{(reviewOverview[establishment.id]?.negative_pending ?? 0)} {messages.home.toProcess}</em></span>
                   <span className="featured-arrow"><ArrowRight /></span>
                 </button>
               </div>
@@ -116,16 +117,16 @@ export function HomePage() {
         </>}
       </div>
     </section>}
-    <div className="home-summary"><span>{active.length} {messages.common.establishments}</span><span>{pending.length} {messages.home.toProcess}</span><span>{messages.home.rating} {weightedRating.toFixed(1)}</span></div>
+    <div className="home-summary"><span>{active.length} {messages.common.establishments}</span><span>{pending} {messages.home.toProcess}</span><span>{messages.home.rating} {weightedRating.toFixed(1)}</span></div>
     <div className="section-heading home-section-heading"><h2>{messages.home.quick}</h2><button className="text-button" onClick={() => navigate('/etablissements')}>{messages.common.viewAll} <ChevronRight /></button></div>
     <div className="quick-actions">
       <button className="quick-action card" onClick={() => navigate('/etablissements')}><Building2/><span><strong>{messages.nav.establishments}</strong><small>{messages.home.managePlaces}</small></span><ArrowRight/></button>
-      <button className="quick-action card" onClick={() => navigate('/avis')}><MessageSquareText/><span><strong>{messages.home.aiReplies}</strong><small>{pending.length} {messages.home.toProcess}</small></span><ArrowRight/></button>
+      <button className="quick-action card" onClick={() => navigate('/avis')}><MessageSquareText/><span><strong>{messages.home.aiReplies}</strong><small>{pending} {messages.home.toProcess}</small></span><ArrowRight/></button>
       <button className="quick-action card" onClick={() => navigate('/analyses')}><BarChart3/><span><strong>{messages.home.analytics}</strong><small>{messages.home.trends}</small></span><ArrowRight/></button>
       <button className="quick-action card" onClick={() => navigate('/etablissements/ajouter')}><Plus/><span><strong>{messages.home.addShort}</strong><small>{messages.home.onePlace}</small></span><ArrowRight/></button>
     </div>
     <div className="section-heading"><h2>{messages.home.recentNegative}</h2><button className="text-button" onClick={() => navigate('/avis')}>{messages.common.viewAll} <ChevronRight /></button></div>
-    {latestNegative.length ? latestNegative.map((review) => <ReviewRow compact key={review.id} review={review} />) : <div className="positive-state"><Sparkles/><div><strong>{messages.home.underControl}</strong><span>{messages.home.noNegative}</span></div></div>}
+    {recent.loading || recent.failed ? <ReviewReadState loading={recent.loading} retry={recent.retry}/> : recent.rows.length ? recent.rows.map((review) => <ReviewRow compact key={review.id} review={review} />) : <div className="positive-state"><Sparkles/><div><strong>{messages.home.underControl}</strong><span>{messages.home.noNegative}</span></div></div>}
     {demoMode && <button className="demo-button" onClick={injectNegativeReview}><Sparkles size={16}/>Injecter un nouvel avis négatif</button>}
   </>
 }

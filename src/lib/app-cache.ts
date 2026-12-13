@@ -1,9 +1,13 @@
 import type { AppNotification, Establishment, PreferredLanguage, Review } from '../types/domain'
 import type { InitialImportJob } from '../app/AppContext'
+import type { ReviewOverview, ReviewReadCache } from './review-read'
 
 export interface CachedAppData {
   establishments: Establishment[]
   reviews: Review[]
+  reviewOverview?: ReviewOverview
+  reviewReads?: ReviewReadCache
+  legacyReviewSnapshot?: boolean
   notifications: AppNotification[]
   initialImportJobs: InitialImportJob[]
   monitoringIntervalHours: number
@@ -63,8 +67,16 @@ export function validAppCache(value: unknown, userId: string, now = Date.now()):
     || ![null, 'fr', 'vi'].includes(preferredLanguage)) return false
   return establishments.every(e => e && typeof e.id === 'string' && cache.organizationIds.includes(e.organizationId))
     && reviews.every(r => r && typeof r.id === 'string' && cache.organizationIds.includes(r.organizationId))
+    && (!cache.data.reviewReads || validReviewReads(cache.data.reviewReads, cache.organizationIds))
     && notifications.every(n => n && n.userId === userId && cache.organizationIds.includes(n.organizationId ?? ''))
     && initialImportJobs.every(j => j && j.userId === userId && cache.organizationIds.includes(j.organizationId))
+}
+
+function validReviewReads(reads: ReviewReadCache, organizationIds: string[]) {
+  const validRows = (rows: Review[]) => Array.isArray(rows) && rows.every(r => r && typeof r.id === 'string' && organizationIds.includes(r.organizationId))
+  return !!reads.page && !!reads.previews && !!reads.corpus
+    && Object.values(reads.page).every(p => p && validRows(p.rows))
+    && Object.values(reads.previews).every(validRows)
 }
 
 export async function readAppCache(userId: string): Promise<AppCacheRecord | undefined> {

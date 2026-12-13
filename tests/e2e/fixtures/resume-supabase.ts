@@ -15,7 +15,17 @@ const review=()=>({id:'xom-review',organization_id:'org-account-a',establishment
     'Độ ồn':'Ồn ào, nhưng bạn vẫn trò chuyện được','Giá mỗi người':'700-800\u00a0N\u00a0₫','Loại hình bữa ăn':'Bữa tối','Quy mô nhóm':'Phù hợp với mọi quy mô nhóm'},
   review_reply_drafts:[{language:reviewLanguage(),draft_text:'Réponse déjà enregistrée',ai_suggested_reply:'Réponse déjà enregistrée',ai_status:'completed',draft_version:1}],
 })
-export const resumeHarness={queries:[] as string[],invocations:[] as string[],delay:0,fail:false,
+const reviewRows=(account:string)=>{
+  if(account!=='account-a')return []
+  const fixture=notificationFixture()
+  if(fixture)return [
+    {...review(),...fixture.review},
+    ...(fixture.otherReviews??[]).map((row:Partial<ReturnType<typeof review>>)=>({...review(),...row})),
+  ] as ReturnType<typeof review>[]
+  return reviewFixture()?[review()]:[]
+}
+export const resumeHarness={queries:[] as string[],invocations:[] as string[],delay:0,fail:false,detailDelay:0,
+  reviewReads:[] as {name:string; filters:Record<string,unknown>; select?:string}[],
   stepCalls:[] as Record<string,unknown>[], stepDelay:500, loseResponse:false,
   get run():HistoricalRun|null{return JSON.parse(localStorage.getItem('resume-run') ?? 'null')},
   set run(run:HistoricalRun|null){localStorage.setItem('resume-run',JSON.stringify(run))},
@@ -34,22 +44,39 @@ const report=(id:string)=>({id:`report-${id}`,organization_id:`org-${id}`,establ
   ai_overall_summary:'Cached historical summary',source_undated_count:0,
 })
 class Query implements PromiseLike<{data: unknown;error:null}> {
+  private filters:Record<string, unknown>={}
+  private fields=''
+  private one=false
   constructor(private table:string,private account:string){}
-  select(){return this} eq(){return this} is(){return this} order(){return this} limit(){return this} range(){return this}
-  maybeSingle(){return this} single(){return this} update(){return this}
+  select(fields=''){this.fields=fields;return this}
+  eq(column:string,value:unknown){this.filters[column]=value;return this}
+  in(column:string,values:unknown[]){this.filters[column]=values;return this}
+  is(){return this} order(){return this} limit(){return this} range(){return this}
+  maybeSingle(){this.one=true;return this} single(){return this} update(){return this}
   async result(){
     resumeHarness.queries.push(this.table)
+    if(this.table==='reviews'){
+      resumeHarness.reviewReads.push({name:'reviews',filters:this.filters,select:this.fields})
+      if(this.one&&resumeHarness.detailDelay)await new Promise(resolve=>setTimeout(resolve,resumeHarness.detailDelay))
+    }
     if(resumeHarness.delay)await new Promise(resolve=>setTimeout(resolve,resumeHarness.delay))
     if(resumeHarness.fail || localStorage.getItem('resume-offline')==='true' || !navigator.onLine)throw new Error('offline')
     const fixture=notificationFixture()
-    const data=this.table==='establishments'?[{...place(this.account),...(fixture?{name:fixture.name}:{})}]
+    const data=this.table==='establishments'?[{...place(this.account),...(fixture&&this.account==='account-a'?{name:fixture.name}:{})}]
       :this.table==='organizations'?[{id:`org-${this.account}`,monitoring_interval_hours:12}]
       :this.table==='profiles'?{preferred_language:reviewLanguage(),notification_onboarding_seen:true,notification_permission_status:'denied'}
-      :this.table==='reviews' && fixture?[{...review(),...fixture.review}]
-      :this.table==='notifications' && fixture?fixture.notifications.map((item:Record<string,unknown>)=>({organization_id:`org-${this.account}`,user_id:this.account,...item}))
-      :this.table==='reviews' && reviewFixture()?[review()]
+      :this.table==='reviews'?this.selectedReviews()
+      :this.table==='notifications' && fixture && this.account==='account-a'?fixture.notifications.map((item:Record<string,unknown>)=>({organization_id:`org-${this.account}`,user_id:this.account,...item}))
       :this.table==='historical_establishment_reports'?report(this.account):[]
     return {data,error:null}
+  }
+  selectedReviews(){
+    const ids=this.filters.id
+    const rows=reviewRows(this.account).filter(row=>!ids||(Array.isArray(ids)?ids.includes(row.id):row.id===ids))
+      .map(({review_reply_drafts,...row})=>this.fields.includes('review_reply_drafts(')
+        ? {...row,review_reply_drafts:review_reply_drafts.filter(draft=>draft.language===this.filters['review_reply_drafts.language'])}
+        : row)
+    return this.one?rows[0]??null:rows
   }
   then<TResult1={data:unknown;error:null},TResult2=never>(
     fulfilled?:((value:{data:unknown;error:null})=>TResult1|PromiseLike<TResult1>)|null,
@@ -59,11 +86,37 @@ class Query implements PromiseLike<{data: unknown;error:null}> {
 export const isSupabaseConfigured=true
 export const supabase={
   from:(table:string)=>new Query(table,user().id),
-  // Local read-only display RPC introduced after this resume harness was created.
-  rpc:async(name:string,args:{p_reviews?:string[];p_prepare?:boolean})=>{
+  rpc:async(name:string,args:Record<string,unknown>={})=>{
+    if(name.startsWith('home_review_')){
+      const rows=reviewRows(user().id)
+      resumeHarness.reviewReads.push({name,filters:args})
+      if(resumeHarness.fail||localStorage.getItem('resume-offline')==='true'||!navigator.onLine)return{data:null,error:new Error('offline')}
+      if(name==='home_review_overview'){
+        const negative=rows.filter(r=>r.rating<=3), pending=negative.filter(r=>r.status==='to_process')
+        return{data:rows.length?[{establishment_id:rows[0].establishment_id,review_count:rows.length,
+          average_rating:rows.reduce((total,row)=>total+row.rating,0)/rows.length,negative_count:negative.length,
+          negative_pending:pending.length,attention_total:negative.length,attention_pending:pending.length,
+          attention_processed:negative.length-pending.length}]:[],error:null}
+      }
+      if(name==='home_review_corpus'){
+        const selected=rows.filter(r=>r.establishment_id===args.p_establishment)
+        const dates=selected.map(r=>r.published_at).filter(Boolean).sort()
+        return{data:{text_count:selected.filter(r=>r.original_text.trim()).length,first_at:dates[0]??null,last_at:dates.at(-1)??null,
+          rating_rows:selected.map(r=>({id:r.id,rating:r.rating,review_detailed_rating:r.review_detailed_rating}))},error:null}
+      }
+      if(name==='home_review_feed'){
+        const date=(row:ReturnType<typeof review>)=>row.published_at??row.created_at
+        const page=rows.filter(row=>row.rating<=3&&(args.p_status==='all'||row.status===args.p_status)
+          &&(!args.p_establishment||row.establishment_id===args.p_establishment)&&(!args.p_rating||row.rating===args.p_rating)
+          &&(!args.p_before_at||date(row)<String(args.p_before_at)||(date(row)===args.p_before_at&&row.id<String(args.p_before_id))))
+          .sort((a,b)=>date(b).localeCompare(date(a))||b.id.localeCompare(a.id))
+          .slice(0,args.p_kind==='negative'?5:26)
+        return{data:page.map(({review_reply_drafts,...row})=>({...row,localized_ai_status:review_reply_drafts.find(d=>d.language===args.p_language)?.ai_status})),error:null}
+      }
+    }
     if(name!=='read_review_display'||args.p_prepare!==false)return{data:null,error:new Error('UNSUPPORTED_TEST_RPC')}
     const fixture=notificationFixture(),row=fixture?.review,language=reviewLanguage()
-    if(!row||!args.p_reviews?.includes(row.id))return{data:[],error:null}
+    if(!row||user().id!=='account-a'||!(args.p_reviews as string[]|undefined)?.includes(row.id))return{data:[],error:null}
     const translated=row.review_translations?.find((t:{language:string})=>t.language===language)?.translated_text
     return{data:[{review_id:row.id,language,original_text:row.original_text,status:translated?'translated':'missing',translated_text:translated??null}],error:null}
   },

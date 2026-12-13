@@ -1,5 +1,6 @@
 import {expect,test} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+import type {resumeHarness} from './fixtures/resume-supabase'
 
 // Optional local-only production fixture; never commit customer review contents.
 const fixture=process.env.NOTIFICATION_REVIEW_FIXTURE?JSON.parse(readFileSync(process.env.NOTIFICATION_REVIEW_FIXTURE,'utf8')):{
@@ -36,4 +37,52 @@ test('missing Google date uses notification date, not review import date',async(
   },fixture)
   await page.goto('/tests/e2e/fixtures/resume.html#/notifications')
   await expect(page.locator('.notification-meta')).toContainText('2★ · 2 giờ trước')
+})
+
+test('reads only notification previews and waits for the selected French draft before allowing reply actions',async({page})=>{
+  await page.route(/https:\/\/.*/,route=>route.abort())
+  await page.addInitScript(()=>{
+    localStorage.setItem('review-details-language','fr')
+    localStorage.setItem('notification-review-fixture',JSON.stringify({
+      name:'Restaurant des notifications',
+      review:{id:'notice-review',original_text:'Service lent',text:'Service lent',
+        review_reply_drafts:[
+          {language:'fr',draft_text:'Brouillon français enregistré',ai_status:'completed',draft_version:2},
+          {language:'vi',draft_text:'Bản nháp tiếng Việt',ai_status:'completed',draft_version:1},
+        ]},
+      otherReviews:Array.from({length:29},(_,i)=>({id:'other-review-'+String(i).padStart(2,'0')})),
+      notifications:[{id:'notice-one',review_id:'notice-review',establishment_id:'place-account-a',type:'new_negative_review',
+        body:'Service lent',severity:'high',created_at:'2026-10-03T20:21:07Z'}],
+    }))
+  })
+  const url='/tests/e2e/fixtures/resume.html'
+  await page.goto(url+'#/')
+  await expect(page.getByText('Restaurant des notifications').first()).toBeVisible()
+  await expect.poll(()=>page.evaluate(()=>window.resumeHarness.reviewReads.map(r=>r.name))).toEqual(['home_review_overview','home_review_feed'])
+  await expect(page.locator('.home-summary')).toContainText('30')
+  await expect(page.locator('.review-row')).toHaveCount(5)
+
+  await page.goto(url+'#/avis')
+  await expect(page.locator('.review-row')).toHaveCount(25)
+  await page.getByRole('button',{name:'Charger plus d’avis'}).click()
+  await expect(page.locator('.review-row')).toHaveCount(30)
+  expect(await page.evaluate(()=>window.resumeHarness.reviewReads.some(r=>r.name==='home_review_feed'&&r.filters.p_before_id))).toBe(true)
+
+  await page.goto(url+'#/notifications')
+  const notification=page.locator('.notification-item')
+  await expect(notification.locator('p')).toHaveText('Service lent')
+  const reads=()=>page.evaluate(()=> (window as {resumeHarness:typeof resumeHarness}).resumeHarness.reviewReads.filter(r=>r.name==='reviews'))
+  expect(await reads()).toEqual([expect.objectContaining({filters:{id:['notice-review']}})])
+  expect((await reads())[0].select).not.toContain('review_reply_drafts')
+  await page.evaluate(()=>{window.resumeHarness.detailDelay=1200})
+  await notification.click()
+  await expect(page).toHaveURL(/#\/avis\/notice-review$/)
+  await expect(page.locator('textarea')).toHaveCount(0)
+  expect(await page.evaluate(()=>window.resumeHarness.invocations)).toEqual([])
+  await expect(page.locator('textarea')).toHaveValue('Brouillon français enregistré')
+  const requests=await reads()
+  expect(requests).toHaveLength(2)
+  expect(requests[1].filters).toEqual({id:'notice-review','review_reply_drafts.language':'fr'})
+  expect(requests[1].select).toContain('review_reply_drafts(')
+  expect(await page.evaluate(()=>window.resumeHarness.invocations)).toEqual([])
 })

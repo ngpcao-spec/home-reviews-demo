@@ -8,6 +8,9 @@ import { relativeTime } from '../lib/format'
 import { useI18n } from '../i18n'
 import { GoogleReviewDetails } from '../components/reviews/GoogleReviewDetails'
 import {ReviewDisplayText} from '../components/reviews/ReviewDisplayText'
+import type { Establishment, Review } from '../types/domain'
+import { useReviewDetail } from '../lib/use-review-reads'
+import { ReviewReadState } from '../components/ReviewReadState'
 
 function baseLanguage(language?: string | null) {
   return language?.trim().toLowerCase().split(/[-_]/)[0] ?? ''
@@ -17,11 +20,24 @@ const requestedLocalizedDrafts = new Set<string>()
 
 export function ReviewDetailPage() {
   const { id } = useParams()
-  const { reviews, establishments, preferredLanguage, generateResponse, saveReplyDraft, translateReply, logAction, pushToast } = useApp()
+  const { establishments, preferredLanguage } = useApp()
   const { messages } = useI18n()
-  const review = reviews.find((item) => item.id === id)
-  const establishment = establishments.find((item) => item.id === review?.establishmentId)
-  const persistedDraft = review?.replyDraftText ?? review?.aiSuggestedReply ?? ''
+  const { review, busy, failed, canEdit, retry } = useReviewDetail(id)
+  const establishment = establishments.find(item => item.id === review?.establishmentId)
+  if (!review || !establishment) {
+    return <><PageHeader title={messages.nav.reviews} back/>{busy || failed
+      ? <ReviewReadState loading={busy} retry={retry}/>
+      : <div className="empty-state"><h2>{messages.reviews.notFound}</h2></div>}</>
+  }
+  return <ReviewEditor key={review.id + ':' + preferredLanguage} {...{review, establishment, canEdit, busy, retry}}/>
+}
+
+function ReviewEditor({ review, establishment, canEdit, busy, retry }: {
+  review: Review; establishment: Establishment; canEdit: boolean; busy: boolean; retry: () => void
+}) {
+  const { currentUser, preferredLanguage, generateResponse, saveReplyDraft, translateReply, logAction, pushToast } = useApp()
+  const { messages } = useI18n()
+  const persistedDraft = review.replyDraftText ?? review.aiSuggestedReply ?? ''
   const [response, setResponse] = useState(persistedDraft)
   const [generating, setGenerating] = useState(false)
   const [translating, setTranslating] = useState(false)
@@ -31,7 +47,7 @@ export function ReviewDetailPage() {
   const persistDraft = (text: string) => {
     if (pendingSave.current?.text === text) return pendingSave.current.promise
     const previous = pendingSave.current?.promise.catch(() => 0) ?? Promise.resolve(0)
-    const promise = previous.then(() => saveReplyDraft(review!.id, text))
+    const promise = previous.then(() => saveReplyDraft(review.id, text))
     pendingSave.current = { text, promise }
     void promise.finally(() => {
       if (pendingSave.current?.promise === promise) pendingSave.current = null
@@ -41,15 +57,15 @@ export function ReviewDetailPage() {
 
   useEffect(() => {
     setResponse(persistedDraft)
-  }, [review?.id, persistedDraft])
+  }, [persistedDraft])
 
   useEffect(() => {
-    if (review) logAction(review.id, 'opened')
-  }, [review?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+    logAction(review.id, 'opened')
+  }, [review.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!review || !preferredLanguage || !review.hasLegacyCompletedAnalysis || review.hasLocalizedReply || review.aiStatus !== 'pending') return
-    const key = `${review.id}:${preferredLanguage}`
+    if (!canEdit || !preferredLanguage || !review.hasLegacyCompletedAnalysis || review.hasLocalizedReply || review.aiStatus !== 'pending') return
+    const key = `${currentUser?.id}:${review.id}:${preferredLanguage}`
     if (requestedLocalizedDrafts.has(key)) return
     requestedLocalizedDrafts.add(key)
     setGenerating(true)
@@ -60,21 +76,18 @@ export function ReviewDetailPage() {
       })
       .catch(() => pushToast(messages.reviews.analysisRetryFailed))
       .finally(() => setGenerating(false))
-  }, [review?.id, preferredLanguage]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [canEdit, currentUser?.id, review.id, preferredLanguage, review.hasLegacyCompletedAnalysis, review.hasLocalizedReply, review.aiStatus]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!review || response === persistedDraft) return
+    if (!canEdit || response === persistedDraft) return
     const timer = window.setTimeout(() => {
       void persistDraft(response).catch(() => pushToast(messages.reviews.draftSaveFailed))
     }, 700)
     return () => window.clearTimeout(timer)
-  }, [review?.id, response, persistedDraft]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (!review || !establishment) {
-    return <><PageHeader title={messages.nav.reviews} back/><div className="empty-state"><h2>{messages.reviews.notFound}</h2></div></>
-  }
+  }, [review.id, response, persistedDraft, canEdit]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleGenerate = async () => {
+    if (!canEdit) return
     const manuallyEdited = Boolean(response) && response !== (review.aiSuggestedReply ?? '')
     if (manuallyEdited && !window.confirm(messages.reviews.confirmRegenerate)) return
     setGenerating(true)
@@ -107,6 +120,7 @@ export function ReviewDetailPage() {
   const translationReady = Boolean(review.translatedReplyText) && !translationStale
 
   const handleTranslate = async () => {
+    if (!canEdit) return
     setTranslating(true)
     try {
       const version = draftDirty
@@ -144,7 +158,9 @@ export function ReviewDetailPage() {
 
     <GoogleReviewDetails ratings={review.reviewDetailedRating} context={review.reviewContext} language={preferredLanguage ?? 'fr'}/>
 
-    {!response && <section className="response-panel card">
+    {!canEdit && <ReviewReadState loading={busy} retry={retry}/>}
+
+    {!response && canEdit && <section className="response-panel card">
       <div className="response-title"><h2><Sparkles size={18}/>{messages.reviews.suggestedReply}</h2></div>
       <div className="ai-empty"><p>{statusCopy}</p><button className="secondary-button" onClick={handleGenerate} disabled={generating}>{generating ? <LoaderCircle className="spin"/> : <RefreshCw size={17}/>} {generating ? '…' : needsLocalizedDraft ? messages.reviews.prepareReply : messages.reviews.relaunch}</button></div>
     </section>}
@@ -153,11 +169,11 @@ export function ReviewDetailPage() {
       ? <>
           <section className="response-panel card">
             <div className="response-title"><h2><Sparkles size={18}/>{messages.reviews.suggestedReply}</h2><span>{messages.reviews.reviewBeforePublishing}</span></div>
-            <textarea value={response} onChange={(event) => setResponse(event.target.value)} rows={9} aria-label={messages.reviews.suggestedReply}/>
+            <textarea value={response} readOnly={!canEdit} onChange={(event) => setResponse(event.target.value)} rows={9} aria-label={messages.reviews.suggestedReply}/>
             <div className="response-grid">
-              <button className="secondary-button" onClick={handleGenerate} disabled={generating}>{generating ? <LoaderCircle className="spin"/> : <RefreshCw size={17}/>} {messages.reviews.regenerate}</button>
+              <button className="secondary-button" onClick={handleGenerate} disabled={!canEdit || generating}>{generating ? <LoaderCircle className="spin"/> : <RefreshCw size={17}/>} {messages.reviews.regenerate}</button>
               {translationRequired
-                ? <button className="primary-button" onClick={handleTranslate} disabled={translating || !response.trim()}>{translating ? <LoaderCircle className="spin"/> : <Languages size={18}/>} {translationStale ? messages.reviews.retranslate : messages.reviews.translateForClient}</button>
+                ? <button className="primary-button" onClick={handleTranslate} disabled={!canEdit || translating || !response.trim()}>{translating ? <LoaderCircle className="spin"/> : <Languages size={18}/>} {translationStale ? messages.reviews.retranslate : messages.reviews.translateForClient}</button>
                 : <button className="primary-button" onClick={handleCopy} disabled={!response.trim()}>{copied ? <Check/> : <Clipboard/>}{copied ? messages.reviews.copied : messages.reviews.copy}</button>}
             </div>
           </section>
@@ -167,7 +183,7 @@ export function ReviewDetailPage() {
             <div className="translated-reply-copy">{review.translatedReplyText}</div>
             <div className="response-grid">
               <button className="primary-button" onClick={handleCopy} disabled={translationStale}>{copied ? <Check/> : <Clipboard/>}{copied ? messages.reviews.copied : messages.reviews.copy}</button>
-              {translationStale && <button className="secondary-button" onClick={handleTranslate} disabled={translating}>{translating ? <LoaderCircle className="spin"/> : <RefreshCw size={17}/>} {messages.reviews.retranslate}</button>}
+              {translationStale && <button className="secondary-button" onClick={handleTranslate} disabled={!canEdit || translating}>{translating ? <LoaderCircle className="spin"/> : <RefreshCw size={17}/>} {messages.reviews.retranslate}</button>}
               <button className="secondary-button response-map-button" onClick={openMaps}><ExternalLink size={17}/>{messages.reviews.openMaps}</button>
             </div>
           </section>}

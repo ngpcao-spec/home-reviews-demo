@@ -27,3 +27,48 @@ test('compiled PWA cold-boots offline to its cached report without an API cache 
   await context.setOffline(false)
   await expect(page.locator('.offline-banner')).toHaveCount(0)
 })
+
+test('compiled PWA restores a viewed review and its draft offline, then revalidates on reconnect',async({page,context})=>{
+  await page.route(/https:\/\/.*/,route=>route.abort())
+  await page.goto('/#/')
+  await page.evaluate(()=>{
+    localStorage.setItem('review-details-test','partial')
+    localStorage.setItem('review-details-language','vi')
+    localStorage.setItem('notification-review-fixture',JSON.stringify({
+      name:'Artisan Cafe & Eatery',
+      review:{id:'xom-review'},
+      notifications:[{id:'notice-xom',review_id:'xom-review',establishment_id:'place-account-a',
+        type:'new_negative_review',body:'Avis de test',severity:'high',created_at:'2026-10-03T20:21:07Z'}],
+    }))
+  })
+  await page.goto('/#/notifications')
+  await page.reload()
+  await page.locator('.notification-item').click()
+  await expect(page.locator('textarea')).toHaveValue('Réponse déjà enregistrée')
+  await page.evaluate(()=>navigator.serviceWorker.ready)
+  await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true)
+  await expect.poll(()=>page.evaluate(async()=>(await window.readAppCache('account-a'))?.data.reviews.map(row=>row.id))).toEqual(['xom-review'])
+
+  await context.setOffline(true)
+  await page.goto('about:blank')
+  await page.goto('/#/')
+  await expect(page).toHaveURL(/#\/avis\/xom-review$/)
+  await expect(page.locator('.offline-banner')).toBeVisible()
+  await expect(page.locator('textarea')).toHaveValue('Réponse déjà enregistrée')
+  await expect(page.locator('textarea')).not.toBeEditable()
+  expect(await page.evaluate(()=>window.resumeHarness.invocations)).toEqual([])
+  await page.goto('/#/notifications')
+  await page.locator('.notification-item').click()
+  await expect(page.locator('textarea')).toHaveValue('Réponse déjà enregistrée')
+  await page.goto('/#/avis/uncached-review')
+  await expect(page.getByText('Không thể tải đánh giá. Vui lòng kiểm tra kết nối.')).toBeVisible()
+  await expect(page.locator('textarea')).toHaveCount(0)
+  await page.goto('/#/avis/xom-review')
+  await context.setOffline(false)
+  await expect(page.locator('.offline-banner')).toHaveCount(0)
+  await expect(page.locator('textarea')).toBeEditable()
+  expect(await page.evaluate(()=>window.resumeHarness.invocations)).toEqual([])
+  await page.evaluate(()=>window.resumeHarness.emit('SIGNED_IN','account-b'))
+  await expect(page.locator('textarea')).toHaveCount(0)
+  await expect.poll(()=>page.evaluate(()=>window.readAppCache('account-a'))).toBeUndefined()
+})
