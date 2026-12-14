@@ -50,6 +50,7 @@ beforeAll(async()=>{
  await db.exec("create or replace function private.enqueue_review_ai() returns trigger language plpgsql as $$begin if new.historical_import then return new;end if;return new;end$$;create table public.test_dispatch(id uuid);create or replace function public.jev_batch_wake(p_run uuid) returns bigint language plpgsql as $$begin insert into public.test_dispatch values(p_run);return 1;end$$;");
  for(const guard of JSON.parse(readFileSync('tests/fixtures/shared-jev-report-guards-before.json','utf8'))){await db.exec(guard.definition);await db.exec(guard.trigger);}
  await db.exec(readFileSync('supabase/migrations/20261029042839_shared_jev_analysis.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261214035312_shared_jev_pending_owner_index.sql','utf8'));
  await db.exec('create table public.profiles(user_id uuid,preferred_language text);');
  // Empty legacy pipelines and inert retention/dispatch: no provider transport.
  await db.exec("create table public.analysis_jls_sol_ready_operations(run_id uuid,request_count int,status text,receipt jsonb);create table public.analysis_jls_restaurant_runs(id uuid,status text);create table public.review_reply_drafts(review_id uuid,language text,ai_status text,draft_text text,ai_suggested_reply text);create function private.apply_recent_review_retention(uuid,timestamptz) returns void language sql as $$select$$;");
