@@ -301,6 +301,7 @@ describe('manual report lifecycle, isolated database and simulated providers',()
   const maintenance=await readMaintenance();
   // The migration matches multiline SQL from pg_get_functiondef verbatim.
   await db.exec(readFileSync('supabase/migrations/20261201152425_manual_report_attempt_lifecycle.sql','utf8').replaceAll('\r\n','\n'));
+  await db.exec(readFileSync('supabase/migrations/20261214042334_jev_report_verify_frozen_corpus_first.sql','utf8'));
   expect(await readMaintenance()).toEqual(maintenance);
   await db.exec("insert into public.report_pipeline_settings(id,engine,jev_transport) values(true,'jev_sol_v2','batch_initial_v1');set local role service_role");
  });
@@ -384,6 +385,25 @@ describe('manual report lifecycle, isolated database and simulated providers',()
   expect(await q('select outcome,input_tokens,output_tokens,attempts from private.provider_attempt_ledger where source_key=$1',[lot.id])).toMatchObject([{outcome:'received',input_tokens:101,output_tokens:202,attempts:1}]);
   expect(await q('select report_id from public.current_report_publications')).toEqual([{report_id:previousReport}]);
   expect(await q('select id from public.analysis_parallel_launch_preparations where current_source_run_id=$1',[run.id])).toHaveLength(0);
+ },30000);
+
+ it('claims a restarted report through its frozen corpus before checking live reviews',async()=>{
+  await seedReportWindow(80);
+  const first=await launch();
+  await closeAndRead(first.id);
+  const run=await launch(),batch=await createBatch(run);
+  expect(await q('select restart_of from private.manual_report_attempts where source_run_id=$1',[run.id])).toEqual([{restart_of:first.id}]);
+  expect(await q('select shared_jev_version from public.report_generation_requests where source_run_id=$1',[run.id])).toEqual([{shared_jev_version:null}]);
+  await asOwner(`create or replace function public.review_corpus_fingerprint(p_establishment uuid) returns text
+   language plpgsql stable set search_path='' as $probe$begin
+     raise exception using errcode='57014', message='UNEXPECTED_LIVE_CORPUS_FINGERPRINT';
+   end$probe$;`);
+  expect(await rpc('jev_batch_claim',[batch,'frozen-restart-worker'])).toMatchObject({number:1,status:'reserved',request_count:1});
+
+  await asOwner('update public.establishments set review_reload_barrier_at=clock_timestamp() where id=$1',[est]);
+  await asOwner('update public.report_corpus_scopes set stale=true where source_run_id=$1',[run.id]);
+  expect(await rpc('retention_batch_allowed',[batch])).toBe(false);
+  expect(await q('select status,error_code from public.analysis_jev_batch_runs where id=$1',[batch])).toEqual([{status:'blocked',error_code:'CORPUS_CHANGED_DURING_GENERATION'}]);
  },30000);
 
  it('fails an interrupted attempt at the deadline and does not claim another supplier lot',async()=>{
