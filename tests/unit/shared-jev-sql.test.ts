@@ -51,6 +51,7 @@ beforeAll(async()=>{
  for(const guard of JSON.parse(readFileSync('tests/fixtures/shared-jev-report-guards-before.json','utf8'))){await db.exec(guard.definition);await db.exec(guard.trigger);}
  await db.exec(readFileSync('supabase/migrations/20261029042839_shared_jev_analysis.sql','utf8'));
  await db.exec(readFileSync('supabase/migrations/20261214035312_shared_jev_pending_owner_index.sql','utf8'));
+ await db.exec(readFileSync('supabase/migrations/20261214083525_jev_bind_batch_mapping_once.sql','utf8'));
  await db.exec('create table public.profiles(user_id uuid,preferred_language text);');
  // Empty legacy pipelines and inert retention/dispatch: no provider transport.
  await db.exec("create table public.analysis_jls_sol_ready_operations(run_id uuid,request_count int,status text,receipt jsonb);create table public.analysis_jls_restaurant_runs(id uuid,status text);create table public.review_reply_drafts(review_id uuid,language text,ai_status text,draft_text text,ai_suggested_reply text);create function private.apply_recent_review_retention(uuid,timestamptz) returns void language sql as $$select$$;");
@@ -322,6 +323,52 @@ describe('manual report lifecycle, isolated database and simulated providers',()
   expect(await q('select outcome,input_tokens,output_tokens,attempts from private.provider_attempt_ledger where source_key=$1',[batch])).toMatchObject([{outcome:'completed',input_tokens:10,output_tokens:20,attempts:1}]);
   expect(await q("select snapshot?'reviews' as working_data from public.historical_report_runs where id=$1",[run.id])).toEqual([{working_data:false}]);
   expect(await q('select count(*)::int n from public.reviews')).toEqual([{n:total+(total===220?1:0)}]);
+ },90000);
+
+ it('binds three pilot-sized lots once and leaves a reusable analysis out of the native requests',async()=>{
+  await seedReportWindow(150);
+  await q(`update public.reviews set original_text=null,text=null where id in (
+    select id from public.reviews where establishment_id=$1 order by published_at,id limit 18
+  )`,[est]);
+
+  const run=await launch();
+  const {protocol,shared_jev_version}=await sealReport(run);
+  expect(shared_jev_version).toBe(SHARED_JEV_VERSION);
+  expect(protocol.body.source_snapshot.reviews).toHaveLength(150);
+  const refs=await sharedJevIdentities(protocol.body.source_snapshot.reviews);
+  expect(refs).toHaveLength(132);
+  type Allocation={review_id:string;owned:boolean;state:string;task_id:string|null}[];
+  const allocateReviews=()=>rpc<Allocation>('jev_shared_allocate',[run.id,refs]);
+  expect(sharedMissingIds(await allocateReviews())).toHaveLength(132);
+
+  const reused=refs[0].review_id;
+  await q(`update private.shared_jev_analyses a
+    set state='ready',result='{}',result_sha256=public.jls_restaurant_hash('{}')
+    from private.shared_jev_consumers c
+    where a.identity_sha256=c.identity_sha256 and c.consumer_id=$1 and c.review_id=$2`,[run.id,reused]);
+
+  const missing=sharedMissingIds(await allocateReviews());
+  expect(missing).toHaveLength(131);
+  const manifest=await currentBatchManifest(protocol,s=>Math.ceil(s.length/4),{missing_ids:missing});
+  expect(manifest.body.plans.map(plan=>plan.reviews)).toEqual([50,50,31]);
+  const create=()=>rpc<string>('jev_batch_create_current',[run.id,manifest.body,manifest.sha256]);
+  const batch=await create();
+  expect(await create()).toBe(batch);
+
+  const assignments=await q<{review_id:string;number:number;request_sha256:string}>(`
+    select a.source_review_id review_id,t.number,a.request_sha256
+    from private.shared_jev_analyses a join public.analysis_jev_batch_tasks t on t.id=a.task_id
+    where t.run_id=$1`,[batch]);
+  const expected=manifest.body.plans.flatMap(plan=>plan.review_ids.map(review_id=>({
+    review_id,number:plan.number,request_sha256:plan.request_sha256,
+  })));
+  const byReview=(a:{review_id:string},b:{review_id:string})=>a.review_id.localeCompare(b.review_id);
+  expect(assignments.sort(byReview)).toEqual(expected.sort(byReview));
+
+  const saved=await allocateReviews();
+  expect(saved.find(row=>row.review_id===reused)).toMatchObject({state:'ready',task_id:null});
+  expect(await q('select number,request_count from public.analysis_jev_batch_tasks where run_id=$1 order by number',[batch]))
+   .toEqual([{number:1,request_count:0},{number:2,request_count:0},{number:3,request_count:0}]);
  },90000);
 
  it('enqueues one attempt for a double click and refuses a simultaneous request in another language',async()=>{
