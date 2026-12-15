@@ -15,7 +15,11 @@ Deno.serve(async request => {
   const {data:authorized,error:authError} = await admin.rpc('verify_review_scheduler_token',{
     p_token:request.headers.get('x-home-reviews-scheduler') ?? '',
   })
-  if (authError || authorized !== true) return json({error:'UNAUTHORIZED'},401)
+  if (authError) {
+    console.warn('REVIEW_SCHEDULER_AUTH_UNAVAILABLE', authError.code)
+    return json({error:'SCHEDULER_AUTH_UNAVAILABLE'},503)
+  }
+  if (authorized !== true) return json({error:'UNAUTHORIZED'},401)
   const payload=await request.json().catch(()=>null)
   if(payload?.mode==='manual_report_cleanup'){
     if(typeof payload.source_run_id!=='string'||!/^[0-9a-f-]{36}$/i.test(payload.source_run_id))return json({error:'REPORT_SOURCE_REQUIRED'},400)

@@ -399,7 +399,11 @@ Deno.serve(async (request) => {
     'verify_review_scheduler_token',
     { p_token: request.headers.get('x-home-reviews-scheduler') ?? '' },
   )
-  if (authError || authorized !== true) return json({ error: 'UNAUTHORIZED' }, 401)
+  if (authError) {
+    console.warn('REVIEW_SCHEDULER_AUTH_UNAVAILABLE', authError.code)
+    return json({ error: 'SCHEDULER_AUTH_UNAVAILABLE' }, 503)
+  }
+  if (authorized !== true) return json({ error: 'UNAUTHORIZED' }, 401)
 
   const { data: runtime, error: runtimeError } = await admin
     .from('review_sync_runtime_config')
