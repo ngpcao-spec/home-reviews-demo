@@ -45,7 +45,7 @@ type Choice = { id: string; group: Group; reason: string; cautions: string[]; un
 type Search = {
   party: number; locale: 'vi' | 'fr'; wish: string; mode: 'gps' | 'zone'; origin: Point | null; zone: string
   moment: 'next' | 'now' | 'breakfast' | 'lunch' | 'dinner' | 'custom'; dateTime: string; seen: string[]
-  visitDateTime?: string
+  visitDateTime?: string; seenPlaceIds?: string[]
 }
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const words = culinaryWords
@@ -84,7 +84,7 @@ const culinaryCategory = (label:string) => knownCulinaryCategory(label) ?? words
 const v14Category = (label:string, accentSensitive = false) => v14CategoryKey(label,accentSensitive)
   ?? (accentSensitive ? (v14CategoryKey(label) ? null : knownCulinaryCategory(label)) ?? culinaryKey(label) : culinaryCategory(label))
 
-export function readSearch(value: unknown, allowFixedVisit = false): Search {
+export function readSearch(value: unknown, allowFixedVisit = false, allowSeenPlaces = false): Search {
   const x = value as Partial<Search> | null
   const fixed = allowFixedVisit && x?.visitDateTime !== undefined
   if (!x || !Number.isInteger(x.party) || x.party! < 2 || x.party! > 100
@@ -98,11 +98,16 @@ export function readSearch(value: unknown, allowFixedVisit = false): Search {
   if (x.seen != null && (!Array.isArray(x.seen) || x.seen.length > 300 || x.seen.some(id => typeof id !== 'string' || !uuid.test(id)))) {
     throw Error('invalidOuting')
   }
+  const seenPlaces = allowSeenPlaces ? x.seenPlaceIds : undefined
+  if (seenPlaces != null && (!Array.isArray(seenPlaces) || seenPlaces.length > 300
+    || seenPlaces.some(id => typeof id !== 'string' || !id || /[\s\p{Cc}]/u.test(id)))) throw Error('invalidOuting')
   return {
     party: x.party!, locale: x.locale!, wish: checkedRecommendationPreference(x.wish ?? ''),
     mode: x.mode!, origin: x.mode === 'gps' ? x.origin! : null, zone: x.mode === 'zone' ? zone : '',
-    moment: x.moment!, dateTime: typeof x.dateTime === 'string' ? x.dateTime : '', seen: uniq(x.seen ?? []).sort(),
+    moment: x.moment!, dateTime: typeof x.dateTime === 'string' ? x.dateTime : '',
+    seen: uniq(allowSeenPlaces ? (x.seen ?? []).map(id=>id.toLowerCase()) : x.seen ?? []).sort(),
     ...(fixed ? {visitDateTime:x.visitDateTime} : {}),
+    ...(seenPlaces?.length ? {seenPlaceIds:uniq(seenPlaces).sort()} : {}),
   }
 }
 
@@ -398,6 +403,8 @@ export function prepare(catalogue: Catalogue, search: Search, now = new Date(),
   const seen = new Set(search.seen)
   const venueKey = (r:Pick<RestaurantSource,'id'|'placeId'>) => r.placeId ? 'google:'+r.placeId : r.id
   const seenVenues = new Set(catalogue.restaurants.filter(r=>seen.has(r.id)).map(venueKey))
+  // A displayed listing can disappear from the catalogue while another listing for the venue remains.
+  for (const place of search.seenPlaceIds ?? []) seenVenues.add('google:'+place)
   const record = (r:RestaurantSource, decision:string, assessments:AssessmentE[] = []) => {
     if (versionE && simulation.auditCriteria) audit.set(r.id,{name:privateContactText(r.name),decision,assessments})
     return []
@@ -730,6 +737,7 @@ export function results(p: PreparedV12, choices: Choice[] | null, source: string
 
 export async function searchIdentity(p: PreparedV12, scope: string, request: ReturnType<typeof providerRequest>, format: V12InputFormat = 'full_v5') {
   return aiHash({scope, request, zone:words(p.search.zone), origin:p.search.origin, seen:p.search.seen,
+    ...(p.search.seenPlaceIds?.length ? {seenPlaceIds:p.search.seenPlaceIds} : {}),
     candidateIds:p.candidates.map(c=>c.card.id),
     ...(format==='compact_v1' ? {exactScores:p.candidates.map(c=>c.input.scores ?? null)} : {})})
 }

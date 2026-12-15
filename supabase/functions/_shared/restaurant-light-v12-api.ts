@@ -32,7 +32,7 @@ type Options = {
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 const errors = new Set(['invalidOuting','outingChooseZone','outingGpsUnavailable','invalidOutingTime','INVALID_RECOMMENDATION_REQUEST'])
 
-async function readBody(request:Request) {
+async function readBody(request:Request, limit:number) {
   const reader = request.body?.getReader()
   if (!reader) throw Error('invalidOuting')
   let size = 0, content = ''
@@ -42,7 +42,7 @@ async function readBody(request:Request) {
       const {done,value} = await reader.read()
       if (done) return JSON.parse(content+decoder.decode())
       size += value.byteLength
-      if (size > 16_384) { await reader.cancel(); throw Error('invalidOuting') }
+      if (size > limit) { await reader.cancel(); throw Error('invalidOuting') }
       content += decoder.decode(value,{stream:true})
     }
   } catch { throw Error('invalidOuting') }
@@ -57,6 +57,7 @@ export function restaurantV12Handler(options: Options) {
     : options.channel==='test' && options.testSpecialtyD===true)
   const criteriaE = specialtyD && (options.publicHelpeat ? options.publicCriteriaE===true
     : options.channel==='test' && options.testCriteriaE===true)
+  const publicE = options.publicHelpeat === true && criteriaE
   const format = v14 ? 'compact_v1' : options.channel === 'test' ? options.testInputFormat : undefined
   const conciseReason = options.channel === 'test' && options.testConciseReason === true
   const cacheVersion = [options.cacheVersion, format === 'compact_v1' ? format : null,
@@ -109,7 +110,7 @@ export function restaurantV12Handler(options: Options) {
       }
     }
     try {
-      const raw = await readBody(request)
+      const raw = await readBody(request,publicE ? 65_536 : 16_384)
       if (!raw || !['home','helpeat'].includes(raw?.client)
         || raw.client==='home' && (typeof raw.organization!=='string' || !uuid.test(raw.organization))) throw Error('invalidOuting')
       if (options.publicHelpeat && raw.client!=='helpeat') throw Error('FORBIDDEN')
@@ -124,7 +125,7 @@ export function restaurantV12Handler(options: Options) {
       }
       audit = {identity,candidates:[],reportCount:0,run:null,sentToAi:false}
       if (raw.action !== undefined && raw.action !== 'search') throw Error('invalidOuting')
-      const search = readSearch(raw,v14 && raw.client==='helpeat')
+      const search = readSearch(raw,v14 && raw.client==='helpeat',publicE)
       const catalogue = await options.catalogue(identity.organization,search.locale,
         trace ? read=>{catalogueRead=read} : undefined)
       const preparationStarted = performance.now()
@@ -136,7 +137,8 @@ export function restaurantV12Handler(options: Options) {
       audit.reportCount = p.candidates.filter(c=>c.input.report).length
       const respond = async (choices:ReturnType<typeof validatedChoices>,source:string,error:string|null=null,
         metrics?:Record<string,unknown>) => {
-        const payload = results(p,choices,source,options.publicHelpeat===true && criteriaE)
+        const payload = results(p,choices,source,publicE)
+        if (publicE && !p.candidates.length) payload.more = false
         await record(source,[...payload.main,...payload.alternatives].map(x=>x.id),error,metrics)
         return reply(payload)
       }
