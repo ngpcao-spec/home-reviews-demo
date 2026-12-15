@@ -10,6 +10,7 @@ export type CatalogueRead = {
   bytes: number
   d_publication_hit?: boolean
   d_publish_ms?: number
+  retry_count?: number
 }
 
 export async function readMeasuredOutingCatalogue(url: string, serviceKey: string, locale: string,
@@ -37,10 +38,21 @@ export async function readPublishedOutingD(url:string,serviceKey:string,locale:s
   record?:(read:CatalogueRead)=>void,http=fetch) {
   const headers = {apikey:serviceKey,authorization:'Bearer '+serviceKey,'content-type':'application/json'}
   const started=performance.now()
-  const response=await http(new URL('/rest/v1/rpc/helpeat_outing_d_catalog',url),{
+  const read=()=>http(new URL('/rest/v1/rpc/helpeat_outing_d_catalog',url),{
     method:'POST',redirect:'error',headers:{...headers,accept:'application/vnd.pgrst.object+json'},
     body:JSON.stringify({p_language:locale,p_algorithm:lightV12DCache}),
   })
+  let response=await read()
+  let retried=false
+  if (!response.ok) {
+    const error=await response.json().catch(()=>null)
+    if (error?.code !== '57014' || typeof error.message !== 'string'
+      || !error.message.includes('statement timeout')) throw Error('UNAVAILABLE')
+    // Retry the catalogue read only. It happens before reserving or calling the provider.
+    await new Promise(resolve=>setTimeout(resolve,250+Math.random()*250))
+    retried=true
+    response=await read()
+  }
   if (!response.ok) throw Error('UNAVAILABLE')
   const bodyStarted=performance.now()
   const body=await response.arrayBuffer()
@@ -77,6 +89,6 @@ export async function readPublishedOutingD(url:string,serviceKey:string,locale:s
   }
   record?.({source:data.source,revision:data.revision,sql_ms:data.sql_ms,bytes:body.byteLength,
     transfer_ms:bodyFinished-bodyStarted,rpc_ms:bodyFinished-started,d_publication_hit:hit,
-    d_publish_ms:hit?0:performance.now()-publicationStarted})
+    d_publish_ms:hit?0:performance.now()-publicationStarted,...(retried ? {retry_count:1} : {})})
   return catalogue
 }

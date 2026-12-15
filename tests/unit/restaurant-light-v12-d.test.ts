@@ -347,6 +347,38 @@ describe('Light V12 D isolated projection and search',()=>{
     expect(providerRequest(search).input).not.toContain('GRILLED PRAWNS')
   })
 
+  it('retries a catalogue statement timeout once before using the current catalogue',async()=>{
+    const calls: string[]=[]
+    const readings: {retry_count?:number}[]=[]
+    const catalogue=projectLightV12D({restaurants:[venue('green','Green Home',['Prawns'])],dishTerms:[]},[])
+    const {culinaryD,...restaurant}=catalogue.restaurants[0]
+    const service: typeof fetch=async(url)=>{
+      calls.push(new URL(String(url)).pathname)
+      if (calls.length===1) return Response.json({
+        code:'57014',message:'canceling statement due to statement timeout',
+      },{status:500})
+      return Response.json({catalogue:{restaurants:[restaurant],dishTerms:[]},source:'projected',revision:6,
+        sql_ms:3,basis:'a'.repeat(32),observed_at:'2026-12-11T03:00:00Z',culinary:{green:culinaryD}})
+    }
+    await expect(readPublishedOutingD('https://db.example.test','fixture','vi',read=>readings.push(read),service))
+      .resolves.toEqual(catalogue)
+    expect(readings).toMatchObject([{retry_count:1}])
+    expect(calls).toEqual(['/rest/v1/rpc/helpeat_outing_d_catalog','/rest/v1/rpc/helpeat_outing_d_catalog'])
+  })
+
+  it.each([
+    ['57014','canceling statement due to statement timeout',2],
+    ['57014','canceling statement due to user request',1],
+    ['42501','permission denied',1],
+  ])('limits repeated catalogue failures for %s %s',async(code,message,count)=>{
+    let calls=0
+    await expect(readPublishedOutingD('https://db.example.test','fixture','vi',undefined,async()=>{
+      calls++
+      return Response.json({code,message},{status:500})
+    })).rejects.toThrow('UNAVAILABLE')
+    expect(calls).toBe(count)
+  })
+
   it('only captures original rows belonging to the active published dish and skips active cleanup overlays',async()=>{
     const db = new PGlite()
     try {

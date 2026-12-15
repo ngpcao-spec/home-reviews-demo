@@ -37,7 +37,9 @@ it('isolates the D publication, reuses it across report updates, and invalidates
       create function public.helpeat_outing_catalog_timed(text)
       returns table(catalogue json,revision bigint,source text,sql_ms double precision) language sql stable as $$
         select json_build_object('restaurants',json_build_array(json_build_object('id','${venue}',
-          'name','Test','homeScore',score,'menuCleanupPilot',json_build_object('vi',array['Prawns']))),
+          'name','Test','homeScore',score,'menu',json_build_array('Prawns'),
+          'menuCleanupPilot',case when $1='vi' then json_build_object('vi',array['Prawns']) end,
+          'reportSheets',json_build_array(json_build_object('comment',repeat('observations ',1000))))),
           'dishTerms','[]'::json),6::bigint,'projected'::text,1::double precision from private.fixture_rating $$;
     `)
     await db.exec(readFileSync('supabase/migrations/20261211054219_helpeat_outing_d_catalog.sql','utf8'))
@@ -47,8 +49,8 @@ it('isolates the D publication, reuses it across report updates, and invalidates
       has_function_privilege('service_role','public.helpeat_outing_d_catalog(text,text)','execute') as service,
       has_table_privilege('service_role','private.helpeat_outing_d_publication','select') as direct`)
     expect(permissions.rows).toEqual([{anon:false,member:false,service:true,direct:false}])
-    const read=async()=>(await db.query<{basis:string;observed_at:Date;culinary:unknown;evidence:unknown;catalogue:unknown}>(
-      "select * from public.helpeat_outing_d_catalog('vi','menu-v14-d-3')")).rows[0]
+    const read=async(locale='vi')=>(await db.query<{basis:string;observed_at:Date;culinary:unknown;evidence:unknown;catalogue:unknown}>(
+      "select * from public.helpeat_outing_d_catalog($1,'menu-v14-d-3')",[locale])).rows[0]
     const cold=await read()
     expect(cold.evidence).toEqual([{establishmentId:venue,publicationId:publication,offers:[{
       dishId:dish,display:{vi:'Prawns'},variantOf:null,originals:[{row:1,name:'Grilled Prawns',category:null}],
@@ -56,6 +58,11 @@ it('isolates the D publication, reuses it across report updates, and invalidates
     await db.query("select public.helpeat_outing_d_publish('vi',$1,$2,$3::jsonb)",[
       cold.basis,cold.observed_at,JSON.stringify({[venue]:{test:'compiled'}}),
     ])
+    const oldFrench=await read('fr')
+    await db.exec(readFileSync('supabase/migrations/20261215070601_helpeat_outing_catalog_read.sql','utf8'))
+    expect(await read('fr')).toMatchObject({basis:oldFrench.basis,catalogue:oldFrench.catalogue,evidence:oldFrench.evidence})
+    expect(await read()).toMatchObject({basis:cold.basis,catalogue:cold.catalogue,evidence:null,
+      culinary:{[venue]:{test:'compiled'}}})
     await db.exec('update private.fixture_rating set score=4.8')
     const warm=await read()
     expect(warm.basis).toBe(cold.basis)
