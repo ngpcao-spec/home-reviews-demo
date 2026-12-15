@@ -7,6 +7,7 @@ type Audience = {kind:'home'; organization:string} | {kind:'helpeat'}
 type Identity = {user:string; scope:string; organization:string | null}
 type Options = {
   authorize:(request:Request,audience:Audience)=>Promise<Identity>
+  listZones?:()=>Promise<string[] | null>
   catalogue:(organization:string|null,locale:string,record?: (read:CatalogueRead)=>void)=>Promise<Catalogue>
   reserve?:(user:string,hash:string)=>Promise<{state:string; id?:string; result?:unknown}>
   finish?:(id:string,result:unknown,metrics:Record<string,unknown>)=>Promise<void>
@@ -119,6 +120,8 @@ export function restaurantV12Handler(options: Options) {
       stage('auth_ms',authStarted)
       if (raw.action === 'access') return reply({version})
       if (raw.action === 'zones') {
+        const publishedZones = await options.listZones?.()
+        if (publishedZones) return reply({version,zones:publishedZones.sort()})
         const catalog = await options.catalogue(identity.organization,raw.locale==='fr'?'fr':'vi')
         const zones = [...new Set(catalog.restaurants.flatMap(x=>(x.zones ?? []).filter(Boolean)))].sort()
         return reply({version,zones})

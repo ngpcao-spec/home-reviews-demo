@@ -3,6 +3,41 @@ import { expect, it } from 'vitest'
 import { PGlite } from '@electric-sql/pglite'
 import { readFileSync } from 'node:fs'
 
+it('lists only active published zones and keeps the reader service-only',async()=>{
+  const db = new PGlite()
+  try {
+    await db.exec(`
+      create role anon; create role authenticated; create role service_role;
+      create schema private;
+      create table private.helpeat_common_rollout(singleton bool,outing_active bool);
+      insert into private.helpeat_common_rollout values(true,true);
+      create table private.helpeat_common_publication(singleton bool,enabled bool,reconciled_at timestamptz);
+      insert into private.helpeat_common_publication values(true,true,now());
+      create table private.helpeat_common_catalog(establishment_id int,outing_core text);
+      create table public.establishments(id int primary key,active bool);
+      insert into public.establishments values(1,true),(2,true),(3,false),(4,true);
+      insert into private.helpeat_common_catalog values
+        (1,'{"zones":["Nha Trang","Cam Lâm",null,""]}'),
+        (2,'{"zones":["Nha Trang"]}'),
+        (3,'{"zones":["Archived zone"]}'),
+        (4,'{"zones":null}');
+    `)
+    await db.exec(readFileSync('supabase/migrations/20261215061216_helpeat_outing_zones.sql','utf8'))
+    const read = async () => (await db.query('select public.helpeat_outing_zones() as zones')).rows[0]
+    for (const role of ['anon','authenticated']) {
+      await db.exec('set role '+role)
+      await expect(read()).rejects.toThrow('permission denied')
+      await db.exec('reset role')
+    }
+    await db.exec('set role service_role')
+    expect(await read()).toEqual({zones:['Cam Lâm','Nha Trang']})
+    await db.exec('reset role; update private.helpeat_common_rollout set outing_active=false; set role service_role')
+    expect(await read()).toEqual({zones:null})
+    await db.exec('reset role; update private.helpeat_common_rollout set outing_active=true; update private.helpeat_common_publication set reconciled_at=null; set role service_role')
+    expect(await read()).toEqual({zones:null})
+  } finally { await db.close() }
+},15000)
+
 it('returns the same catalogue in FR and VI while reporting the actual read path to the service role',async()=>{
   const db = new PGlite()
   try {

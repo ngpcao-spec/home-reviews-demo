@@ -75,6 +75,40 @@ const presented = (pages: Payload[]) => {
 }
 
 describe('additional restaurants on the public E Medium route', () => {
+  it('loads the public zone suggestions only after authorization and without loading the search catalogue', async () => {
+    const authorize = vi.fn(async () => ({user:'fixture', scope:'helpeat', organization:null}))
+    const listZones = vi.fn(async () => ['Nha Trang', 'Cam Lâm'])
+    const catalogue = vi.fn(async () => { throw Error('fixture catalogue unavailable') })
+    const http = vi.fn(async () => { throw Error('provider must not be called') })
+    const handler = restaurantV12Handler({publicHelpeat:true, publicSpecialtyD:true, publicCriteriaE:true,
+      catalogue, authorize, listZones, http})
+    const request = () => new Request('https://fixture.test', {
+      method:'POST', body:JSON.stringify({client:'helpeat', action:'zones', locale:'vi'}),
+    })
+
+    authorize.mockRejectedValueOnce(Error('UNAUTHORIZED'))
+    expect((await handler(request())).status).toBe(401)
+    expect(listZones).not.toHaveBeenCalled()
+    const response = await handler(request())
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({zones:['Cam Lâm','Nha Trang']})
+    expect(listZones).toHaveBeenCalledOnce()
+    expect(catalogue).not.toHaveBeenCalled()
+    expect(http).not.toHaveBeenCalled()
+  })
+
+  it('retains the prior zone source when the common catalogue is disabled', async () => {
+    const catalogue = vi.fn(async () => ({restaurants:[seafood(1)],dishTerms:[]}))
+    const handler = restaurantV12Handler({publicHelpeat:true, publicSpecialtyD:true, publicCriteriaE:true,
+      catalogue, listZones:async()=>null,
+      authorize:async()=>({user:'fixture', scope:'helpeat', organization:null})})
+    const response = await handler(new Request('https://fixture.test', {
+      method:'POST', body:JSON.stringify({client:'helpeat', action:'zones', locale:'fr'}),
+    }))
+    expect(await response.json()).toMatchObject({zones:['Nha Trang']})
+    expect(catalogue).toHaveBeenCalledWith(null,'fr')
+  })
+
   it('excludes displayed listings and their aliases while keeping unseen candidates and the original visit', async () => {
     const restaurants = Array.from({length:20}, (_, i) => seafood(i + 1))
     const rejected = [

@@ -26,6 +26,11 @@ export function createRestaurantLightV12Edge({
       if (error || context.user.is_anonymous || data!==context.user.id) throw Error('FORBIDDEN')
       return {user:context.user.id,scope:test?'helpeat:test':'helpeat',organization:null}
     },
+    listZones: publicHelpeat ? async () => {
+      const {data,error} = await adminClient.rpc('helpeat_outing_zones')
+      if (error) throw Error('UNAVAILABLE')
+      return data
+    } : undefined,
     async catalogue(organization,language,record) {
       if (publicHelpeat && organization === null) {
         const read = publicSpecialtyD ? readPublishedOutingD : readMeasuredOutingCatalogue
