@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useApp } from '../app/AppContext'
 import { ReviewRow } from '../components/reviews/ReviewRow'
 import { BrandHeader } from '../components/ui/BrandHeader'
+import { EstablishmentPhoto } from '../components/ui/EstablishmentPhoto'
 import { PageHeader } from '../components/ui/PageHeader'
 import { useReviewFeed } from '../lib/use-review-reads'
 import { ReviewReadState } from '../components/ReviewReadState'
@@ -95,13 +96,12 @@ export function HomePage() {
         >
           <div className="featured-carousel-track">
             {active.map((establishment, index) => {
-              const photo = establishment.photoUrl && Math.abs(index - featuredIndex) <= 1
-                ? (establishment.photoUrl.startsWith('/') ? `${import.meta.env.BASE_URL}${establishment.photoUrl.replace(/^\/+/, '')}` : establishment.photoUrl)
-                : undefined
+              const photo = Math.abs(index - featuredIndex) <= 1 ? establishment.photoUrl : undefined
               const isCurrent = establishment.id === featured.id
               return <div className="featured-slide" key={establishment.id} aria-current={isCurrent ? 'true' : undefined} aria-hidden={!isCurrent}>
                 <button className="featured-establishment" tabIndex={isCurrent ? 0 : -1} onClick={(event) => openEstablishment(event, establishment.id)}>
-                  {photo ? <img src={photo} alt="" loading={isCurrent ? 'eager' : 'lazy'} /> : <span className="featured-photo-placeholder" aria-hidden="true"><Building2 /></span>}
+                  <EstablishmentPhoto establishmentId={establishment.id} photoUrl={photo} loading={isCurrent ? 'eager' : 'lazy'}
+                    fallback={<span className="featured-photo-placeholder" aria-hidden="true"><Building2 /></span>} />
                   <span className="featured-overlay" />
                   {active.length > 1 && <span className="featured-position">{index + 1} / {active.length}</span>}
                   <span className="featured-copy"><strong>{establishment.name}</strong><span><Star fill="currentColor" /> {establishment.currentRating.toFixed(1)} <small>({establishment.currentReviewCount} {messages.common.reviews})</small></span><em>{(reviewOverview[establishment.id]?.negative_pending ?? 0)} {messages.home.toProcess}</em></span>
