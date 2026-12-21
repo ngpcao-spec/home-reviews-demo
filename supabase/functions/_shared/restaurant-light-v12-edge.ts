@@ -3,6 +3,7 @@ import { restaurantV12Handler } from './restaurant-light-v12-api.ts'
 import type { Catalogue } from './restaurant-light-v12.ts'
 import { readMeasuredOutingCatalogue, readPublishedOutingD } from './restaurant-light-v12-catalogue.ts'
 import { readNationalOutingE } from './restaurant-light-v12-national-read.ts'
+import { readStoredNationalOutingE } from './restaurant-light-v12-storage-read.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 
 const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
@@ -15,6 +16,7 @@ export function createRestaurantLightV12Edge({
   const projection = v14 && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_PROJECTION') === 'true'
   const commonCatalogue = publicHelpeat || v14 && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE') === 'true')
   const fastOuting = publicHelpeat && publicCriteriaE && Deno.env.get('HELPEAT_OUTING_FAST_READ') === 'true'
+  const storageBucket = fastOuting ? Deno.env.get('HELPEAT_OUTING_STORAGE_BUCKET') : undefined
   return restaurantV12Handler({
     async authorize(request,audience) {
       const context = await requireUser(request)
@@ -37,8 +39,11 @@ export function createRestaurantLightV12Edge({
       if (error) throw Error('UNAVAILABLE')
       return data
     } : undefined,
-    preparePublicOuting: fastOuting ? (search,visitClock,request,record)=>readNationalOutingE(
-      Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,search,visitClock,request,record) : undefined,
+    preparePublicOuting: fastOuting ? (search,visitClock,request,record)=>{
+      const url=Deno.env.get('SUPABASE_URL')!,key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+      return storageBucket ? readStoredNationalOutingE(url,key,storageBucket,search,visitClock,request,record)
+        : readNationalOutingE(url,key,search,visitClock,request,record)
+    } : undefined,
     async catalogue(organization,language,record) {
       if (publicHelpeat && organization === null) {
         const read = publicSpecialtyD ? readPublishedOutingD : readMeasuredOutingCatalogue

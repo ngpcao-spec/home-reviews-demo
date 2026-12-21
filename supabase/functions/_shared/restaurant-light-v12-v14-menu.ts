@@ -205,6 +205,7 @@ export type FoodTier = typeof foodTiers[number]
 type TieredVenue = Pick<RestaurantSource,'type'|'cuisines'|'categoryLabels'|'dishSpecialty'|'specialties'>
 export function foodEvidence(venue: TieredVenue, menu: string[], query: CulinaryQuery,
   categoryKey: (label: string)=>string, reviewedMenu?: string[], recognizeVeg = false, accentSensitive = false) {
+  if (!query.dish.length && !query.categories.length) return {category:[],specialty:[],menu:[]}
   const keyOf = accentSensitive ? culinaryKey : culinaryWords
   // A more specific documented dish takes precedence over broad family mentions in the same phrase.
   const specific = query.dish.filter(dish=>!v14CategoryKey(dish.label,accentSensitive) && !query.categories.includes(categoryKey(dish.label)))

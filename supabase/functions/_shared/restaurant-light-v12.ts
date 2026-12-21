@@ -555,14 +555,15 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
     const reviewedMenu = simulation.verifyCulinaryEvidence || refined ? menu?.published : undefined
     const evidence = (query: typeof intent.soft) => foodEvidence(r,menu?.lookup ?? [],query,
       label=>v14Category(label,accentSensitive),reviewedMenu,refined,accentSensitive)
-    const documentedVegetarian = (dCulinary && raw.culinaryD?.menu[search.locale].some(item=>item.families.includes('vegetarian')))
-      || menu && (reviewedMenu
-      ? hasReviewedVegetarianDish(menu.menu,refined,accentSensitive) : hasVegetarianDish(menu.menu.map(words)))
+    let documentedVegetarian: boolean | undefined
     const wishState = (wish: Wish, strict = false) => {
       const state = featureState(r,wish,strict)
       const declared = r.features[wish.feature]
-      if (documentedVegetarian && wish.feature === 'vegetarian_options' && declared !== false && declared !== 'conflicted') {
-        return wish.expected ? 'known' : 'unmet'
+      if (wish.feature === 'vegetarian_options' && declared !== false && declared !== 'conflicted') {
+        documentedVegetarian ??= Boolean((dCulinary && raw.culinaryD?.menu[search.locale].some(item=>item.families.includes('vegetarian')))
+          || menu && (reviewedMenu
+          ? hasReviewedVegetarianDish(menu.menu,refined,accentSensitive) : hasVegetarianDish(menu.menu.map(words))))
+        if (documentedVegetarian) return wish.expected ? 'known' : 'unmet'
       }
       return state
     }

@@ -23,7 +23,8 @@ export async function qualifyRegionalOuting(options:Options) {
 
   const measure=()=>({backend,volume,cache:useCache?'memory':'bypass',stages,sql_calls:sqlCalls,sql_errors:faults,
     pg_bytes:pgBytes,storage_bytes:storageBytes,storage_requests:storageRequests,cache_hits:hits,cache_misses:misses,
-    cache_joins:joins,cache_weight:cache.cachedWeight,catalogue,total_ms:performance.now()-started,provider_calls:0})
+    cache_joins:joins,cache_weight:cache.cachedWeight,cache_objects:cache.cachedCount,inflight_weight:cache.inFlightWeight,
+    catalogue,total_ms:performance.now()-started,provider_calls:0})
 
   const transport:typeof fetch=async (input,init)=>{
     const uri=new URL(input instanceof Request?input.url:input)
@@ -57,8 +58,11 @@ export async function qualifyRegionalOuting(options:Options) {
     if(!response.ok) throw Error('regional_rpc_unavailable')
     const payload=await response.arrayBuffer()
     const at=performance.now()
-    const result=JSON.parse(new TextDecoder().decode(payload)) as T
-    trace('regional_rpc_parse',performance.now()-at)
+    const json=new TextDecoder().decode(payload)
+    const parsedAt=performance.now()
+    const result=JSON.parse(json) as T
+    trace('rpc_utf8',parsedAt-at)
+    trace('regional_rpc_parse',performance.now()-parsedAt)
     return result
   }
 

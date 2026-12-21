@@ -3,8 +3,10 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import {pathToFileURL} from 'node:url'
 
-const [output,credentialFile,pgEntry,caFile]=process.argv.slice(2)
+const [output,credentialFile,pgEntry,caFile,profile]=process.argv.slice(2)
 assert(output&&credentialFile&&pgEntry&&caFile)
+assert(profile===undefined||profile==='storage-edge')
+const storageEdge=profile==='storage-edge'
 const cfg=JSON.parse(await fs.readFile(credentialFile,'utf8'))
 const project='jyymmmbzfdxyhocucarv'
 assert.equal(cfg.project,project)
@@ -12,7 +14,7 @@ const {default:pg}=await import(pathToFileURL(pgEntry).href)
 const client=new pg.Client({host:'aws-0-ap-southeast-1.pooler.supabase.com',port:5432,database:'postgres',
   user:'helpeat_qualification_loader.'+project,password:cfg.databasePassword,ssl:{rejectUnauthorized:true,ca:await fs.readFile(caFile,'utf8')},
   statement_timeout:5000,application_name:'Helpeat regional V2 isolated guard validation'})
-const options=['postgres','storage']
+const options=storageEdge?['storage-edge']:['postgres','storage']
 const input={party:2,locale:'vi',mode:'zone',zone:'Hồ Chí Minh',origin:null,seen:[],wish:'Nhà hàng ấm cúng',
   moment:'dinner',visitDateTime:'2026-12-22T19:00'}
 const guards=[]
@@ -21,12 +23,13 @@ const filename=path.join(output,'hosted-guards.json')
 function windowOpen(){
   const now=new Date()
   const minute=now.getUTCHours()*60+now.getUTCMinutes()
-  assert(minute<16*60+23||minute>=17*60+12,'protected_night_window')
+  assert(minute<16*60+24||minute>=17*60+12,'protected_night_window')
 }
 
 async function test(backend,search=input,baseline=false){
   windowOpen()
-  const response=await fetch('https://'+project+'.supabase.co/functions/v1/helpeat-regional-v2-'+(baseline?'staging':backend),{
+  const slug=backend==='storage-edge'&&!baseline?'helpeat-storage-edge-qualification':'helpeat-regional-v2-'+(baseline?'staging':backend)
+  const response=await fetch('https://'+project+'.supabase.co/functions/v1/'+slug,{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(22000),
     headers:{authorization:'Bearer '+cfg.worker,'content-type':'application/json'},
     body:JSON.stringify({volume:1000,cache:'memory',search,baseline})})
@@ -47,12 +50,12 @@ try {
   assert.deepEqual(identity,{project_ref:project,shadow:1000})
   async function compare(label,{target,search,reference,changed=false}={}) {
     const legacy=reference??await test('postgres',search,true)
-    const a=await test('postgres',search)
-    const b=await test('storage',search)
-    const equivalent=same(a,legacy)&&same(b,legacy)
-    const omitted=!target||[legacy,a,b].every(r=>!r.ids?.includes(target))
+    const comparisons=[]
+    for(const backend of options) comparisons.push(await test(backend,search))
+    const equivalent=comparisons.every(result=>same(result,legacy))
+    const omitted=!target||[legacy,...comparisons].every(r=>!r.ids?.includes(target))
     const expectedChange=!changed||legacy.digest!==initial.digest
-    const evidence={label,equivalent,omitted,expectedChange,results:[legacy,a,b]}
+    const evidence={label,equivalent,omitted,expectedChange,results:[legacy,...comparisons]}
     guards.push(evidence)
     await fs.writeFile(filename,JSON.stringify({at:new Date().toISOString(),project,guards,restored:false},null,2)+'\n')
     assert(equivalent&&omitted&&expectedChange,label)

@@ -26,7 +26,8 @@ function windowOpen(){
   assert(minute<16*60+24||minute>=17*60+12,'protected_night_window')
 }
 
-const previousUsd=6.39,maxUsd=10,egressUsd=0.09,reserveBytes=12_000_000
+const storageOnly=manifest.profile==='storage'
+const previousUsd=storageOnly?6.51:6.39,maxUsd=10,egressUsd=0.09,reserveBytes=12_000_000
 const ledgerFile=path.join(directory,'budget.json')
 async function readLedger(){
   try{return JSON.parse(await fs.readFile(ledgerFile,'utf8'))}
@@ -61,10 +62,14 @@ async function stage(){
   const bucket=await storageStage('stage=bucket')
   assert.equal(bucket.result.private,true)
   const assets=[...new Map(manifest.chunks.map(c=>[c.asset.sha,c.asset])).values()]
+  const oldManifest=process.env.HELPEAT_REGIONAL_PREVIOUS_STAGE
+  const available=storageOnly&&oldManifest?new Set(JSON.parse(await fs.readFile(path.join(oldManifest,volumeArg,'manifest.json'),'utf8'))
+    .chunks.map(chunk=>chunk.asset.sha)):new Set()
+  const uploads=assets.filter(asset=>!available.has(asset.sha))
   const results=[]
   // Avoid simultaneous uploads of more than four immutable files.
-  for(let start=0;start<assets.length;start+=4){
-    const observed=await Promise.all(assets.slice(start,start+4).map(async asset=>{
+  for(let start=0;start<uploads.length;start+=4){
+    const observed=await Promise.all(uploads.slice(start,start+4).map(async asset=>{
       assert.match(asset.sha,/^[0-9a-f]{64}$/)
       const bytes=await fs.readFile(path.join(projectDir,'objects',asset.sha+'.gz'))
       assert.equal(bytes.length,asset.gzipBytes)
@@ -72,7 +77,7 @@ async function stage(){
       return {sha:asset.sha,bytes:bytes.length,status:created.status}
     }))
     results.push(...observed)
-    if(Math.floor(start/24)!==Math.floor((start+4)/24)) console.log(JSON.stringify({volume,uploaded:results.length,total:assets.length}))
+    if(Math.floor(start/24)!==Math.floor((start+4)/24)) console.log(JSON.stringify({volume,uploaded:results.length,total:uploads.length}))
   }
   windowOpen()
   const check=await fetch(root+'/storage/v1/object/public/helpeat-test-regional-v2/v2/'+assets[0].sha+'.gz',{
@@ -93,7 +98,7 @@ async function stage(){
   const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve)})
   assert.equal(code,0,detail.slice(-1200))
   const result={volume,publication:manifest.publication.id,bucket_private:true,public_download_http:check.status,
-    objects:results.length,uploaded:results.filter(r=>r.status===201).length,reused:results.filter(r=>r.status===200).length,
+    objects:assets.length,uploaded:results.filter(r=>r.status===201).length,reused:assets.length-results.filter(r=>r.status===201).length,
     gz_bytes:assets.reduce((s,a)=>s+a.gzipBytes,0),sql_fixture_bytes:(await fs.stat(path.join(projectDir,'packed.sql'))).size,
     upload_ms,seal_ms:performance.now()-staged,at:new Date().toISOString()}
   await account(0,result.gz_bytes)

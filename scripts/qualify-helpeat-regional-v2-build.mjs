@@ -5,8 +5,11 @@ import path from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {buildRegionalFragments} from './helpeat-outing-regional-v2-build.ts'
 
-const [fixtureDir,outDir,pgEntry,requested]=process.argv.slice(2)
+const [fixtureDir,outDir,pgEntry,requested,profile]=process.argv.slice(2)
 assert(fixtureDir&&outDir&&pgEntry&&['1000','5000'].includes(requested))
+assert(profile===undefined||profile==='storage')
+const storageOnly=profile==='storage'
+const schema=storageOnly?'helpeat_regional_storage':'helpeat_regional_v2'
 const volume=Number(requested)
 const fixture=JSON.parse(readFileSync(path.join(fixtureDir,'fixture-'+volume+'.json'),'utf8'))
 assert.equal(fixture.port,60927)
@@ -54,15 +57,15 @@ try {
     const file=path.join(objects,meta.sha+'.gz')
     if(!existsSync(file)) writeFileSync(file,compressed,{flag:'wx'})
   }
-  result=await buildRegionalFragments({versions,read,store})
+  result=await buildRegionalFragments({versions,read,store,packedDetails:storageOnly})
   const fullMs=performance.now()-opened
   const repeatAt=performance.now()
-  same=await buildRegionalFragments({versions,previous:result.chunks,read:()=>{throw Error('unchanged release read source')},store})
+  same=await buildRegionalFragments({versions,previous:result.chunks,packedDetails:storageOnly,read:()=>{throw Error('unchanged release read source')},store})
   same={...same.counts,ms:performance.now()-repeatAt}
   assert.equal(same.built,0)
   const updateAt=performance.now()
   const one={...versions[0],parts:{...versions[0].parts,images:versions[0].parts.images+'-simulated'}}
-  const delta=await buildRegionalFragments({versions:[one,...versions.slice(1)],previous:result.chunks,read:async(kind,locale,batch)=>{
+  const delta=await buildRegionalFragments({versions:[one,...versions.slice(1)],previous:result.chunks,packedDetails:storageOnly,read:async(kind,locale,batch)=>{
     const rows=await read(kind,locale,batch)
     return rows.map(([id,body])=>id===one.venue&&kind==='detail'?[id,{...body,photo:'https://example.invalid/illustration.jpg'}]:[id,body])
   },store:()=>{}})
@@ -74,7 +77,7 @@ try {
 const unique=new Map(result.chunks.map(chunk=>[chunk.asset.sha,chunk.asset]))
 const summary={publication,volume,counts:result.counts,initial_build_ms:result.fullMs,
   unique_assets:unique.size,unique_gzip_bytes:[...unique.values()].reduce((sum,x)=>sum+x.gzipBytes,0),
-  same,changed,chunks:result.chunks.map(({locale,kind,tile,ids,asset})=>({locale,kind,tile,size:ids.length,asset}))}
+  same,changed,profile:profile??'historical',chunks:result.chunks.map(({locale,kind,tile,ids,asset})=>({locale,kind,tile,size:ids.length,asset}))}
 writeFileSync(path.join(output,'manifest.json'),JSON.stringify(summary,null,2)+'\n')
 
 // File used on localhost first and then by the existing restricted test loader.
@@ -83,25 +86,33 @@ const sql=createWriteStream(path.join(output,'packed.sql'),{encoding:'utf8'})
 async function line(value){if(!sql.write(value+'\n')) await once(sql,'drain')}
 await line('begin;')
 await line("set local lock_timeout='1200ms'; set local statement_timeout='60s';")
-await line('create temp table regional_assets (like helpeat_regional_v2.assets) on commit drop;')
-await line('create temp table regional_entries (like helpeat_regional_v2.entries) on commit drop;')
-await line('copy regional_assets (sha,json_bytes,gzip_bytes,pg_body) from stdin;')
-for(const [sha,asset] of unique) await line([sha,asset.jsonBytes,asset.gzipBytes,readFileSync(path.join(objects,sha+'.gz')).toString('base64')].join('\t'))
+await line(`create temp table regional_assets (like ${schema}.assets) on commit drop;`)
+await line(`create temp table regional_entries (like ${schema}.entries) on commit drop;`)
+await line(`copy regional_assets (sha,json_bytes,gzip_bytes${storageOnly?'':',pg_body'}) from stdin;`)
+for(const [sha,asset] of unique) {
+  const fields=[sha,asset.jsonBytes,asset.gzipBytes]
+  if(!storageOnly) fields.push(readFileSync(path.join(objects,sha+'.gz')).toString('base64'))
+  await line(fields.join('\t'))
+}
 await line('\\.')
 await line('copy regional_entries (publication,language,venue,index_sha,discovery_sha,detail_sha) from stdin;')
 for(const entry of result.entries) await line([publication.id,entry.locale,entry.venue,entry.index,entry.discovery,entry.detail].join('\t'))
 await line('\\.')
-await line(`insert into helpeat_regional_v2.releases(publication,compatibility) values('${publication.id}','${publication.compatibility}') on conflict do nothing;`)
-await line('insert into helpeat_regional_v2.assets select * from regional_assets on conflict do nothing;')
-await line('insert into helpeat_regional_v2.entries select * from regional_entries on conflict do nothing;')
+await line(storageOnly?`insert into ${schema}.releases(publication,compatibility,bucket) values('${publication.id}','${publication.compatibility}','helpeat-test-regional-v2') on conflict do nothing;`
+  :`insert into ${schema}.releases(publication,compatibility) values('${publication.id}','${publication.compatibility}') on conflict do nothing;`)
+await line(`insert into ${schema}.assets select * from regional_assets on conflict do nothing;`)
+await line(`insert into ${schema}.entries select * from regional_entries on conflict do nothing;`)
 await line(`do $$ begin
-  if (select count(*) from helpeat_regional_v2.entries where publication='${publication.id}')<>${2*volume}
-    or exists(select from regional_entries e left join helpeat_regional_v2.entries s using(publication,language,venue)
+  if (select count(*) from ${schema}.entries where publication='${publication.id}')<>${2*volume}
+    or exists(select from regional_entries e left join ${schema}.entries s using(publication,language,venue)
       where (e.index_sha,e.discovery_sha,e.detail_sha) is distinct from (s.index_sha,s.discovery_sha,s.detail_sha)) then
     raise exception 'Regional manifest differs';
   end if;
 end $$;`)
-await line(`update helpeat_regional_v2.releases set ready=true where publication='${publication.id}' and not ready;`)
+if(storageOnly) await line(`do $$ begin
+  if not ${schema}.objects_present('${publication.id}') then raise exception 'Missing private Storage objects'; end if;
+end $$;`)
+await line(`update ${schema}.releases set ${storageOnly?'ready_at=clock_timestamp()':'ready=true'} where publication='${publication.id}' and not ready;`)
 await line('commit;')
 sql.end()
 await once(sql,'finish')
