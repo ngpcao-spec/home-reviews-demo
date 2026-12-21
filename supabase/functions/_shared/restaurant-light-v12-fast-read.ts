@@ -15,7 +15,7 @@ export type PreparedOutingPublication = {
   verify:()=>Promise<void>
 }
 
-function withoutRevokedDishes(venue:RestaurantSource,allowed:(label:string)=>boolean):RestaurantSource {
+export function withoutRevokedDishes(venue:RestaurantSource,allowed:(label:string)=>boolean):RestaurantSource {
   const {menu,menuCleanupPilot,culinaryD,dishSpecialty,specialties} = venue
   return {...venue,
     menu:menu?.filter(dish=>allowed(dish.name)).map(dish=>({...dish,aliases:dish.aliases?.filter(allowed)})),

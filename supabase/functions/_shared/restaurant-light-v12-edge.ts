@@ -2,7 +2,7 @@ import { assertMembership, requireUser } from './auth.ts'
 import { restaurantV12Handler } from './restaurant-light-v12-api.ts'
 import type { Catalogue } from './restaurant-light-v12.ts'
 import { readMeasuredOutingCatalogue, readPublishedOutingD } from './restaurant-light-v12-catalogue.ts'
-import { readFastOutingE } from './restaurant-light-v12-fast-read.ts'
+import { readNationalOutingE } from './restaurant-light-v12-national-read.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 
 const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
@@ -28,8 +28,8 @@ export function createRestaurantLightV12Edge({
       if (error || context.user.is_anonymous || data!==context.user.id) throw Error('FORBIDDEN')
       return {user:context.user.id,scope:test?'helpeat:test':'helpeat',organization:null}
     },
-    listZones: fastOuting ? async locale => {
-      const {data,error} = await adminClient.rpc('helpeat_outing_daily_zones',{p_language:locale})
+    listZones: fastOuting ? async () => {
+      const {data,error} = await adminClient.rpc('helpeat_outing_national_zones')
       if (error || !Array.isArray(data)) throw Error('UNAVAILABLE')
       return data
     } : publicHelpeat ? async () => {
@@ -37,7 +37,7 @@ export function createRestaurantLightV12Edge({
       if (error) throw Error('UNAVAILABLE')
       return data
     } : undefined,
-    preparePublicOuting: fastOuting ? (search,visitClock,request,record)=>readFastOutingE(
+    preparePublicOuting: fastOuting ? (search,visitClock,request,record)=>readNationalOutingE(
       Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,search,visitClock,request,record) : undefined,
     async catalogue(organization,language,record) {
       if (publicHelpeat && organization === null) {

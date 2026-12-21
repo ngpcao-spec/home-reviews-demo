@@ -153,6 +153,49 @@ function termsFor(catalogue: Catalogue, menus?: Map<string, ReturnType<typeof v1
     .sort((a,b) => b.label.length-a.label.length)
 }
 
+type OutingTerm = ReturnType<typeof termsFor>[number]
+export type OutingLexicalContext = {
+  terms: OutingTerm[]
+  dishTerms: OutingTerm[]
+  categoryLabels: string[]
+  zones: string[]
+  seenPlaceIds: string[]
+}
+type OutingMenu = ReturnType<typeof v14Menu>
+export type PreparedOutingMenus = {regular:OutingMenu; culinary?:OutingMenu}
+type OutingRegionalContext = {lexicon:OutingLexicalContext; menus?:Record<string,PreparedOutingMenus>;
+  discoveryGroups?:Record<string,string[]>}
+
+export function packedOutingMenus(regular:OutingMenu,culinary:OutingMenu):PreparedOutingMenus {
+  return JSON.stringify(regular)===JSON.stringify(culinary)?{regular}:{regular,culinary}
+}
+
+const positiveFoodText = (text:string)=>text.split(/[;,!.?\n]/).filter(clause=>!negation.test(words(clause))).join(' ')
+const constraintWords = (s:string) => words(s).replace(mandatory,' ')
+  .replace(/\b(?:quan|nha hang|un|une|restaurant|le|la|les|co|avec|pour|cho|doit|etre|est|de|des|servir|phuc vu|mon|dejeuner|diner)\b/g,' ')
+  .replace(/\s+/g,' ').trim()
+export const outingCategoryProbes = (label:string)=>uniq([words(label),constraintWords(label)])
+const categoryLabelsFor = (r:RestaurantSource)=>[r.type ?? '',...list(r.cuisines),...list(r.specialties),
+  ...list(r.usages),...list(r.categoryLabels)]
+
+export function outingLexicalProbe(wish:string) {
+  const positive = culinaryExclusionsD(wish).positive
+  const texts = uniq([words(positive),words(positiveFoodText(positive)),
+    ...positive.split(/[;,!.?\n]/).map(constraintWords)])
+  return {texts,tokens:uniq(texts.flatMap(text=>text.split(' ')))}
+}
+
+export function buildOutingMenuIndex(venue:RestaurantSource, locale:Search['locale']) {
+  const regular = v14Menu(venue,locale,safeText,true)
+  const culinary = v14Menu(venue,locale,safeMenuTextD,true)
+  const raw = termsFor({restaurants:[venue],dishTerms:[]},undefined,true)
+  const fromMenu = (menu:OutingMenu)=>termsFor({restaurants:[],dishTerms:menu.menu.map(name=>({name}))},undefined,true)
+  return {regular,culinary,raw,regularTerms:fromMenu(regular),culinaryTerms:fromMenu(culinary),
+    categoryLabels:uniq(categoryLabelsFor(venue))}
+}
+
+export const outingDictionaryTerms = (dishTerms:Term[])=>termsFor({restaurants:[],dishTerms},undefined,true)
+
 function culinaryTerms(text: string, all: ReturnType<typeof termsFor>, labels: string[],
   category = culinaryCategory, accentSensitive = false) {
   const keyOf = accentSensitive ? culinaryKey : words
@@ -202,18 +245,15 @@ function wishes(text: string, accentSensitive = false): Wish[] {
 }
 
 function interpret(search: Search, catalogue: Catalogue, menus?: Map<string, ReturnType<typeof v14Menu>>, accentSensitive = false,
-  useCriteriaE = false) {
-  const terms = termsFor(catalogue,menus,accentSensitive)
+  useCriteriaE = false, lexicon?:OutingLexicalContext, useDMenuText=false) {
+  const terms = lexicon ? (useDMenuText ? lexicon.dishTerms : lexicon.terms) : termsFor(catalogue,menus,accentSensitive)
   const category = menus ? (label:string)=>v14Category(label,accentSensitive) : culinaryCategory
-  const labels = uniq(['hải sản','fruits de mer','seafood',...(menus ? v14CategoryLabels : []),...catalogue.restaurants.flatMap(r =>
-    [r.type ?? '',...list(r.cuisines),...list(r.specialties),...list(r.usages),...list(r.categoryLabels)])])
-  const soft = culinaryTerms(search.wish.split(/[;,!.?\n]/).filter(clause=>!negation.test(words(clause))).join(' '),
+  const labels = uniq(['hải sản','fruits de mer','seafood',...(menus ? v14CategoryLabels : []),
+    ...(lexicon?.categoryLabels ?? catalogue.restaurants.flatMap(categoryLabelsFor))])
+  const soft = culinaryTerms(positiveFoodText(search.wish),
     terms,labels,category,accentSensitive)
   const requirements: {feature?: Wish; food?: ReturnType<typeof culinaryTerms>; capacity?: number}[] = []
   let unresolved = false
-  const constraintWords = (s:string) => words(s).replace(mandatory,' ')
-    .replace(/\b(?:quan|nha hang|un|une|restaurant|le|la|les|co|avec|pour|cho|doit|etre|est|de|des|servir|phuc vu|mon|dejeuner|diner)\b/g,' ')
-    .replace(/\s+/g,' ').trim()
   for (const source of search.wish.split(/[;,!.?\n]/)) {
     const clause = words(source)
     if (!clause.match(mandatory)) continue
@@ -261,12 +301,12 @@ function opening(hours: Hours | undefined, when: string) {
   }
 }
 
-function regionValues(r: RestaurantSource) {
+export function outingRegionValues(r: RestaurantSource) {
   const address = (r.address ?? '').split(',').map(value=>value.trim()).filter(Boolean)
     .filter(value=>!['vietnam','viet nam'].includes(words(value))).slice(-3)
   return uniq([...list(r.zones), ...address])
 }
-const matchesZone = (r: RestaurantSource, zone: string) => regionValues(r).some(value=>phrase(words(value),words(zone)))
+const matchesZone = (r: RestaurantSource, zone: string) => outingRegionValues(r).some(value=>phrase(words(value),words(zone)))
 
 function enrich(r: RestaurantSource, useReviewRatings: boolean) {
   const reports = r.reportSheets ?? (r.sheet ? [{sheet:r.sheet,score:r.score}] : [])
@@ -342,13 +382,13 @@ export type OutingSearchIndexE = {
 
 /** Exact ranking inputs for the requested language. The full menu, V14 proof
  * and review sheets remain on the same publication for candidate hydration. */
-export function buildOutingSearchIndexE(catalogue:Catalogue, locale:Search['locale']):OutingSearchIndexE {
-  const ranking:OutingSearchIndexE['ranking'] = Object.create(null)
-  const restaurants = catalogue.restaurants.map(raw=>{
-    const venue = enrich(raw,true)
-    const proofs = venueProofsE(raw,venue,criterionFeaturesE)
-    const {features,reported,categories,specialties,capacity,score} = venue
-    ranking[raw.id] = {facts:{features,reported,categories,specialties,capacity,score},proofs:[...proofs]}
+export function buildOutingRankFacts(raw:RestaurantSource):OutingSearchIndexE['ranking'][string] {
+  const venue = enrich(raw,true)
+  const proofs = venueProofsE(raw,venue,criterionFeaturesE)
+  const {features,reported,categories,specialties,capacity,score} = venue
+  return {facts:{features,reported,categories,specialties,capacity,score},proofs:[...proofs]}
+}
+export function buildOutingSlimVenue(raw:RestaurantSource,locale:Search['locale']):RestaurantSource {
     const {id,name,address,zones,point,hours,placeId,type,cuisines,usages,categoryLabels,dishSpecialty,menu,menuCleanupPilot} = raw
     const culinary = raw.culinaryD
     const dishes = culinary?.menu[locale].map(dish=>({label:dish.label,families:dish.families,
@@ -358,6 +398,12 @@ export function buildOutingSearchIndexE(catalogue:Catalogue, locale:Search['loca
     return {id,name,address,zones,point,hours,placeId,type,cuisines,usages,categoryLabels,dishSpecialty,
       specialties:raw.specialties, menu:menu?.map(({name,aliases})=>({name,aliases})),
       menuCleanupPilot,culinaryD}
+}
+export function buildOutingSearchIndexE(catalogue:Catalogue, locale:Search['locale']):OutingSearchIndexE {
+  const ranking:OutingSearchIndexE['ranking'] = Object.create(null)
+  const restaurants = catalogue.restaurants.map(raw=>{
+    ranking[raw.id]=buildOutingRankFacts(raw)
+    return buildOutingSlimVenue(raw,locale)
   })
   return {version:outingSearchIndexVersion,catalogue:{dishTerms:catalogue.dishTerms,restaurants},ranking}
 }
@@ -398,7 +444,7 @@ type PreparationOptions = { adaptive?:boolean; verifyCulinaryEvidence?:boolean; 
 
 function planPreparation(catalogue: Catalogue, search: Search, now:Date,
   audience: keyof typeof recommendationLimits = 'helpeat', format: 'legacy'|'menu_v14' = 'legacy',
-  simulation: PreparationOptions = {}, ranking?:OutingSearchIndexE['ranking']) {
+  simulation: PreparationOptions = {}, ranking?:OutingSearchIndexE['ranking'], regional?:OutingRegionalContext) {
   const limits = recommendationLimits[audience]
   const visit = visitTime(search,now)
   const useMenus = audience==='helpeat' && format==='menu_v14'
@@ -417,10 +463,15 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
   const dExclusions = culinaryWish.exclusions
   const explicitDIntent = versionD ? interpretLightV12D(culinaryWish.positive) : null
   const useDMenuText = Boolean(explicitDIntent || dExclusions.length)
-  const buildMenus = (sanitize:(label:string)=>string) => new Map(catalogue.restaurants.map(r=>
-    [r.id,v14Menu(r,search.locale,sanitize,accentSensitive)] as const))
-  let menus = useMenus ? buildMenus(useDMenuText?safeMenuTextD:safeText) : undefined
-  const intent = interpret({...search,wish:culinaryWish.positive},catalogue,menus,accentSensitive,versionE)
+  const buildMenus = (culinary:boolean) => new Map(catalogue.restaurants.flatMap(r=>{
+    if (regional?.discoveryGroups?.[r.id]) return []
+    const prepared = regional?.menus?.[r.id]
+    const menu = prepared ? (culinary ? prepared.culinary??prepared.regular : prepared.regular)
+      : v14Menu(r,search.locale,culinary?safeMenuTextD:safeText,accentSensitive)
+    return [[r.id,menu] as const]
+  }))
+  let menus = useMenus ? buildMenus(useDMenuText) : undefined
+  const intent = interpret({...search,wish:culinaryWish.positive},catalogue,menus,accentSensitive,versionE,regional?.lexicon,useDMenuText)
   if (practicalE) {
     intent.unresolved ||= practicalE.conflicting
     intent.desires = intent.desires.filter(wish=>!practicalE.recognized.has(wish.feature))
@@ -430,18 +481,18 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
   const dIntent: CulinaryIntentD|null = versionD
     ? explicitDIntent ?? (termKeys.length?{kind:'menu',terms:uniq(termKeys)}:null) : null
   const dCulinary = dIntent!==null || dExclusions.length>0
-  if (dCulinary && !useDMenuText) menus=buildMenus(safeMenuTextD)
+  if (dCulinary && !useDMenuText) menus=buildMenus(true)
   const sought = dIntent!==null || intent.soft.dish.length > 0 || intent.soft.categories.length > 0
   const hasWishes = intent.desires.length>0 || criteria.length>0
   const discovery = !sought && !hasWishes && !dExclusions.length
   const plantBased = intent.soft.categories.includes('vegetarian')
     || intent.desires.some(wish=>wish.expected && ['vegetarian_options','vegan_options'].includes(wish.feature))
-  const zones = uniq(catalogue.restaurants.flatMap(r=>list(r.zones).slice(0,3))).sort()
+  const zones = regional?.lexicon.zones ?? uniq(catalogue.restaurants.flatMap(r=>list(r.zones).slice(0,3))).sort()
   const seen = new Set(search.seen)
   const venueKey = (r:Pick<RestaurantSource,'id'|'placeId'>) => r.placeId ? 'google:'+r.placeId : r.id
   const seenVenues = new Set(catalogue.restaurants.filter(r=>seen.has(r.id)).map(venueKey))
   // A displayed listing can disappear from the catalogue while another listing for the venue remains.
-  for (const place of search.seenPlaceIds ?? []) seenVenues.add('google:'+place)
+  for (const place of [...(search.seenPlaceIds ?? []),...(regional?.lexicon.seenPlaceIds ?? [])]) seenVenues.add('google:'+place)
   const record = (r:RestaurantSource, decision:string, assessments:AssessmentE[] = []) => {
     if (versionE && simulation.auditCriteria) audit.set(r.id,{name:privateContactText(r.name),decision,assessments})
     return []
@@ -453,8 +504,11 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
     else return true
     return false
   })
+  const scheduled = new Map<string,ReturnType<typeof opening>>()
   const ranked = located.flatMap(raw=>{
-    const hours = opening(raw.hours,visit.instant)
+    const hoursKey = raw.hours ? JSON.stringify(raw.hours) : ''
+    const hours = scheduled.get(hoursKey) ?? opening(raw.hours,visit.instant)
+    scheduled.set(hoursKey,hours)
     if (hours === 'scheduled_closed') return record(raw,'scheduled_closed')
     const distance = search.origin && raw.point ? Math.round(distanceMetres(search.origin,raw.point)) : null
     if (distance !== null && distance > 20_000) return record(raw,'outside_area')
@@ -505,7 +559,8 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
     const groupFit = r.capacity === null ? (r.features.groups === true ? 2 : 1) : r.capacity >= search.party ? 3 : 0
     const related = refined && sought ? relatedMenuLabels(intent.soft.categories,menu?.published ?? [],accentSensitive) : []
     const declaredCuisines = refined ? list(r.cuisines) : []
-    const cuisines = refined ? cuisineGroups(declaredCuisines,r.specialties,menu?.published ?? [],accentSensitive) : []
+    const cuisines = refined ? regional?.discoveryGroups?.[raw.id]
+      ?? cuisineGroups(declaredCuisines,r.specialties,menu?.published ?? [],accentSensitive) : []
     record(raw,'eligible',criteriaEvidence)
     const assessPresentationCriteria = versionE ? (claims:typeof criteria) => assessCriteriaE(claims,
       proofs ?? venueProofsE(raw,r,new Set(claims.map(criterion=>criterion.feature))),visit.instant) : undefined
@@ -581,7 +636,10 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
   const finish = (details?:Map<string,RestaurantSource>) => {
     const candidates = shortlist.map(c=>{
       const {distance,hours,match,statuses,groupFit}=c
-      const r = details ? enrich(details.get(c.r.id)!,true) : c.r
+      const detail = details?.get(c.r.id)
+      const r = detail ? enrich(detail,true) : c.r
+      const menu = c.menu ?? (detail && regional?.discoveryGroups?.[r.id]
+        ? v14Menu(detail,search.locale,safeText,accentSensitive) : undefined)
       const group: Group = mainIds.has(r.id) ? 'main' : 'alternative'
       const labels = (state: string) => statuses.filter(x=>x.state === state).map(x=>'criterion' in x
         ? criterionLabelE(x.criterion,search.locale) : featureLabel[x.feature]?.[search.locale==='fr'?0:1] ?? x.feature)
@@ -600,7 +658,7 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
       const input = { id:ids.get(r.id), group, name:criteria.length?card.name:safeText(r.name), type:r.type ?? undefined,
         categories:uniq(r.categories.map(safeText)),
         specialties:r.specialties,
-        menu:c.menu?.menu ?? (audience==='helpeat' && r.menuCleanupPilot ? uniq(list(r.menuCleanupPilot[search.locale]).map(safeText)) : r.menuNames),
+        menu:menu?.menu ?? (audience==='helpeat' && r.menuCleanupPilot ? uniq(list(r.menuCleanupPilot[search.locale]).map(safeText)) : r.menuNames),
         culinary_match:(menus ? match > 0 : match === 2)?'documented':match===1?'name_hint':'not_documented',
         ...rating,
         distance_km:card.distanceKm ?? undefined,
@@ -630,7 +688,7 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
       const musicNote = music ? liveMusicNoteE(search.locale,music.expected) : null
       return { id:ids.get(r.id)!, group, card, input, officialTitle, criteriaEvidence:c.criteriaEvidence,
         assessPresentationCriteria:c.assessPresentationCriteria,musicNote,
-        hoursTimezone:r.hours?.timezone, foodTier:c.foodTier, menuStats:c.menu,
+        hoursTimezone:r.hours?.timezone, foodTier:c.foodTier, menuStats:menu,
         alternativeEvidence:c.related,cuisines:c.cuisines,wishCoverage:coverage.includes(c),preferredDishes,assessment:c.assessment,
         limitations: {unknown:[...labels('unknown'),...(musicNote && music?.scheduled ? [musicNote] : [])],unmet:labels('unmet')} }
     })
@@ -663,11 +721,11 @@ export function prepare(catalogue:Catalogue,search:Search,now = new Date(),
 }
 
 export async function prepareIndexedOutingE(index:OutingSearchIndexE,search:Search,now:Date,
-  hydrate:(ids:string[])=>Promise<RestaurantSource[]>) {
+  hydrate:(ids:string[])=>Promise<RestaurantSource[]>, regional?:OutingRegionalContext) {
   if (index.version!==outingSearchIndexVersion
       || !index.catalogue.restaurants.every(({id})=>Object.hasOwn(index.ranking,id))) throw Error('UNAVAILABLE')
   const plan = planPreparation(index.catalogue,search,now,'helpeat','menu_v14',
-    {refined:true,specialtyD:true,criteriaE:true},index.ranking)
+    {refined:true,specialtyD:true,criteriaE:true},index.ranking,regional)
   if (!plan.ids.length) return plan.finish()
   const details = await hydrate(plan.ids)
   const byId = new Map(details.map(item=>[item.id,item]))

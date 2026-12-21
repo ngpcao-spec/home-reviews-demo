@@ -2,7 +2,7 @@ import { buildOutingSearchIndexE, outingDailyCheckout, outingMenuRevocationKey,
   type Catalogue, type RestaurantSource } from './restaurant-light-v12.ts'
 import { lightV12DCache, projectLightV12D, type CulinaryProjectionD, type MenuPublicationD } from './restaurant-light-v12-d.ts'
 
-function documentedDishLabels(venue:RestaurantSource) {
+export function documentedDishLabels(venue:RestaurantSource) {
   const menu = venue.culinaryD?.menu
   if (!menu) return {}
   const frIds = new Set(menu.fr.map(dish=>dish.dishId).filter(Boolean))

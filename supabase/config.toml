@@ -598,3 +598,6 @@ verify_jwt = false
 # Independent publication worker. Authenticated by its scheduler credential.
 [functions.helpeat-outing-daily-prepare]
 verify_jwt = false
+
+[functions.helpeat-outing-national-prepare]
+verify_jwt = false
