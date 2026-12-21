@@ -1,5 +1,6 @@
 import { prepare, providerRequest, readSearch, results, searchIdentity, validatedChoices, version, type Catalogue, type V12InputFormat } from './restaurant-light-v12.ts'
 import type { CatalogueRead } from './restaurant-light-v12-catalogue.ts'
+import type { OutingPublicationRequest, PreparedOutingPublication } from './restaurant-light-v12-fast-read.ts'
 import { lightV12DCache } from './restaurant-light-v12-d.ts'
 import { lightV12ECache } from './restaurant-light-v12-e.ts'
 
@@ -7,9 +8,10 @@ type Audience = {kind:'home'; organization:string} | {kind:'helpeat'}
 type Identity = {user:string; scope:string; organization:string | null}
 type Options = {
   authorize:(request:Request,audience:Audience)=>Promise<Identity>
-  listZones?:()=>Promise<string[] | null>
+  listZones?:(locale:'vi'|'fr')=>Promise<string[] | null>
   catalogue:(organization:string|null,locale:string,record?: (read:CatalogueRead)=>void)=>Promise<Catalogue>
-  preparePublicOuting?:(search:ReturnType<typeof readSearch>,visitClock:()=>Date,record?:(read:CatalogueRead)=>void)=>Promise<ReturnType<typeof prepare>>
+  preparePublicOuting?:(search:ReturnType<typeof readSearch>,visitClock:()=>Date,request:OutingPublicationRequest,
+    record?:(read:CatalogueRead)=>void)=>Promise<PreparedOutingPublication>
   reserve?:(user:string,hash:string)=>Promise<{state:string; id?:string; result?:unknown}>
   finish?:(id:string,result:unknown,metrics:Record<string,unknown>)=>Promise<void>
   recordSearch?:(user:string,search:Record<string,unknown>)=>Promise<void>
@@ -121,7 +123,7 @@ export function restaurantV12Handler(options: Options) {
       stage('auth_ms',authStarted)
       if (raw.action === 'access') return reply({version})
       if (raw.action === 'zones') {
-        const publishedZones = await options.listZones?.()
+        const publishedZones = await options.listZones?.(raw.locale==='fr'?'fr':'vi')
         if (publishedZones) return reply({version,zones:publishedZones.sort()})
         const catalog = await options.catalogue(identity.organization,raw.locale==='fr'?'fr':'vi')
         const zones = [...new Set(catalog.restaurants.flatMap(x=>(x.zones ?? []).filter(Boolean)))].sort()
@@ -133,12 +135,19 @@ export function restaurantV12Handler(options: Options) {
       const visitClock = () => search.visitDateTime ? received : now()
       const recordCatalogue = trace ? (read:CatalogueRead)=>{catalogueRead=read} : undefined
       let p:ReturnType<typeof prepare>
+      let frozen:PreparedOutingPublication|undefined
+      const pin = publicE ? raw.cataloguePublication : undefined
+      const continuing = search.seen.length>0 || Boolean(search.seenPlaceIds?.length)
+      if (pin!==undefined && (typeof pin!=='string' || !uuid.test(pin) || !continuing)) throw Error('invalidOuting')
       if (publicE && !identity.organization && options.preparePublicOuting) {
-        p = await options.preparePublicOuting(search,visitClock,read=>{
+        if (continuing && !pin) throw Error('outingRefreshResults')
+        frozen = await options.preparePublicOuting(search,visitClock,{pin:pin?.toLowerCase()??null,received},read=>{
           recordCatalogue?.(read)
           if (trace && read.selection_ms!==undefined) stages.preselection_ms=Math.round(read.selection_ms)
         })
+        p = frozen.prepared
       } else {
+        if (pin) throw Error('outingRefreshResults')
         const catalogue = await options.catalogue(identity.organization,search.locale,recordCatalogue)
         const preparationStarted = performance.now()
         p = prepare(catalogue,search,visitClock(),raw.client,v14?'menu_v14':'legacy',{refined:v14,specialtyD,criteriaE})
@@ -150,9 +159,10 @@ export function restaurantV12Handler(options: Options) {
       const respond = async (choices:ReturnType<typeof validatedChoices>,source:string,error:string|null=null,
         metrics?:Record<string,unknown>) => {
         const payload = results(p,choices,source,publicE)
+        await frozen?.verify()
         if (publicE && !p.candidates.length) payload.more = false
         await record(source,[...payload.main,...payload.alternatives].map(x=>x.id),error,metrics)
-        return reply(payload)
+        return reply(frozen?{...payload,cataloguePublication:frozen.publication}:payload)
       }
       if (!p.candidates.length) return await respond(null,'presel',p.unresolved?'unsupported_mandatory_criterion':null)
       const key = options.providerKey?.()
@@ -163,7 +173,9 @@ export function restaurantV12Handler(options: Options) {
       const cacheScope = !identity.organization && cacheVersion
         ? identity.scope+':'+cacheVersion : identity.scope
       const cacheStarted = performance.now()
-      const attempt = await options.reserve(identity.user,await searchIdentity(p,cacheScope,input,format))
+      const publicationScope = frozen
+        ? [cacheScope,'daily',frozen.publication,frozen.availabilityStamp].join(':') : cacheScope
+      const attempt = await options.reserve(identity.user,await searchIdentity(p,publicationScope,input,format))
       stage('cache_ms',cacheStarted)
       audit.run = attempt.id ?? null
       if (attempt.state === 'ok') {
@@ -219,6 +231,10 @@ export function restaurantV12Handler(options: Options) {
       const code = error instanceof Error ? error.message : ''
       if (code==='UNAUTHORIZED') return reply({error:'signInRequired'},401)
       if (code==='FORBIDDEN') return reply({error:'forbidden'},403)
+      if (code==='outingRefreshResults') {
+        await record('error',[],code)
+        return reply({error:code},409)
+      }
       if (errors.has(code)) {
         await record('error',[],code)
         return reply({error:code==='INVALID_RECOMMENDATION_REQUEST'?'invalidOuting':code},400)

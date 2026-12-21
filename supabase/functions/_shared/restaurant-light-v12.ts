@@ -8,9 +8,9 @@ import { privateContactText, privateReportText } from './recommendation-report-f
 import { compactProviderInput } from './restaurant-light-v12-compact.ts'
 import { ambiguousPlainCulinaryWords, cleanMenuLabel, culinaryKey, culinaryWords, foodEvidence, foodTiers, hasReviewedVegetarianDish, hasVegetarianDish, hasVietnameseVegetarianPhrase, v14CategoryKey, v14CategoryLabels, v14Menu } from './restaurant-light-v12-v14-menu.ts'
 import { candidatesWithDocumentedWishes, compareRelatedMenus, cuisineGroups, mergeCautions, relatedMenuLabels, relevantCautions, variedDiscovery } from './restaurant-light-v12-v14-refined.ts'
-import { culinaryExclusionsD, excludedMenuPositionsD, interpretLightV12D, menuMatchesD, safeMenuTextD, specialtyD, type CulinaryIntentD, type CulinaryProjectionD } from './restaurant-light-v12-d.ts'
+import { culinaryExclusionsD, excludedMenuPositionsD, interpretLightV12D, lightV12DCache, menuMatchesD, safeMenuTextD, specialtyD, type CulinaryIntentD, type CulinaryProjectionD } from './restaurant-light-v12-d.ts'
 import { outingNarrativeD, outingUnknownD, publicOutingJustification } from './restaurant-light-v12-d-presentation.ts'
-import { assessCriteriaE, compileCriterionProofsE, criteriaE, criterionFeaturesE, criterionLabelE, liveMusicNoteE, venueReasonE,
+import { assessCriteriaE, compileCriterionProofsE, criteriaE, criterionFeaturesE, criterionLabelE, lightV12ECache, liveMusicNoteE, venueReasonE,
   withoutLiveMusicClaimE, type AssessmentE } from './restaurant-light-v12-e.ts'
 
 export const version = 'recommendation-ai-light-v12'
@@ -332,6 +332,8 @@ type RankingFactsE = Pick<Venue,'features'|'reported'|'categories'|'specialties'
 type CriterionIndexE = ReturnType<typeof compileCriterionProofsE>
 type CriterionProofsE = NonNullable<ReturnType<CriterionIndexE['get']>>
 export const outingSearchIndexVersion = 'outing-e-index-1'
+export const outingDailyCheckout = [outingSearchIndexVersion,lightV12DCache,lightV12ECache].join(':')
+export const outingMenuRevocationKey = (label:string)=>culinaryKey(safeMenuTextD(cleanMenuLabel(label)))
 export type OutingSearchIndexE = {
   version:typeof outingSearchIndexVersion
   catalogue: Catalogue

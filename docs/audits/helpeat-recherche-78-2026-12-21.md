@@ -52,5 +52,5 @@ Avant activation, constituer les deux publications en VI et FR avec le lecteur d
 Le contrôle final de production confirme les horaires et empreintes des jobs 37, 53, 55 et 56 à l’identique. Le pilote du job 37 reste à `20 20 * * *` GMT. Le nouveau RPC de lecture est absent de production et `pg_stat_statements` conserve son horodatage de réinitialisation. Aucun changement de production, aucun déploiement et aucun test de charge.
 
 - [Rejeu comparatif et mesures détaillées](./helpeat-recherche-78-2026-12-21.json)
-- [Migration de test](../../supabase/migrations/20261221090000_helpeat_outing_fast_read.sql)
+- [Migration de test du prototype b59b63a](../../tests/fixtures/helpeat-outing-fast-b59.sql)
 - [Benchmark PostgreSQL isolé](../../scripts/benchmark-helpeat-outing-fast-read.mjs)

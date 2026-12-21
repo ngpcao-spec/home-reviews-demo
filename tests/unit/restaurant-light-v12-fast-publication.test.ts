@@ -14,7 +14,7 @@ it('only reads a coherent prepared publication and keeps availability checks bef
     ranking:{[venue]:{facts:{},proofs:[]}}}
   try {
     await db.exec(readFileSync('tests/fixtures/helpeat-outing-fast-sources.sql','utf8'))
-    await db.exec(readFileSync('supabase/migrations/20261221090000_helpeat_outing_fast_read.sql','utf8'))
+    await db.exec(readFileSync('tests/fixtures/helpeat-outing-fast-b59.sql','utf8'))
     await db.exec(`insert into public.establishments values('${venue}','${org}','point',true),('${other}','${org}','other',true);
       insert into private.helpeat_common_catalog values ('${venue}','point','{}','{}','[]',null);
       insert into private.menu_dish_ai_targets values('${venue}','establishment:${venue}','${menu}','source','${menu}','source','{}');

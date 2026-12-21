@@ -594,3 +594,7 @@ verify_jwt = false # Authenticates in the handler.
 # Dedicated server-only scheduler credential, verified inside the handler.
 [functions.process-review-notifications]
 verify_jwt = false
+
+# Independent publication worker. Authenticated by its scheduler credential.
+[functions.helpeat-outing-daily-prepare]
+verify_jwt = false
