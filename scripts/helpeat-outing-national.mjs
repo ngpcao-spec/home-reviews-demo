@@ -35,6 +35,7 @@ async function main() {
       let captured
       try { captured=await captureNationalSource(reader,writer,{
         preview:operation==='preview',epoch:process.env.HELPEAT_OUTING_SOURCE_EPOCH,
+        maxWriterPageBytes:Number(process.env.HELPEAT_OUTING_CAPTURE_PAGE_BYTES??1_500_000),
         captureBudgetMs:Number(process.env.HELPEAT_OUTING_CAPTURE_BUDGET_MS??(operation==='preview'?600_000:120_000)),
       }) } finally { await reader.end() }
       console.log(JSON.stringify(captured))

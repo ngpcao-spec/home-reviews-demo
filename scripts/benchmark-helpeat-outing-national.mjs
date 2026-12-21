@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {nationalPgDriver,pgPreparationRpc} from './helpeat-outing-national.mjs'
+import {splitNationalCaptureRecords} from './helpeat-outing-national-source.mjs'
 import {nationalDictionary,outingSearchBoxes,prepareNationalOutingBatch,prepareNationalVenue}
   from '../supabase/functions/_shared/restaurant-light-v12-national.ts'
 import {outingLexicalProbe,readSearch,providerRequest}
@@ -15,8 +16,20 @@ if(!/^\d{4,5}$/.test(port)||!inputFile||!outputFile||![250,1000,5000,10000,20000
 const [{Pool},archive]=[await nationalPgDriver(),JSON.parse(readFileSync(inputFile,'utf8'))]
 const credentials={host:'127.0.0.1',port:Number(port),user:'phase1_audit'}
 const fixture=`helpeat_outing_national_${process.pid}_${volume}`
-const control=new Pool({...credentials,database:'postgres'})
-const pool=new Pool({...credentials,database:fixture,max:14})
+const profile=process.env.HELPEAT_OUTING_BENCH_TRACE??''
+if(profile&&!/^[a-z][a-z0-9_]{0,23}$/.test(profile)) throw Error('Invalid local trace name')
+const pageBytes=Number(process.env.HELPEAT_OUTING_BENCH_CAPTURE_BYTES??0)
+if(!Number.isSafeInteger(pageBytes)||pageBytes<0) throw Error('Invalid local capture byte limit')
+const control=new Pool({...credentials,database:'postgres',application_name:profile?profile+'_setup':undefined})
+const pools=new Map()
+function poolFor(phase) {
+  const key=profile?phase:'baseline'
+  if(!pools.has(key)) pools.set(key,new Pool({...credentials,database:fixture,max:14,
+    application_name:profile?profile+'_'+key:undefined}))
+  return pools.get(key)
+}
+let pool=poolFor('setup')
+const switchPhase=phase=>{pool=poolFor(phase)}
 const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8')
 const query=(sql,values)=>pool.query(sql,values)
 const scalar=async (sql,values)=> (await query(sql,values)).rows[0]?.value
@@ -98,6 +111,7 @@ try {
     )
     select private.helpeat_outing_national_capture_page($1,$2,payload.data) value from payload`
   const scenario=async (label,step,population,changed,withhold=false)=>{
+    switchPhase('capture')
     const phaseStart=performance.now(),walStart=await scalar('select pg_current_wal_insert_lsn() value')
     const day=await scalar("select ((now() at time zone 'Asia/Ho_Chi_Minh')::date-8+$1::int)::text value",[step])
     const before=await scalar('select release value from private.helpeat_outing_national_active')
@@ -111,9 +125,14 @@ try {
         const n=cursor+i
         return changed.has(n)?{id:id(n),data:venueSource(n,changed.get(n))}:{id:id(n),material:known.get(n)}
       })
-      const page=JSON.stringify(values)
-      transferred+=Buffer.byteLength(page)
-      assert.equal(await scalar(capturePageSql,[release,snapshot,page]),values.length)
+      let captured=0
+      const pages=pageBytes?splitNationalCaptureRecords(values.map(value=>JSON.stringify(value)),pageBytes)
+        :[JSON.stringify(values)]
+      for(const page of pages) {
+        transferred+=Buffer.byteLength(page)
+        captured+=await scalar(capturePageSql,[release,snapshot,page])
+      }
+      assert.equal(captured,values.length)
       const additions=values.filter((item,i)=>!known.has(cursor+i))
       if(additions.length) {
         await query(`insert into public.establishments(id,organization_id,place_id,active)
@@ -126,6 +145,7 @@ try {
     const pending=await scalar(`select count(*)::int value from private.helpeat_outing_national_work
       where release=$1 and not remove and version is null`,[release])
     const reused=population-pending
+    switchPhase('compilation')
     const workStart=performance.now()
     let reusedProofs=0,retries=0,workerCpu=null
     if(!withhold&&step===0) {
@@ -167,6 +187,7 @@ try {
       }
     }
     const prepMs=performance.now()-workStart
+    switchPhase('consolidation')
     const consolidateStarted=performance.now()
     const ready=await scalar('select private.helpeat_outing_national_ready($1) value',[release])
     assert.equal(ready,!withhold)
@@ -198,7 +219,9 @@ try {
   const added=Math.round(volume*.2)
   const last=await scenario('new_restaurants',5,volume+added,changes(added,0,volume))
   await scenario('missing_midnight',6,volume+added,changes(1,7),true)
+  switchPhase('setup')
   await query('analyze')
+  switchPhase('search')
 
   const simulateRpc=async (url,params)=>{
     const operation=new URL(url).pathname.split('_').at(-1)
@@ -244,10 +267,20 @@ try {
   const disk=await scalar(`select jsonb_build_object('reads',blks_read,'hits',blks_hit,'temporary_files',temp_files,'temporary_bytes',temp_bytes,
     'wal_bytes',(select wal_bytes from pg_stat_wal),'settings',current_setting('track_io_timing')) value
     from pg_stat_database where datname=current_database()`)
+  const cleanup=[]
+  if(profile) {
+    switchPhase('cleanup')
+    for(let i=0;i<4;i++) {
+      const started=performance.now()
+      const result=await scalar('select private.helpeat_outing_national_prune(250) value')
+      cleanup.push({ms:performance.now()-started,result})
+    }
+  }
   writeFileSync(outputFile,JSON.stringify({volume,final_population:volume+added,provider_calls:0,
-    captures:releaseInfo,reads,disk,synthetic_templates:baseTemplate.length},null,2)+'\n')
+    captures:releaseInfo,reads,disk,synthetic_templates:baseTemplate.length,
+    ...(profile?{trace:profile,cleanup,capture_page_bytes:pageBytes||null}:{} )},null,2)+'\n')
 } finally {
-  await pool.end()
+  await Promise.all([...pools.values()].map(connection=>connection.end()))
   await control.query('drop database if exists '+fixture)
   await control.end()
 }

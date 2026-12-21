@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {nationalPgDriver,pgPreparationRpc} from './helpeat-outing-national.mjs'
-import {captureNationalSource} from './helpeat-outing-national-source.mjs'
+import {captureNationalSource,splitNationalCaptureRecords} from './helpeat-outing-national-source.mjs'
 import {prepareNationalOutingBatch} from '../supabase/functions/_shared/restaurant-light-v12-national.ts'
 
 const port=Number(process.argv[2])
@@ -14,6 +14,12 @@ const connections=new Pool({...settings,database,max:4})
 const sourceFile=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8')
 const scalar=async(sql,params)=>(await connections.query(sql,params)).rows[0].value
 const id=n=>'78000000-0000-4000-8000-'+String(n).padStart(12,'0')
+
+const decimal='{"name":"Phở bò","rating":4.70}'
+const large='{"notes":"'+('ô'.repeat(160))+'"}'
+assert.deepEqual([...splitNationalCaptureRecords([decimal,decimal,large],60)],[
+  '['+decimal+']','['+decimal+']','['+large+']',
+])
 
 await control.query('create database '+database)
 try {
@@ -69,8 +75,24 @@ try {
     assert.equal(timestampOnly.loaded,1)
     const untouched=await prepareNationalOutingBatch(pgPreparationRpc(writer),timestampOnly.release)
     assert.equal(untouched.claimed,0)
+    await connections.query(`update private.helpeat_common_catalog set outing_core=
+      (outing_core::jsonb||jsonb_build_object('notes',repeat('ô',18000)))::text`)
+    let writtenPages=0,commits=0
+    const segmentedWriter={query(...args){
+      if(args[0].includes('helpeat_outing_national_capture_page(')) writtenPages+=1
+      if(args[0]==='commit') commits+=1
+      return writer.query(...args)
+    }}
+    const segmented=await captureNationalSource(reader,segmentedWriter,{
+      preview:true,epoch:'native-fixture-test',pageSize:2,maxWriterPageBytes:50_000,
+    })
+    assert.equal(segmented.examined,2)
+    assert.equal(segmented.loaded,2)
+    assert.equal(writtenPages,2)
+    assert.equal(commits,1)
     console.log(JSON.stringify({same_snapshot_during_concurrent_commit:true,following_capture_picked_up_change:true,
-      initial_rows:baseline.examined,following_payloads:next.loaded,reused_culinary:elapsed.reusedProofs,
+      initial_rows:baseline.examined,following_payloads:next.loaded,segmented_writer_pages:writtenPages,
+      segmented_writer_transactions:commits,reused_culinary:elapsed.reusedProofs,
       reused_ranking:elapsed.reusedRankings,timestamp_only_rebuilt:untouched.completed}))
   } finally {reader.release();writer.release()}
 } finally {

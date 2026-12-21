@@ -1,6 +1,7 @@
 // Run the capture against a session/direct PostgreSQL connection. Every
 // source row and V14 reconciliation is read on the same MVCC snapshot.
 // The writer uses a different connection and writes only outing tables.
+import {Buffer} from 'node:buffer'
 import {nationalDictionary} from '../supabase/functions/_shared/restaurant-light-v12-national.ts'
 
 export const sourceStatus = `
@@ -83,8 +84,27 @@ export const sourceDetails = `
   select id,body::text as data_text,encode(sha256(convert_to(body::text,'UTF8')),'hex') material
   from data order by id`
 
-export async function captureNationalSource(reader,writer,{preview=false,epoch,pageSize=160,captureBudgetMs=120_000}={}) {
+// Bound the materialized JSON processed by each SQL statement. Keep a large
+// individual venue intact and relay PostgreSQL's encoding without parsing it.
+export function* splitNationalCaptureRecords(records,maxBytes) {
+  let rows=[],bytes=2
+  for(const record of records) {
+    const size=Buffer.byteLength(record)
+    if(rows.length && bytes+size+1>maxBytes) {
+      yield '['+rows.join(',')+']'
+      rows=[]
+      bytes=2
+    }
+    bytes+=size+(rows.length?1:0)
+    rows.push(record)
+  }
+  if(rows.length) yield '['+rows.join(',')+']'
+}
+
+export async function captureNationalSource(reader,writer,{preview=false,epoch,pageSize=160,maxWriterPageBytes=1_500_000,
+  captureBudgetMs=120_000}={}) {
   if(!epoch || !Number.isInteger(pageSize) || pageSize<1 || pageSize>500
+    || !Number.isSafeInteger(maxWriterPageBytes) || maxWriterPageBytes<50_000 || maxWriterPageBytes>4_000_000
     || !Number.isSafeInteger(captureBudgetMs) || captureBudgetMs<5000 || captureBudgetMs>900_000) {
     throw Error('Capture epoch and valid page/time budgets required')
   }
@@ -92,6 +112,8 @@ export async function captureNationalSource(reader,writer,{preview=false,epoch,p
   let release
   try {
     await reader.query('begin isolation level repeatable read read only')
+    await reader.query('set local statement_timeout = '+captureBudgetMs+
+      '; set local idle_in_transaction_session_timeout = '+captureBudgetMs)
     const {rows:[source]}=await reader.query(sourceStatus)
     if(!source?.ready || !source.count || !Array.isArray(source.terms)) throw Error('Projected source not reconciled at cutoff')
     const id=epoch+':'+source.revision+':'+source.snapshot
@@ -116,17 +138,19 @@ export async function captureNationalSource(reader,writer,{preview=false,epoch,p
       const newlyRead=new Map(details.map(x=>[x.id,x]))
       // Relay PostgreSQL's JSON verbatim to retain NUMERIC precision and
       // scale for the target's digest check (for example a rating of 4.70).
-      const encoded='['+heads.map(head=>{
+      const encoded=heads.map(head=>{
         const row=newlyRead.get(head.id)
         return row
           ? '{"id":'+JSON.stringify(row.id)+',"material":'+JSON.stringify(row.material)+',"data":'+row.data_text+'}'
           : JSON.stringify({id:head.id,material:byId.get(head.id).material})
-      }).join(',')+']'
-      bytes+=Buffer.byteLength(encoded)
+      })
       loaded+=missing.length
       await writer.query('begin')
       try {
-        await writer.query('select private.helpeat_outing_national_capture_page($1,$2,$3)',[release,id,encoded])
+        for(const page of splitNationalCaptureRecords(encoded,maxWriterPageBytes)) {
+          await writer.query('select private.helpeat_outing_national_capture_page($1,$2,$3)',[release,id,page])
+          bytes+=Buffer.byteLength(page)
+        }
         await writer.query(`insert into private.helpeat_outing_national_source_stamp(venue,witness,material)
           select id,witness,material from jsonb_to_recordset($1) a(id uuid,witness text,material text)
           on conflict(venue) do update set witness=excluded.witness,material=excluded.material
