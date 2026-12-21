@@ -9,14 +9,18 @@ import { culinaryWords } from './restaurant-light-v12-v14-menu.ts'
 type Guard = {denied:boolean; masked:string[]}
 type Row = {venue:string; guard:Guard; body:{venue:RestaurantSource; rank:OutingSearchIndexE['ranking'][string];
   menus?:PreparedOutingMenus;discoveryGroups?:string[]}}
-type Head = {publication:string;revision:number;compatibility:string;items:Row[];lexicon:OutingLexicalContext;sql_ms:number}
+export type NationalIndexHead = {publication:string;revision:number;compatibility:string;items:Row[];lexicon:OutingLexicalContext;sql_ms:number}
+export type NationalIndexParameters = {p_language:string;p_pin?:string|null;p_started_at:string|null;
+  p_boxes:number[][];p_zone:string;p_seen:string[];p_words:string[];p_texts:string[];p_discovery:boolean}
+export type NationalIndexReader = (params:NationalIndexParameters,
+  read:(params:NationalIndexParameters)=>Promise<NationalIndexHead|null>)=>Promise<NationalIndexHead|null>
 type Details = {items:RestaurantSource[];sql_ms:number}
 type ReadPhase = 'response_body'|'utf8_decode'|'json_parse'|'selection'
 export type NationalReadTrace = (phase:ReadPhase,ms:number)=>void
 
 export async function readNationalOutingE(url:string,key:string,search:ReturnType<typeof readSearch>,visitClock:()=>Date,
   request:OutingPublicationRequest,record?:(read:CatalogueRead)=>void,http=fetch,
-  trace?:NationalReadTrace):Promise<PreparedOutingPublication> {
+  trace?:NationalReadTrace,readIndex?:NationalIndexReader):Promise<PreparedOutingPublication> {
   const timing = {sql_ms:0,transfer_ms:0,rpc_ms:0,bytes:0}
   const headers={apikey:key,authorization:'Bearer '+key,'content-type':'application/json'}
   async function rpc<T>(name:string,body:Record<string,unknown>,measure=true) {
@@ -45,9 +49,11 @@ export async function readNationalOutingE(url:string,key:string,search:ReturnTyp
     return parsed
   }
   const lexical=outingLexicalProbe(search.wish)
-  const head=await rpc<Head|null>('index',{p_language:search.locale,p_pin:request.pin,p_started_at:request.received.toISOString(),
+  const params:NationalIndexParameters={p_language:search.locale,p_pin:request.pin,p_started_at:request.received.toISOString(),
     p_boxes:search.origin?outingSearchBoxes(search.origin):[],p_zone:search.origin?'':culinaryWords(search.zone),
-    p_seen:search.seen,p_words:lexical.tokens,p_texts:lexical.texts,p_discovery:search.wish.length===0})
+    p_seen:search.seen,p_words:lexical.tokens,p_texts:lexical.texts,p_discovery:search.wish.length===0}
+  const loadHead=(parameters:NationalIndexParameters)=>rpc<NationalIndexHead|null>('index',parameters)
+  const head=await (readIndex?readIndex(params,loadHead):loadHead(params))
   if(!head) throw Error(request.pin?'outingRefreshResults':'UNAVAILABLE')
   if(head.compatibility!==nationalOutingCompatibility || request.pin && request.pin!==head.publication
     || !Array.isArray(head.items) || !Array.isArray(head.lexicon?.terms) || !Array.isArray(head.lexicon.dishTerms)
@@ -64,11 +70,11 @@ export async function readNationalOutingE(url:string,key:string,search:ReturnTyp
   for(const {venue,body,guard} of head.items) {
     if(guard.denied || !Array.isArray(guard.masked) || body.venue.id!==venue || Object.hasOwn(guards,venue)) throw Error('UNAVAILABLE')
     guards[venue]=guard
-    index.ranking[venue]=body.rank
     if(guard.masked.length) {
-      index.ranking[venue].facts.specialties=index.ranking[venue].facts.specialties.filter(allow(venue))
+      index.ranking[venue]={...body.rank,facts:{...body.rank.facts,specialties:body.rank.facts.specialties.filter(allow(venue))}}
       index.catalogue.restaurants.push(withoutRevokedDishes(body.venue,allow(venue)))
     } else {
+      index.ranking[venue]=body.rank
       index.catalogue.restaurants.push(body.venue)
       if(body.menus) menus[venue]=body.menus
       else if(Array.isArray(body.discoveryGroups)) discoveryGroups[venue]=body.discoveryGroups
