@@ -1,0 +1,262 @@
+{
+  "historical_546": {
+    "errors": 65,
+    "correlated": 65,
+    "byBackend": {
+      "postgres": 23,
+      "storage": 42
+    },
+    "cpu_worker_ms": [
+      2001,
+      2003,
+      2029,
+      2030,
+      2180,
+      2236,
+      2774
+    ]
+  },
+  "observed_edge_workers": {
+    "matched_gateway_rows": 665,
+    "workers": 35,
+    "reasons": {
+      "EarlyDrop": 35
+    },
+    "cpu_worker_ms": {
+      "minimum": 97,
+      "median": 1045,
+      "p95": 1442,
+      "maximum": 1456
+    },
+    "raw_worker_cpu_sorted": [
+      97,
+      161,
+      166,
+      198,
+      216,
+      287,
+      334,
+      385,
+      415,
+      510,
+      514,
+      555,
+      650,
+      729,
+      731,
+      843,
+      982,
+      1045,
+      1112,
+      1115,
+      1116,
+      1116,
+      1129,
+      1131,
+      1145,
+      1189,
+      1191,
+      1227,
+      1280,
+      1289,
+      1294,
+      1309,
+      1358,
+      1442,
+      1456
+    ]
+  },
+  "test_snapshot_before": {
+    "cron": [
+      [
+        1,
+        "helpeat-test-publication-midnight",
+        "0 17 * * *",
+        true,
+        "001a144f5cf2db1edc45a890b78b8d72"
+      ],
+      [
+        2,
+        "helpeat-test-capture-cutoff",
+        "46 16 * * *",
+        true,
+        "286789daa008ea0a19dd8f75319a37bd"
+      ],
+      [
+        3,
+        "helpeat-test-dispatch-cutoff",
+        "47 16 * * *",
+        true,
+        "43f9c668baaeff8c6213b2d1eab39f38"
+      ],
+      [
+        4,
+        "helpeat-test-confirm-ready",
+        "55 16 * * *",
+        true,
+        "117493fad491b95abd341096e819b506"
+      ]
+    ],
+    "objects": {
+      "bytes": 18040532,
+      "count": 175
+    },
+    "version": "17.12",
+    "db_bytes": 518944435,
+    "identity": "private.helpeat_test_identity",
+    "releases": [
+      {
+        "id": "2f33e978-6558-4e61-be31-f494316e3945",
+        "ready_at": null,
+        "generation": 3,
+        "service_day": "2026-12-23",
+        "published_at": null,
+        "superseded_at": null
+      },
+      {
+        "id": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+        "ready_at": "2026-12-21T16:55:00.077258+00:00",
+        "generation": 5,
+        "service_day": "2026-12-22",
+        "published_at": "2026-12-21T17:00:00.132245+00:00",
+        "superseded_at": null
+      },
+      {
+        "id": "84022d3c-c3ac-4a42-b1ab-f2b83f7211f8",
+        "ready_at": "2026-12-20T16:56:10+00:00",
+        "generation": 1,
+        "service_day": "2026-12-21",
+        "published_at": "2026-12-20T17:00:00+00:00",
+        "superseded_at": "2026-12-21T17:00:00.132245+00:00"
+      },
+      {
+        "id": "79b3b082-9038-4d01-bd2d-d6fbc5cb72aa",
+        "ready_at": "2026-12-21T15:41:08.811998+00:00",
+        "generation": 2,
+        "service_day": "2026-12-21",
+        "published_at": null,
+        "superseded_at": null
+      }
+    ],
+    "public_bucket": false
+  },
+  "test_snapshot_after": {
+    "cron": [
+      [
+        1,
+        "helpeat-test-publication-midnight",
+        "0 17 * * *",
+        true,
+        "001a144f5cf2db1edc45a890b78b8d72"
+      ],
+      [
+        2,
+        "helpeat-test-capture-cutoff",
+        "46 16 * * *",
+        true,
+        "286789daa008ea0a19dd8f75319a37bd"
+      ],
+      [
+        3,
+        "helpeat-test-dispatch-cutoff",
+        "47 16 * * *",
+        true,
+        "43f9c668baaeff8c6213b2d1eab39f38"
+      ],
+      [
+        4,
+        "helpeat-test-confirm-ready",
+        "55 16 * * *",
+        true,
+        "117493fad491b95abd341096e819b506"
+      ]
+    ],
+    "active": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+    "bucket": {
+      "public": false,
+      "file_size_limit": 2097152
+    },
+    "objects": {
+      "bytes": 22367581,
+      "count": 224
+    },
+    "db_bytes": 523474611,
+    "releases": [
+      {
+        "id": "2f33e978-6558-4e61-be31-f494316e3945",
+        "ready_at": null,
+        "generation": 3,
+        "service_day": "2026-12-23",
+        "published_at": null,
+        "superseded_at": null
+      },
+      {
+        "id": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+        "ready_at": "2026-12-21T16:55:00.077258+00:00",
+        "generation": 5,
+        "service_day": "2026-12-22",
+        "published_at": "2026-12-21T17:00:00.132245+00:00",
+        "superseded_at": null
+      },
+      {
+        "id": "84022d3c-c3ac-4a42-b1ab-f2b83f7211f8",
+        "ready_at": "2026-12-20T16:56:10+00:00",
+        "generation": 1,
+        "service_day": "2026-12-21",
+        "published_at": "2026-12-20T17:00:00+00:00",
+        "superseded_at": "2026-12-21T17:00:00.132245+00:00"
+      },
+      {
+        "id": "79b3b082-9038-4d01-bd2d-d6fbc5cb72aa",
+        "ready_at": "2026-12-21T15:41:08.811998+00:00",
+        "generation": 2,
+        "service_day": "2026-12-21",
+        "published_at": null,
+        "superseded_at": null
+      }
+    ],
+    "checked_at": "2026-12-21T23:28:01.434937+00:00",
+    "project_ref": "jyymmmbzfdxyhocucarv",
+    "shadow_ready": 2
+  },
+  "cron_identical": true,
+  "national_releases_identical": true,
+  "bundle_sha256": "d9ad3bb255a27f795c29b11c560d84ed6703a0a818056417c5d642a3362e960b",
+  "deployment_versions": [
+    {
+      "volume": 1000,
+      "trial": "progressive",
+      "version": 1
+    },
+    {
+      "volume": 1000,
+      "trial": "r1",
+      "version": 2
+    },
+    {
+      "volume": 1000,
+      "trial": "r2",
+      "version": 3
+    },
+    {
+      "volume": 5000,
+      "trial": "25 r1",
+      "version": 4
+    },
+    {
+      "volume": 5000,
+      "trial": "25 r2 / warm additional",
+      "version": 5
+    },
+    {
+      "volume": 5000,
+      "trial": "50 r1",
+      "version": 6
+    },
+    {
+      "volume": 5000,
+      "trial": "50 r2",
+      "version": 7
+    }
+  ]
+}

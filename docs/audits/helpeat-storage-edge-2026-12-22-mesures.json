@@ -1,0 +1,4780 @@
+{
+  "period": {
+    "from": "2026-12-21T23:19:11.044Z",
+    "to": "2026-12-21T23:25:59.665Z"
+  },
+  "scope": "Supabase Helpeat-Test, observations synthétiques et tests locaux séparés",
+  "hosted": {
+    "all_searches": 663,
+    "successful_searches": 663,
+    "deliberate_auth_rejections": 2,
+    "failures": 0,
+    "provider_calls": 0,
+    "waves": [
+      {
+        "volume": 1000,
+        "width": 1,
+        "label": "cold-smoke",
+        "mode": "memory",
+        "started": "2026-12-21T23:19:11.044Z",
+        "ended": "2026-12-21T23:19:13.551Z",
+        "requested": 1,
+        "priming": 0,
+        "valid": 1,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 1
+        },
+        "distinct_boots": 1,
+        "fresh": 1,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 0,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 2503.475,
+          "p95": 2503.475,
+          "max": 2503.475
+        },
+        "edge_ms": {
+          "p50": 1010.555,
+          "p95": 1010.555,
+          "max": 1010.555
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 324.877,
+          "p95": 324.877,
+          "max": 324.877
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 55.76,
+          "p95": 55.76,
+          "max": 55.76
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 553.278,
+            "p95": 553.278,
+            "max": 553.278
+          },
+          "rpc_body": {
+            "p50": 0.595,
+            "p95": 0.595,
+            "max": 0.595
+          },
+          "rpc_utf8": {
+            "p50": 0.283,
+            "p95": 0.283,
+            "max": 0.283
+          },
+          "regional_rpc_parse": {
+            "p50": 0.089,
+            "p95": 0.089,
+            "max": 0.089
+          },
+          "storage_download": {
+            "p50": 1017.927,
+            "p95": 1017.927,
+            "max": 1017.927
+          },
+          "storage_fragment_wait": {
+            "p50": 1018.08,
+            "p95": 1018.08,
+            "max": 1018.08
+          },
+          "fragment_queue_wait": {
+            "p50": 2.142,
+            "p95": 2.142,
+            "max": 2.142
+          },
+          "fragment_integrity": {
+            "p50": 1.437,
+            "p95": 1.437,
+            "max": 1.437
+          },
+          "decompress": {
+            "p50": 10.877,
+            "p95": 10.877,
+            "max": 10.877
+          },
+          "fragment_parse": {
+            "p50": 13.015,
+            "p95": 13.015,
+            "max": 13.015
+          },
+          "fragment_map": {
+            "p50": 0.187,
+            "p95": 0.187,
+            "max": 0.187
+          },
+          "utf8_decode": {
+            "p50": 2.9,
+            "p95": 2.9,
+            "max": 2.9
+          },
+          "buffer_allocate_ms": {
+            "p50": 0.118,
+            "p95": 0.118,
+            "max": 0.118
+          },
+          "detail_offsets": {
+            "p50": 9.343,
+            "p95": 9.343,
+            "max": 9.343
+          },
+          "detail_row_parse_ms": {
+            "p50": 1.643,
+            "p95": 1.643,
+            "max": 1.643
+          },
+          "selection": {
+            "p50": 42.473,
+            "p95": 42.473,
+            "max": 42.473
+          },
+          "prompt_and_visible_view": {
+            "p50": 5.393,
+            "p95": 5.393,
+            "max": 5.393
+          }
+        },
+        "selection_ms": {
+          "p50": 42.772,
+          "p95": 42.772,
+          "max": 42.772
+        },
+        "storage_headers_ms": {
+          "p50": 1011.899,
+          "p95": 1011.899,
+          "max": 1011.899
+        },
+        "storage_body_ms": {
+          "p50": 5.914,
+          "p95": 5.914,
+          "max": 5.914
+        },
+        "pg_bytes": 11613,
+        "storage_bytes": 321259,
+        "storage_requests": 5,
+        "allocated_buffer_bytes": 2365154,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 0,
+        "sql_calls": 3,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 7095462,
+          "p95": 7095462,
+          "max": 7095462
+        },
+        "heap_used_bytes": {
+          "p50": 14788328,
+          "p95": 14788328,
+          "max": 14788328
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 1000,
+        "width": 10,
+        "label": "warm-step",
+        "mode": "memory",
+        "started": "2026-12-21T23:19:21.714Z",
+        "ended": "2026-12-21T23:19:22.728Z",
+        "requested": 10,
+        "priming": 0,
+        "valid": 10,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 10
+        },
+        "distinct_boots": 2,
+        "fresh": 1,
+        "warm_at_start_with_hit": 9,
+        "cache_hit_requests": 9,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 848.507,
+          "p95": 979.861,
+          "max": 979.861
+        },
+        "edge_ms": {
+          "p50": 606.29,
+          "p95": 674,
+          "max": 674
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 266.858,
+          "p95": 293.496,
+          "max": 293.496
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 38.24,
+          "p95": 55.53,
+          "max": 55.53
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 553.059,
+            "p95": 590.866,
+            "max": 590.866
+          },
+          "rpc_body": {
+            "p50": 0.356,
+            "p95": 0.549,
+            "max": 0.549
+          },
+          "rpc_utf8": {
+            "p50": 0.042,
+            "p95": 0.239,
+            "max": 0.239
+          },
+          "regional_rpc_parse": {
+            "p50": 0.051,
+            "p95": 0.091,
+            "max": 0.091
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 360.923,
+            "max": 360.923
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 361.018,
+            "max": 361.018
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 1.641,
+            "max": 1.641
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 7.431,
+            "max": 7.431
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 7.242,
+            "max": 7.242
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 10.01,
+            "max": 10.01
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.149,
+            "max": 0.149
+          },
+          "utf8_decode": {
+            "p50": 0.026,
+            "p95": 2.864,
+            "max": 2.864
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.114,
+            "max": 0.114
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 5.923,
+            "max": 5.923
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 1.246,
+            "max": 1.246
+          },
+          "selection": {
+            "p50": 19.015,
+            "p95": 30.098,
+            "max": 30.098
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.583,
+            "p95": 3.959,
+            "max": 3.959
+          }
+        },
+        "selection_ms": {
+          "p50": 19.285,
+          "p95": 30.335,
+          "max": 30.335
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 356.455,
+          "max": 356.455
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 4.191,
+          "max": 4.191
+        },
+        "pg_bytes": 116125,
+        "storage_bytes": 321259,
+        "storage_requests": 5,
+        "allocated_buffer_bytes": 2365154,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 180,
+        "sql_calls": 30,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 7095462,
+          "p95": 7095462,
+          "max": 7095462
+        },
+        "heap_used_bytes": {
+          "p50": 20207688,
+          "p95": 20620312,
+          "max": 20620312
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 1000,
+        "width": 25,
+        "label": "warm-step",
+        "mode": "memory",
+        "started": "2026-12-21T23:19:22.828Z",
+        "ended": "2026-12-21T23:19:24.739Z",
+        "requested": 25,
+        "priming": 0,
+        "valid": 25,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 25
+        },
+        "distinct_boots": 3,
+        "fresh": 1,
+        "warm_at_start_with_hit": 23,
+        "cache_hit_requests": 23,
+        "coalesced_requests": 2,
+        "client_ms": {
+          "p50": 1257.413,
+          "p95": 1859.892,
+          "max": 1873.541
+        },
+        "edge_ms": {
+          "p50": 996.989,
+          "p95": 1482.06,
+          "max": 1502.552
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 491.16,
+          "p95": 604.433,
+          "max": 607.535
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 71.743,
+          "p95": 160.895,
+          "max": 187.801
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 933.719,
+            "p95": 1011.543,
+            "max": 1018.633
+          },
+          "rpc_body": {
+            "p50": 0.355,
+            "p95": 0.619,
+            "max": 0.674
+          },
+          "rpc_utf8": {
+            "p50": 0.056,
+            "p95": 0.089,
+            "max": 0.286
+          },
+          "regional_rpc_parse": {
+            "p50": 0.059,
+            "p95": 0.094,
+            "max": 0.094
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 350.254,
+            "max": 474.669
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 350.398,
+            "max": 474.69
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 0.544,
+            "max": 1.809
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 0.421,
+            "max": 1.232
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 2.799,
+            "max": 20.671
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 0,
+            "max": 20.272
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0.237
+          },
+          "utf8_decode": {
+            "p50": 0.021,
+            "p95": 0.043,
+            "max": 3.956
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.037,
+            "max": 0.054
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 0,
+            "max": 6.676
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 3.238
+          },
+          "selection": {
+            "p50": 17.493,
+            "p95": 40.788,
+            "max": 51.201
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.336,
+            "p95": 6.813,
+            "max": 8.478
+          }
+        },
+        "selection_ms": {
+          "p50": 18.187,
+          "p95": 42.561,
+          "max": 60.041
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 338.712,
+          "max": 472.183
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 2.461,
+          "max": 11.43
+        },
+        "pg_bytes": 290318,
+        "storage_bytes": 321259,
+        "storage_requests": 5,
+        "allocated_buffer_bytes": 2365154,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 480,
+        "sql_calls": 75,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 7095462,
+          "p95": 7095462,
+          "max": 7095462
+        },
+        "heap_used_bytes": {
+          "p50": 19974960,
+          "p95": 21760544,
+          "max": 21773640
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 1000,
+        "width": 1,
+        "label": "controls-main",
+        "mode": "memory",
+        "started": "2026-12-21T23:19:24.845Z",
+        "ended": "2026-12-21T23:19:29.012Z",
+        "requested": 9,
+        "priming": 0,
+        "valid": 8,
+        "rejections": 1,
+        "failed": 0,
+        "statuses": {
+          "200": 8,
+          "401": 1
+        },
+        "distinct_boots": 2,
+        "fresh": 1,
+        "warm_at_start_with_hit": 7,
+        "cache_hit_requests": 7,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 426.99,
+          "p95": 908.228,
+          "max": 908.228
+        },
+        "edge_ms": {
+          "p50": 252.245,
+          "p95": 791.399,
+          "max": 791.399
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 24.869,
+          "p95": 334.587,
+          "max": 334.587
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 25.431,
+          "p95": 48.559,
+          "max": 48.559
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 125.968,
+            "p95": 391.534,
+            "max": 391.534
+          },
+          "rpc_body": {
+            "p50": 0.465,
+            "p95": 0.907,
+            "max": 0.907
+          },
+          "rpc_utf8": {
+            "p50": 0.064,
+            "p95": 0.28,
+            "max": 0.28
+          },
+          "regional_rpc_parse": {
+            "p50": 0.071,
+            "p95": 0.103,
+            "max": 0.103
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 1054.325,
+            "max": 1054.325
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 1054.382,
+            "max": 1054.382
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 2.156,
+            "max": 2.156
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 1.101,
+            "max": 1.101
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 8.71,
+            "max": 8.71
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 15.216,
+            "max": 15.216
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.176,
+            "max": 0.176
+          },
+          "utf8_decode": {
+            "p50": 0.029,
+            "p95": 2.971,
+            "max": 2.971
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.153,
+            "max": 0.153
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 4.064,
+            "max": 4.064
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 2.103,
+            "max": 2.103
+          },
+          "selection": {
+            "p50": 40.615,
+            "p95": 97.04,
+            "max": 97.04
+          },
+          "prompt_and_visible_view": {
+            "p50": 1.667,
+            "p95": 5.336,
+            "max": 5.336
+          }
+        },
+        "selection_ms": {
+          "p50": 40.921,
+          "p95": 97.087,
+          "max": 97.087
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 1053.484,
+          "max": 1053.484
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 4.482,
+          "max": 4.482
+        },
+        "pg_bytes": 92128,
+        "storage_bytes": 563775,
+        "storage_requests": 12,
+        "allocated_buffer_bytes": 4360912,
+        "parsed_detailed_rows": 42,
+        "shared_detailed_rows": 69,
+        "sql_calls": 24,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 11588022,
+          "p95": 13082736,
+          "max": 13082736
+        },
+        "heap_used_bytes": {
+          "p50": 20892816,
+          "p95": 23264576,
+          "max": 23264576
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 1000,
+        "width": 1,
+        "label": "bypass-main",
+        "mode": "bypass",
+        "started": "2026-12-21T23:19:29.101Z",
+        "ended": "2026-12-21T23:19:29.665Z",
+        "requested": 1,
+        "priming": 0,
+        "valid": 1,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 1
+        },
+        "distinct_boots": 1,
+        "fresh": 0,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 0,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 561.696,
+          "p95": 561.696,
+          "max": 561.696
+        },
+        "edge_ms": {
+          "p50": 321.381,
+          "p95": 321.381,
+          "max": 321.381
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 24.471,
+          "p95": 24.471,
+          "max": 24.471
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 29.254,
+          "p95": 29.254,
+          "max": 29.254
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 123.629,
+            "p95": 123.629,
+            "max": 123.629
+          },
+          "rpc_body": {
+            "p50": 0.594,
+            "p95": 0.594,
+            "max": 0.594
+          },
+          "rpc_utf8": {
+            "p50": 0.079,
+            "p95": 0.079,
+            "max": 0.079
+          },
+          "regional_rpc_parse": {
+            "p50": 0.068,
+            "p95": 0.068,
+            "max": 0.068
+          },
+          "storage_download": {
+            "p50": 330.517,
+            "p95": 330.517,
+            "max": 330.517
+          },
+          "storage_fragment_wait": {
+            "p50": 330.572,
+            "p95": 330.572,
+            "max": 330.572
+          },
+          "fragment_queue_wait": {
+            "p50": 1.186,
+            "p95": 1.186,
+            "max": 1.186
+          },
+          "fragment_integrity": {
+            "p50": 0.899,
+            "p95": 0.899,
+            "max": 0.899
+          },
+          "decompress": {
+            "p50": 5.497,
+            "p95": 5.497,
+            "max": 5.497
+          },
+          "fragment_parse": {
+            "p50": 12.192,
+            "p95": 12.192,
+            "max": 12.192
+          },
+          "fragment_map": {
+            "p50": 0.13,
+            "p95": 0.13,
+            "max": 0.13
+          },
+          "utf8_decode": {
+            "p50": 2.88,
+            "p95": 2.88,
+            "max": 2.88
+          },
+          "buffer_allocate_ms": {
+            "p50": 0.098,
+            "p95": 0.098,
+            "max": 0.098
+          },
+          "detail_offsets": {
+            "p50": 1.949,
+            "p95": 1.949,
+            "max": 1.949
+          },
+          "detail_row_parse_ms": {
+            "p50": 2.199,
+            "p95": 2.199,
+            "max": 2.199
+          },
+          "selection": {
+            "p50": 27.85,
+            "p95": 27.85,
+            "max": 27.85
+          },
+          "prompt_and_visible_view": {
+            "p50": 3.614,
+            "p95": 3.614,
+            "max": 3.614
+          }
+        },
+        "selection_ms": {
+          "p50": 27.939,
+          "p95": 27.939,
+          "max": 27.939
+        },
+        "storage_headers_ms": {
+          "p50": 328.643,
+          "p95": 328.643,
+          "max": 328.643
+        },
+        "storage_body_ms": {
+          "p50": 1.817,
+          "p95": 1.817,
+          "max": 1.817
+        },
+        "pg_bytes": 11611,
+        "storage_bytes": 321259,
+        "storage_requests": 5,
+        "allocated_buffer_bytes": 2365154,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 0,
+        "sql_calls": 3,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 7095462,
+          "p95": 7095462,
+          "max": 7095462
+        },
+        "heap_used_bytes": {
+          "p50": 18621256,
+          "p95": 18621256,
+          "max": 18621256
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 1000,
+        "width": 50,
+        "label": "cold-r1",
+        "mode": "memory",
+        "started": "2026-12-21T23:19:42.000Z",
+        "ended": "2026-12-21T23:19:45.525Z",
+        "requested": 50,
+        "priming": 0,
+        "valid": 50,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 50
+        },
+        "distinct_boots": 6,
+        "fresh": 6,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 41,
+        "coalesced_requests": 30,
+        "client_ms": {
+          "p50": 3221.554,
+          "p95": 3481.816,
+          "max": 3486.168
+        },
+        "edge_ms": {
+          "p50": 1757.005,
+          "p95": 1926.497,
+          "max": 1935.252
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 491.002,
+          "p95": 549.426,
+          "max": 565.498
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 78.031,
+          "p95": 136.988,
+          "max": 387.775
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 1588.746,
+            "p95": 1712.634,
+            "max": 1755.586
+          },
+          "rpc_body": {
+            "p50": 0.405,
+            "p95": 0.743,
+            "max": 29.191
+          },
+          "rpc_utf8": {
+            "p50": 0.053,
+            "p95": 0.244,
+            "max": 0.301
+          },
+          "regional_rpc_parse": {
+            "p50": 0.056,
+            "p95": 0.092,
+            "max": 0.095
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 466.695,
+            "max": 857.016
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 466.713,
+            "max": 857.054
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 1.481,
+            "max": 2.338
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 1.228,
+            "max": 6.21
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 8.574,
+            "max": 12.848
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 12.478,
+            "max": 18.938
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.178,
+            "max": 0.233
+          },
+          "utf8_decode": {
+            "p50": 0.023,
+            "p95": 2.846,
+            "max": 3.875
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.169,
+            "max": 0.344
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 4.286,
+            "max": 14.634
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 1.62,
+            "max": 2.341
+          },
+          "selection": {
+            "p50": 18.525,
+            "p95": 42.435,
+            "max": 52.016
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.474,
+            "p95": 5.459,
+            "max": 6.613
+          }
+        },
+        "selection_ms": {
+          "p50": 21.01,
+          "p95": 50.177,
+          "max": 72.473
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 466.142,
+          "max": 852.524
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 4.428,
+          "max": 14.929
+        },
+        "pg_bytes": 580643,
+        "storage_bytes": 1927554,
+        "storage_requests": 30,
+        "allocated_buffer_bytes": 14190924,
+        "parsed_detailed_rows": 120,
+        "shared_detailed_rows": 880,
+        "sql_calls": 150,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 7095462,
+          "p95": 7095462,
+          "max": 7095462
+        },
+        "heap_used_bytes": {
+          "p50": 21329080,
+          "p95": 23671816,
+          "max": 23682264
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 1000,
+        "width": 50,
+        "label": "warm-r1",
+        "mode": "memory",
+        "started": "2026-12-21T23:19:45.630Z",
+        "ended": "2026-12-21T23:19:47.613Z",
+        "requested": 50,
+        "priming": 0,
+        "valid": 50,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 50
+        },
+        "distinct_boots": 5,
+        "fresh": 0,
+        "warm_at_start_with_hit": 50,
+        "cache_hit_requests": 50,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 1813.291,
+          "p95": 1930.286,
+          "max": 1947.667
+        },
+        "edge_ms": {
+          "p50": 1486.175,
+          "p95": 1578.472,
+          "max": 1591.402
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 497.708,
+          "p95": 595.804,
+          "max": 612.766
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 131.21,
+          "p95": 523.028,
+          "max": 641.965
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 1452.051,
+            "p95": 1560.722,
+            "max": 1574.758
+          },
+          "rpc_body": {
+            "p50": 0.385,
+            "p95": 26.862,
+            "max": 28.031
+          },
+          "rpc_utf8": {
+            "p50": 0.051,
+            "p95": 0.079,
+            "max": 0.089
+          },
+          "regional_rpc_parse": {
+            "p50": 0.058,
+            "p95": 0.083,
+            "max": 0.102
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "utf8_decode": {
+            "p50": 0.022,
+            "p95": 0.033,
+            "max": 0.034
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "selection": {
+            "p50": 17.763,
+            "p95": 29.984,
+            "max": 34.408
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.255,
+            "p95": 4.14,
+            "max": 4.463
+          }
+        },
+        "selection_ms": {
+          "p50": 17.792,
+          "p95": 31.65,
+          "max": 34.457
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pg_bytes": 580647,
+        "storage_bytes": 0,
+        "storage_requests": 0,
+        "allocated_buffer_bytes": 0,
+        "parsed_detailed_rows": 0,
+        "shared_detailed_rows": 1000,
+        "sql_calls": 150,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 7095462,
+          "p95": 7095462,
+          "max": 7095462
+        },
+        "heap_used_bytes": {
+          "p50": 23196904,
+          "p95": 26522904,
+          "max": 26542120
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 1000,
+        "width": 50,
+        "label": "cold-r2",
+        "mode": "memory",
+        "started": "2026-12-21T23:20:06.607Z",
+        "ended": "2026-12-21T23:20:09.821Z",
+        "requested": 50,
+        "priming": 0,
+        "valid": 50,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 50
+        },
+        "distinct_boots": 3,
+        "fresh": 3,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 46,
+        "coalesced_requests": 15,
+        "client_ms": {
+          "p50": 2945.541,
+          "p95": 3150.117,
+          "max": 3165.716
+        },
+        "edge_ms": {
+          "p50": 1478.278,
+          "p95": 1548.729,
+          "max": 1554.376
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 468.384,
+          "p95": 506.363,
+          "max": 573.406
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 112.624,
+          "p95": 269.593,
+          "max": 280.724
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 1381.164,
+            "p95": 1507.761,
+            "max": 1518.061
+          },
+          "rpc_body": {
+            "p50": 0.389,
+            "p95": 13.466,
+            "max": 21.109
+          },
+          "rpc_utf8": {
+            "p50": 0.045,
+            "p95": 0.209,
+            "max": 0.294
+          },
+          "regional_rpc_parse": {
+            "p50": 0.051,
+            "p95": 0.081,
+            "max": 0.097
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 271.322,
+            "max": 378.71
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 271.469,
+            "max": 378.801
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 0.964,
+            "max": 2.201
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 9.227,
+            "max": 156.211
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 6.382,
+            "max": 11.866
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 10.568,
+            "max": 20.217
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.154,
+            "max": 0.228
+          },
+          "utf8_decode": {
+            "p50": 0.017,
+            "p95": 2.792,
+            "max": 3.856
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.073,
+            "max": 0.177
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 2.943,
+            "max": 6.923
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 1.557,
+            "max": 3.141
+          },
+          "selection": {
+            "p50": 19.617,
+            "p95": 35.718,
+            "max": 58.37
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.387,
+            "p95": 4.537,
+            "max": 6.719
+          }
+        },
+        "selection_ms": {
+          "p50": 20.798,
+          "p95": 54.659,
+          "max": 77.319
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 261.412,
+          "max": 374.758
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 3.36,
+          "max": 9.81
+        },
+        "pg_bytes": 580647,
+        "storage_bytes": 963777,
+        "storage_requests": 15,
+        "allocated_buffer_bytes": 7095462,
+        "parsed_detailed_rows": 60,
+        "shared_detailed_rows": 940,
+        "sql_calls": 150,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 7095462,
+          "p95": 7095462,
+          "max": 7095462
+        },
+        "heap_used_bytes": {
+          "p50": 28336224,
+          "p95": 32202096,
+          "max": 32546320
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 1000,
+        "width": 50,
+        "label": "warm-r2",
+        "mode": "memory",
+        "started": "2026-12-21T23:20:09.922Z",
+        "ended": "2026-12-21T23:20:12.027Z",
+        "requested": 50,
+        "priming": 0,
+        "valid": 50,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 50
+        },
+        "distinct_boots": 4,
+        "fresh": 1,
+        "warm_at_start_with_hit": 49,
+        "cache_hit_requests": 49,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 1641.897,
+          "p95": 1778.248,
+          "max": 2072.524
+        },
+        "edge_ms": {
+          "p50": 1347.522,
+          "p95": 1430.435,
+          "max": 1672.615
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 446.929,
+          "p95": 475.284,
+          "max": 483.775
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 134.739,
+          "p95": 296.2,
+          "max": 790.433
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 1307.944,
+            "p95": 1385.137,
+            "max": 1407.641
+          },
+          "rpc_body": {
+            "p50": 0.348,
+            "p95": 3.03,
+            "max": 28.073
+          },
+          "rpc_utf8": {
+            "p50": 0.045,
+            "p95": 0.084,
+            "max": 0.224
+          },
+          "regional_rpc_parse": {
+            "p50": 0.052,
+            "p95": 0.086,
+            "max": 0.088
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 0,
+            "max": 489.599
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 0,
+            "max": 489.647
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 0,
+            "max": 1.578
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0.854
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 0,
+            "max": 7.008
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 0,
+            "max": 9.971
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0.148
+          },
+          "utf8_decode": {
+            "p50": 0.022,
+            "p95": 0.034,
+            "max": 3.041
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0.142
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 0,
+            "max": 3.055
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 1.552
+          },
+          "selection": {
+            "p50": 18.672,
+            "p95": 31.12,
+            "max": 42.088
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.443,
+            "p95": 4.201,
+            "max": 4.529
+          }
+        },
+        "selection_ms": {
+          "p50": 18.834,
+          "p95": 42.151,
+          "max": 60.406
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 0,
+          "max": 484.594
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 0,
+          "max": 4.929
+        },
+        "pg_bytes": 580642,
+        "storage_bytes": 321259,
+        "storage_requests": 5,
+        "allocated_buffer_bytes": 2365154,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 980,
+        "sql_calls": 150,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 7095462,
+          "p95": 7095462,
+          "max": 7095462
+        },
+        "heap_used_bytes": {
+          "p50": 24987192,
+          "p95": 26800248,
+          "max": 26880144
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 1,
+        "label": "warm-transition",
+        "mode": "memory",
+        "started": "2026-12-21T23:21:46.084Z",
+        "ended": "2026-12-21T23:21:49.118Z",
+        "requested": 1,
+        "priming": 0,
+        "valid": 1,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 1
+        },
+        "distinct_boots": 1,
+        "fresh": 1,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 0,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 3031.638,
+          "p95": 3031.638,
+          "max": 3031.638
+        },
+        "edge_ms": {
+          "p50": 2728.72,
+          "p95": 2728.72,
+          "max": 2728.72
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1255.172,
+          "p95": 1255.172,
+          "max": 1255.172
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 37.048,
+          "p95": 37.048,
+          "max": 37.048
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 1391.11,
+            "p95": 1391.11,
+            "max": 1391.11
+          },
+          "rpc_body": {
+            "p50": 0.632,
+            "p95": 0.632,
+            "max": 0.632
+          },
+          "rpc_utf8": {
+            "p50": 1.361,
+            "p95": 1.361,
+            "max": 1.361
+          },
+          "regional_rpc_parse": {
+            "p50": 0.22,
+            "p95": 0.22,
+            "max": 0.22
+          },
+          "storage_download": {
+            "p50": 3520.286,
+            "p95": 3520.286,
+            "max": 3520.286
+          },
+          "storage_fragment_wait": {
+            "p50": 3520.486,
+            "p95": 3520.486,
+            "max": 3520.486
+          },
+          "fragment_queue_wait": {
+            "p50": 375.675,
+            "p95": 375.675,
+            "max": 375.675
+          },
+          "fragment_integrity": {
+            "p50": 26.821,
+            "p95": 26.821,
+            "max": 26.821
+          },
+          "decompress": {
+            "p50": 25.766,
+            "p95": 25.766,
+            "max": 25.766
+          },
+          "fragment_parse": {
+            "p50": 91.292,
+            "p95": 91.292,
+            "max": 91.292
+          },
+          "fragment_map": {
+            "p50": 0.553,
+            "p95": 0.553,
+            "max": 0.553
+          },
+          "utf8_decode": {
+            "p50": 14.789,
+            "p95": 14.789,
+            "max": 14.789
+          },
+          "buffer_allocate_ms": {
+            "p50": 1.061,
+            "p95": 1.061,
+            "max": 1.061
+          },
+          "detail_offsets": {
+            "p50": 10.326,
+            "p95": 10.326,
+            "max": 10.326
+          },
+          "detail_row_parse_ms": {
+            "p50": 2.221,
+            "p95": 2.221,
+            "max": 2.221
+          },
+          "selection": {
+            "p50": 69.038,
+            "p95": 69.038,
+            "max": 69.038
+          },
+          "prompt_and_visible_view": {
+            "p50": 4.611,
+            "p95": 4.611,
+            "max": 4.611
+          }
+        },
+        "selection_ms": {
+          "p50": 69.382,
+          "p95": 69.382,
+          "max": 69.382
+        },
+        "storage_headers_ms": {
+          "p50": 3492.022,
+          "p95": 3492.022,
+          "max": 3492.022
+        },
+        "storage_body_ms": {
+          "p50": 27.795,
+          "p95": 27.795,
+          "max": 27.795
+        },
+        "pg_bytes": 50845,
+        "storage_bytes": 1547561,
+        "storage_requests": 9,
+        "allocated_buffer_bytes": 11446002,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 0,
+        "sql_calls": 3,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 34712208,
+          "p95": 34712208,
+          "max": 34712208
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 10,
+        "label": "warm-step",
+        "mode": "memory",
+        "started": "2026-12-21T23:21:49.479Z",
+        "ended": "2026-12-21T23:21:51.405Z",
+        "requested": 10,
+        "priming": 0,
+        "valid": 10,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 10
+        },
+        "distinct_boots": 2,
+        "fresh": 0,
+        "warm_at_start_with_hit": 6,
+        "cache_hit_requests": 6,
+        "coalesced_requests": 4,
+        "client_ms": {
+          "p50": 1603.262,
+          "p95": 1891.858,
+          "max": 1891.858
+        },
+        "edge_ms": {
+          "p50": 1364.458,
+          "p95": 1643.691,
+          "max": 1643.691
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 992.147,
+          "p95": 1022.386,
+          "max": 1022.386
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 31.368,
+          "p95": 53.122,
+          "max": 53.122
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 1255.746,
+            "p95": 1347.1,
+            "max": 1347.1
+          },
+          "rpc_body": {
+            "p50": 0.34,
+            "p95": 0.518,
+            "max": 0.518
+          },
+          "rpc_utf8": {
+            "p50": 0.063,
+            "p95": 0.098,
+            "max": 0.098
+          },
+          "regional_rpc_parse": {
+            "p50": 0.17,
+            "p95": 0.595,
+            "max": 0.595
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 282.625,
+            "max": 282.625
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 282.661,
+            "max": 282.661
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 50.36,
+            "max": 50.36
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 75.206,
+            "max": 75.206
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 31.755,
+            "max": 31.755
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 79.301,
+            "max": 79.301
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.44,
+            "max": 0.44
+          },
+          "utf8_decode": {
+            "p50": 0.022,
+            "p95": 11.861,
+            "max": 11.861
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.656,
+            "max": 0.656
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 8.179,
+            "max": 8.179
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 1.746,
+            "max": 1.746
+          },
+          "selection": {
+            "p50": 40.859,
+            "p95": 57.206,
+            "max": 57.206
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.048,
+            "p95": 2.973,
+            "max": 2.973
+          }
+        },
+        "selection_ms": {
+          "p50": 40.91,
+          "p95": 57.27,
+          "max": 57.27
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 281.437,
+          "max": 281.437
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 30.708,
+          "max": 30.708
+        },
+        "pg_bytes": 508435,
+        "storage_bytes": 1547561,
+        "storage_requests": 9,
+        "allocated_buffer_bytes": 11446002,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 180,
+        "sql_calls": 30,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 41433468,
+          "max": 41433468
+        },
+        "heap_used_bytes": {
+          "p50": 36245712,
+          "p95": 37062112,
+          "max": 37062112
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 1,
+        "label": "controls-main",
+        "mode": "memory",
+        "started": "2026-12-21T23:21:51.497Z",
+        "ended": "2026-12-21T23:21:58.565Z",
+        "requested": 9,
+        "priming": 0,
+        "valid": 8,
+        "rejections": 1,
+        "failed": 0,
+        "statuses": {
+          "200": 8,
+          "401": 1
+        },
+        "distinct_boots": 3,
+        "fresh": 2,
+        "warm_at_start_with_hit": 6,
+        "cache_hit_requests": 6,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 644.742,
+          "p95": 1607.422,
+          "max": 1607.422
+        },
+        "edge_ms": {
+          "p50": 575.318,
+          "p95": 1527.222,
+          "max": 1527.222
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 96.938,
+          "p95": 787.24,
+          "max": 787.24
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 27.324,
+          "p95": 33.061,
+          "max": 33.061
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 179.299,
+            "p95": 937.833,
+            "max": 937.833
+          },
+          "rpc_body": {
+            "p50": 0.528,
+            "p95": 11.268,
+            "max": 11.268
+          },
+          "rpc_utf8": {
+            "p50": 0.082,
+            "p95": 0.478,
+            "max": 0.478
+          },
+          "regional_rpc_parse": {
+            "p50": 0.19,
+            "p95": 0.225,
+            "max": 0.225
+          },
+          "storage_download": {
+            "p50": 628.005,
+            "p95": 1151.376,
+            "max": 1151.376
+          },
+          "storage_fragment_wait": {
+            "p50": 628.21,
+            "p95": 1151.468,
+            "max": 1151.468
+          },
+          "fragment_queue_wait": {
+            "p50": 0.331,
+            "p95": 50.043,
+            "max": 50.043
+          },
+          "fragment_integrity": {
+            "p50": 0.602,
+            "p95": 43.895,
+            "max": 43.895
+          },
+          "decompress": {
+            "p50": 3.837,
+            "p95": 55.858,
+            "max": 55.858
+          },
+          "fragment_parse": {
+            "p50": 22.312,
+            "p95": 86.737,
+            "max": 86.737
+          },
+          "fragment_map": {
+            "p50": 0.38,
+            "p95": 0.592,
+            "max": 0.592
+          },
+          "utf8_decode": {
+            "p50": 2.95,
+            "p95": 14.997,
+            "max": 14.997
+          },
+          "buffer_allocate_ms": {
+            "p50": 0.07,
+            "p95": 1.038,
+            "max": 1.038
+          },
+          "detail_offsets": {
+            "p50": 0.393,
+            "p95": 11.323,
+            "max": 11.323
+          },
+          "detail_row_parse_ms": {
+            "p50": 1.066,
+            "p95": 1.814,
+            "max": 1.814
+          },
+          "selection": {
+            "p50": 94.035,
+            "p95": 349.797,
+            "max": 349.797
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.63,
+            "p95": 4.748,
+            "max": 4.748
+          }
+        },
+        "selection_ms": {
+          "p50": 94.099,
+          "p95": 349.882,
+          "max": 349.882
+        },
+        "storage_headers_ms": {
+          "p50": 618.733,
+          "p95": 1144.616,
+          "max": 1144.616
+        },
+        "storage_body_ms": {
+          "p50": 1.4,
+          "p95": 9.134,
+          "max": 9.134
+        },
+        "pg_bytes": 407515,
+        "storage_bytes": 5115290,
+        "storage_requests": 31,
+        "allocated_buffer_bytes": 39106485,
+        "parsed_detailed_rows": 114,
+        "shared_detailed_rows": 29,
+        "sql_calls": 24,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 35689980,
+          "p95": 41514276,
+          "max": 41514276
+        },
+        "heap_used_bytes": {
+          "p50": 31676552,
+          "p95": 42539248,
+          "max": 42539248
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 1,
+        "label": "bypass-main",
+        "mode": "bypass",
+        "started": "2026-12-21T23:21:58.662Z",
+        "ended": "2026-12-21T23:21:59.472Z",
+        "requested": 1,
+        "priming": 0,
+        "valid": 1,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 1
+        },
+        "distinct_boots": 1,
+        "fresh": 0,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 0,
+        "coalesced_requests": 0,
+        "client_ms": {
+          "p50": 808.105,
+          "p95": 808.105,
+          "max": 808.105
+        },
+        "edge_ms": {
+          "p50": 543.163,
+          "p95": 543.163,
+          "max": 543.163
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 97.211,
+          "p95": 97.211,
+          "max": 97.211
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 27.352,
+          "p95": 27.352,
+          "max": 27.352
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 176.941,
+            "p95": 176.941,
+            "max": 176.941
+          },
+          "rpc_body": {
+            "p50": 0.437,
+            "p95": 0.437,
+            "max": 0.437
+          },
+          "rpc_utf8": {
+            "p50": 0.099,
+            "p95": 0.099,
+            "max": 0.099
+          },
+          "regional_rpc_parse": {
+            "p50": 0.144,
+            "p95": 0.144,
+            "max": 0.144
+          },
+          "storage_download": {
+            "p50": 689.026,
+            "p95": 689.026,
+            "max": 689.026
+          },
+          "storage_fragment_wait": {
+            "p50": 689.264,
+            "p95": 689.264,
+            "max": 689.264
+          },
+          "fragment_queue_wait": {
+            "p50": 48.305,
+            "p95": 48.305,
+            "max": 48.305
+          },
+          "fragment_integrity": {
+            "p50": 8.943,
+            "p95": 8.943,
+            "max": 8.943
+          },
+          "decompress": {
+            "p50": 20.576,
+            "p95": 20.576,
+            "max": 20.576
+          },
+          "fragment_parse": {
+            "p50": 71.021,
+            "p95": 71.021,
+            "max": 71.021
+          },
+          "fragment_map": {
+            "p50": 0.458,
+            "p95": 0.458,
+            "max": 0.458
+          },
+          "utf8_decode": {
+            "p50": 13.288,
+            "p95": 13.288,
+            "max": 13.288
+          },
+          "buffer_allocate_ms": {
+            "p50": 0.839,
+            "p95": 0.839,
+            "max": 0.839
+          },
+          "detail_offsets": {
+            "p50": 7.21,
+            "p95": 7.21,
+            "max": 7.21
+          },
+          "detail_row_parse_ms": {
+            "p50": 1.792,
+            "p95": 1.792,
+            "max": 1.792
+          },
+          "selection": {
+            "p50": 41.51,
+            "p95": 41.51,
+            "max": 41.51
+          },
+          "prompt_and_visible_view": {
+            "p50": 3.315,
+            "p95": 3.315,
+            "max": 3.315
+          }
+        },
+        "selection_ms": {
+          "p50": 41.603,
+          "p95": 41.603,
+          "max": 41.603
+        },
+        "storage_headers_ms": {
+          "p50": 680.719,
+          "p95": 680.719,
+          "max": 680.719
+        },
+        "storage_body_ms": {
+          "p50": 8.244,
+          "p95": 8.244,
+          "max": 8.244
+        },
+        "pg_bytes": 50842,
+        "storage_bytes": 1547561,
+        "storage_requests": 9,
+        "allocated_buffer_bytes": 11446002,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 0,
+        "sql_calls": 3,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 35689980,
+          "p95": 35689980,
+          "max": 35689980
+        },
+        "heap_used_bytes": {
+          "p50": 46617072,
+          "p95": 46617072,
+          "max": 46617072
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 25,
+        "label": "cold-r1",
+        "mode": "memory",
+        "started": "2026-12-21T23:22:21.978Z",
+        "ended": "2026-12-21T23:22:27.397Z",
+        "requested": 25,
+        "priming": 0,
+        "valid": 25,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 25
+        },
+        "distinct_boots": 3,
+        "fresh": 3,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 14,
+        "coalesced_requests": 23,
+        "client_ms": {
+          "p50": 5337.69,
+          "p95": 5385.724,
+          "max": 5386.123
+        },
+        "edge_ms": {
+          "p50": 3871.231,
+          "p95": 3919.813,
+          "max": 3922.254
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 2072.938,
+          "p95": 2146.934,
+          "max": 2179.512
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 82.528,
+          "p95": 94.915,
+          "max": 95.04
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 3004.725,
+            "p95": 3637.532,
+            "max": 3704.666
+          },
+          "rpc_body": {
+            "p50": 0.461,
+            "p95": 0.84,
+            "max": 3.693
+          },
+          "rpc_utf8": {
+            "p50": 0.058,
+            "p95": 0.421,
+            "max": 0.777
+          },
+          "regional_rpc_parse": {
+            "p50": 0.247,
+            "p95": 0.335,
+            "max": 0.389
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 1230.081,
+            "max": 1356.421
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 1230.303,
+            "max": 1356.575
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 86.347,
+            "max": 217.956
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 14.123,
+            "max": 41.537
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 25.692,
+            "max": 100.052
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 80.205,
+            "max": 124.257
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.72,
+            "max": 1.19
+          },
+          "utf8_decode": {
+            "p50": 0.011,
+            "p95": 13.989,
+            "max": 18.129
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 1.077,
+            "max": 1.191
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 11.132,
+            "max": 21.495
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 2.176,
+            "max": 2.727
+          },
+          "selection": {
+            "p50": 61.333,
+            "p95": 76.922,
+            "max": 87.609
+          },
+          "prompt_and_visible_view": {
+            "p50": 3.175,
+            "p95": 5.024,
+            "max": 6.5
+          }
+        },
+        "selection_ms": {
+          "p50": 82.58,
+          "p95": 90.232,
+          "max": 109.147
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 1175.836,
+          "max": 1332.467
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 42.204,
+          "max": 53.032
+        },
+        "pg_bytes": 1271120,
+        "storage_bytes": 4642683,
+        "storage_requests": 27,
+        "allocated_buffer_bytes": 34338006,
+        "parsed_detailed_rows": 60,
+        "shared_detailed_rows": 440,
+        "sql_calls": 75,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 45621664,
+          "p95": 46638032,
+          "max": 46645384
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 25,
+        "label": "warm-r1",
+        "mode": "memory",
+        "started": "2026-12-21T23:22:27.482Z",
+        "ended": "2026-12-21T23:22:31.008Z",
+        "requested": 25,
+        "priming": 0,
+        "valid": 25,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 25
+        },
+        "distinct_boots": 3,
+        "fresh": 2,
+        "warm_at_start_with_hit": 4,
+        "cache_hit_requests": 13,
+        "coalesced_requests": 21,
+        "client_ms": {
+          "p50": 2901.031,
+          "p95": 3487.127,
+          "max": 3488.295
+        },
+        "edge_ms": {
+          "p50": 2599.938,
+          "p95": 3153.122,
+          "max": 3156.121
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1802.832,
+          "p95": 1834.861,
+          "max": 1846.507
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 61.883,
+          "p95": 165.632,
+          "max": 243.737
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 2232.271,
+            "p95": 2859.208,
+            "max": 2974.636
+          },
+          "rpc_body": {
+            "p50": 0.528,
+            "p95": 5.177,
+            "max": 5.454
+          },
+          "rpc_utf8": {
+            "p50": 0.053,
+            "p95": 0.288,
+            "max": 0.574
+          },
+          "regional_rpc_parse": {
+            "p50": 0.146,
+            "p95": 0.264,
+            "max": 1.112
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 467.148,
+            "max": 507.349
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 467.588,
+            "max": 507.582
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 38.542,
+            "max": 55.315
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 3.535,
+            "max": 49.934
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 16.688,
+            "max": 187.919
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 72.793,
+            "max": 121.284
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.452,
+            "max": 1.931
+          },
+          "utf8_decode": {
+            "p50": 0.015,
+            "p95": 11.868,
+            "max": 19.384
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.209,
+            "max": 0.212
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 11.757,
+            "max": 23.185
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 1.76,
+            "max": 3.147
+          },
+          "selection": {
+            "p50": 35.743,
+            "p95": 78.181,
+            "max": 92.53
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.088,
+            "p95": 4.543,
+            "max": 6.193
+          }
+        },
+        "selection_ms": {
+          "p50": 45.081,
+          "p95": 88.402,
+          "max": 111.219
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 391.064,
+          "max": 442.311
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 64.901,
+          "max": 76.001
+        },
+        "pg_bytes": 1271116,
+        "storage_bytes": 3095122,
+        "storage_requests": 18,
+        "allocated_buffer_bytes": 22892004,
+        "parsed_detailed_rows": 40,
+        "shared_detailed_rows": 460,
+        "sql_calls": 75,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 42159792,
+          "p95": 46426496,
+          "max": 46571328
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 25,
+        "label": "cold-r2",
+        "mode": "memory",
+        "started": "2026-12-21T23:23:01.543Z",
+        "ended": "2026-12-21T23:23:07.752Z",
+        "requested": 25,
+        "priming": 0,
+        "valid": 25,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 25
+        },
+        "distinct_boots": 1,
+        "fresh": 1,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 5,
+        "coalesced_requests": 24,
+        "client_ms": {
+          "p50": 6145.368,
+          "p95": 6168.397,
+          "max": 6201.117
+        },
+        "edge_ms": {
+          "p50": 4725.589,
+          "p95": 4755.162,
+          "max": 4759.281
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 2138.892,
+          "p95": 2186.935,
+          "max": 2223.646
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 102.145,
+          "p95": 123.324,
+          "max": 145.124
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 3227.157,
+            "p95": 3836.81,
+            "max": 3872.361
+          },
+          "rpc_body": {
+            "p50": 0.525,
+            "p95": 0.735,
+            "max": 0.858
+          },
+          "rpc_utf8": {
+            "p50": 0.039,
+            "p95": 0.24,
+            "max": 0.776
+          },
+          "regional_rpc_parse": {
+            "p50": 0.156,
+            "p95": 0.676,
+            "max": 0.789
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 0,
+            "max": 2712.426
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 0,
+            "max": 2712.874
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 0,
+            "max": 274.161
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 0,
+            "max": 10.378
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 0,
+            "max": 29.982
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 0,
+            "max": 91.864
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0.797
+          },
+          "utf8_decode": {
+            "p50": 0.005,
+            "p95": 0.039,
+            "max": 13.929
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0.632
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 0,
+            "max": 29.576
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 2.277
+          },
+          "selection": {
+            "p50": 41.386,
+            "p95": 47.105,
+            "max": 66.551
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.132,
+            "p95": 3.13,
+            "max": 4.753
+          }
+        },
+        "selection_ms": {
+          "p50": 62.531,
+          "p95": 68.367,
+          "max": 81.216
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 0,
+          "max": 2433.079
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 0,
+          "max": 279.182
+        },
+        "pg_bytes": 1271120,
+        "storage_bytes": 1547561,
+        "storage_requests": 9,
+        "allocated_buffer_bytes": 11446002,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 480,
+        "sql_calls": 75,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 60062848,
+          "p95": 60513808,
+          "max": 60518632
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 25,
+        "label": "warm-r2",
+        "mode": "memory",
+        "started": "2026-12-21T23:23:07.834Z",
+        "ended": "2026-12-21T23:23:10.941Z",
+        "requested": 25,
+        "priming": 0,
+        "valid": 25,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 25
+        },
+        "distinct_boots": 3,
+        "fresh": 3,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 11,
+        "coalesced_requests": 20,
+        "client_ms": {
+          "p50": 2938.304,
+          "p95": 3075.237,
+          "max": 3075.282
+        },
+        "edge_ms": {
+          "p50": 2599.202,
+          "p95": 2750.208,
+          "max": 2754.494
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1693.739,
+          "p95": 1758.433,
+          "max": 1782.203
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 70.3,
+          "p95": 73.043,
+          "max": 150.275
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 2143.88,
+            "p95": 2558.137,
+            "max": 2624.333
+          },
+          "rpc_body": {
+            "p50": 0.426,
+            "p95": 6.184,
+            "max": 19.063
+          },
+          "rpc_utf8": {
+            "p50": 0.055,
+            "p95": 0.326,
+            "max": 0.364
+          },
+          "regional_rpc_parse": {
+            "p50": 0.156,
+            "p95": 0.262,
+            "max": 0.275
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 510.105,
+            "max": 739.398
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 510.428,
+            "max": 739.833
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 71.35,
+            "max": 127.284
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 76.279,
+            "max": 96.628
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 35.625,
+            "max": 40.54
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 86.223,
+            "max": 126.096
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.597,
+            "max": 0.793
+          },
+          "utf8_decode": {
+            "p50": 0.005,
+            "p95": 15.022,
+            "max": 19.875
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.572,
+            "max": 1.219
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 10.922,
+            "max": 20.223
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 2.191,
+            "max": 3.207
+          },
+          "selection": {
+            "p50": 40.827,
+            "p95": 71.372,
+            "max": 98.644
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.184,
+            "p95": 4.568,
+            "max": 5.719
+          }
+        },
+        "selection_ms": {
+          "p50": 53.631,
+          "p95": 78.673,
+          "max": 99.046
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 508.174,
+          "max": 665.981
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 58.666,
+          "max": 66.459
+        },
+        "pg_bytes": 1271117,
+        "storage_bytes": 4642683,
+        "storage_requests": 27,
+        "allocated_buffer_bytes": 34338006,
+        "parsed_detailed_rows": 60,
+        "shared_detailed_rows": 440,
+        "sql_calls": 75,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 42275040,
+          "p95": 43271912,
+          "max": 43879408
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 25,
+        "label": "warm-r3",
+        "mode": "memory",
+        "started": "2026-12-21T23:23:56.905Z",
+        "ended": "2026-12-21T23:24:03.136Z",
+        "requested": 25,
+        "priming": 12,
+        "valid": 25,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 25
+        },
+        "distinct_boots": 3,
+        "fresh": 1,
+        "warm_at_start_with_hit": 13,
+        "cache_hit_requests": 15,
+        "coalesced_requests": 12,
+        "client_ms": {
+          "p50": 3430.234,
+          "p95": 3802.641,
+          "max": 3803.161
+        },
+        "edge_ms": {
+          "p50": 3077.414,
+          "p95": 3667.263,
+          "max": 3668.439
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1784.623,
+          "p95": 1982.674,
+          "max": 1992.372
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 86.175,
+          "p95": 97.745,
+          "max": 223.404
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 2388.366,
+            "p95": 2859.786,
+            "max": 3430.665
+          },
+          "rpc_body": {
+            "p50": 0.384,
+            "p95": 3.129,
+            "max": 6.153
+          },
+          "rpc_utf8": {
+            "p50": 0.057,
+            "p95": 6.363,
+            "max": 18.163
+          },
+          "regional_rpc_parse": {
+            "p50": 0.155,
+            "p95": 0.261,
+            "max": 0.342
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 235.631,
+            "max": 1256.605
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 235.824,
+            "max": 1257.949
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 10.807,
+            "max": 52.14
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 1.955,
+            "max": 29.695
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 15.467,
+            "max": 415.623
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 0,
+            "max": 358.815
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0.648
+          },
+          "utf8_decode": {
+            "p50": 0.023,
+            "p95": 0.042,
+            "max": 59.521
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.11,
+            "max": 12.77
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 0,
+            "max": 13.05
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 1.753
+          },
+          "selection": {
+            "p50": 50.115,
+            "p95": 143.264,
+            "max": 197.187
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.411,
+            "p95": 14.492,
+            "max": 23.434
+          }
+        },
+        "selection_ms": {
+          "p50": 64.561,
+          "p95": 163.908,
+          "max": 229.141
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 233.67,
+          "max": 779.75
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 1.882,
+          "max": 476.646
+        },
+        "pg_bytes": 1271112,
+        "storage_bytes": 1547561,
+        "storage_requests": 9,
+        "allocated_buffer_bytes": 11446002,
+        "parsed_detailed_rows": 20,
+        "shared_detailed_rows": 480,
+        "sql_calls": 75,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 36635016,
+          "p95": 44404568,
+          "max": 44415664
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 25,
+        "label": "warm-r4",
+        "mode": "memory",
+        "started": "2026-12-21T23:24:03.231Z",
+        "ended": "2026-12-21T23:24:09.084Z",
+        "requested": 25,
+        "priming": 12,
+        "valid": 25,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 25
+        },
+        "distinct_boots": 3,
+        "fresh": 2,
+        "warm_at_start_with_hit": 2,
+        "cache_hit_requests": 9,
+        "coalesced_requests": 22,
+        "client_ms": {
+          "p50": 3753.617,
+          "p95": 3785.451,
+          "max": 3786.042
+        },
+        "edge_ms": {
+          "p50": 3604.373,
+          "p95": 3653.569,
+          "max": 3653.903
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1771.144,
+          "p95": 1807.25,
+          "max": 1808.696
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 72.892,
+          "p95": 91.879,
+          "max": 92.674
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 2345.898,
+            "p95": 2640.857,
+            "max": 2642.615
+          },
+          "rpc_body": {
+            "p50": 0.423,
+            "p95": 0.664,
+            "max": 5.016
+          },
+          "rpc_utf8": {
+            "p50": 0.056,
+            "p95": 0.296,
+            "max": 0.612
+          },
+          "regional_rpc_parse": {
+            "p50": 0.156,
+            "p95": 0.801,
+            "max": 0.824
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 949.672,
+            "max": 1285.689
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 949.719,
+            "max": 1286.144
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 51.185,
+            "max": 55.198
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 1.431,
+            "max": 21.944
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 14.689,
+            "max": 24.865
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 74.001,
+            "max": 90.232
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.566,
+            "max": 1.451
+          },
+          "utf8_decode": {
+            "p50": 0.019,
+            "p95": 13.286,
+            "max": 14.097
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.147,
+            "max": 0.693
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 10.042,
+            "max": 14.168
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 1.7,
+            "max": 2.21
+          },
+          "selection": {
+            "p50": 42.258,
+            "p95": 64.81,
+            "max": 67.727
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.207,
+            "p95": 4.083,
+            "max": 4.994
+          }
+        },
+        "selection_ms": {
+          "p50": 59.478,
+          "p95": 64.882,
+          "max": 78.614
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 912.614,
+          "max": 1279.697
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 5.836,
+          "max": 36.979
+        },
+        "pg_bytes": 1271118,
+        "storage_bytes": 3095122,
+        "storage_requests": 18,
+        "allocated_buffer_bytes": 22892004,
+        "parsed_detailed_rows": 40,
+        "shared_detailed_rows": 460,
+        "sql_calls": 75,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 50551912,
+          "p95": 51132904,
+          "max": 51139096
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 50,
+        "label": "cold-r1",
+        "mode": "memory",
+        "started": "2026-12-21T23:24:36.147Z",
+        "ended": "2026-12-21T23:24:43.702Z",
+        "requested": 50,
+        "priming": 0,
+        "valid": 50,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 50
+        },
+        "distinct_boots": 9,
+        "fresh": 9,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 17,
+        "coalesced_requests": 39,
+        "client_ms": {
+          "p50": 6099.066,
+          "p95": 7502.956,
+          "max": 7509.373
+        },
+        "edge_ms": {
+          "p50": 4659.195,
+          "p95": 5956.878,
+          "max": 5961.316
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1876.457,
+          "p95": 1963.245,
+          "max": 2178.433
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 101.309,
+          "p95": 264.86,
+          "max": 265.276
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 4038.772,
+            "p95": 5360.992,
+            "max": 5492.413
+          },
+          "rpc_body": {
+            "p50": 0.515,
+            "p95": 0.808,
+            "max": 6.922
+          },
+          "rpc_utf8": {
+            "p50": 0.081,
+            "p95": 0.43,
+            "max": 0.506
+          },
+          "regional_rpc_parse": {
+            "p50": 0.169,
+            "p95": 0.316,
+            "max": 0.623
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 1665.396,
+            "max": 2176.292
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 1665.622,
+            "max": 2176.436
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 170.712,
+            "max": 208.875
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 54.284,
+            "max": 61.763
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 32.591,
+            "max": 86.279
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 118.576,
+            "max": 138.66
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.786,
+            "max": 0.884
+          },
+          "utf8_decode": {
+            "p50": 0.025,
+            "p95": 18.593,
+            "max": 19.337
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 1.027,
+            "max": 1.375
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 20.315,
+            "max": 22.491
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 3.291,
+            "max": 3.46
+          },
+          "selection": {
+            "p50": 45.941,
+            "p95": 94.273,
+            "max": 102.06
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.674,
+            "p95": 6.066,
+            "max": 6.812
+          }
+        },
+        "selection_ms": {
+          "p50": 54.426,
+          "p95": 97.081,
+          "max": 108.017
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 1657.33,
+          "max": 2164.391
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 55.55,
+          "max": 71.717
+        },
+        "pg_bytes": 2542241,
+        "storage_bytes": 13928049,
+        "storage_requests": 81,
+        "allocated_buffer_bytes": 103014018,
+        "parsed_detailed_rows": 180,
+        "shared_detailed_rows": 820,
+        "sql_calls": 150,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 35537664,
+          "p95": 43724352,
+          "max": 44254744
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 50,
+        "label": "warm-r1",
+        "mode": "memory",
+        "started": "2026-12-21T23:24:43.825Z",
+        "ended": "2026-12-21T23:24:50.889Z",
+        "requested": 50,
+        "priming": 12,
+        "valid": 50,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 50
+        },
+        "distinct_boots": 8,
+        "fresh": 2,
+        "warm_at_start_with_hit": 36,
+        "cache_hit_requests": 46,
+        "coalesced_requests": 13,
+        "client_ms": {
+          "p50": 4493.774,
+          "p95": 5268.942,
+          "max": 5326.227
+        },
+        "edge_ms": {
+          "p50": 4262.583,
+          "p95": 5002.703,
+          "max": 5010.405
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1826.239,
+          "p95": 1889.734,
+          "max": 1988.052
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 186.153,
+          "p95": 410.542,
+          "max": 1953.754
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 4128.094,
+            "p95": 4928.083,
+            "max": 4965.364
+          },
+          "rpc_body": {
+            "p50": 0.49,
+            "p95": 1.176,
+            "max": 1.346
+          },
+          "rpc_utf8": {
+            "p50": 0.064,
+            "p95": 0.264,
+            "max": 0.367
+          },
+          "regional_rpc_parse": {
+            "p50": 0.166,
+            "p95": 0.26,
+            "max": 0.285
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 488.969,
+            "max": 2000.316
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 489.028,
+            "max": 2000.526
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 2.363,
+            "max": 94.712
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 1.345,
+            "max": 20.544
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 10.11,
+            "max": 97.926
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 0,
+            "max": 125.565
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0,
+            "max": 0.789
+          },
+          "utf8_decode": {
+            "p50": 0.028,
+            "p95": 0.055,
+            "max": 19.356
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.128,
+            "max": 1.036
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 0,
+            "max": 19.617
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 3.405
+          },
+          "selection": {
+            "p50": 42.662,
+            "p95": 71.399,
+            "max": 96.716
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.445,
+            "p95": 4.06,
+            "max": 6.827
+          }
+        },
+        "selection_ms": {
+          "p50": 43.072,
+          "p95": 87.076,
+          "max": 106.002
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 487.091,
+          "max": 1716.094
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 1.799,
+          "max": 284.037
+        },
+        "pg_bytes": 2542243,
+        "storage_bytes": 3095122,
+        "storage_requests": 18,
+        "allocated_buffer_bytes": 22892004,
+        "parsed_detailed_rows": 40,
+        "shared_detailed_rows": 960,
+        "sql_calls": 150,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 35702488,
+          "p95": 43477648,
+          "max": 43672296
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 50,
+        "label": "cold-r2",
+        "mode": "memory",
+        "started": "2026-12-21T23:25:44.661Z",
+        "ended": "2026-12-21T23:25:52.217Z",
+        "requested": 50,
+        "priming": 0,
+        "valid": 50,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 50
+        },
+        "distinct_boots": 7,
+        "fresh": 7,
+        "warm_at_start_with_hit": 0,
+        "cache_hit_requests": 13,
+        "coalesced_requests": 41,
+        "client_ms": {
+          "p50": 6901.368,
+          "p95": 7512.026,
+          "max": 7514.874
+        },
+        "edge_ms": {
+          "p50": 5388.891,
+          "p95": 5984.096,
+          "max": 5990.975
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1937.993,
+          "p95": 2137.742,
+          "max": 2170.326
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 122.616,
+          "p95": 251.866,
+          "max": 356.037
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 4507.475,
+            "p95": 5683.895,
+            "max": 5728.271
+          },
+          "rpc_body": {
+            "p50": 0.48,
+            "p95": 0.985,
+            "max": 4.289
+          },
+          "rpc_utf8": {
+            "p50": 0.076,
+            "p95": 0.322,
+            "max": 0.671
+          },
+          "regional_rpc_parse": {
+            "p50": 0.168,
+            "p95": 0.296,
+            "max": 0.743
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 1704.528,
+            "max": 2526.878
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 1704.693,
+            "max": 2527.077
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 202.043,
+            "max": 316.68
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 18.112,
+            "max": 48.672
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 21.807,
+            "max": 54.241
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 93.069,
+            "max": 127.147
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0.819,
+            "max": 2.417
+          },
+          "utf8_decode": {
+            "p50": 0.025,
+            "p95": 14.71,
+            "max": 19.058
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.941,
+            "max": 1.146
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 19.522,
+            "max": 23.653
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 2.366,
+            "max": 3.082
+          },
+          "selection": {
+            "p50": 46.796,
+            "p95": 73.339,
+            "max": 100.729
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.538,
+            "p95": 4.484,
+            "max": 6.042
+          }
+        },
+        "selection_ms": {
+          "p50": 58.77,
+          "p95": 88.41,
+          "max": 106.624
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 1697.522,
+          "max": 2245.838
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 10.022,
+          "max": 280.877
+        },
+        "pg_bytes": 2542243,
+        "storage_bytes": 10832927,
+        "storage_requests": 63,
+        "allocated_buffer_bytes": 80122014,
+        "parsed_detailed_rows": 140,
+        "shared_detailed_rows": 860,
+        "sql_calls": 150,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 37434072,
+          "p95": 47163776,
+          "max": 47467112
+        },
+        "provider_calls": 0
+      },
+      {
+        "volume": 5000,
+        "width": 50,
+        "label": "warm-r2",
+        "mode": "memory",
+        "started": "2026-12-21T23:25:52.320Z",
+        "ended": "2026-12-21T23:25:59.665Z",
+        "requested": 50,
+        "priming": 12,
+        "valid": 50,
+        "rejections": 0,
+        "failed": 0,
+        "statuses": {
+          "200": 50
+        },
+        "distinct_boots": 6,
+        "fresh": 2,
+        "warm_at_start_with_hit": 28,
+        "cache_hit_requests": 47,
+        "coalesced_requests": 17,
+        "client_ms": {
+          "p50": 4505.939,
+          "p95": 5493.798,
+          "max": 5501.864
+        },
+        "edge_ms": {
+          "p50": 4274.366,
+          "p95": 5218.765,
+          "max": 5231.729
+        },
+        "sql_meta_contacts_ms": {
+          "p50": 1846.965,
+          "p95": 1954.953,
+          "max": 2012.937
+        },
+        "sql_live_guard_network_ms": {
+          "p50": 135.035,
+          "p95": 304.298,
+          "max": 1812.608
+        },
+        "stage_ms": {
+          "rpc_headers": {
+            "p50": 4083.077,
+            "p95": 5082.588,
+            "max": 5152.614
+          },
+          "rpc_body": {
+            "p50": 0.462,
+            "p95": 0.762,
+            "max": 1.573
+          },
+          "rpc_utf8": {
+            "p50": 0.065,
+            "p95": 0.292,
+            "max": 0.806
+          },
+          "regional_rpc_parse": {
+            "p50": 0.162,
+            "p95": 0.394,
+            "max": 1.004
+          },
+          "storage_download": {
+            "p50": 0,
+            "p95": 499.676,
+            "max": 521.175
+          },
+          "storage_fragment_wait": {
+            "p50": 0,
+            "p95": 499.856,
+            "max": 521.55
+          },
+          "fragment_queue_wait": {
+            "p50": 0,
+            "p95": 2.307,
+            "max": 105.285
+          },
+          "fragment_integrity": {
+            "p50": 0,
+            "p95": 7.436,
+            "max": 46.203
+          },
+          "decompress": {
+            "p50": 0,
+            "p95": 10.37,
+            "max": 190.797
+          },
+          "fragment_parse": {
+            "p50": 0,
+            "p95": 0,
+            "max": 121.732
+          },
+          "fragment_map": {
+            "p50": 0,
+            "p95": 0,
+            "max": 2.009
+          },
+          "utf8_decode": {
+            "p50": 0.027,
+            "p95": 0.038,
+            "max": 20.208
+          },
+          "buffer_allocate_ms": {
+            "p50": 0,
+            "p95": 0.13,
+            "max": 0.667
+          },
+          "detail_offsets": {
+            "p50": 0,
+            "p95": 0,
+            "max": 20.996
+          },
+          "detail_row_parse_ms": {
+            "p50": 0,
+            "p95": 0,
+            "max": 3.303
+          },
+          "selection": {
+            "p50": 41.546,
+            "p95": 67.819,
+            "max": 94.47
+          },
+          "prompt_and_visible_view": {
+            "p50": 2.282,
+            "p95": 4.078,
+            "max": 6.684
+          }
+        },
+        "selection_ms": {
+          "p50": 43.968,
+          "p95": 80.383,
+          "max": 109.597
+        },
+        "storage_headers_ms": {
+          "p50": 0,
+          "p95": 495.158,
+          "max": 513.713
+        },
+        "storage_body_ms": {
+          "p50": 0,
+          "p95": 2.202,
+          "max": 7.481
+        },
+        "pg_bytes": 2542240,
+        "storage_bytes": 3095122,
+        "storage_requests": 18,
+        "allocated_buffer_bytes": 22892004,
+        "parsed_detailed_rows": 40,
+        "shared_detailed_rows": 960,
+        "sql_calls": 150,
+        "sql_errors": 0,
+        "cache_weight_bytes": {
+          "p50": 34338006,
+          "p95": 34338006,
+          "max": 34338006
+        },
+        "heap_used_bytes": {
+          "p50": 39819704,
+          "p95": 42072312,
+          "max": 42259360
+        },
+        "provider_calls": 0
+      }
+    ],
+    "hostedControls": [
+      {
+        "volume": 1000,
+        "checks": [
+          {
+            "name": "auth refusée",
+            "status": 401,
+            "correct": true
+          },
+          {
+            "name": "ambiance",
+            "status": 200,
+            "correct": true,
+            "candidates": 20,
+            "prompt_sha256": "f354779a07a19b24c279e60bc9d13bfd90db573f756ba58c689942de5b88c4d7",
+            "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72"
+          },
+          {
+            "name": "ambiance FR",
+            "status": 200,
+            "correct": true,
+            "candidates": 20,
+            "prompt_sha256": "59cca41e595cdf48a46389ef63b60279b9a6444401c5954179fa59d6ae6e9426",
+            "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72"
+          },
+          {
+            "name": "spécialiste",
+            "status": 200,
+            "correct": true,
+            "candidates": 10,
+            "prompt_sha256": "24db7150acb0cbb372e55e975405b35b2e01c886d78e44613fea2cb5cb762394",
+            "visible_sha256": "dbdba0d0e8c02028a4e81656a8a0e8259ba7416ddb631044acf035c4ceba684d"
+          },
+          {
+            "name": "plat avec références V14",
+            "status": 200,
+            "correct": true,
+            "candidates": 17,
+            "prompt_sha256": "830bca8aab6e25eb509de54937b0ca1fb1e77060abf1cfaa9312bbcf85566500",
+            "visible_sha256": "468507470eeae5554d1be3446b821488e83e3fdfb28a6c288d6c9b3cdf494e9c"
+          },
+          {
+            "name": "cuisine et ambiance",
+            "status": 200,
+            "correct": true,
+            "candidates": 3,
+            "prompt_sha256": "614b492a85b14242b6992b9efb35a1137e807389bdba3eb63f4b7c4ba35a87ef",
+            "visible_sha256": "69e9a0c5d8129d1dde111368404c8e8aa3bf27fab37d6d30089a483468bf6b6b"
+          },
+          {
+            "name": "GPS sur frontière",
+            "status": 200,
+            "correct": true,
+            "candidates": 10,
+            "prompt_sha256": "0ecbcd6735f363478ffc9ab34f5e283d341587cbc09cba1c747ad2476bce34b8",
+            "visible_sha256": "975575b44046ba3958d56527179a487ac1eeedc276029c8486a0c213e2b6e55b"
+          },
+          {
+            "name": "sans critère",
+            "status": 200,
+            "correct": true,
+            "candidates": 11,
+            "prompt_sha256": "1887e35ddf0e209b8625499234e6653a96a9364bfe5573fe8e37257728f857a5",
+            "visible_sha256": "6716ff5024b1c2fd724999fff4927ed14e5a4036eb09de8866b211a75cf1d53c"
+          },
+          {
+            "name": "exclusions cumulatives",
+            "status": 200,
+            "correct": true,
+            "candidates": 20,
+            "prompt_sha256": "fef468cba27b85b4784bc5cbf2a86eb2f17f4bf4649e08abe7ea762623ec6838",
+            "visible_sha256": "868af463d72b605018c0eba097907f2d06801ccafd5637e8885f61883f046221"
+          }
+        ]
+      },
+      {
+        "volume": 5000,
+        "checks": [
+          {
+            "name": "auth refusée",
+            "status": 401,
+            "correct": true
+          },
+          {
+            "name": "ambiance",
+            "status": 200,
+            "correct": true,
+            "candidates": 20,
+            "prompt_sha256": "9aefea785e31fa53bdf5075adf0c340f6df4ede62df329660fdf0ab181b48643",
+            "visible_sha256": "0817b1fe356ea15568d287ae1059abbfbd3d0a11ef080583f77be19b051dac8a"
+          },
+          {
+            "name": "ambiance FR",
+            "status": 200,
+            "correct": true,
+            "candidates": 20,
+            "prompt_sha256": "617efde74d40d7d778cb3cb163abb38d71ce7341e96f7f7afbe8c88fd1a2c77a",
+            "visible_sha256": "0817b1fe356ea15568d287ae1059abbfbd3d0a11ef080583f77be19b051dac8a"
+          },
+          {
+            "name": "spécialiste",
+            "status": 200,
+            "correct": true,
+            "candidates": 20,
+            "prompt_sha256": "c73b4d940c9447a14d2ab7a7562baec12e3df8f6ae0b7883789df96a7c0de0d2",
+            "visible_sha256": "37930b1ab4b9fa0f14e855b879dc650b4faaacda83581ca94704d69b96807bd9"
+          },
+          {
+            "name": "plat avec références V14",
+            "status": 200,
+            "correct": true,
+            "candidates": 20,
+            "prompt_sha256": "4be1c2f1be02ce66c5bcb3a488f76561f38ed5b9b7dbda6df55dde3953a0bbb0",
+            "visible_sha256": "4f63f673853611e6f519f65afffa8d1346d6a645dd404e6617ea527ffe80b32b"
+          },
+          {
+            "name": "cuisine et ambiance",
+            "status": 200,
+            "correct": true,
+            "candidates": 15,
+            "prompt_sha256": "31923d53cdec15a58fea3f60ed4d339a1b242e46fb532b790fcec9e2d9058d43",
+            "visible_sha256": "5650db8bf787d676b7d11f221224dc218bef2f5dd01e7cc7aa038cec319dfe80"
+          },
+          {
+            "name": "GPS sur frontière",
+            "status": 200,
+            "correct": true,
+            "candidates": 17,
+            "prompt_sha256": "cf8473b3c012efb6786fc98c44d1566891208869d9d4d9b81e032a18c0159d11",
+            "visible_sha256": "5ae5f4a9b077e79003f513a7af09c0993f04902b2a33da5f426eb86fa0d61600"
+          },
+          {
+            "name": "sans critère",
+            "status": 200,
+            "correct": true,
+            "candidates": 11,
+            "prompt_sha256": "1887e35ddf0e209b8625499234e6653a96a9364bfe5573fe8e37257728f857a5",
+            "visible_sha256": "6716ff5024b1c2fd724999fff4927ed14e5a4036eb09de8866b211a75cf1d53c"
+          },
+          {
+            "name": "exclusions cumulatives",
+            "status": 200,
+            "correct": true,
+            "candidates": 20,
+            "prompt_sha256": "02f9780c8c6cc5ec8c1cd7979d375ca01324d42d1251416d2511dbaad6123d7a",
+            "visible_sha256": "71f4617248eb22a3b8cb7879baeac83837b25529025e95ddc8aeb250cb6ec18c"
+          }
+        ]
+      }
+    ],
+    "guards": {
+      "restored": true,
+      "checks": [
+        {
+          "label": "base chaude",
+          "equivalent": true,
+          "omitted": true,
+          "expectedChange": true
+        },
+        {
+          "label": "désactivation derrière le cache",
+          "equivalent": true,
+          "omitted": true,
+          "expectedChange": true
+        },
+        {
+          "label": "retrait d’accès derrière le cache",
+          "equivalent": true,
+          "omitted": true,
+          "expectedChange": true
+        },
+        {
+          "label": "plat invalidé derrière le cache",
+          "equivalent": true,
+          "omitted": true,
+          "expectedChange": true
+        },
+        {
+          "label": "restauration de la copie",
+          "equivalent": true,
+          "omitted": true,
+          "expectedChange": true
+        },
+        {
+          "label": "critères privés simultanés",
+          "equivalent": true,
+          "independent": true
+        }
+      ]
+    }
+  },
+  "local": {
+    "unit_restaurant": 152,
+    "unit_storage": 3,
+    "scenarios": [
+      {
+        "volume": 1000,
+        "fixture": {
+          "publication": {
+            "id": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+            "generation": "1",
+            "compatibility": "outing-e-index-1:menu-v14-d-3:menu-v14-e-2:regional-1"
+          },
+          "volume": 1000,
+          "counts": {
+            "built": 102,
+            "reused": 0,
+            "compressedBytes": 3951090,
+            "expandedBytes": 30787232
+          },
+          "initial_build_ms": 18634.037,
+          "unique_assets": 68,
+          "unique_gzip_bytes": 3047341,
+          "same": {
+            "built": 0,
+            "reused": 102,
+            "compressedBytes": 3951090,
+            "expandedBytes": 30787232,
+            "ms": 29.97739999999976
+          },
+          "changed": {
+            "built": 2,
+            "reused": 100,
+            "compressedBytes": 3950902,
+            "expandedBytes": 30786920,
+            "ms": 613.6247999999978,
+            "experiment": "one changed image in one restaurant, same membership, simulated source witness"
+          },
+          "profile": "storage"
+        },
+        "staging": {
+          "volume": 1000,
+          "publication": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+          "bucket_private": true,
+          "public_download_http": 400,
+          "objects": 68,
+          "uploaded": 17,
+          "reused": 51,
+          "gz_bytes": 3047341,
+          "sql_fixture_bytes": 550907,
+          "upload_ms": 5359.741099999999,
+          "seal_ms": 1738.5260999999991,
+          "at": "2026-12-21T23:18:19.360Z"
+        },
+        "application": {
+          "equivalent": true,
+          "finalGuard": true
+        },
+        "functional": [
+          {
+            "name": "ambiance",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "f354779a07a19b24c279e60bc9d13bfd90db573f756ba58c689942de5b88c4d7",
+                "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "f354779a07a19b24c279e60bc9d13bfd90db573f756ba58c689942de5b88c4d7",
+                "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "ambiance FR",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "59cca41e595cdf48a46389ef63b60279b9a6444401c5954179fa59d6ae6e9426",
+                "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "59cca41e595cdf48a46389ef63b60279b9a6444401c5954179fa59d6ae6e9426",
+                "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "spécialiste",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "24db7150acb0cbb372e55e975405b35b2e01c886d78e44613fea2cb5cb762394",
+                "visible_sha256": "dbdba0d0e8c02028a4e81656a8a0e8259ba7416ddb631044acf035c4ceba684d",
+                "candidates": 10
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "24db7150acb0cbb372e55e975405b35b2e01c886d78e44613fea2cb5cb762394",
+                "visible_sha256": "dbdba0d0e8c02028a4e81656a8a0e8259ba7416ddb631044acf035c4ceba684d",
+                "candidates": 10
+              }
+            ]
+          },
+          {
+            "name": "plat avec références V14",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "830bca8aab6e25eb509de54937b0ca1fb1e77060abf1cfaa9312bbcf85566500",
+                "visible_sha256": "468507470eeae5554d1be3446b821488e83e3fdfb28a6c288d6c9b3cdf494e9c",
+                "candidates": 17
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "830bca8aab6e25eb509de54937b0ca1fb1e77060abf1cfaa9312bbcf85566500",
+                "visible_sha256": "468507470eeae5554d1be3446b821488e83e3fdfb28a6c288d6c9b3cdf494e9c",
+                "candidates": 17
+              }
+            ]
+          },
+          {
+            "name": "pizza FR",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "e00439b34080f74eed321402ecba7bb1008807fe2a1319ec52990eb2f09ee278",
+                "visible_sha256": "a72f606f94c73a9b661d716a3926053ab90436c39138338e58987e942c18da3d",
+                "candidates": 14
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "e00439b34080f74eed321402ecba7bb1008807fe2a1319ec52990eb2f09ee278",
+                "visible_sha256": "a72f606f94c73a9b661d716a3926053ab90436c39138338e58987e942c18da3d",
+                "candidates": 14
+              }
+            ]
+          },
+          {
+            "name": "cuisine et ambiance",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "614b492a85b14242b6992b9efb35a1137e807389bdba3eb63f4b7c4ba35a87ef",
+                "visible_sha256": "69e9a0c5d8129d1dde111368404c8e8aa3bf27fab37d6d30089a483468bf6b6b",
+                "candidates": 3
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "614b492a85b14242b6992b9efb35a1137e807389bdba3eb63f4b7c4ba35a87ef",
+                "visible_sha256": "69e9a0c5d8129d1dde111368404c8e8aa3bf27fab37d6d30089a483468bf6b6b",
+                "candidates": 3
+              }
+            ]
+          },
+          {
+            "name": "plat et ambiance",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "ea580c1aa8ce3146480f75dac8a5baf4baf49d8d4c26b176da39f23c5ec367a0",
+                "visible_sha256": "c05ad05afc47f17487239a87eeb1fa4e1af0661c47772d89300df50e9249a879",
+                "candidates": 4
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "ea580c1aa8ce3146480f75dac8a5baf4baf49d8d4c26b176da39f23c5ec367a0",
+                "visible_sha256": "c05ad05afc47f17487239a87eeb1fa4e1af0661c47772d89300df50e9249a879",
+                "candidates": 4
+              }
+            ]
+          },
+          {
+            "name": "exclusion",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "d9dadc842424f4a85cd2c0f21bdd8fa2f1c0f79a4a67ce242f05acf9c6a56e15",
+                "visible_sha256": "501b6b38c9a7369ad3be759f304f3bc61fd92844ed13fdde71e593a0578a3eb9",
+                "candidates": 13
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "d9dadc842424f4a85cd2c0f21bdd8fa2f1c0f79a4a67ce242f05acf9c6a56e15",
+                "visible_sha256": "501b6b38c9a7369ad3be759f304f3bc61fd92844ed13fdde71e593a0578a3eb9",
+                "candidates": 13
+              }
+            ]
+          },
+          {
+            "name": "sans critère",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "1887e35ddf0e209b8625499234e6653a96a9364bfe5573fe8e37257728f857a5",
+                "visible_sha256": "6716ff5024b1c2fd724999fff4927ed14e5a4036eb09de8866b211a75cf1d53c",
+                "candidates": 11
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "1887e35ddf0e209b8625499234e6653a96a9364bfe5573fe8e37257728f857a5",
+                "visible_sha256": "6716ff5024b1c2fd724999fff4927ed14e5a4036eb09de8866b211a75cf1d53c",
+                "candidates": 11
+              }
+            ]
+          },
+          {
+            "name": "GPS sur frontière",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "0ecbcd6735f363478ffc9ab34f5e283d341587cbc09cba1c747ad2476bce34b8",
+                "visible_sha256": "975575b44046ba3958d56527179a487ac1eeedc276029c8486a0c213e2b6e55b",
+                "candidates": 10
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "0ecbcd6735f363478ffc9ab34f5e283d341587cbc09cba1c747ad2476bce34b8",
+                "visible_sha256": "975575b44046ba3958d56527179a487ac1eeedc276029c8486a0c213e2b6e55b",
+                "candidates": 10
+              }
+            ]
+          },
+          {
+            "name": "GPS découverte",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "bce6b600fe25f22c0d0d3d50441f3b6569c378292337a0ed90fd4451590acbfe",
+                "visible_sha256": "4ee612abda734b2ce56198e5f1f0585ba3b203f77187b2f046e6a806b0b04b1f",
+                "candidates": 11
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "bce6b600fe25f22c0d0d3d50441f3b6569c378292337a0ed90fd4451590acbfe",
+                "visible_sha256": "4ee612abda734b2ce56198e5f1f0585ba3b203f77187b2f046e6a806b0b04b1f",
+                "candidates": 11
+              }
+            ]
+          },
+          {
+            "name": "zone vide",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "7a40f502c0d1aced050993eefdf0e8829ea52af5a13b78635245aa57c3892502",
+                "visible_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "candidates": 0
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "7a40f502c0d1aced050993eefdf0e8829ea52af5a13b78635245aa57c3892502",
+                "visible_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "candidates": 0
+              }
+            ]
+          },
+          {
+            "name": "exclusions cumulatives",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "fef468cba27b85b4784bc5cbf2a86eb2f17f4bf4649e08abe7ea762623ec6838",
+                "visible_sha256": "868af463d72b605018c0eba097907f2d06801ccafd5637e8885f61883f046221",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "fef468cba27b85b4784bc5cbf2a86eb2f17f4bf4649e08abe7ea762623ec6838",
+                "visible_sha256": "868af463d72b605018c0eba097907f2d06801ccafd5637e8885f61883f046221",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "désactivation après chauffe",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "fef468cba27b85b4784bc5cbf2a86eb2f17f4bf4649e08abe7ea762623ec6838",
+                "visible_sha256": "868af463d72b605018c0eba097907f2d06801ccafd5637e8885f61883f046221",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "fef468cba27b85b4784bc5cbf2a86eb2f17f4bf4649e08abe7ea762623ec6838",
+                "visible_sha256": "868af463d72b605018c0eba097907f2d06801ccafd5637e8885f61883f046221",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "retrait d’accès après chauffe",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "fef468cba27b85b4784bc5cbf2a86eb2f17f4bf4649e08abe7ea762623ec6838",
+                "visible_sha256": "868af463d72b605018c0eba097907f2d06801ccafd5637e8885f61883f046221",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "fef468cba27b85b4784bc5cbf2a86eb2f17f4bf4649e08abe7ea762623ec6838",
+                "visible_sha256": "868af463d72b605018c0eba097907f2d06801ccafd5637e8885f61883f046221",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "invalidation explicite après chauffe",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "e678896d7dc8f071f727cca65445e1c69733d479c0914b5c03153dbe1e8f4889",
+                "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "e678896d7dc8f071f727cca65445e1c69733d479c0914b5c03153dbe1e8f4889",
+                "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "restauration confirmée",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "f354779a07a19b24c279e60bc9d13bfd90db573f756ba58c689942de5b88c4d7",
+                "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "f354779a07a19b24c279e60bc9d13bfd90db573f756ba58c689942de5b88c4d7",
+                "visible_sha256": "e15c49b8a30f39c4634f1b6ebb8d6a9d8949d419d8eba21d75db1873f753bd72",
+                "candidates": 20
+              }
+            ]
+          }
+        ],
+        "guards": [
+          {
+            "kind": "objet altéré",
+            "expected": "invalid_fragment_digest",
+            "status": 503,
+            "passed": true
+          },
+          {
+            "kind": "garde indisponible",
+            "expected": "regional_rpc_unavailable",
+            "status": 503,
+            "passed": true
+          },
+          {
+            "kind": "garde finale invalide",
+            "expected": "outingRefreshResults",
+            "status": 503,
+            "passed": true
+          },
+          {
+            "kind": "pin inexistant",
+            "expected": "outingRefreshResults",
+            "status": 503,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "volume": 5000,
+        "fixture": {
+          "publication": {
+            "id": "84022d3c-c3ac-4a42-b1ab-f2b83f7211f8",
+            "generation": "1",
+            "compatibility": "outing-e-index-1:menu-v14-d-3:menu-v14-e-2:regional-1"
+          },
+          "volume": 5000,
+          "counts": {
+            "built": 164,
+            "reused": 0,
+            "compressedBytes": 19380004,
+            "expandedBytes": 153876304
+          },
+          "initial_build_ms": 73405.0497,
+          "unique_assets": 107,
+          "unique_gzip_bytes": 14991888,
+          "same": {
+            "built": 0,
+            "reused": 164,
+            "compressedBytes": 19380004,
+            "expandedBytes": 153876304,
+            "ms": 108.6707000000024
+          },
+          "changed": {
+            "built": 2,
+            "reused": 162,
+            "compressedBytes": 19379810,
+            "expandedBytes": 153875992,
+            "ms": 2351.677899999995,
+            "experiment": "one changed image in one restaurant, same membership, simulated source witness"
+          },
+          "profile": "storage"
+        },
+        "staging": {
+          "volume": 5000,
+          "publication": "84022d3c-c3ac-4a42-b1ab-f2b83f7211f8",
+          "bucket_private": true,
+          "public_download_http": 400,
+          "objects": 107,
+          "uploaded": 32,
+          "reused": 75,
+          "gz_bytes": 14991888,
+          "sql_fixture_bytes": 2730057,
+          "upload_ms": 4701.2618999999995,
+          "seal_ms": 2733.8770000000004,
+          "at": "2026-12-21T23:20:19.568Z"
+        },
+        "application": {
+          "equivalent": true,
+          "finalGuard": true
+        },
+        "functional": [
+          {
+            "name": "ambiance",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "9aefea785e31fa53bdf5075adf0c340f6df4ede62df329660fdf0ab181b48643",
+                "visible_sha256": "0817b1fe356ea15568d287ae1059abbfbd3d0a11ef080583f77be19b051dac8a",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "9aefea785e31fa53bdf5075adf0c340f6df4ede62df329660fdf0ab181b48643",
+                "visible_sha256": "0817b1fe356ea15568d287ae1059abbfbd3d0a11ef080583f77be19b051dac8a",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "ambiance FR",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "617efde74d40d7d778cb3cb163abb38d71ce7341e96f7f7afbe8c88fd1a2c77a",
+                "visible_sha256": "0817b1fe356ea15568d287ae1059abbfbd3d0a11ef080583f77be19b051dac8a",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "617efde74d40d7d778cb3cb163abb38d71ce7341e96f7f7afbe8c88fd1a2c77a",
+                "visible_sha256": "0817b1fe356ea15568d287ae1059abbfbd3d0a11ef080583f77be19b051dac8a",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "spécialiste",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "c73b4d940c9447a14d2ab7a7562baec12e3df8f6ae0b7883789df96a7c0de0d2",
+                "visible_sha256": "37930b1ab4b9fa0f14e855b879dc650b4faaacda83581ca94704d69b96807bd9",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "c73b4d940c9447a14d2ab7a7562baec12e3df8f6ae0b7883789df96a7c0de0d2",
+                "visible_sha256": "37930b1ab4b9fa0f14e855b879dc650b4faaacda83581ca94704d69b96807bd9",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "plat avec références V14",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "4be1c2f1be02ce66c5bcb3a488f76561f38ed5b9b7dbda6df55dde3953a0bbb0",
+                "visible_sha256": "4f63f673853611e6f519f65afffa8d1346d6a645dd404e6617ea527ffe80b32b",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "4be1c2f1be02ce66c5bcb3a488f76561f38ed5b9b7dbda6df55dde3953a0bbb0",
+                "visible_sha256": "4f63f673853611e6f519f65afffa8d1346d6a645dd404e6617ea527ffe80b32b",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "pizza FR",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "8e569bf74c91e5e92161b367ac8ddc49f4b5b61e2dc4d718be41fb6492163b03",
+                "visible_sha256": "e8e48855ad1f12944bc66e1db318f765209f937865ebf2b8721317609cb1e662",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "8e569bf74c91e5e92161b367ac8ddc49f4b5b61e2dc4d718be41fb6492163b03",
+                "visible_sha256": "e8e48855ad1f12944bc66e1db318f765209f937865ebf2b8721317609cb1e662",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "cuisine et ambiance",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "31923d53cdec15a58fea3f60ed4d339a1b242e46fb532b790fcec9e2d9058d43",
+                "visible_sha256": "5650db8bf787d676b7d11f221224dc218bef2f5dd01e7cc7aa038cec319dfe80",
+                "candidates": 15
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "31923d53cdec15a58fea3f60ed4d339a1b242e46fb532b790fcec9e2d9058d43",
+                "visible_sha256": "5650db8bf787d676b7d11f221224dc218bef2f5dd01e7cc7aa038cec319dfe80",
+                "candidates": 15
+              }
+            ]
+          },
+          {
+            "name": "plat et ambiance",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "c4eb2b359a07c071e7f15ec4fcaf41b5104f2cf0c7c8d92968c04add3b0725e9",
+                "visible_sha256": "eb42fa38fef8d41d8099addff826b717ddc5cb2b661da1b7bf12de5f85dd1634",
+                "candidates": 16
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "c4eb2b359a07c071e7f15ec4fcaf41b5104f2cf0c7c8d92968c04add3b0725e9",
+                "visible_sha256": "eb42fa38fef8d41d8099addff826b717ddc5cb2b661da1b7bf12de5f85dd1634",
+                "candidates": 16
+              }
+            ]
+          },
+          {
+            "name": "exclusion",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "4f2473d0e6f4ca2d1216320152c3f65618c9ef6e40885ebc4125d5cfcc4303ff",
+                "visible_sha256": "d85c99c643f5d8dac59291aff338e04dd64d09a586ea025aafb718bb00ddf80e",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "4f2473d0e6f4ca2d1216320152c3f65618c9ef6e40885ebc4125d5cfcc4303ff",
+                "visible_sha256": "d85c99c643f5d8dac59291aff338e04dd64d09a586ea025aafb718bb00ddf80e",
+                "candidates": 20
+              }
+            ]
+          },
+          {
+            "name": "sans critère",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "1887e35ddf0e209b8625499234e6653a96a9364bfe5573fe8e37257728f857a5",
+                "visible_sha256": "6716ff5024b1c2fd724999fff4927ed14e5a4036eb09de8866b211a75cf1d53c",
+                "candidates": 11
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "1887e35ddf0e209b8625499234e6653a96a9364bfe5573fe8e37257728f857a5",
+                "visible_sha256": "6716ff5024b1c2fd724999fff4927ed14e5a4036eb09de8866b211a75cf1d53c",
+                "candidates": 11
+              }
+            ]
+          },
+          {
+            "name": "GPS sur frontière",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "cf8473b3c012efb6786fc98c44d1566891208869d9d4d9b81e032a18c0159d11",
+                "visible_sha256": "5ae5f4a9b077e79003f513a7af09c0993f04902b2a33da5f426eb86fa0d61600",
+                "candidates": 17
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "cf8473b3c012efb6786fc98c44d1566891208869d9d4d9b81e032a18c0159d11",
+                "visible_sha256": "5ae5f4a9b077e79003f513a7af09c0993f04902b2a33da5f426eb86fa0d61600",
+                "candidates": 17
+              }
+            ]
+          },
+          {
+            "name": "GPS découverte",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "a78ac55524a419560be1cc6fce53a809d74503239184f75551d98982dd674932",
+                "visible_sha256": "be0b1a579f6965f9fc1421179c1593799d7c6dcde02fd7dea88be45f400e8fc9",
+                "candidates": 11
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "a78ac55524a419560be1cc6fce53a809d74503239184f75551d98982dd674932",
+                "visible_sha256": "be0b1a579f6965f9fc1421179c1593799d7c6dcde02fd7dea88be45f400e8fc9",
+                "candidates": 11
+              }
+            ]
+          },
+          {
+            "name": "zone vide",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "7a40f502c0d1aced050993eefdf0e8829ea52af5a13b78635245aa57c3892502",
+                "visible_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "candidates": 0
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "7a40f502c0d1aced050993eefdf0e8829ea52af5a13b78635245aa57c3892502",
+                "visible_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "candidates": 0
+              }
+            ]
+          },
+          {
+            "name": "exclusions cumulatives",
+            "match": true,
+            "targetOmitted": true,
+            "digests": [
+              {
+                "backend": "baseline",
+                "status": 200,
+                "prompt_sha256": "02f9780c8c6cc5ec8c1cd7979d375ca01324d42d1251416d2511dbaad6123d7a",
+                "visible_sha256": "71f4617248eb22a3b8cb7879baeac83837b25529025e95ddc8aeb250cb6ec18c",
+                "candidates": 20
+              },
+              {
+                "backend": "storage",
+                "status": 200,
+                "prompt_sha256": "02f9780c8c6cc5ec8c1cd7979d375ca01324d42d1251416d2511dbaad6123d7a",
+                "visible_sha256": "71f4617248eb22a3b8cb7879baeac83837b25529025e95ddc8aeb250cb6ec18c",
+                "candidates": 20
+              }
+            ]
+          }
+        ],
+        "guards": []
+      }
+    ],
+    "publication": {
+      "objects": 68,
+      "scope": "Fichiers gzip locaux vérifiés, métadonnées Storage simulées dans PostgreSQL local",
+      "volume": "1000",
+      "results": {
+        "initialPack": {
+          "release": "fec2569f-166d-41ea-be6b-434293dfd980",
+          "ready": true,
+          "venues": 1000,
+          "built": 102,
+          "reused": 0,
+          "compressedBytes": 3951090,
+          "expandedBytes": 30787232,
+          "uploaded": 68,
+          "ms": 7432.4439999999995
+        },
+        "unchanged": {
+          "release": "c8f7ea6f-a17d-4456-b9ee-209f0ddd34bf",
+          "ready": true,
+          "venues": 1000,
+          "built": 0,
+          "reused": 102,
+          "compressedBytes": 3951090,
+          "expandedBytes": 30787232,
+          "uploaded": 0,
+          "ms": 387.66560000000027
+        },
+        "partial": {
+          "ready": false,
+          "checkpoints": 2
+        },
+        "resumed": {
+          "release": "7203f212-0796-46a1-9a8e-e6ba9772bd41",
+          "ready": true,
+          "venues": 1000,
+          "built": 2,
+          "reused": 100,
+          "compressedBytes": 3950670,
+          "expandedBytes": 30786666,
+          "uploaded": 1,
+          "ms": 646.7870000000003
+        },
+        "firstPublication": {
+          "id": "fec2569f-166d-41ea-be6b-434293dfd980",
+          "at": "2026-12-23T00:00:00+07:00"
+        },
+        "secondPublication": {
+          "id": "c8f7ea6f-a17d-4456-b9ee-209f0ddd34bf",
+          "at": "2026-12-24T00:00:00+07:00"
+        },
+        "rejectedPublication": {
+          "id": "7203f212-0796-46a1-9a8e-e6ba9772bd41",
+          "at": "2026-12-25T00:00:00+07:00"
+        },
+        "sameBilingualRelease": true,
+        "previousPinPreserved": true,
+        "activeRetainedOnMissingObject": true,
+        "failure": {
+          "status": "kept_previous",
+          "reason": "storage_incomplete_at_midnight"
+        }
+      },
+      "elapsed_ms": 8946.1302
+    }
+  },
+  "budget": {
+    "actual_or_reserved_bytes": 106478768,
+    "max_projected_usd": 6.6359808143,
+    "previousUsd": 6.51,
+    "ceilingUsd": 10,
+    "reservedOtherUsd": 0.05
+  }
+}
