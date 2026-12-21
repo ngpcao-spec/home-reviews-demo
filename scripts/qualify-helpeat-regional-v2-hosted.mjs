@@ -81,8 +81,9 @@ async function stage(){
   assert([400,401,403,404].includes(check.status),'public object is readable or did not reject deterministically')
   const upload_ms=performance.now()-opened
   const staged=performance.now()
+  const certificate=path.resolve(caFile).split(path.sep).join('/').replaceAll("'","\\'")
   const conn='host=aws-0-ap-southeast-1.pooler.supabase.com port=5432 dbname=postgres '+
-    'user=helpeat_qualification_loader.'+project+' sslmode=verify-full sslrootcert='+caFile+' connect_timeout=10'
+    'user=helpeat_qualification_loader.'+project+" sslmode=verify-full sslrootcert='"+certificate+"' connect_timeout=10"
   const child=spawn(psql,[conn,'--no-psqlrc','-v','ON_ERROR_STOP=1','-f',path.join(projectDir,'packed.sql')],{
     env:{...process.env,PGPASSWORD:configuration.databasePassword,PGCLIENTENCODING:'UTF8',PGAPPNAME:'Helpeat regional V2 manifest'},
     stdio:['ignore','pipe','pipe'],windowsHide:true})
