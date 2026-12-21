@@ -33,6 +33,7 @@ for (const key of [...new Set([...useBase,...Object.keys(additions)])]) {
     if (name) aliases.set(normalize(name),key)
   }
 }
+export const criterionFeaturesE = [...new Set(aliases.values())]
 const escape = (text:string) => text.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&')
 const featurePattern = new RegExp('\\b(?:'+[...aliases.keys()].sort((a,b)=>b.length-a.length).map(escape).join('|')+')\\b','g')
 const obligatory = /\b(?:bat buoc|nhat dinh|phai|obligatoire(?:ment)?|exigee?s?|imperati[fv]e?|uniquement|seulement|doit|must|only)\b/

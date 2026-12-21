@@ -1,0 +1,2352 @@
+{
+  "date": "2026-12-21",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "reference": {
+    "edge_slug": "restaurant-light-v12-test",
+    "edge_version": 16,
+    "source_commit": "b912fd3e8faf52ee31377d412e72d3ea40a3e4dd",
+    "files": [
+      {
+        "name": "restaurant-light-v12-test/index.ts",
+        "matches": true
+      },
+      {
+        "name": "_shared/restaurant-light-v12-catalogue.ts",
+        "matches": true
+      },
+      {
+        "name": "_shared/restaurant-light-v12-edge.ts",
+        "matches": true
+      },
+      {
+        "name": "_shared/restaurant-light-v12-api.ts",
+        "matches": true
+      },
+      {
+        "name": "_shared/restaurant-light-v12.ts",
+        "matches": true
+      }
+    ],
+    "sql": [
+      {
+        "schema": "private",
+        "name": "helpeat_common_outing_read",
+        "args": "p_language text",
+        "returns": "TABLE(catalogue json, revision bigint, source text)",
+        "volatility": "s",
+        "definer": false,
+        "owner": "postgres",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres}",
+        "digest": "0728739d29c9cadc3333988fcbca0ad1"
+      },
+      {
+        "schema": "private",
+        "name": "helpeat_menu_cleanup_ready",
+        "args": "p_batch uuid",
+        "returns": "TABLE(establishment_id uuid, daily_extra jsonb, outing_menu jsonb)",
+        "volatility": "s",
+        "definer": false,
+        "owner": "postgres",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres}",
+        "digest": "0e1924c356286d814b3a5889cb80aa09"
+      },
+      {
+        "schema": "public",
+        "name": "helpeat_outing_catalog_timed",
+        "args": "p_language text",
+        "returns": "TABLE(catalogue json, revision bigint, source text, sql_ms double precision)",
+        "volatility": "v",
+        "definer": true,
+        "owner": "postgres",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "digest": "fc819bb8e789f04bfe5c30aae79045c4"
+      },
+      {
+        "schema": "public",
+        "name": "helpeat_outing_d_catalog",
+        "args": "p_language text, p_algorithm text",
+        "returns": "TABLE(catalogue json, revision bigint, source text, sql_ms double precision, basis text, observed_at timestamp with time zone, culinary jsonb, evidence jsonb)",
+        "volatility": "s",
+        "definer": true,
+        "owner": "postgres",
+        "settings": [
+          "search_path=\"\"",
+          "default_transaction_isolation=repeatable read"
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "digest": "cb8d56e2a5553ea2ace7daf7561607a7"
+      },
+      {
+        "schema": "public",
+        "name": "helpeat_outing_d_publish",
+        "args": "p_language text, p_basis text, p_observed_at timestamp with time zone, p_culinary jsonb",
+        "returns": "boolean",
+        "volatility": "v",
+        "definer": true,
+        "owner": "postgres",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "digest": "c58ab53ceef39a0d0aab35f2f2d261c1"
+      }
+    ]
+  },
+  "production": {
+    "second_cancellation_context": {
+      "catalogue_bootstrap": 0,
+      "frames": [
+        "function public.helpeat_outing_d_catalog(text,text) line 17"
+      ],
+      "menu_builder": 0,
+      "overlay_stack": 0,
+      "proof_basis_cte": 1,
+      "raw_menu_hash_mentioned": 0,
+      "timestamp": "2026-12-21T08:45:23.570000"
+    },
+    "searches": [
+      {
+        "id": 77,
+        "created_at": "2026-12-21 07:57:43.043744+00",
+        "trace": "c937d65c-32dc-475e-af38-9c6298612ce3",
+        "error": null,
+        "source": "ai",
+        "candidates": "2",
+        "duration_ms": "24562",
+        "sent_to_ai": "true",
+        "catalogue": {
+          "bytes": 13094049,
+          "rpc_ms": 10963.660526,
+          "source": "projected",
+          "sql_ms": 5998.193,
+          "revision": 627,
+          "transfer_ms": 614.9017050000002,
+          "d_publish_ms": 0,
+          "d_publication_hit": true
+        },
+        "stages": {
+          "ai_ms": 10334,
+          "auth_ms": 459,
+          "cache_ms": 1735,
+          "prompt_ms": 2,
+          "preselection_ms": 520,
+          "result_write_ms": 385
+        },
+        "usage": {
+          "input_tokens": 2374,
+          "estimated_usd": 0.00565675,
+          "output_tokens": 538,
+          "reasoning_tokens": 263
+        },
+        "cache_version": "retained-review-ratings-v1:compact_v1:menu-v14-e-2"
+      },
+      {
+        "id": 78,
+        "created_at": "2026-12-21 08:45:26.932842+00",
+        "trace": "29c35bdb-136e-4385-a034-6b15df81e8b3",
+        "error": "outingUnavailable",
+        "source": "error",
+        "candidates": "0",
+        "duration_ms": "32556",
+        "sent_to_ai": "false",
+        "catalogue": null,
+        "stages": {
+          "auth_ms": 338
+        },
+        "usage": {
+          "input_tokens": 0,
+          "estimated_usd": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "cache_version": "retained-review-ratings-v1:compact_v1:menu-v14-e-2"
+      }
+    ],
+    "postgres_cancellations": [
+      {
+        "cleanup_ready": 0,
+        "d_catalog": 1,
+        "error": "canceling statement due to statement timeout",
+        "frames": [],
+        "pid": "247692",
+        "source": "postgres_logs",
+        "sqlstate": "57014",
+        "timestamp": "2026-12-21T08:45:07.975000"
+      },
+      {
+        "cleanup_ready": 1,
+        "d_catalog": 1,
+        "error": "canceling statement due to statement timeout",
+        "frames": [
+          "function public.helpeat_outing_d_catalog(text,text) line 17"
+        ],
+        "pid": "247738",
+        "source": "postgres_logs",
+        "sqlstate": "57014",
+        "timestamp": "2026-12-21T08:45:23.570000"
+      }
+    ],
+    "configuration_read_only": {
+      "checked_at": "2026-12-21 08:52:21.041022+00",
+      "rollout": {
+        "daily_active": true,
+        "outing_active": true
+      },
+      "projection": {
+        "enabled": true,
+        "terms_bytes": 265327,
+        "reconciled_at": "2026-12-21T04:33:00.585691+00:00",
+        "outing_revision": 628,
+        "reports_reconciled_at": "2026-12-21T04:33:00.585691+00:00"
+      },
+      "rows_common": 243,
+      "relevant_pending": 2,
+      "report_errors": 0,
+      "culinary": [
+        {
+          "basis": "cba8111d642a1027aaad578f1befd8a2",
+          "language": "fr",
+          "observed_at": "2026-12-11T08:22:42.935+00:00",
+          "physical_bytes": 441586
+        },
+        {
+          "basis": "98ace744d942103de7b881cc0af93ad6",
+          "language": "vi",
+          "observed_at": "2026-12-21T07:56:44.902643+00:00",
+          "physical_bytes": 908481
+        }
+      ],
+      "protected_cron": [
+        {
+          "id": 37,
+          "digest": "070617921de0ce0586b83929dcf43914",
+          "schedule": "20 20 * * *"
+        },
+        {
+          "id": 53,
+          "digest": "e3996aa2a60869fe298679b430f86e37",
+          "schedule": "2-59/6 * * * *"
+        },
+        {
+          "id": 55,
+          "digest": "e508b58470bc58fa682ded2137697ad8",
+          "schedule": "1-59/2 * * * *"
+        },
+        {
+          "id": 56,
+          "digest": "1a7e2c5a7e373ebeb202a49080814f0d",
+          "schedule": "4-59/6 * * * *"
+        }
+      ],
+      "helpers": [
+        "private.helpeat_common_build_menus",
+        "private.helpeat_common_build_reports",
+        "private.helpeat_common_daily",
+        "private.helpeat_common_daily_revision",
+        "private.helpeat_common_enqueue",
+        "private.helpeat_common_french",
+        "private.helpeat_common_outing",
+        "private.helpeat_common_outing_read",
+        "private.helpeat_common_pending_or_legacy",
+        "private.helpeat_common_pending_outing",
+        "private.helpeat_common_refresh",
+        "private.helpeat_common_set_reader",
+        "private.helpeat_common_terms",
+        "private.helpeat_common_tick",
+        "private.helpeat_common_write_reports",
+        "private.helpeat_menu_cleanup_read",
+        "private.helpeat_menu_cleanup_ready"
+      ]
+    },
+    "verification": {
+      "checked_at": "2026-12-21 09:18:30.437432+00",
+      "protected_cron": [
+        {
+          "id": 37,
+          "digest": "070617921de0ce0586b83929dcf43914",
+          "schedule": "20 20 * * *"
+        },
+        {
+          "id": 53,
+          "digest": "e3996aa2a60869fe298679b430f86e37",
+          "schedule": "2-59/6 * * * *"
+        },
+        {
+          "id": 55,
+          "digest": "e508b58470bc58fa682ded2137697ad8",
+          "schedule": "1-59/2 * * * *"
+        },
+        {
+          "id": 56,
+          "digest": "1a7e2c5a7e373ebeb202a49080814f0d",
+          "schedule": "4-59/6 * * * *"
+        }
+      ],
+      "reset_at": "2026-12-15 01:15:19.434786+00",
+      "new_reader_installed": 0,
+      "protected_same": true
+    }
+  },
+  "archive": {
+    "restaurants": 121,
+    "provider_calls": 0,
+    "cases": [
+      {
+        "wish": "Hai san tuoi",
+        "locale": "vi",
+        "restaurants": [
+          {
+            "id": "49be4d02-26f2-4a17-bc1e-9a3a80ce4cb8",
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "2eb4bac1-b4ac-42f2-86bf-060a47aba5e6",
+            "name": "Nhà hàng hải sản JJ Seafood",
+            "group": "main"
+          },
+          {
+            "id": "08aefe16-1939-4abd-9586-776b9c5759c7",
+            "name": "Luong Son Cang Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "bd4a7172-d2c3-45ef-bafc-68a8a7e7c392",
+            "name": "I Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "53cc8e47-e55e-4436-8c85-74d89dc8768a",
+            "name": "Quán Hải Sản Thanh Sương",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 5,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 262878,
+        "reduction_pct": 68.45,
+        "preselection_ms": [
+          418.477,
+          418.139
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Tom nuong",
+        "locale": "vi",
+        "restaurants": [
+          {
+            "id": "654df65b-3cca-455a-a6fb-1d6693b925f4",
+            "name": "Nhà hàng Green Home",
+            "group": "main"
+          },
+          {
+            "id": "f4c16ef4-f445-41c3-9c42-34cae5e5c2da",
+            "name": "Goen Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "cb9d29f6-2ab4-4b4c-9efb-91d9ca906734",
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "2eb4bac1-b4ac-42f2-86bf-060a47aba5e6",
+            "name": "Nhà hàng hải sản JJ Seafood",
+            "group": "main"
+          },
+          {
+            "id": "08aefe16-1939-4abd-9586-776b9c5759c7",
+            "name": "Luong Son Cang Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "b4b35344-4f6a-4ea9-bef6-0c2c5bc08ed0",
+            "name": "Quán Quê Hương",
+            "group": "main"
+          },
+          {
+            "id": "3535a743-df9e-4522-b7fe-ab702991b066",
+            "name": "Little Corner Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "bd4a7172-d2c3-45ef-bafc-68a8a7e7c392",
+            "name": "I Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "4d72ca5c-b51b-4036-87bf-dde046c57ebe",
+            "name": "Johnny Steak House 1",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 9,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 533054,
+        "reduction_pct": 62.17,
+        "preselection_ms": [
+          470.449,
+          408.566
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Nha hang am cung",
+        "locale": "vi",
+        "restaurants": [
+          {
+            "id": "fb35bb3c-87f4-4cf8-9a36-104a6edea44b",
+            "name": "Barrique Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "adb2c327-30f7-44e0-b8e4-14d4d66a78d8",
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "52e147b6-4640-44ed-8cc6-e1facd07058f",
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "654df65b-3cca-455a-a6fb-1d6693b925f4",
+            "name": "Nhà hàng Green Home",
+            "group": "main"
+          },
+          {
+            "id": "f4c16ef4-f445-41c3-9c42-34cae5e5c2da",
+            "name": "Goen Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "307ca37f-5b35-4f8a-9c8c-8336983ef8d8",
+            "name": "MaXi's",
+            "group": "main"
+          },
+          {
+            "id": "cb9d29f6-2ab4-4b4c-9efb-91d9ca906734",
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "0da3aa47-86bc-468c-930a-e75a3607bac5",
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "c7486731-bb64-435a-b522-9200b6b10a7c",
+            "name": "OPTIMIST Casual Cafe",
+            "group": "main"
+          },
+          {
+            "id": "49be4d02-26f2-4a17-bc1e-9a3a80ce4cb8",
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "ee8ca4de-4be9-4ec6-b48d-3df31a0c55b1",
+            "name": "Nhà hàng Nha Trang xưa",
+            "group": "main"
+          },
+          {
+            "id": "9e2cd8a1-ab25-4ed3-b46b-16a1b4105f55",
+            "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main"
+          },
+          {
+            "id": "74128090-efe5-4b68-87ec-de4246bf2bbb",
+            "name": "TITO restaurant",
+            "group": "main"
+          },
+          {
+            "id": "fd26fcc5-00ae-481c-b4e5-6f2b17ff1593",
+            "name": "K.HOUSE Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "3535a743-df9e-4522-b7fe-ab702991b066",
+            "name": "Little Corner Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "435e4eee-3b21-4573-9e9a-a29874213bca",
+            "name": "Bottega 26",
+            "group": "main"
+          },
+          {
+            "id": "bd4a7172-d2c3-45ef-bafc-68a8a7e7c392",
+            "name": "I Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "285b9128-d649-4b62-8060-92b3be8f149e",
+            "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+            "group": "main"
+          },
+          {
+            "id": "44f3fd41-efd1-4c1b-acdf-8d7a3fac3a96",
+            "name": "A Phát Restaurant",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 19,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 1452609,
+        "reduction_pct": 40.78,
+        "preselection_ms": [
+          1213.999,
+          890.714
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Hải sản tươi, không gian ấm cúng",
+        "locale": "vi",
+        "restaurants": [
+          {
+            "id": "49be4d02-26f2-4a17-bc1e-9a3a80ce4cb8",
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "bd4a7172-d2c3-45ef-bafc-68a8a7e7c392",
+            "name": "I Restaurant",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 2,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 150919,
+        "reduction_pct": 71.06,
+        "preselection_ms": [
+          556.376,
+          530.525
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Hải sản nhưng không ăn tôm",
+        "locale": "vi",
+        "restaurants": [
+          {
+            "id": "49be4d02-26f2-4a17-bc1e-9a3a80ce4cb8",
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "2eb4bac1-b4ac-42f2-86bf-060a47aba5e6",
+            "name": "Nhà hàng hải sản JJ Seafood",
+            "group": "main"
+          },
+          {
+            "id": "08aefe16-1939-4abd-9586-776b9c5759c7",
+            "name": "Luong Son Cang Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "bd4a7172-d2c3-45ef-bafc-68a8a7e7c392",
+            "name": "I Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "53cc8e47-e55e-4436-8c85-74d89dc8768a",
+            "name": "Quán Hải Sản Thanh Sương",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 5,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 262878,
+        "reduction_pct": 68.45,
+        "preselection_ms": [
+          521.022,
+          523.309
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Không muốn nhạc sống",
+        "locale": "vi",
+        "restaurants": [],
+        "candidate_count": 0,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 2,
+        "reduction_pct": 74.57,
+        "preselection_ms": [
+          642.461,
+          197.762
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Không cần máy lạnh",
+        "locale": "vi",
+        "restaurants": [
+          {
+            "id": "2f2ed9e3-e6ef-4417-827a-4b07052a6c4d",
+            "name": "Bún Riêu Cô Hai",
+            "group": "main"
+          },
+          {
+            "id": "97d54215-a8a5-47a3-b3e4-3a7dfd24146f",
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "main"
+          },
+          {
+            "id": "fb35bb3c-87f4-4cf8-9a36-104a6edea44b",
+            "name": "Barrique Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "52e147b6-4640-44ed-8cc6-e1facd07058f",
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "f4c16ef4-f445-41c3-9c42-34cae5e5c2da",
+            "name": "Goen Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "307ca37f-5b35-4f8a-9c8c-8336983ef8d8",
+            "name": "MaXi's",
+            "group": "main"
+          },
+          {
+            "id": "79141498-9ff5-4d2f-af60-c66446566346",
+            "name": "NHÀ HÀNG CẢM ĐỘNG",
+            "group": "main"
+          },
+          {
+            "id": "0da3aa47-86bc-468c-930a-e75a3607bac5",
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "alternative"
+          },
+          {
+            "id": "64f603af-0b45-4e0a-8fc3-e500dc4b6cdd",
+            "name": "Bếp Nhà Thu",
+            "group": "alternative"
+          },
+          {
+            "id": "c1e80f26-e7dc-416e-876c-82a79dd1e607",
+            "name": "Norden Steakhouse",
+            "group": "alternative"
+          },
+          {
+            "id": "49be4d02-26f2-4a17-bc1e-9a3a80ce4cb8",
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "alternative"
+          }
+        ],
+        "candidate_count": 11,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 521685,
+        "reduction_pct": 62.43,
+        "preselection_ms": [
+          566.762,
+          302.487
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Pizza",
+        "locale": "vi",
+        "restaurants": [
+          {
+            "id": "64f603af-0b45-4e0a-8fc3-e500dc4b6cdd",
+            "name": "Bếp Nhà Thu",
+            "group": "main"
+          },
+          {
+            "id": "45a8894d-2272-41a0-9648-95c82c3dce41",
+            "name": "The Home Pizza Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "307ca37f-5b35-4f8a-9c8c-8336983ef8d8",
+            "name": "MaXi's",
+            "group": "main"
+          },
+          {
+            "id": "aee65555-5e86-4ece-aa17-b1bfc8f58ca0",
+            "name": "K.HOUSE Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "435e4eee-3b21-4573-9e9a-a29874213bca",
+            "name": "Bottega 26",
+            "group": "main"
+          },
+          {
+            "id": "4d72ca5c-b51b-4036-87bf-dde046c57ebe",
+            "name": "Johnny Steak House 1",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 6,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 339541,
+        "reduction_pct": 66.67,
+        "preselection_ms": [
+          242.791,
+          243.418
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "",
+        "locale": "vi",
+        "restaurants": [
+          {
+            "id": "2f2ed9e3-e6ef-4417-827a-4b07052a6c4d",
+            "name": "Bún Riêu Cô Hai",
+            "group": "main"
+          },
+          {
+            "id": "97d54215-a8a5-47a3-b3e4-3a7dfd24146f",
+            "name": "HỦ TIẾU CHÂU LINH",
+            "group": "main"
+          },
+          {
+            "id": "fb35bb3c-87f4-4cf8-9a36-104a6edea44b",
+            "name": "Barrique Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "52e147b6-4640-44ed-8cc6-e1facd07058f",
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "f4c16ef4-f445-41c3-9c42-34cae5e5c2da",
+            "name": "Goen Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "307ca37f-5b35-4f8a-9c8c-8336983ef8d8",
+            "name": "MaXi's",
+            "group": "main"
+          },
+          {
+            "id": "79141498-9ff5-4d2f-af60-c66446566346",
+            "name": "NHÀ HÀNG CẢM ĐỘNG",
+            "group": "main"
+          },
+          {
+            "id": "0da3aa47-86bc-468c-930a-e75a3607bac5",
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "alternative"
+          },
+          {
+            "id": "64f603af-0b45-4e0a-8fc3-e500dc4b6cdd",
+            "name": "Bếp Nhà Thu",
+            "group": "alternative"
+          },
+          {
+            "id": "c1e80f26-e7dc-416e-876c-82a79dd1e607",
+            "name": "Norden Steakhouse",
+            "group": "alternative"
+          },
+          {
+            "id": "49be4d02-26f2-4a17-bc1e-9a3a80ce4cb8",
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "alternative"
+          }
+        ],
+        "candidate_count": 11,
+        "old_bytes": 4298906,
+        "index_bytes": 1093322,
+        "details_bytes": 521685,
+        "reduction_pct": 62.43,
+        "preselection_ms": [
+          572.369,
+          298.993
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Restaurant chaleureux",
+        "locale": "fr",
+        "restaurants": [
+          {
+            "id": "fb35bb3c-87f4-4cf8-9a36-104a6edea44b",
+            "name": "Barrique Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "adb2c327-30f7-44e0-b8e4-14d4d66a78d8",
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "52e147b6-4640-44ed-8cc6-e1facd07058f",
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "654df65b-3cca-455a-a6fb-1d6693b925f4",
+            "name": "Nhà hàng Green Home",
+            "group": "main"
+          },
+          {
+            "id": "f4c16ef4-f445-41c3-9c42-34cae5e5c2da",
+            "name": "Goen Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "307ca37f-5b35-4f8a-9c8c-8336983ef8d8",
+            "name": "MaXi's",
+            "group": "main"
+          },
+          {
+            "id": "cb9d29f6-2ab4-4b4c-9efb-91d9ca906734",
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "0da3aa47-86bc-468c-930a-e75a3607bac5",
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "c7486731-bb64-435a-b522-9200b6b10a7c",
+            "name": "OPTIMIST Casual Cafe",
+            "group": "main"
+          },
+          {
+            "id": "49be4d02-26f2-4a17-bc1e-9a3a80ce4cb8",
+            "name": "Mai Hương Restaurant - Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "ee8ca4de-4be9-4ec6-b48d-3df31a0c55b1",
+            "name": "Nhà hàng Nha Trang xưa",
+            "group": "main"
+          },
+          {
+            "id": "9e2cd8a1-ab25-4ed3-b46b-16a1b4105f55",
+            "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main"
+          },
+          {
+            "id": "74128090-efe5-4b68-87ec-de4246bf2bbb",
+            "name": "TITO restaurant",
+            "group": "main"
+          },
+          {
+            "id": "fd26fcc5-00ae-481c-b4e5-6f2b17ff1593",
+            "name": "K.HOUSE Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "3535a743-df9e-4522-b7fe-ab702991b066",
+            "name": "Little Corner Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "435e4eee-3b21-4573-9e9a-a29874213bca",
+            "name": "Bottega 26",
+            "group": "main"
+          },
+          {
+            "id": "bd4a7172-d2c3-45ef-bafc-68a8a7e7c392",
+            "name": "I Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "285b9128-d649-4b62-8060-92b3be8f149e",
+            "name": "Smoky Pit_Meat Restaurant Texas BBQ",
+            "group": "main"
+          },
+          {
+            "id": "44f3fd41-efd1-4c1b-acdf-8d7a3fac3a96",
+            "name": "A Phát Restaurant",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 19,
+        "old_bytes": 4298906,
+        "index_bytes": 1093301,
+        "details_bytes": 1452609,
+        "reduction_pct": 40.78,
+        "preselection_ms": [
+          530.315,
+          366.588
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Restaurant calme, terrasse si possible",
+        "locale": "fr",
+        "restaurants": [
+          {
+            "id": "52e147b6-4640-44ed-8cc6-e1facd07058f",
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "307ca37f-5b35-4f8a-9c8c-8336983ef8d8",
+            "name": "MaXi's",
+            "group": "main"
+          },
+          {
+            "id": "cb9d29f6-2ab4-4b4c-9efb-91d9ca906734",
+            "name": "Tiệm Phở Khói - Steamy Pho Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "9e2cd8a1-ab25-4ed3-b46b-16a1b4105f55",
+            "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main"
+          },
+          {
+            "id": "3535a743-df9e-4522-b7fe-ab702991b066",
+            "name": "Little Corner Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "bd4a7172-d2c3-45ef-bafc-68a8a7e7c392",
+            "name": "I Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "fb35bb3c-87f4-4cf8-9a36-104a6edea44b",
+            "name": "Barrique Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "654df65b-3cca-455a-a6fb-1d6693b925f4",
+            "name": "Nhà hàng Green Home",
+            "group": "main"
+          },
+          {
+            "id": "d6bbf461-9229-4756-ac8b-a9ea053c848d",
+            "name": "Pinsa De Roma",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 9,
+        "old_bytes": 4298906,
+        "index_bytes": 1093301,
+        "details_bytes": 633272,
+        "reduction_pct": 59.84,
+        "preselection_ms": [
+          635.934,
+          288.232
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      },
+      {
+        "wish": "Salle privée obligatoire",
+        "locale": "fr",
+        "restaurants": [
+          {
+            "id": "adb2c327-30f7-44e0-b8e4-14d4d66a78d8",
+            "name": "Shabu Ssam BBQ Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "52e147b6-4640-44ed-8cc6-e1facd07058f",
+            "name": "Kerala Palace Authentic Indian Restaurant",
+            "group": "main"
+          },
+          {
+            "id": "654df65b-3cca-455a-a6fb-1d6693b925f4",
+            "name": "Nhà hàng Green Home",
+            "group": "main"
+          },
+          {
+            "id": "307ca37f-5b35-4f8a-9c8c-8336983ef8d8",
+            "name": "MaXi's",
+            "group": "main"
+          },
+          {
+            "id": "0da3aa47-86bc-468c-930a-e75a3607bac5",
+            "name": "Stockholm Bistro & Co-working | Coworking Space in Nha Trang",
+            "group": "main"
+          },
+          {
+            "id": "c1e80f26-e7dc-416e-876c-82a79dd1e607",
+            "name": "Norden Steakhouse",
+            "group": "main"
+          },
+          {
+            "id": "ee8ca4de-4be9-4ec6-b48d-3df31a0c55b1",
+            "name": "Nhà hàng Nha Trang xưa",
+            "group": "main"
+          },
+          {
+            "id": "9e2cd8a1-ab25-4ed3-b46b-16a1b4105f55",
+            "name": "Mắm Restaurant - Hidden Vietnamese Flavors",
+            "group": "main"
+          },
+          {
+            "id": "435e4eee-3b21-4573-9e9a-a29874213bca",
+            "name": "Bottega 26",
+            "group": "main"
+          }
+        ],
+        "candidate_count": 9,
+        "old_bytes": 4298906,
+        "index_bytes": 1093301,
+        "details_bytes": 714240,
+        "reduction_pct": 57.95,
+        "preselection_ms": [
+          610.643,
+          366.629
+        ],
+        "same_provider_request": true,
+        "same_visible_response": true,
+        "same_cache_identity": true
+      }
+    ]
+  },
+  "native_121": {
+    "postgres": "17.12",
+    "archived_restaurants": 121,
+    "measurement_restaurants": 121,
+    "menu_publications": 103,
+    "proof_rows": 2651,
+    "provider_calls": 0,
+    "storage": {
+      "publication_bytes": 991232,
+      "venue_bytes": 3964928
+    },
+    "measures": [
+      {
+        "wish": "Hai san tuoi",
+        "locale": "vi",
+        "candidates": 5,
+        "old_sql_ms": 95.841,
+        "index_sql_ms": 27.186,
+        "details_sql_ms": 34.287,
+        "new_sql_ms": 59.757000000000005,
+        "old_bytes": 4369230,
+        "new_bytes": 1451299,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 95.841,
+            "index_sql_ms": 23.962,
+            "details_sql_ms": 31.808,
+            "new_sql_ms": 55.769999999999996,
+            "old_bytes": 4369230,
+            "new_bytes": 1451299
+          },
+          {
+            "old_sql_ms": 107.1,
+            "index_sql_ms": 27.186,
+            "details_sql_ms": 30.273,
+            "new_sql_ms": 57.459,
+            "old_bytes": 4369229,
+            "new_bytes": 1451299
+          },
+          {
+            "old_sql_ms": 107.229,
+            "index_sql_ms": 25.154,
+            "details_sql_ms": 34.603,
+            "new_sql_ms": 59.757000000000005,
+            "old_bytes": 4369231,
+            "new_bytes": 1451299
+          },
+          {
+            "old_sql_ms": 91.244,
+            "index_sql_ms": 31.093,
+            "details_sql_ms": 37.712,
+            "new_sql_ms": 68.805,
+            "old_bytes": 4369230,
+            "new_bytes": 1451299
+          },
+          {
+            "old_sql_ms": 93.408,
+            "index_sql_ms": 29.364,
+            "details_sql_ms": 34.287,
+            "new_sql_ms": 63.650999999999996,
+            "old_bytes": 4369230,
+            "new_bytes": 1451299
+          }
+        ]
+      },
+      {
+        "wish": "Tom nuong",
+        "locale": "vi",
+        "candidates": 9,
+        "old_sql_ms": 102.113,
+        "index_sql_ms": 26.151,
+        "details_sql_ms": 38.137,
+        "new_sql_ms": 63.524,
+        "old_bytes": 4369231,
+        "new_bytes": 1733427,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 104.985,
+            "index_sql_ms": 25.503,
+            "details_sql_ms": 38.021,
+            "new_sql_ms": 63.524,
+            "old_bytes": 4369231,
+            "new_bytes": 1733427
+          },
+          {
+            "old_sql_ms": 102.113,
+            "index_sql_ms": 26.51,
+            "details_sql_ms": 38.137,
+            "new_sql_ms": 64.647,
+            "old_bytes": 4369231,
+            "new_bytes": 1733427
+          },
+          {
+            "old_sql_ms": 99.89,
+            "index_sql_ms": 26.151,
+            "details_sql_ms": 34.026,
+            "new_sql_ms": 60.17700000000001,
+            "old_bytes": 4369229,
+            "new_bytes": 1733427
+          },
+          {
+            "old_sql_ms": 108.98299999999999,
+            "index_sql_ms": 36.048,
+            "details_sql_ms": 40.519,
+            "new_sql_ms": 76.56700000000001,
+            "old_bytes": 4369242,
+            "new_bytes": 1733427
+          },
+          {
+            "old_sql_ms": 101.839,
+            "index_sql_ms": 22.373,
+            "details_sql_ms": 38.276,
+            "new_sql_ms": 60.649,
+            "old_bytes": 4369231,
+            "new_bytes": 1733427
+          }
+        ]
+      },
+      {
+        "wish": "Nha hang am cung",
+        "locale": "vi",
+        "candidates": 19,
+        "old_sql_ms": 109.742,
+        "index_sql_ms": 28.391,
+        "details_sql_ms": 63.23,
+        "new_sql_ms": 91.734,
+        "old_bytes": 4369231,
+        "new_bytes": 2699612,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 96.636,
+            "index_sql_ms": 26.569,
+            "details_sql_ms": 60.756,
+            "new_sql_ms": 87.325,
+            "old_bytes": 4369230,
+            "new_bytes": 2699612
+          },
+          {
+            "old_sql_ms": 109.742,
+            "index_sql_ms": 28.951,
+            "details_sql_ms": 63.23,
+            "new_sql_ms": 92.181,
+            "old_bytes": 4369231,
+            "new_bytes": 2699612
+          },
+          {
+            "old_sql_ms": 111.917,
+            "index_sql_ms": 28.391,
+            "details_sql_ms": 53.419,
+            "new_sql_ms": 81.81,
+            "old_bytes": 4369231,
+            "new_bytes": 2699612
+          },
+          {
+            "old_sql_ms": 124.36999999999999,
+            "index_sql_ms": 25.27,
+            "details_sql_ms": 66.464,
+            "new_sql_ms": 91.734,
+            "old_bytes": 4369241,
+            "new_bytes": 2699612
+          },
+          {
+            "old_sql_ms": 98.72,
+            "index_sql_ms": 38.78,
+            "details_sql_ms": 73.674,
+            "new_sql_ms": 112.45400000000001,
+            "old_bytes": 4369229,
+            "new_bytes": 2699612
+          }
+        ]
+      },
+      {
+        "wish": "Hải sản tươi, không gian ấm cúng",
+        "locale": "vi",
+        "candidates": 2,
+        "old_sql_ms": 114.32100000000001,
+        "index_sql_ms": 27.681,
+        "details_sql_ms": 32.617,
+        "new_sql_ms": 61,
+        "old_bytes": 4369241,
+        "new_bytes": 1335085,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 130.89600000000002,
+            "index_sql_ms": 27.681,
+            "details_sql_ms": 36.251,
+            "new_sql_ms": 63.932,
+            "old_bytes": 4369242,
+            "new_bytes": 1335085
+          },
+          {
+            "old_sql_ms": 102.851,
+            "index_sql_ms": 23.052,
+            "details_sql_ms": 31.958,
+            "new_sql_ms": 55.01,
+            "old_bytes": 4369231,
+            "new_bytes": 1335085
+          },
+          {
+            "old_sql_ms": 114.32100000000001,
+            "index_sql_ms": 27.691,
+            "details_sql_ms": 35.527,
+            "new_sql_ms": 63.218,
+            "old_bytes": 4369241,
+            "new_bytes": 1335085
+          },
+          {
+            "old_sql_ms": 124.24799999999999,
+            "index_sql_ms": 25.787,
+            "details_sql_ms": 32.617,
+            "new_sql_ms": 58.403999999999996,
+            "old_bytes": 4369242,
+            "new_bytes": 1335085
+          },
+          {
+            "old_sql_ms": 96.99000000000001,
+            "index_sql_ms": 29.156,
+            "details_sql_ms": 31.844,
+            "new_sql_ms": 61,
+            "old_bytes": 4369241,
+            "new_bytes": 1335085
+          }
+        ]
+      },
+      {
+        "wish": "Hải sản nhưng không ăn tôm",
+        "locale": "vi",
+        "candidates": 5,
+        "old_sql_ms": 121.86800000000001,
+        "index_sql_ms": 32.289,
+        "details_sql_ms": 41.377,
+        "new_sql_ms": 72.366,
+        "old_bytes": 4369242,
+        "new_bytes": 1451299,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 105.595,
+            "index_sql_ms": 28.754,
+            "details_sql_ms": 39.943,
+            "new_sql_ms": 68.697,
+            "old_bytes": 4369231,
+            "new_bytes": 1451299
+          },
+          {
+            "old_sql_ms": 121.86800000000001,
+            "index_sql_ms": 32.289,
+            "details_sql_ms": 40.077,
+            "new_sql_ms": 72.366,
+            "old_bytes": 4369242,
+            "new_bytes": 1451299
+          },
+          {
+            "old_sql_ms": 169.05700000000002,
+            "index_sql_ms": 35.805,
+            "details_sql_ms": 42.915,
+            "new_sql_ms": 78.72,
+            "old_bytes": 4369242,
+            "new_bytes": 1451299
+          },
+          {
+            "old_sql_ms": 129.24099999999999,
+            "index_sql_ms": 30.926,
+            "details_sql_ms": 41.377,
+            "new_sql_ms": 72.303,
+            "old_bytes": 4369242,
+            "new_bytes": 1451299
+          },
+          {
+            "old_sql_ms": 121.218,
+            "index_sql_ms": 36.409,
+            "details_sql_ms": 43.625,
+            "new_sql_ms": 80.03399999999999,
+            "old_bytes": 4369230,
+            "new_bytes": 1451299
+          }
+        ]
+      },
+      {
+        "wish": "Không muốn nhạc sống",
+        "locale": "vi",
+        "candidates": 0,
+        "old_sql_ms": 124.767,
+        "index_sql_ms": 32.224,
+        "details_sql_ms": 0,
+        "new_sql_ms": 32.224,
+        "old_bytes": 4369231,
+        "new_bytes": 1177007,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 124.767,
+            "index_sql_ms": 32.224,
+            "details_sql_ms": 0,
+            "new_sql_ms": 32.224,
+            "old_bytes": 4369231,
+            "new_bytes": 1177007
+          },
+          {
+            "old_sql_ms": 135.597,
+            "index_sql_ms": 32.881,
+            "details_sql_ms": 0,
+            "new_sql_ms": 32.881,
+            "old_bytes": 4369231,
+            "new_bytes": 1177007
+          },
+          {
+            "old_sql_ms": 120.717,
+            "index_sql_ms": 31.749,
+            "details_sql_ms": 0,
+            "new_sql_ms": 31.749,
+            "old_bytes": 4369231,
+            "new_bytes": 1177007
+          },
+          {
+            "old_sql_ms": 111.468,
+            "index_sql_ms": 32.224,
+            "details_sql_ms": 0,
+            "new_sql_ms": 32.224,
+            "old_bytes": 4369231,
+            "new_bytes": 1177007
+          },
+          {
+            "old_sql_ms": 150.724,
+            "index_sql_ms": 31.258,
+            "details_sql_ms": 0,
+            "new_sql_ms": 31.258,
+            "old_bytes": 4369231,
+            "new_bytes": 1177007
+          }
+        ]
+      },
+      {
+        "wish": "Không cần máy lạnh",
+        "locale": "vi",
+        "candidates": 11,
+        "old_sql_ms": 140.58599999999998,
+        "index_sql_ms": 31.223,
+        "details_sql_ms": 50.977,
+        "new_sql_ms": 81.39,
+        "old_bytes": 4369231,
+        "new_bytes": 1724613,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 127.37499999999999,
+            "index_sql_ms": 31.223,
+            "details_sql_ms": 46.51,
+            "new_sql_ms": 77.733,
+            "old_bytes": 4369242,
+            "new_bytes": 1724613
+          },
+          {
+            "old_sql_ms": 148.641,
+            "index_sql_ms": 34.802,
+            "details_sql_ms": 63.736,
+            "new_sql_ms": 98.538,
+            "old_bytes": 4369231,
+            "new_bytes": 1724613
+          },
+          {
+            "old_sql_ms": 130.841,
+            "index_sql_ms": 34.304,
+            "details_sql_ms": 55.363,
+            "new_sql_ms": 89.667,
+            "old_bytes": 4369231,
+            "new_bytes": 1724613
+          },
+          {
+            "old_sql_ms": 140.58599999999998,
+            "index_sql_ms": 29.691,
+            "details_sql_ms": 46.368,
+            "new_sql_ms": 76.059,
+            "old_bytes": 4369242,
+            "new_bytes": 1724613
+          },
+          {
+            "old_sql_ms": 146.676,
+            "index_sql_ms": 30.413,
+            "details_sql_ms": 50.977,
+            "new_sql_ms": 81.39,
+            "old_bytes": 4369231,
+            "new_bytes": 1724613
+          }
+        ]
+      },
+      {
+        "wish": "Pizza",
+        "locale": "vi",
+        "candidates": 6,
+        "old_sql_ms": 137.09199999999998,
+        "index_sql_ms": 35.325,
+        "details_sql_ms": 48.609,
+        "new_sql_ms": 83.351,
+        "old_bytes": 4369231,
+        "new_bytes": 1531755,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 123.86,
+            "index_sql_ms": 35.692,
+            "details_sql_ms": 44.936,
+            "new_sql_ms": 80.628,
+            "old_bytes": 4369230,
+            "new_bytes": 1531755
+          },
+          {
+            "old_sql_ms": 136.716,
+            "index_sql_ms": 35.325,
+            "details_sql_ms": 55.995,
+            "new_sql_ms": 91.32,
+            "old_bytes": 4369230,
+            "new_bytes": 1531755
+          },
+          {
+            "old_sql_ms": 147.875,
+            "index_sql_ms": 34.742,
+            "details_sql_ms": 48.609,
+            "new_sql_ms": 83.351,
+            "old_bytes": 4369231,
+            "new_bytes": 1531755
+          },
+          {
+            "old_sql_ms": 137.09199999999998,
+            "index_sql_ms": 34.378,
+            "details_sql_ms": 47.918,
+            "new_sql_ms": 82.29599999999999,
+            "old_bytes": 4369242,
+            "new_bytes": 1531755
+          },
+          {
+            "old_sql_ms": 143.05499999999998,
+            "index_sql_ms": 46.857,
+            "details_sql_ms": 50.702,
+            "new_sql_ms": 97.559,
+            "old_bytes": 4369242,
+            "new_bytes": 1531755
+          }
+        ]
+      },
+      {
+        "wish": "",
+        "locale": "vi",
+        "candidates": 11,
+        "old_sql_ms": 139.284,
+        "index_sql_ms": 35.509,
+        "details_sql_ms": 51.997,
+        "new_sql_ms": 86.203,
+        "old_bytes": 4369231,
+        "new_bytes": 1724613,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 137.231,
+            "index_sql_ms": 35.6,
+            "details_sql_ms": 55.674,
+            "new_sql_ms": 91.274,
+            "old_bytes": 4369231,
+            "new_bytes": 1724613
+          },
+          {
+            "old_sql_ms": 139.284,
+            "index_sql_ms": 34.962,
+            "details_sql_ms": 54.954,
+            "new_sql_ms": 89.916,
+            "old_bytes": 4369231,
+            "new_bytes": 1724613
+          },
+          {
+            "old_sql_ms": 141.607,
+            "index_sql_ms": 33.704,
+            "details_sql_ms": 51.997,
+            "new_sql_ms": 85.701,
+            "old_bytes": 4369231,
+            "new_bytes": 1724613
+          },
+          {
+            "old_sql_ms": 139.849,
+            "index_sql_ms": 36.618,
+            "details_sql_ms": 48.715,
+            "new_sql_ms": 85.333,
+            "old_bytes": 4369231,
+            "new_bytes": 1724613
+          },
+          {
+            "old_sql_ms": 139.273,
+            "index_sql_ms": 35.509,
+            "details_sql_ms": 50.694,
+            "new_sql_ms": 86.203,
+            "old_bytes": 4369231,
+            "new_bytes": 1724613
+          }
+        ]
+      },
+      {
+        "wish": "Restaurant chaleureux",
+        "locale": "fr",
+        "candidates": 19,
+        "old_sql_ms": 132.827,
+        "index_sql_ms": 44.298,
+        "details_sql_ms": 99.949,
+        "new_sql_ms": 144.247,
+        "old_bytes": 4369231,
+        "new_bytes": 2699591,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 122.324,
+            "index_sql_ms": 44.298,
+            "details_sql_ms": 99.949,
+            "new_sql_ms": 144.247,
+            "old_bytes": 4369231,
+            "new_bytes": 2699591
+          },
+          {
+            "old_sql_ms": 130.98000000000002,
+            "index_sql_ms": 36.841,
+            "details_sql_ms": 71,
+            "new_sql_ms": 107.84100000000001,
+            "old_bytes": 4369242,
+            "new_bytes": 2699591
+          },
+          {
+            "old_sql_ms": 132.827,
+            "index_sql_ms": 34.207,
+            "details_sql_ms": 74.471,
+            "new_sql_ms": 108.678,
+            "old_bytes": 4369230,
+            "new_bytes": 2699591
+          },
+          {
+            "old_sql_ms": 260.75100000000003,
+            "index_sql_ms": 89.127,
+            "details_sql_ms": 154.868,
+            "new_sql_ms": 243.995,
+            "old_bytes": 4369242,
+            "new_bytes": 2699592
+          },
+          {
+            "old_sql_ms": 298.759,
+            "index_sql_ms": 77.846,
+            "details_sql_ms": 148.203,
+            "new_sql_ms": 226.049,
+            "old_bytes": 4369231,
+            "new_bytes": 2699592
+          }
+        ]
+      },
+      {
+        "wish": "Restaurant calme, terrasse si possible",
+        "locale": "fr",
+        "candidates": 9,
+        "old_sql_ms": 268.269,
+        "index_sql_ms": 64.097,
+        "details_sql_ms": 121.185,
+        "new_sql_ms": 186.61,
+        "old_bytes": 4369231,
+        "new_bytes": 1840112,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 275.07300000000004,
+            "index_sql_ms": 64.097,
+            "details_sql_ms": 122.513,
+            "new_sql_ms": 186.61,
+            "old_bytes": 4369242,
+            "new_bytes": 1840112
+          },
+          {
+            "old_sql_ms": 267.396,
+            "index_sql_ms": 58.444,
+            "details_sql_ms": 107.062,
+            "new_sql_ms": 165.506,
+            "old_bytes": 4369231,
+            "new_bytes": 1840112
+          },
+          {
+            "old_sql_ms": 235.528,
+            "index_sql_ms": 94.759,
+            "details_sql_ms": 107.552,
+            "new_sql_ms": 202.311,
+            "old_bytes": 4369231,
+            "new_bytes": 1840112
+          },
+          {
+            "old_sql_ms": 268.269,
+            "index_sql_ms": 58.416,
+            "details_sql_ms": 126.94,
+            "new_sql_ms": 185.356,
+            "old_bytes": 4369231,
+            "new_bytes": 1840112
+          },
+          {
+            "old_sql_ms": 280.67900000000003,
+            "index_sql_ms": 74.959,
+            "details_sql_ms": 121.185,
+            "new_sql_ms": 196.144,
+            "old_bytes": 4369242,
+            "new_bytes": 1840112
+          }
+        ]
+      },
+      {
+        "wish": "Salle privée obligatoire",
+        "locale": "fr",
+        "candidates": 9,
+        "old_sql_ms": 221.946,
+        "index_sql_ms": 48.191,
+        "details_sql_ms": 91.046,
+        "new_sql_ms": 139.23700000000002,
+        "old_bytes": 4369231,
+        "new_bytes": 1926418,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 267.051,
+            "index_sql_ms": 56.566,
+            "details_sql_ms": 91.494,
+            "new_sql_ms": 148.06,
+            "old_bytes": 4369231,
+            "new_bytes": 1926418
+          },
+          {
+            "old_sql_ms": 261.164,
+            "index_sql_ms": 57.472,
+            "details_sql_ms": 92.003,
+            "new_sql_ms": 149.475,
+            "old_bytes": 4369231,
+            "new_bytes": 1926418
+          },
+          {
+            "old_sql_ms": 199.02100000000002,
+            "index_sql_ms": 48.191,
+            "details_sql_ms": 91.046,
+            "new_sql_ms": 139.23700000000002,
+            "old_bytes": 4369242,
+            "new_bytes": 1926418
+          },
+          {
+            "old_sql_ms": 221.946,
+            "index_sql_ms": 46.798,
+            "details_sql_ms": 67.496,
+            "new_sql_ms": 114.294,
+            "old_bytes": 4369231,
+            "new_bytes": 1926418
+          },
+          {
+            "old_sql_ms": 145.456,
+            "index_sql_ms": 31.157,
+            "details_sql_ms": 53.41,
+            "new_sql_ms": 84.567,
+            "old_bytes": 4369230,
+            "new_bytes": 1926418
+          }
+        ]
+      }
+    ]
+  },
+  "native_242": {
+    "postgres": "17.12",
+    "archived_restaurants": 121,
+    "measurement_restaurants": 242,
+    "menu_publications": 206,
+    "proof_rows": 5302,
+    "provider_calls": 0,
+    "storage": {
+      "publication_bytes": 1777664,
+      "venue_bytes": 7823360
+    },
+    "measures": [
+      {
+        "wish": "Hai san tuoi",
+        "locale": "vi",
+        "candidates": 5,
+        "old_sql_ms": 277.76099999999997,
+        "index_sql_ms": 42.801,
+        "details_sql_ms": 55.427,
+        "new_sql_ms": 100.99799999999999,
+        "old_bytes": 8619216,
+        "new_bytes": 2499411,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 286.87,
+            "index_sql_ms": 42.125,
+            "details_sql_ms": 67.439,
+            "new_sql_ms": 109.564,
+            "old_bytes": 8619214,
+            "new_bytes": 2499411
+          },
+          {
+            "old_sql_ms": 297.548,
+            "index_sql_ms": 45.571,
+            "details_sql_ms": 55.427,
+            "new_sql_ms": 100.99799999999999,
+            "old_bytes": 8619216,
+            "new_bytes": 2499411
+          },
+          {
+            "old_sql_ms": 277.76099999999997,
+            "index_sql_ms": 49.341,
+            "details_sql_ms": 51.385,
+            "new_sql_ms": 100.726,
+            "old_bytes": 8619227,
+            "new_bytes": 2499411
+          },
+          {
+            "old_sql_ms": 277.714,
+            "index_sql_ms": 38.545,
+            "details_sql_ms": 51.866,
+            "new_sql_ms": 90.411,
+            "old_bytes": 8619216,
+            "new_bytes": 2499411
+          },
+          {
+            "old_sql_ms": 276.96500000000003,
+            "index_sql_ms": 42.801,
+            "details_sql_ms": 60.115,
+            "new_sql_ms": 102.916,
+            "old_bytes": 8619227,
+            "new_bytes": 2499411
+          }
+        ]
+      },
+      {
+        "wish": "Tom nuong",
+        "locale": "vi",
+        "candidates": 9,
+        "old_sql_ms": 285.441,
+        "index_sql_ms": 43.66,
+        "details_sql_ms": 60.67,
+        "new_sql_ms": 105.357,
+        "old_bytes": 8619216,
+        "new_bytes": 2781539,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 269.72200000000004,
+            "index_sql_ms": 43.66,
+            "details_sql_ms": 65.652,
+            "new_sql_ms": 109.312,
+            "old_bytes": 8619227,
+            "new_bytes": 2781539
+          },
+          {
+            "old_sql_ms": 290.57500000000005,
+            "index_sql_ms": 46.466,
+            "details_sql_ms": 58.891,
+            "new_sql_ms": 105.357,
+            "old_bytes": 8619227,
+            "new_bytes": 2781539
+          },
+          {
+            "old_sql_ms": 278.006,
+            "index_sql_ms": 43.701,
+            "details_sql_ms": 60.67,
+            "new_sql_ms": 104.37100000000001,
+            "old_bytes": 8619216,
+            "new_bytes": 2781539
+          },
+          {
+            "old_sql_ms": 298.741,
+            "index_sql_ms": 40.181,
+            "details_sql_ms": 68.702,
+            "new_sql_ms": 108.883,
+            "old_bytes": 8619216,
+            "new_bytes": 2781539
+          },
+          {
+            "old_sql_ms": 285.441,
+            "index_sql_ms": 42.99,
+            "details_sql_ms": 55.463,
+            "new_sql_ms": 98.453,
+            "old_bytes": 8619216,
+            "new_bytes": 2781539
+          }
+        ]
+      },
+      {
+        "wish": "Nha hang am cung",
+        "locale": "vi",
+        "candidates": 19,
+        "old_sql_ms": 307.385,
+        "index_sql_ms": 47.265,
+        "details_sql_ms": 88.002,
+        "new_sql_ms": 132.25799999999998,
+        "old_bytes": 8619216,
+        "new_bytes": 3747724,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 262.758,
+            "index_sql_ms": 44.217,
+            "details_sql_ms": 88.002,
+            "new_sql_ms": 132.219,
+            "old_bytes": 8619216,
+            "new_bytes": 3747724
+          },
+          {
+            "old_sql_ms": 335.98699999999997,
+            "index_sql_ms": 50.919,
+            "details_sql_ms": 99.214,
+            "new_sql_ms": 150.13299999999998,
+            "old_bytes": 8619227,
+            "new_bytes": 3747724
+          },
+          {
+            "old_sql_ms": 317.79600000000005,
+            "index_sql_ms": 47.265,
+            "details_sql_ms": 108.474,
+            "new_sql_ms": 155.739,
+            "old_bytes": 8619227,
+            "new_bytes": 3747725
+          },
+          {
+            "old_sql_ms": 279.627,
+            "index_sql_ms": 47.802,
+            "details_sql_ms": 84.44,
+            "new_sql_ms": 132.242,
+            "old_bytes": 8619215,
+            "new_bytes": 3747724
+          },
+          {
+            "old_sql_ms": 307.385,
+            "index_sql_ms": 45.509,
+            "details_sql_ms": 86.749,
+            "new_sql_ms": 132.25799999999998,
+            "old_bytes": 8619216,
+            "new_bytes": 3747724
+          }
+        ]
+      },
+      {
+        "wish": "Hải sản tươi, không gian ấm cúng",
+        "locale": "vi",
+        "candidates": 2,
+        "old_sql_ms": 332.478,
+        "index_sql_ms": 50.437,
+        "details_sql_ms": 57.06,
+        "new_sql_ms": 111.027,
+        "old_bytes": 8619216,
+        "new_bytes": 2383197,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 334.32800000000003,
+            "index_sql_ms": 45.901,
+            "details_sql_ms": 72.202,
+            "new_sql_ms": 118.10300000000001,
+            "old_bytes": 8619227,
+            "new_bytes": 2383197
+          },
+          {
+            "old_sql_ms": 315.971,
+            "index_sql_ms": 54.575,
+            "details_sql_ms": 56.452,
+            "new_sql_ms": 111.027,
+            "old_bytes": 8619216,
+            "new_bytes": 2383197
+          },
+          {
+            "old_sql_ms": 332.478,
+            "index_sql_ms": 65.904,
+            "details_sql_ms": 75.247,
+            "new_sql_ms": 141.151,
+            "old_bytes": 8619216,
+            "new_bytes": 2383197
+          },
+          {
+            "old_sql_ms": 334.858,
+            "index_sql_ms": 46.922,
+            "details_sql_ms": 57.06,
+            "new_sql_ms": 103.982,
+            "old_bytes": 8619216,
+            "new_bytes": 2383197
+          },
+          {
+            "old_sql_ms": 281.462,
+            "index_sql_ms": 50.437,
+            "details_sql_ms": 53.117,
+            "new_sql_ms": 103.554,
+            "old_bytes": 8619216,
+            "new_bytes": 2383197
+          }
+        ]
+      },
+      {
+        "wish": "Hải sản nhưng không ăn tôm",
+        "locale": "vi",
+        "candidates": 5,
+        "old_sql_ms": 285.245,
+        "index_sql_ms": 44.72,
+        "details_sql_ms": 63.094,
+        "new_sql_ms": 101.134,
+        "old_bytes": 8619216,
+        "new_bytes": 2499411,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 302.645,
+            "index_sql_ms": 57.383,
+            "details_sql_ms": 64.386,
+            "new_sql_ms": 121.769,
+            "old_bytes": 8619216,
+            "new_bytes": 2499411
+          },
+          {
+            "old_sql_ms": 319.336,
+            "index_sql_ms": 43.697,
+            "details_sql_ms": 52.859,
+            "new_sql_ms": 96.55600000000001,
+            "old_bytes": 8619216,
+            "new_bytes": 2499411
+          },
+          {
+            "old_sql_ms": 285.245,
+            "index_sql_ms": 44.72,
+            "details_sql_ms": 54.505,
+            "new_sql_ms": 99.225,
+            "old_bytes": 8619216,
+            "new_bytes": 2499411
+          },
+          {
+            "old_sql_ms": 283.945,
+            "index_sql_ms": 51.24,
+            "details_sql_ms": 63.741,
+            "new_sql_ms": 114.981,
+            "old_bytes": 8619215,
+            "new_bytes": 2499411
+          },
+          {
+            "old_sql_ms": 283.25899999999996,
+            "index_sql_ms": 38.04,
+            "details_sql_ms": 63.094,
+            "new_sql_ms": 101.134,
+            "old_bytes": 8619227,
+            "new_bytes": 2499411
+          }
+        ]
+      },
+      {
+        "wish": "Không muốn nhạc sống",
+        "locale": "vi",
+        "candidates": 0,
+        "old_sql_ms": 268.857,
+        "index_sql_ms": 45.018,
+        "details_sql_ms": 0,
+        "new_sql_ms": 45.018,
+        "old_bytes": 8619216,
+        "new_bytes": 2225119,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 266.456,
+            "index_sql_ms": 40.761,
+            "details_sql_ms": 0,
+            "new_sql_ms": 40.761,
+            "old_bytes": 8619215,
+            "new_bytes": 2225119
+          },
+          {
+            "old_sql_ms": 248.982,
+            "index_sql_ms": 45.018,
+            "details_sql_ms": 0,
+            "new_sql_ms": 45.018,
+            "old_bytes": 8619216,
+            "new_bytes": 2225119
+          },
+          {
+            "old_sql_ms": 268.857,
+            "index_sql_ms": 40.211,
+            "details_sql_ms": 0,
+            "new_sql_ms": 40.211,
+            "old_bytes": 8619216,
+            "new_bytes": 2225119
+          },
+          {
+            "old_sql_ms": 274.227,
+            "index_sql_ms": 45.544,
+            "details_sql_ms": 0,
+            "new_sql_ms": 45.544,
+            "old_bytes": 8619216,
+            "new_bytes": 2225119
+          },
+          {
+            "old_sql_ms": 277.196,
+            "index_sql_ms": 45.192,
+            "details_sql_ms": 0,
+            "new_sql_ms": 45.192,
+            "old_bytes": 8619216,
+            "new_bytes": 2225119
+          }
+        ]
+      },
+      {
+        "wish": "Không cần máy lạnh",
+        "locale": "vi",
+        "candidates": 11,
+        "old_sql_ms": 278.80899999999997,
+        "index_sql_ms": 42.059,
+        "details_sql_ms": 63.794,
+        "new_sql_ms": 105.58099999999999,
+        "old_bytes": 8619216,
+        "new_bytes": 2772725,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 285.059,
+            "index_sql_ms": 38.743,
+            "details_sql_ms": 63.602,
+            "new_sql_ms": 102.345,
+            "old_bytes": 8619216,
+            "new_bytes": 2772725
+          },
+          {
+            "old_sql_ms": 276.592,
+            "index_sql_ms": 42.059,
+            "details_sql_ms": 58.911,
+            "new_sql_ms": 100.97,
+            "old_bytes": 8619216,
+            "new_bytes": 2772725
+          },
+          {
+            "old_sql_ms": 278.80899999999997,
+            "index_sql_ms": 41.787,
+            "details_sql_ms": 63.794,
+            "new_sql_ms": 105.58099999999999,
+            "old_bytes": 8619227,
+            "new_bytes": 2772725
+          },
+          {
+            "old_sql_ms": 300.827,
+            "index_sql_ms": 45.523,
+            "details_sql_ms": 64.229,
+            "new_sql_ms": 109.75200000000001,
+            "old_bytes": 8619216,
+            "new_bytes": 2772725
+          },
+          {
+            "old_sql_ms": 277.142,
+            "index_sql_ms": 45.095,
+            "details_sql_ms": 71.613,
+            "new_sql_ms": 116.708,
+            "old_bytes": 8619216,
+            "new_bytes": 2772725
+          }
+        ]
+      },
+      {
+        "wish": "Pizza",
+        "locale": "vi",
+        "candidates": 6,
+        "old_sql_ms": 349.664,
+        "index_sql_ms": 55.425,
+        "details_sql_ms": 83.384,
+        "new_sql_ms": 138.809,
+        "old_bytes": 8619216,
+        "new_bytes": 2579867,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 373.458,
+            "index_sql_ms": 71.339,
+            "details_sql_ms": 84.702,
+            "new_sql_ms": 156.041,
+            "old_bytes": 8619216,
+            "new_bytes": 2579867
+          },
+          {
+            "old_sql_ms": 361.161,
+            "index_sql_ms": 61.456,
+            "details_sql_ms": 93.089,
+            "new_sql_ms": 154.54500000000002,
+            "old_bytes": 8619215,
+            "new_bytes": 2579867
+          },
+          {
+            "old_sql_ms": 349.664,
+            "index_sql_ms": 55.425,
+            "details_sql_ms": 83.384,
+            "new_sql_ms": 138.809,
+            "old_bytes": 8619216,
+            "new_bytes": 2579867
+          },
+          {
+            "old_sql_ms": 341.943,
+            "index_sql_ms": 47.679,
+            "details_sql_ms": 62.92,
+            "new_sql_ms": 110.599,
+            "old_bytes": 8619216,
+            "new_bytes": 2579867
+          },
+          {
+            "old_sql_ms": 295.628,
+            "index_sql_ms": 41.11,
+            "details_sql_ms": 53.978,
+            "new_sql_ms": 95.088,
+            "old_bytes": 8619216,
+            "new_bytes": 2579867
+          }
+        ]
+      },
+      {
+        "wish": "",
+        "locale": "vi",
+        "candidates": 11,
+        "old_sql_ms": 310.46000000000004,
+        "index_sql_ms": 47.408,
+        "details_sql_ms": 64.888,
+        "new_sql_ms": 112.296,
+        "old_bytes": 8619216,
+        "new_bytes": 2772725,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 311.565,
+            "index_sql_ms": 71.806,
+            "details_sql_ms": 118.74,
+            "new_sql_ms": 190.546,
+            "old_bytes": 8619215,
+            "new_bytes": 2772726
+          },
+          {
+            "old_sql_ms": 468.4,
+            "index_sql_ms": 61.521,
+            "details_sql_ms": 99.069,
+            "new_sql_ms": 160.59,
+            "old_bytes": 8619214,
+            "new_bytes": 2772725
+          },
+          {
+            "old_sql_ms": 302.861,
+            "index_sql_ms": 47.408,
+            "details_sql_ms": 64.888,
+            "new_sql_ms": 112.296,
+            "old_bytes": 8619216,
+            "new_bytes": 2772725
+          },
+          {
+            "old_sql_ms": 310.46000000000004,
+            "index_sql_ms": 47.191,
+            "details_sql_ms": 61.007,
+            "new_sql_ms": 108.19800000000001,
+            "old_bytes": 8619227,
+            "new_bytes": 2772725
+          },
+          {
+            "old_sql_ms": 305.82599999999996,
+            "index_sql_ms": 42.695,
+            "details_sql_ms": 58.868,
+            "new_sql_ms": 101.563,
+            "old_bytes": 8619227,
+            "new_bytes": 2772725
+          }
+        ]
+      },
+      {
+        "wish": "Restaurant chaleureux",
+        "locale": "fr",
+        "candidates": 19,
+        "old_sql_ms": 279.551,
+        "index_sql_ms": 41.233,
+        "details_sql_ms": 79.805,
+        "new_sql_ms": 120.91,
+        "old_bytes": 8619216,
+        "new_bytes": 3747682,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 279.551,
+            "index_sql_ms": 43.757,
+            "details_sql_ms": 105.628,
+            "new_sql_ms": 149.385,
+            "old_bytes": 8619216,
+            "new_bytes": 3747683
+          },
+          {
+            "old_sql_ms": 272.484,
+            "index_sql_ms": 46.324,
+            "details_sql_ms": 84.164,
+            "new_sql_ms": 130.488,
+            "old_bytes": 8619216,
+            "new_bytes": 3747682
+          },
+          {
+            "old_sql_ms": 275.055,
+            "index_sql_ms": 41.105,
+            "details_sql_ms": 79.805,
+            "new_sql_ms": 120.91,
+            "old_bytes": 8619216,
+            "new_bytes": 3747682
+          },
+          {
+            "old_sql_ms": 310.73499999999996,
+            "index_sql_ms": 39.418,
+            "details_sql_ms": 73.845,
+            "new_sql_ms": 113.263,
+            "old_bytes": 8619227,
+            "new_bytes": 3747682
+          },
+          {
+            "old_sql_ms": 282.499,
+            "index_sql_ms": 41.233,
+            "details_sql_ms": 78.84,
+            "new_sql_ms": 120.07300000000001,
+            "old_bytes": 8619216,
+            "new_bytes": 3747682
+          }
+        ]
+      },
+      {
+        "wish": "Restaurant calme, terrasse si possible",
+        "locale": "fr",
+        "candidates": 9,
+        "old_sql_ms": 295.342,
+        "index_sql_ms": 42.68,
+        "details_sql_ms": 65.782,
+        "new_sql_ms": 112.174,
+        "old_bytes": 8619216,
+        "new_bytes": 2888202,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 289.839,
+            "index_sql_ms": 42.68,
+            "details_sql_ms": 59.475,
+            "new_sql_ms": 102.155,
+            "old_bytes": 8619216,
+            "new_bytes": 2888202
+          },
+          {
+            "old_sql_ms": 295.342,
+            "index_sql_ms": 39.85,
+            "details_sql_ms": 65.782,
+            "new_sql_ms": 105.632,
+            "old_bytes": 8619216,
+            "new_bytes": 2888202
+          },
+          {
+            "old_sql_ms": 291.19800000000004,
+            "index_sql_ms": 40.547,
+            "details_sql_ms": 84.405,
+            "new_sql_ms": 124.952,
+            "old_bytes": 8619226,
+            "new_bytes": 2888202
+          },
+          {
+            "old_sql_ms": 306.97999999999996,
+            "index_sql_ms": 46.78,
+            "details_sql_ms": 65.394,
+            "new_sql_ms": 112.174,
+            "old_bytes": 8619227,
+            "new_bytes": 2888202
+          },
+          {
+            "old_sql_ms": 321.5,
+            "index_sql_ms": 63.336,
+            "details_sql_ms": 108.231,
+            "new_sql_ms": 171.567,
+            "old_bytes": 8619213,
+            "new_bytes": 2888203
+          }
+        ]
+      },
+      {
+        "wish": "Salle privée obligatoire",
+        "locale": "fr",
+        "candidates": 9,
+        "old_sql_ms": 300.114,
+        "index_sql_ms": 46.557,
+        "details_sql_ms": 68.132,
+        "new_sql_ms": 114.834,
+        "old_bytes": 8619216,
+        "new_bytes": 2974509,
+        "all_sql_samples": [
+          {
+            "old_sql_ms": 424.662,
+            "index_sql_ms": 54.661,
+            "details_sql_ms": 74.315,
+            "new_sql_ms": 128.976,
+            "old_bytes": 8619215,
+            "new_bytes": 2974509
+          },
+          {
+            "old_sql_ms": 300.114,
+            "index_sql_ms": 47.981,
+            "details_sql_ms": 68.132,
+            "new_sql_ms": 116.113,
+            "old_bytes": 8619216,
+            "new_bytes": 2974509
+          },
+          {
+            "old_sql_ms": 271.365,
+            "index_sql_ms": 46.557,
+            "details_sql_ms": 64.286,
+            "new_sql_ms": 110.843,
+            "old_bytes": 8619216,
+            "new_bytes": 2974509
+          },
+          {
+            "old_sql_ms": 264.30199999999996,
+            "index_sql_ms": 43.178,
+            "details_sql_ms": 71.656,
+            "new_sql_ms": 114.834,
+            "old_bytes": 8619227,
+            "new_bytes": 2974509
+          },
+          {
+            "old_sql_ms": 303.92900000000003,
+            "index_sql_ms": 45.778,
+            "details_sql_ms": 60.678,
+            "new_sql_ms": 106.45599999999999,
+            "old_bytes": 8619227,
+            "new_bytes": 2974509
+          }
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "edge_and_sql": 160,
+    "helpeat_pwa": 24,
+    "deno_typecheck": "passed",
+    "provider_calls": 0,
+    "deployed": false
+  }
+}

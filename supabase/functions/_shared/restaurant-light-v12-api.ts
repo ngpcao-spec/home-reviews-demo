@@ -9,6 +9,7 @@ type Options = {
   authorize:(request:Request,audience:Audience)=>Promise<Identity>
   listZones?:()=>Promise<string[] | null>
   catalogue:(organization:string|null,locale:string,record?: (read:CatalogueRead)=>void)=>Promise<Catalogue>
+  preparePublicOuting?:(search:ReturnType<typeof readSearch>,visitClock:()=>Date,record?:(read:CatalogueRead)=>void)=>Promise<ReturnType<typeof prepare>>
   reserve?:(user:string,hash:string)=>Promise<{state:string; id?:string; result?:unknown}>
   finish?:(id:string,result:unknown,metrics:Record<string,unknown>)=>Promise<void>
   recordSearch?:(user:string,search:Record<string,unknown>)=>Promise<void>
@@ -129,12 +130,20 @@ export function restaurantV12Handler(options: Options) {
       audit = {identity,candidates:[],reportCount:0,run:null,sentToAi:false}
       if (raw.action !== undefined && raw.action !== 'search') throw Error('invalidOuting')
       const search = readSearch(raw,v14 && raw.client==='helpeat',publicE)
-      const catalogue = await options.catalogue(identity.organization,search.locale,
-        trace ? read=>{catalogueRead=read} : undefined)
-      const preparationStarted = performance.now()
-      const p = prepare(catalogue,search,search.visitDateTime ? received : now(),raw.client,v14?'menu_v14':'legacy',
-        {refined:v14,specialtyD,criteriaE})
-      stage('preselection_ms',preparationStarted)
+      const visitClock = () => search.visitDateTime ? received : now()
+      const recordCatalogue = trace ? (read:CatalogueRead)=>{catalogueRead=read} : undefined
+      let p:ReturnType<typeof prepare>
+      if (publicE && !identity.organization && options.preparePublicOuting) {
+        p = await options.preparePublicOuting(search,visitClock,read=>{
+          recordCatalogue?.(read)
+          if (trace && read.selection_ms!==undefined) stages.preselection_ms=Math.round(read.selection_ms)
+        })
+      } else {
+        const catalogue = await options.catalogue(identity.organization,search.locale,recordCatalogue)
+        const preparationStarted = performance.now()
+        p = prepare(catalogue,search,visitClock(),raw.client,v14?'menu_v14':'legacy',{refined:v14,specialtyD,criteriaE})
+        stage('preselection_ms',preparationStarted)
+      }
       visit = p.visit.display
       audit.candidates = p.candidates.map(c=>c.card.id)
       audit.reportCount = p.candidates.filter(c=>c.input.report).length

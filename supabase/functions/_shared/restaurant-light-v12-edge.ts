@@ -2,6 +2,7 @@ import { assertMembership, requireUser } from './auth.ts'
 import { restaurantV12Handler } from './restaurant-light-v12-api.ts'
 import type { Catalogue } from './restaurant-light-v12.ts'
 import { readMeasuredOutingCatalogue, readPublishedOutingD } from './restaurant-light-v12-catalogue.ts'
+import { readFastOutingE } from './restaurant-light-v12-fast-read.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 
 const pilotIds = new Set((Deno.env.get('RESTAURANT_LIGHT_V12_PILOTS') ?? '').split(',').map(id=>id.trim()).filter(Boolean))
@@ -13,6 +14,7 @@ export function createRestaurantLightV12Edge({
   const v14 = test && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true')
   const projection = v14 && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_PROJECTION') === 'true'
   const commonCatalogue = publicHelpeat || v14 && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE') === 'true')
+  const fastOuting = publicHelpeat && publicCriteriaE && Deno.env.get('HELPEAT_OUTING_FAST_READ') === 'true'
   return restaurantV12Handler({
     async authorize(request,audience) {
       const context = await requireUser(request)
@@ -31,6 +33,8 @@ export function createRestaurantLightV12Edge({
       if (error) throw Error('UNAVAILABLE')
       return data
     } : undefined,
+    preparePublicOuting: fastOuting ? (search,visitClock,record)=>readFastOutingE(
+      Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,search,visitClock,record) : undefined,
     async catalogue(organization,language,record) {
       if (publicHelpeat && organization === null) {
         const read = publicSpecialtyD ? readPublishedOutingD : readMeasuredOutingCatalogue

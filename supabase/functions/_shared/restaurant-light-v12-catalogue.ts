@@ -11,6 +11,11 @@ export type CatalogueRead = {
   d_publication_hit?: boolean
   d_publish_ms?: number
   retry_count?: number
+  fast_publication_hit?: boolean
+  fast_index_bytes?: number
+  fast_details_bytes?: number
+  fast_refresh_ms?: number
+  selection_ms?: number
 }
 
 export async function readMeasuredOutingCatalogue(url: string, serviceKey: string, locale: string,
@@ -35,16 +40,16 @@ export async function readMeasuredOutingCatalogue(url: string, serviceKey: strin
 }
 
 export async function readPublishedOutingD(url:string,serviceKey:string,locale:string,
-  record?:(read:CatalogueRead)=>void,http=fetch) {
+  record?:(read:CatalogueRead)=>void,http=fetch,options:{retryTimeout?:boolean; lease?:string}={}) {
   const headers = {apikey:serviceKey,authorization:'Bearer '+serviceKey,'content-type':'application/json'}
   const started=performance.now()
   const read=()=>http(new URL('/rest/v1/rpc/helpeat_outing_d_catalog',url),{
     method:'POST',redirect:'error',headers:{...headers,accept:'application/vnd.pgrst.object+json'},
-    body:JSON.stringify({p_language:locale,p_algorithm:lightV12DCache}),
+    body:JSON.stringify({p_language:locale,p_algorithm:lightV12DCache,...(options.lease ? {p_lease:options.lease} : {})}),
   })
   let response=await read()
   let retried=false
-  if (!response.ok) {
+  if (!response.ok && options.retryTimeout!==false) {
     const error=await response.json().catch(()=>null)
     if (error?.code !== '57014' || typeof error.message !== 'string'
       || !error.message.includes('statement timeout')) throw Error('UNAVAILABLE')
