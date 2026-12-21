@@ -11,13 +11,14 @@ import {providerRequest,readSearch} from '../supabase/functions/_shared/restaura
 
 const [portText,archiveFile,outputFile,preset='full']=process.argv.slice(2)
 const port=Number(portText)
-if(!Number.isSafeInteger(port)||port<1024||port>65535||!archiveFile||!outputFile||!['full','smoke'].includes(preset)) {
-  throw Error('Use the local port, private archive, output file and full or smoke preset')
+const profiling=/^(profile|hosted-fixture)-(249|1000|5000)$/.exec(preset)
+if(!Number.isSafeInteger(port)||port<1024||port>65535||!archiveFile||!outputFile||(!profiling&&!['full','smoke'].includes(preset))) {
+  throw Error('Use the local port, private archive, output file and full, smoke, profile-<volume> or hosted-fixture-<volume>')
 }
-const population=preset==='full'?5000:250
-const changed=preset==='full'?4000:120
+const population=profiling?Number(profiling[2]):preset==='full'?5000:250
+const changed=profiling?Math.floor(population*.8):preset==='full'?4000:120
 const early=Math.round(changed*.875)
-const dense=preset==='full'?900:45
+const dense=Math.round(population*.18)
 const {Pool}=await nationalPgDriver()
 const settings={host:'127.0.0.1',port,user:'phase1_audit'}
 const database='helpeat_national_qual_'+process.pid
@@ -99,7 +100,8 @@ async function capture(label,day,preview,from,to) {
   for(let offset=0;offset<population;offset+=160) {
     const rows=Array.from({length:Math.min(160,population-offset)},(_,i)=>{
       const n=offset+i
-      return JSON.stringify(n>=from&&n<to?{id:id(n),data:venue(n,label!=='initial')}:{id:id(n),material:known.get(id(n))})
+      const modified=profiling?(label==='hosted_preview'?n>=changed:n<changed):label!=='initial'
+      return JSON.stringify(n>=from&&n<to?{id:id(n),data:venue(n,modified)}:{id:id(n),material:known.get(id(n))})
     })
     let captured=0
     for(const page of splitNationalCaptureRecords(rows,1_500_000)) {
@@ -234,6 +236,7 @@ async function readOne(release,wish,locale,measure) {
 }
 
 await control.query('create database '+database)
+let preserveFixture=false
 try {
   await run('setup',sourceFile('tests/fixtures/helpeat-outing-fast-sources.sql')
     .replace(/^create role anon; create role authenticated; create role service_role;\r?\n/m,''))
@@ -245,44 +248,58 @@ try {
   [org,JSON.stringify(Array.from({length:population},(_,n)=>({id:id(n),place:'qualification-'+n})))])
   const day=await scalar('setup',"select ((now() at time zone 'Asia/Ho_Chi_Minh')::date-1)::text value")
   const today=await scalar('setup',"select (now() at time zone 'Asia/Ho_Chi_Minh')::date::text value")
-  const initial=await capture('initial',day,false,0,population)
-  const initialWork=await compile(initial)
-  const firstPublishMs=await publish(day,initial.release)
-  const originalPin=await readOne(initial.release,'','vi',()=>{})
-  const preview=await capture('anticipated',today,true,0,early)
-  const previewWork=await compile(preview,true)
-  assert.equal(previewWork.reused_proofs,0)
-  assert.equal(previewWork.reused_rankings,0)
-  const beforeClose=await scalar('consolidation','select release value from private.helpeat_outing_national_active')
-  assert.equal(beforeClose,initial.release)
-  const final=await capture('cutoff',today,false,early,changed)
-  const finalWork=await compile(final)
-  assert.equal(final.retained_versions,early)
-  assert.equal(finalWork.reused_proofs,0)
-  assert.equal(finalWork.reused_rankings,0)
-  const secondPublishMs=await publish(today,final.release)
-  await run('setup','analyze')
-  const previousPin=await readOne(initial.release,'','vi',()=>{})
-  assert.deepEqual(previousPin.ids,originalPin.ids)
-  assert.equal(previousPin.prompt_digest,originalPin.prompt_digest)
-  const report={runtime:process.versions.deno?'deno '+process.versions.deno:'node '+process.versions.node,
-    population,changed,anticipated:early,urban_venues:dense,profile_count:profiles.length,
-    menu_lengths:statistics(profiles.map(p=>p.menu?.length??0)),provider_calls:0,
-    initial:{capture:initial,work:initialWork,publish_ms:firstPublishMs},
-    preview:{capture:preview,work:previewWork},
-    cutoff:{capture:final,work:finalWork,publish_ms:secondPublishMs},
-    checks:{stable_until_midnight:true,previous_pin_preserved:true,previous_pin:previousPin.ids.length,
-      vi_count:(await readOne(final.release,'','vi',()=>{})).ids.length,
-      fr_count:(await readOne(final.release,'','fr',()=>{})).ids.length},
-    concurrency:[],
-  }
-  write(report)
-  for(const [scenario,wish] of [['dense_discovery',''],['dense_criteria','Nhà hàng ấm cúng']]) {
-    report.concurrency.push(...await readWaves(final.release,scenario,wish))
+  if(profiling) {
+    const seed=await capture('profile',today,false,0,population)
+    const work=await compile(seed)
+    await publish(today,seed.release)
+    const preview=profiling[1]==='hosted-fixture'?await capture('hosted_preview',today,true,0,224):null
+    if(preview) assert.equal(preview.pending,224)
+    await run('setup','analyze')
+    const manifest={database,port,population,dense,publication:seed.release,cutoff:today,
+      ...(preview?{preview:preview.release,preview_pending:preview.pending}:{}),seed_ms:seed.ms+work.total_ms}
+    write(manifest)
+    preserveFixture=true
+    console.log(JSON.stringify(manifest))
+  } else {
+    const initial=await capture('initial',day,false,0,population)
+    const initialWork=await compile(initial)
+    const firstPublishMs=await publish(day,initial.release)
+    const originalPin=await readOne(initial.release,'','vi',()=>{})
+    const preview=await capture('anticipated',today,true,0,early)
+    const previewWork=await compile(preview,true)
+    assert.equal(previewWork.reused_proofs,0)
+    assert.equal(previewWork.reused_rankings,0)
+    const beforeClose=await scalar('consolidation','select release value from private.helpeat_outing_national_active')
+    assert.equal(beforeClose,initial.release)
+    const final=await capture('cutoff',today,false,early,changed)
+    const finalWork=await compile(final)
+    assert.equal(final.retained_versions,early)
+    assert.equal(finalWork.reused_proofs,0)
+    assert.equal(finalWork.reused_rankings,0)
+    const secondPublishMs=await publish(today,final.release)
+    await run('setup','analyze')
+    const previousPin=await readOne(initial.release,'','vi',()=>{})
+    assert.deepEqual(previousPin.ids,originalPin.ids)
+    assert.equal(previousPin.prompt_digest,originalPin.prompt_digest)
+    const report={runtime:process.versions.deno?'deno '+process.versions.deno:'node '+process.versions.node,
+      population,changed,anticipated:early,urban_venues:dense,profile_count:profiles.length,
+      menu_lengths:statistics(profiles.map(p=>p.menu?.length??0)),provider_calls:0,
+      initial:{capture:initial,work:initialWork,publish_ms:firstPublishMs},
+      preview:{capture:preview,work:previewWork},
+      cutoff:{capture:final,work:finalWork,publish_ms:secondPublishMs},
+      checks:{stable_until_midnight:true,previous_pin_preserved:true,previous_pin:previousPin.ids.length,
+        vi_count:(await readOne(final.release,'','vi',()=>{})).ids.length,
+        fr_count:(await readOne(final.release,'','fr',()=>{})).ids.length},
+      concurrency:[],
+    }
     write(report)
+    for(const [scenario,wish] of [['dense_discovery',''],['dense_criteria','Nhà hàng ấm cúng']]) {
+      report.concurrency.push(...await readWaves(final.release,scenario,wish))
+      write(report)
+    }
   }
 } finally {
   await Promise.all([...connections.values()].map(connection=>connection.end()))
-  await control.query('drop database if exists '+database)
+  if(!preserveFixture) await control.query('drop database if exists '+database)
   await control.end()
 }

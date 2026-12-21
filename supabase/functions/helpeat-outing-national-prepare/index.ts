@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto'
 import process from 'node:process'
 import { prepareNationalOutingBatch } from '../_shared/restaurant-light-v12-national.ts'
 import { readNationalOutingE } from '../_shared/restaurant-light-v12-national-read.ts'
-import { readSearch } from '../_shared/restaurant-light-v12.ts'
+import { providerRequest, readSearch } from '../_shared/restaurant-light-v12.ts'
 import type { CatalogueRead } from '../_shared/restaurant-light-v12-catalogue.ts'
 
 const encoder=new TextEncoder()
@@ -16,23 +16,34 @@ Deno.serve(async request=>{
     const {release,limit,bytes,mode,search}=await request.json()
     const key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     const base=Deno.env.get('SUPABASE_URL')!
+    const qualification=mode==='probe'||mode==='probe-prepare'
+    if(qualification&&Deno.env.get('HELPEAT_OUTING_NATIONAL_QUALIFICATION')!=='true') return new Response(null,{status:404})
     if(mode==='probe') {
-      if(Deno.env.get('HELPEAT_OUTING_NATIONAL_QUALIFICATION')!=='true') return new Response(null,{status:404})
       if(typeof release!=='string'||!uuid.test(release)) return Response.json({error:'invalid_release'},{status:400})
       const query=readSearch(search,true,true)
       const received=new Date(),started=performance.now(),cpu=process.cpuUsage()
       let catalogue:CatalogueRead|undefined
-      const prepared=await readNationalOutingE(base,key,query,()=>received,{pin:release,received},read=>{catalogue=read})
+      const stages:Record<string,number>=Object.create(null)
+      const prepared=await readNationalOutingE(base,key,query,()=>received,{pin:release,received},
+        read=>{catalogue=read},fetch,(phase,ms)=>{stages[phase]=(stages[phase]??0)+ms})
       await prepared.verify()
+      const promptStarted=performance.now()
+      const prompt=JSON.stringify(providerRequest(prepared.prepared,'terra','compact_v1'))
+      stages.prompt=performance.now()-promptStarted
       const usage=process.cpuUsage(cpu)
+      const finishedAt=Date.now()
+      const hash=await crypto.subtle.digest('SHA-256',encoder.encode(prompt))
+      const promptHash=Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('')
       return Response.json({publication:prepared.publication,candidates:prepared.prepared.candidates.length,
-        catalogue,total_ms:performance.now()-started,cpu_ms:(usage.user+usage.system)/1000,
+        catalogue,stages,prompt_sha256:promptHash,total_ms:promptStarted-started+stages.prompt,cpu_ms:(usage.user+usage.system)/1000,
+        edge_started_at_ms:received.getTime(),edge_finished_at_ms:finishedAt,
         memory:Deno.memoryUsage(),provider_calls:0})
     }
     if(typeof release!=='string'||!uuid.test(release)
       ||!Number.isSafeInteger(limit)||limit<1||limit>12||!Number.isSafeInteger(bytes)||bytes<50_000||bytes>2_500_000) {
       return Response.json({error:'invalid_batch'},{status:400})
     }
+    const startedAt=qualification?Date.now():0
     const result=await prepareNationalOutingBatch(async (name,parameters)=>{
       const answer=await fetch(new URL('/rest/v1/rpc/helpeat_outing_national_'+name,base),{
         method:'POST',redirect:'error',headers:{apikey:key,authorization:'Bearer '+key,'content-type':'application/json'},
@@ -43,6 +54,7 @@ Deno.serve(async request=>{
     },release,{limit,bytes})
     const diagnostics={...result,heap_bytes:Deno.memoryUsage().heapUsed}
     console.info(JSON.stringify({event:'outing_national_preparation',release,...diagnostics}))
+    if(qualification) return Response.json({...diagnostics,edge_started_at_ms:startedAt,edge_finished_at_ms:Date.now()})
     return Response.json(diagnostics)
   }catch(error) {
     console.error(JSON.stringify({event:'outing_national_preparation_failed',error:error instanceof Error?error.message:'unavailable'}))

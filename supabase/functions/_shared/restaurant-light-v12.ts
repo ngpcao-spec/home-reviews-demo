@@ -721,16 +721,23 @@ export function prepare(catalogue:Catalogue,search:Search,now = new Date(),
 }
 
 export async function prepareIndexedOutingE(index:OutingSearchIndexE,search:Search,now:Date,
-  hydrate:(ids:string[])=>Promise<RestaurantSource[]>, regional?:OutingRegionalContext) {
+  hydrate:(ids:string[])=>Promise<RestaurantSource[]>, regional?:OutingRegionalContext,
+  measureSelection?:(ms:number)=>void) {
+  const started=measureSelection?performance.now():0
   if (index.version!==outingSearchIndexVersion
       || !index.catalogue.restaurants.every(({id})=>Object.hasOwn(index.ranking,id))) throw Error('UNAVAILABLE')
   const plan = planPreparation(index.catalogue,search,now,'helpeat','menu_v14',
     {refined:true,specialtyD:true,criteriaE:true},index.ranking,regional)
-  if (!plan.ids.length) return plan.finish()
-  const details = await hydrate(plan.ids)
-  const byId = new Map(details.map(item=>[item.id,item]))
-  if (details.length!==plan.ids.length || !plan.ids.every(id=>byId.has(id))) throw Error('UNAVAILABLE')
-  return plan.finish(byId)
+  measureSelection?.(performance.now()-started)
+  const details = plan.ids.length?await hydrate(plan.ids):null
+  const finishing=measureSelection?performance.now():0
+  const byId=details?new Map(details.map(item=>[item.id,item])):undefined
+  if(plan.ids.length && (!details || details.length!==plan.ids.length || !plan.ids.every(id=>byId?.has(id)))) {
+    throw Error('UNAVAILABLE')
+  }
+  const result=plan.finish(byId)
+  measureSelection?.(performance.now()-finishing)
+  return result
 }
 
 export type PreparedV12 = ReturnType<typeof prepare>

@@ -11,9 +11,12 @@ type Row = {venue:string; guard:Guard; body:{venue:RestaurantSource; rank:Outing
   menus?:PreparedOutingMenus;discoveryGroups?:string[]}}
 type Head = {publication:string;revision:number;compatibility:string;items:Row[];lexicon:OutingLexicalContext;sql_ms:number}
 type Details = {items:RestaurantSource[];sql_ms:number}
+type ReadPhase = 'response_body'|'utf8_decode'|'json_parse'|'selection'
+export type NationalReadTrace = (phase:ReadPhase,ms:number)=>void
 
 export async function readNationalOutingE(url:string,key:string,search:ReturnType<typeof readSearch>,visitClock:()=>Date,
-  request:OutingPublicationRequest,record?:(read:CatalogueRead)=>void,http=fetch):Promise<PreparedOutingPublication> {
+  request:OutingPublicationRequest,record?:(read:CatalogueRead)=>void,http=fetch,
+  trace?:NationalReadTrace):Promise<PreparedOutingPublication> {
   const timing = {sql_ms:0,transfer_ms:0,rpc_ms:0,bytes:0}
   const headers={apikey:key,authorization:'Bearer '+key,'content-type':'application/json'}
   async function rpc<T>(name:string,body:Record<string,unknown>,measure=true) {
@@ -24,12 +27,22 @@ export async function readNationalOutingE(url:string,key:string,search:ReturnTyp
     if(!response.ok) throw Error('UNAVAILABLE')
     const received=performance.now()
     const data=await response.arrayBuffer()
+    const loaded=performance.now()
     if(measure) {
-      timing.transfer_ms+=performance.now()-received
-      timing.rpc_ms+=performance.now()-started
+      timing.transfer_ms+=loaded-received
+      timing.rpc_ms+=loaded-started
       timing.bytes+=data.byteLength
     }
-    return JSON.parse(new TextDecoder().decode(data)) as T
+    const decoded=new TextDecoder().decode(data)
+    const decodedAt=trace?performance.now():0
+    const parsed=JSON.parse(decoded) as T
+    if(trace) {
+      const parsedAt=performance.now()
+      trace('response_body',loaded-received)
+      trace('utf8_decode',decodedAt-loaded)
+      trace('json_parse',parsedAt-decodedAt)
+    }
+    return parsed
   }
   const lexical=outingLexicalProbe(search.wish)
   const head=await rpc<Head|null>('index',{p_language:search.locale,p_pin:request.pin,p_started_at:request.received.toISOString(),
@@ -64,6 +77,7 @@ export async function readNationalOutingE(url:string,key:string,search:ReturnTyp
   const pinned={p_pin:head.publication,p_language:search.locale}
   const shortlistGuards:Record<string,Guard>=Object.create(null)
   let ids:string[] = [], hydrationMs=0
+  trace?.('selection',performance.now()-planned)
   const prepared=await prepareIndexedOutingE(index,search,visitClock(),async selected=>{
     ids=selected
     for(const id of ids) shortlistGuards[id]=guards[id]
@@ -74,7 +88,7 @@ export async function readNationalOutingE(url:string,key:string,search:ReturnTyp
     timing.sql_ms+=detail.sql_ms
     hydrationMs=performance.now()-started
     return detail.items.map(venue=>guards[venue.id]?.masked.length?withoutRevokedDishes(venue,allow(venue.id)):venue)
-  },{lexicon:head.lexicon,menus,discoveryGroups})
+  },{lexicon:head.lexicon,menus,discoveryGroups},trace?ms=>trace('selection',ms):undefined)
   const selectionMs=Math.max(0,performance.now()-planned-hydrationMs)
   let availabilityMs=0
   const report=()=>record?.({...timing,source:'projected',revision:head.revision,publication:head.publication,fast_publication_hit:true,

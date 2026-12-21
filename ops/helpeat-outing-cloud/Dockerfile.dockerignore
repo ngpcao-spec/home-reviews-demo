@@ -1,0 +1,9 @@
+**
+!supabase/
+!supabase/functions/
+!supabase/functions/_shared/
+!supabase/functions/_shared/**
+!scripts/
+!scripts/helpeat-outing-national.mjs
+!scripts/helpeat-outing-national-source.mjs
+!scripts/run-helpeat-outing-cloud.mjs
