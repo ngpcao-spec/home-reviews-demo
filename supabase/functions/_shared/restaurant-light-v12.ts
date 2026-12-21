@@ -428,10 +428,32 @@ function httpsPhoto(value: string | undefined) {
     return photo.protocol === 'https:' && !photo.username && !photo.password && !photo.search && !photo.hash ? photo.href : null
   } catch { return null }
 }
+type OutingDetailFields = Pick<Venue, 'features'|'reported'|'categories'|'capacity'|'score'|'reviewRating'|'notes'|'specialties'|'menuNames'> & {
+  report: ReturnType<typeof visibleReport>
+  analyzedReport?: {analyzed_at:string;freshness:NonNullable<Venue['light']>['report']['freshness']}
+}
+
 function visibleReport(r: Venue) {
   if (!r.light || !r.notes) return null
   return { scores:r.light.scores, date:r.light.report.date, language:r.sheet?.language,
     positive:r.notes.positive, negative:r.notes.negative }
+}
+
+function outingDetailFields(r:Venue):OutingDetailFields {
+  const {features,reported,categories,capacity,score,reviewRating,notes,specialties,menuNames}=r
+  return {features,reported,categories,capacity,score,reviewRating,notes,specialties,menuNames,report:visibleReport(r),
+    analyzedReport:r.reportSheets && r.light ? {analyzed_at:r.light.report.date,freshness:r.light.report.freshness} : undefined}
+}
+
+// This shared document contains the existing public report view, never the
+// report sheets, review bindings, or contact fields used to construct it.
+export type PreparedOutingDetail = {id:string; source:RestaurantSource; display:OutingDetailFields}
+export type OutingHydratedVenue = RestaurantSource | PreparedOutingDetail
+export function prepareRegionalOutingDetail(source:RestaurantSource):PreparedOutingDetail {
+  const {id,name,address,point,hours,photo,placeId,type,menu,menuCleanupPilot}=source
+  const publicSource={id,name:privateContactText(name),address,point,hours,photo:httpsPhoto(photo)??undefined,placeId,type,
+    menu:menu?.map(({name,aliases})=>({name,aliases})),menuCleanupPilot}
+  return {id,source:publicSource,display:outingDetailFields(enrich(source,true))}
 }
 function hoursView(hours: Hours | undefined) {
   return (hours?.weekly ?? []).filter(day=>day.status === 'parsed' || day.status === 'closed')
@@ -633,13 +655,17 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
         : !availableIds.has(id) ? 'outside_retained_radius' : 'priority_or_candidate_cap'
     }
   }
-  const finish = (details?:Map<string,RestaurantSource>) => {
+  const finish = (details?:Map<string,OutingHydratedVenue>) => {
     const candidates = shortlist.map(c=>{
       const {distance,hours,match,statuses,groupFit}=c
       const detail = details?.get(c.r.id)
-      const r = detail ? enrich(detail,true) : c.r
+      const projected = detail && 'display' in detail ? detail : null
+      const source = detail && 'source' in detail ? detail.source : detail
+      const legacy = projected ? null : source ? enrich(source,true) : c.r
+      const display = projected?.display ?? outingDetailFields(legacy!)
+      const r = {...(projected?.source ?? legacy!),...display}
       const menu = c.menu ?? (detail && regional?.discoveryGroups?.[r.id]
-        ? v14Menu(detail,search.locale,safeText,accentSensitive) : undefined)
+        ? v14Menu(source!,search.locale,safeText,accentSensitive) : undefined)
       const group: Group = mainIds.has(r.id) ? 'main' : 'alternative'
       const labels = (state: string) => statuses.filter(x=>x.state === state).map(x=>'criterion' in x
         ? criterionLabelE(x.criterion,search.locale) : featureLabel[x.feature]?.[search.locale==='fr'?0:1] ?? x.feature)
@@ -649,10 +675,10 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
         coordinates:r.point && validPoint(r.point) ? r.point : null, placeId:r.placeId ?? null, venueType:r.type ?? null,
         score:r.score, scoreMax:audience==='helpeat'?5:6, distanceKm:distance===null?null:distance/1000, specialties:r.specialties,
         ...(audience==='helpeat' ? {reviewCount:r.reviewRating?.review_count ?? 0} : {}),
-        hours:hoursView(r.hours), opening:hours, capacity:r.capacity, report:visibleReport(r) }
+        hours:hoursView(r.hours), opening:hours, capacity:r.capacity, report:r.report }
       const rating: { review_rating?:Venue['reviewRating']; scores?:NonNullable<Venue['light']>['scores'] | {global:number} } =
         audience==='helpeat' ? {review_rating:r.reviewRating}
-          : {scores:r.light?.scores ?? (r.score===null?undefined:{global:r.score})}
+          : {scores:r.report?.scores ?? (r.score===null?undefined:{global:r.score})}
       const negatives = r.notes?.negative.filter(point=>point.category!=='price') ?? []
       const wishCautions = refined ? relevantCautions([...intent.desires,...criteria],r.features,negatives) : undefined
       const input = { id:ids.get(r.id), group, name:criteria.length?card.name:safeText(r.name), type:r.type ?? undefined,
@@ -667,7 +693,7 @@ function planPreparation(catalogue: Catalogue, search: Search, now:Date,
         attributes:r.features, reported_features:r.reported, matched_wishes:labels('known'), unknown_wishes:labels('unknown'),
         ...(wishCautions ? {wish_cautions:wishCautions} : {}),
         unmet_wishes:labels('unmet'), report:r.notes ? {
-          ...(r.reportSheets && r.light ? {analyzed_at:r.light.report.date,freshness:r.light.report.freshness} : {}),
+          ...r.analyzedReport,
           positive:r.notes.positive.filter(point=>point.category!=='price'),
           negative:negatives,
         } : undefined }
@@ -721,7 +747,7 @@ export function prepare(catalogue:Catalogue,search:Search,now = new Date(),
 }
 
 export async function prepareIndexedOutingE(index:OutingSearchIndexE,search:Search,now:Date,
-  hydrate:(ids:string[])=>Promise<RestaurantSource[]>, regional?:OutingRegionalContext,
+  hydrate:(ids:string[])=>Promise<OutingHydratedVenue[]>, regional?:OutingRegionalContext,
   measureSelection?:(ms:number)=>void) {
   const started=measureSelection?performance.now():0
   if (index.version!==outingSearchIndexVersion

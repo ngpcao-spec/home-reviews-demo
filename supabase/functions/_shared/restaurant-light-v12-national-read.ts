@@ -1,26 +1,28 @@
 import { outingLexicalProbe, outingMenuRevocationKey, outingSearchIndexVersion, prepareIndexedOutingE,
-  type OutingLexicalContext, type OutingSearchIndexE, type PreparedOutingMenus, type readSearch, type RestaurantSource }
+  type OutingHydratedVenue, type OutingLexicalContext, type OutingSearchIndexE, type PreparedOutingMenus, type readSearch, type RestaurantSource }
   from './restaurant-light-v12.ts'
 import { nationalOutingCompatibility, outingSearchBoxes } from './restaurant-light-v12-national.ts'
 import { withoutRevokedDishes, type OutingPublicationRequest, type PreparedOutingPublication } from './restaurant-light-v12-fast-read.ts'
 import type { CatalogueRead } from './restaurant-light-v12-catalogue.ts'
 import { culinaryWords } from './restaurant-light-v12-v14-menu.ts'
 
-type Guard = {denied:boolean; masked:string[]}
-type Row = {venue:string; guard:Guard; body:{venue:RestaurantSource; rank:OutingSearchIndexE['ranking'][string];
+export type NationalGuard = {denied:boolean; masked:string[]}
+export type NationalIndexRow = {venue:string; guard:NationalGuard; body:{venue:RestaurantSource; rank:OutingSearchIndexE['ranking'][string];
   menus?:PreparedOutingMenus;discoveryGroups?:string[]}}
-export type NationalIndexHead = {publication:string;revision:number;compatibility:string;items:Row[];lexicon:OutingLexicalContext;sql_ms:number}
+export type NationalIndexHead = {publication:string;revision:number;compatibility:string;items:NationalIndexRow[];lexicon:OutingLexicalContext;sql_ms:number}
 export type NationalIndexParameters = {p_language:string;p_pin?:string|null;p_started_at:string|null;
   p_boxes:number[][];p_zone:string;p_seen:string[];p_words:string[];p_texts:string[];p_discovery:boolean}
 export type NationalIndexReader = (params:NationalIndexParameters,
   read:(params:NationalIndexParameters)=>Promise<NationalIndexHead|null>)=>Promise<NationalIndexHead|null>
-type Details = {items:RestaurantSource[];sql_ms:number}
+type Details = {items:OutingHydratedVenue[];sql_ms:number}
+type DetailParameters = {p_pin:string;p_language:string;p_ids:string[];p_guards:Record<string,NationalGuard>}
+export type NationalDetailsReader = (params:DetailParameters,read:(params:DetailParameters)=>Promise<Details|null>)=>Promise<Details|null>
 type ReadPhase = 'response_body'|'utf8_decode'|'json_parse'|'selection'
 export type NationalReadTrace = (phase:ReadPhase,ms:number)=>void
 
 export async function readNationalOutingE(url:string,key:string,search:ReturnType<typeof readSearch>,visitClock:()=>Date,
   request:OutingPublicationRequest,record?:(read:CatalogueRead)=>void,http=fetch,
-  trace?:NationalReadTrace,readIndex?:NationalIndexReader):Promise<PreparedOutingPublication> {
+  trace?:NationalReadTrace,readIndex?:NationalIndexReader,readDetails?:NationalDetailsReader):Promise<PreparedOutingPublication> {
   const timing = {sql_ms:0,transfer_ms:0,rpc_ms:0,bytes:0}
   const headers={apikey:key,authorization:'Bearer '+key,'content-type':'application/json'}
   async function rpc<T>(name:string,body:Record<string,unknown>,measure=true) {
@@ -62,7 +64,7 @@ export async function readNationalOutingE(url:string,key:string,search:ReturnTyp
   timing.sql_ms=head.sql_ms
   const indexBytes=timing.bytes
   const planned=performance.now()
-  const guards:Record<string,Guard>=Object.create(null)
+  const guards:Record<string,NationalGuard>=Object.create(null)
   const menus:Record<string,PreparedOutingMenus>=Object.create(null)
   const discoveryGroups:Record<string,string[]>=Object.create(null)
   const allow=(id:string)=>(label:string)=>!guards[id].masked.includes(outingMenuRevocationKey(label))
@@ -81,19 +83,25 @@ export async function readNationalOutingE(url:string,key:string,search:ReturnTyp
     }
   }
   const pinned={p_pin:head.publication,p_language:search.locale}
-  const shortlistGuards:Record<string,Guard>=Object.create(null)
+  const shortlistGuards:Record<string,NationalGuard>=Object.create(null)
   let ids:string[] = [], hydrationMs=0
   trace?.('selection',performance.now()-planned)
   const prepared=await prepareIndexedOutingE(index,search,visitClock(),async selected=>{
     ids=selected
     for(const id of ids) shortlistGuards[id]=guards[id]
     const started=performance.now()
-    const detail=await rpc<Details|null>('details',{...pinned,p_ids:ids,p_guards:shortlistGuards})
+    const parameters={...pinned,p_ids:ids,p_guards:shortlistGuards}
+    const load=(value:DetailParameters)=>rpc<Details|null>('details',value)
+    const detail=await (readDetails?readDetails(parameters,load):load(parameters))
     if(!detail) throw Error('outingRefreshResults')
     if(!Number.isFinite(detail.sql_ms)||!Array.isArray(detail.items)) throw Error('UNAVAILABLE')
     timing.sql_ms+=detail.sql_ms
     hydrationMs=performance.now()-started
-    return detail.items.map(venue=>guards[venue.id]?.masked.length?withoutRevokedDishes(venue,allow(venue.id)):venue)
+    return detail.items.map(venue=>{
+      if(!guards[venue.id]?.masked.length) return venue
+      if('display' in venue) throw Error('outingRefreshResults')
+      return withoutRevokedDishes(venue,allow(venue.id))
+    })
   },{lexicon:head.lexicon,menus,discoveryGroups},trace?ms=>trace('selection',ms):undefined)
   const selectionMs=Math.max(0,performance.now()-planned-hydrationMs)
   let availabilityMs=0
