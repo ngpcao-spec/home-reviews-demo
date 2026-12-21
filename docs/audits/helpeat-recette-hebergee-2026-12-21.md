@@ -39,9 +39,15 @@ Le HTTP 546 identifie une limite de ressources Edge. Les HTTP 503 de la sonde li
 
 ## Publications nocturnes et reprise
 
-Les bascules sont programmées à 00 h 00 au Vietnam les 22 et 23 décembre. Le contrôle clôture les sources à 23 h 46 et envoie les huit changements tardifs au worker. Les 224 fiches préparées à l’avance sont prêtes pour la première nuit. Les mesures de charge sont terminées. Les bascules restent à observer.
+**22 décembre, 00 h 00 au Vietnam — OK.** Les quatre jobs dédiés ont réussi. La capture a démarré à 23 h 46, s’est achevée en 940 ms et a capturé les 5 000 fiches attendues. Les vérifications temporelles retrouvent la publication précédente avant la clôture puis avant minuit. La nouvelle version était prête à 23 h 55 et sa bascule a été enregistrée une seule fois, à **00 h 00 min 00,132 s**.
 
-Dans PostgreSQL hébergé, un rejeu à horloge simulée a conservé la dernière publication face à une capture incomplète. La transaction de rejeu a été annulée.
+Les 5 000 fiches de la nouvelle version comprennent 4 768 fiches reprises de la version précédente, 224 fiches préparées en avance et huit fiches compilées après la clôture. La compilation de ces huit fiches a pris 94,8 ms au total. Leurs menus et preuves ont été réutilisés et leurs notes actualisées.
+
+Le catalogue comporte 5 000 fiches complètes dans les deux langues. Les lectures FR et VI à Nha Trang ont renvoyé le même identifiant de publication et les mêmes 820 établissements. L’ancien identifiant est resté lisible dans les deux langues et a conservé l’exclusion testée par Place ID.
+
+**23 décembre, 00 h 00 au Vietnam — à observer.** Les quatre jobs et le plan de la seconde nuit restent actifs. [Observations et mesures JSON](helpeat-recette-hebergee-2026-12-21.json)
+
+Un rejeu à horloge simulée dans PostgreSQL hébergé a conservé la dernière publication face à une capture incomplète. Sa transaction a été annulée. Aucun échec naturel de publication n’a été observé lors de cette première bascule.
 
 Après deux minutes réelles, le bail initial a expiré. Sa tentative de finalisation a été refusée. Le worker Edge a repris la fiche et produit une seule version.
 
