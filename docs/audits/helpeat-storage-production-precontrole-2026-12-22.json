@@ -1,0 +1,265 @@
+{
+  "checked_utc": {
+    "initial_sql": "2026-12-22 03:51:28.986309+00",
+    "catalogue_and_cron": "2026-12-22 03:52:28.920783+00",
+    "dashboard_context": "2026-12-22 10:55 ICT",
+    "final_sql": "2026-12-22 03:58:00.992527+00"
+  },
+  "decision": "blocked_before_installation",
+  "project": {
+    "id": "ihuztjkblywzjdruusdj",
+    "status": "ACTIVE_HEALTHY",
+    "plan": "free",
+    "compute": "Nano",
+    "region": "ap-southeast-1",
+    "postgres": "17.6",
+    "transfer_visible": false,
+    "transfer_controls_disabled": true
+  },
+  "quota": {
+    "org_database_billing_gb": {
+      "used": 0.667,
+      "allowance": 0.5,
+      "displayed_percent": 133
+    },
+    "live_database_bytes": 651824275,
+    "disk_display_gb": {
+      "used": 0.92,
+      "total": 2,
+      "displayed_percent": 47
+    },
+    "org_storage_average_gb": {
+      "used": 0.171,
+      "allowance": 1
+    },
+    "org_egress_gb": {
+      "used": 2.838,
+      "allowance": 5
+    },
+    "org_cached_egress_gb": {
+      "used": 1.01,
+      "allowance": 5
+    },
+    "org_edge_invocations": {
+      "used": 121877,
+      "allowance": 500000
+    },
+    "project_edge_functions": {
+      "active": 100,
+      "allowance": 100
+    },
+    "project_storage_inventory": {
+      "bytes": 259595983,
+      "count": 774
+    },
+    "postgres_default_transaction_read_only": "off"
+  },
+  "observations": {
+    "cpu_summary_percent": 9,
+    "infrastructure_cpu_display_percent": 98,
+    "disk_io_balance_display_percent": 0,
+    "infrastructure_graph_labels": [
+      "Dec 15",
+      "Dec 22"
+    ],
+    "last_60_minutes_cpu_and_io_series": "unavailable",
+    "database_activity_at_first_snapshot": {
+      "locks": 0,
+      "active": 0,
+      "connections": 16
+    }
+  },
+  "releases": {
+    "public_search": {
+      "slug": "restaurant-light-v12-test",
+      "status": "ACTIVE",
+      "version": 16,
+      "sha256": "39fc91406372c355d41f430db51a4850666e0e44a367017e057b0db28126b72c",
+      "updated_at": "2026-12-15T07:07:29.667Z",
+      "route": "restaurant-light-v12-test/public",
+      "rules": "E",
+      "menu_version": "V14",
+      "api_model": "gpt-6.1-terra",
+      "reasoning_effort": "medium",
+      "cache_version": "retained-review-ratings-v1:compact_v1:menu-v14-e-2"
+    },
+    "home_reviews_search": {
+      "slug": "restaurant-light-v12",
+      "status": "ACTIVE",
+      "version": 8,
+      "sha256": "183bf5a7a60890c55980d5ffa0bbd9bb72bb4650e30d57954a2734d9aff165f2",
+      "updated_at": "2026-12-07T15:43:51.487Z"
+    },
+    "daily": {
+      "slug": "helpeat-daily",
+      "status": "ACTIVE",
+      "version": 19,
+      "sha256": "0d9518a397aa9342544b26eb023ca399f58a779c85cc7a509b5b722b6792323c",
+      "updated_at": "2026-12-21T10:17:09.019Z"
+    },
+    "new_reader_flag_in_deployed_public_bundle": false,
+    "new_reader_flag_environment": "not_read",
+    "new_components_present": {
+      "native_guard": false,
+      "night_worker": false,
+      "storage_reader": false,
+      "legacy_projection": true
+    },
+    "legacy_routines": [
+      {
+        "owner": "postgres",
+        "routine": "helpeat_outing_catalog_timed(text)",
+        "anon_execute": false,
+        "definition_md5": "fc819bb8e789f04bfe5c30aae79045c4",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": false
+      },
+      {
+        "owner": "postgres",
+        "routine": "helpeat_outing_d_catalog(text,text)",
+        "anon_execute": false,
+        "definition_md5": "cb8d56e2a5553ea2ace7daf7561607a7",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": false
+      }
+    ],
+    "candidate_commits": [
+      "e8fd421",
+      "5f8d4ab",
+      "9d2bb7b"
+    ],
+    "pwa": {
+      "commit": "13b29604f60879db2157cb4bdef5471885c87ad4",
+      "deployment_id": 8723646767,
+      "ref": "main",
+      "status": "success",
+      "published_at": "2026-12-21T10:19:04Z",
+      "url": "https://ngpcao-spec.github.io/helpeat/"
+    }
+  },
+  "catalogue": {
+    "active_establishments": 255,
+    "common_projection_active_establishments": 255,
+    "active_establishments_with_verified_v14_join": 215,
+    "outside_this_v14_check": 40,
+    "common_publication": {
+      "enabled": true,
+      "reconciled_at": "2026-12-21T22:37:00.12317+00:00",
+      "terms_present": true,
+      "outing_revision": 692,
+      "reports_reconciled_at": "2026-12-21T22:37:00.12317+00:00"
+    },
+    "common_queue": {
+      "queued": 3,
+      "outing_pending": 3,
+      "reports_errors": 0
+    },
+    "repair_queue": {
+      "pending": 0,
+      "retries": 0
+    }
+  },
+  "cron": {
+    "sampled_from_utc": "2026-12-21T20:20:00Z",
+    "sampled_until_utc": "2026-12-22 03:52:28.920783+00",
+    "definitions_compared": 42,
+    "active_definitions": 23,
+    "planned_changes": 0,
+    "observed_changes": 0,
+    "jobs": [
+      {
+        "id": 37,
+        "name": "home-reviews-recent-text-retention-v1",
+        "active": true,
+        "schedule": "20 20 * * *",
+        "successes": 1,
+        "mean_s": 10.824,
+        "max_s": 10.824,
+        "last_run": {
+          "jobid": 37,
+          "runid": 1162559,
+          "status": "succeeded",
+          "end_time": "2026-12-21T20:20:11.00766+00:00",
+          "start_time": "2026-12-21T20:20:00.18328+00:00"
+        }
+      },
+      {
+        "id": 53,
+        "name": "home-reviews-shared-review-jev-expiry-v1",
+        "active": true,
+        "schedule": "2-59/6 * * * *",
+        "successes": 76,
+        "mean_s": 10.969,
+        "max_s": 41.403,
+        "last_run": {
+          "jobid": 53,
+          "runid": 1166501,
+          "status": "succeeded",
+          "end_time": "2026-12-22T03:50:10.485478+00:00",
+          "start_time": "2026-12-22T03:50:00.102562+00:00"
+        }
+      },
+      {
+        "id": 55,
+        "name": "helpeat-common-catalog-shadow",
+        "active": true,
+        "schedule": "1-59/2 * * * *",
+        "successes": 226,
+        "mean_s": 0.711,
+        "max_s": 18.437,
+        "last_run": {
+          "jobid": 55,
+          "runid": 1166506,
+          "status": "succeeded",
+          "end_time": "2026-12-22T03:51:00.408585+00:00",
+          "start_time": "2026-12-22T03:51:00.314395+00:00"
+        }
+      },
+      {
+        "id": 56,
+        "name": "home-reviews-targeted-corpus-repair-v1",
+        "active": true,
+        "schedule": "4-59/6 * * * *",
+        "successes": 76,
+        "mean_s": 0.043,
+        "max_s": 0.097,
+        "last_run": {
+          "jobid": 56,
+          "runid": 1166516,
+          "status": "succeeded",
+          "end_time": "2026-12-22T03:52:00.221755+00:00",
+          "start_time": "2026-12-22T03:52:00.182837+00:00"
+        }
+      }
+    ]
+  },
+  "prior_helpeat_test": {
+    "synthetic_fixture": true,
+    "not_a_production_projection": true,
+    "initial_250_duration_seconds": 1278,
+    "changed_50_duration_seconds": 411,
+    "initial_250_storage_kib": 748.3,
+    "compressed_storage_kib_for_two_releases": 942,
+    "test_relations_bytes": 67575808,
+    "whole_project_initial_wal_mib_delta": 176.04
+  },
+  "production_actions": {
+    "ddl": 0,
+    "edge_deployments": 0,
+    "storage_uploads": 0,
+    "cron_changes": 0,
+    "environment_changes": 0,
+    "pilot_enabled": false,
+    "paid_ai_calls": 0,
+    "load_tests": 0
+  },
+  "http_checks": {
+    "public_edge_options_status": 204,
+    "public_edge_cors_origin": "https://ngpcao-spec.github.io",
+    "public_pwa_head_status": 200,
+    "pwa_last_modified_http": "Mon, 21 Dec 2026 10:18:58 GMT",
+    "authenticated_search": "not_run"
+  }
+}
