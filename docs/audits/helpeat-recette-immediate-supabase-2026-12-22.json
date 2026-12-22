@@ -1,0 +1,858 @@
+{
+  "prior_crons_identical": true,
+  "before": {
+    "checked_at": "2026-12-22 01:23:32.849098+00",
+    "old_jobs": [
+      {
+        "name": "helpeat-test-publication-midnight",
+        "jobid": 1,
+        "digest": "001a144f5cf2db1edc45a890b78b8d72",
+        "schedule": "0 17 * * *"
+      },
+      {
+        "name": "helpeat-test-capture-cutoff",
+        "jobid": 2,
+        "digest": "286789daa008ea0a19dd8f75319a37bd",
+        "schedule": "46 16 * * *"
+      },
+      {
+        "name": "helpeat-test-dispatch-cutoff",
+        "jobid": 3,
+        "digest": "43f9c668baaeff8c6213b2d1eab39f38",
+        "schedule": "47 16 * * *"
+      },
+      {
+        "name": "helpeat-test-confirm-ready",
+        "jobid": 4,
+        "digest": "117493fad491b95abd341096e819b506",
+        "schedule": "55 16 * * *"
+      },
+      {
+        "name": "helpeat-storage-final-prepare",
+        "jobid": 5,
+        "digest": "12ade8fe9daa0aa396a1749c640a2ee3",
+        "schedule": "46,48,50,52,54 16 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-before",
+        "jobid": 6,
+        "digest": "3af47e4bec43936c7e1d79e4809d509e",
+        "schedule": "57 16 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-before-collect",
+        "jobid": 7,
+        "digest": "77f2ec3fa233f6cb2c4f4dadbe57ca20",
+        "schedule": "58,59 16 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-midnight",
+        "jobid": 8,
+        "digest": "3b760f772d1998cd4e105d832a186cd0",
+        "schedule": "0 17 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-after",
+        "jobid": 9,
+        "digest": "3e02f92702ee50f2d55106d4c0129c49",
+        "schedule": "1,3 17 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-after-collect",
+        "jobid": 10,
+        "digest": "77f2ec3fa233f6cb2c4f4dadbe57ca20",
+        "schedule": "2,4,6 17 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-stop",
+        "jobid": 11,
+        "digest": "cfbe9f54a80409cdf86d1243337cb280",
+        "schedule": "8 17 23 12 *"
+      },
+      {
+        "name": "helpeat-night-qual-20261222",
+        "jobid": 12,
+        "digest": "280068db6189518cab1a2a0d427a9d33",
+        "schedule": "* 18-19 22,23 12 *"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "helpeat-test-regional-v2",
+        "public": false
+      }
+    ],
+    "cron_version": "1.6.4",
+    "fixture_rows": 1000,
+    "db_bytes": 525047475,
+    "wal_bytes": "835098921"
+  },
+  "preflight": {
+    "venues": 250,
+    "modified": 50,
+    "raw_bytes": 13943969,
+    "private_bucket": true,
+    "state": "ready",
+    "existing_crons": 12,
+    "rpc_private": true
+  },
+  "observed_resume": {
+    "checked_at": "2026-12-22 01:54:39.940593+00",
+    "interrupted_at": "2026-12-22 01:51:29.975654+00",
+    "first_resumed_at": "2026-12-22 01:54:00.200429+00",
+    "claimed_retry_count": 8,
+    "initial_still_active": true,
+    "requests": 64
+  },
+  "readout": {
+    "captured_at": "2026-12-22 01:59:31.081375+00",
+    "recipe": {
+      "step": 3,
+      "status": "done",
+      "step_at": "2026-12-22T01:58:20.80437+00:00",
+      "singleton": true,
+      "expires_at": "2026-12-22T03:04:54.775308+00:00",
+      "started_at": "2026-12-22T01:30:01.676655+00:00",
+      "stop_reason": null
+    },
+    "requests": 75,
+    "enabled": false,
+    "results": [
+      {
+        "fr": 250,
+        "vi": 250,
+        "step": 1,
+        "objects": 17,
+        "candidates": 250,
+        "elapsed_ms": 1278172.191,
+        "empty_exit": null,
+        "started_at": "2026-12-22T01:30:01.676655+00:00",
+        "finished_at": "2026-12-22T01:51:19.848846+00:00",
+        "predecessor": null,
+        "publication": "a63e03d9-4b1c-41fc-9463-8cf8bcd346e7",
+        "reused_venues": null,
+        "resumed_venues": 0,
+        "reused_objects": 0,
+        "pinned_previous": true,
+        "wal_delta_bytes": 184590144,
+        "checkpoint_after": {
+          "at": "2026-12-22T01:51:19.853756+00:00",
+          "db": {
+            "hits": 63152162,
+            "reads": 23816,
+            "reset": "2026-12-17T20:13:26.163543+00:00",
+            "read_ms": 0,
+            "write_ms": 0,
+            "deadlocks": 0,
+            "temp_bytes": 10148623,
+            "temp_files": 3
+          },
+          "lsn": "0/830B9560",
+          "stored": {
+            "bytes": 766305,
+            "objects": 17
+          },
+          "requests": 60,
+          "wal_records": 3699528
+        },
+        "checkpoint_before": {
+          "at": "2026-12-22T01:30:01.762984+00:00",
+          "db": {
+            "hits": 61715387,
+            "reads": 23616,
+            "reset": "2026-12-17T20:13:26.163543+00:00",
+            "read_ms": 0,
+            "write_ms": 0,
+            "deadlocks": 0,
+            "temp_bytes": 10148623,
+            "temp_files": 3
+          },
+          "lsn": "0/780AF620",
+          "stored": {
+            "bytes": 0,
+            "objects": 0
+          },
+          "requests": 0,
+          "wal_records": 3490346
+        },
+        "all_objects_present": true,
+        "guarded_missing_object": null,
+        "guarded_missing_language": null
+      },
+      {
+        "fr": 250,
+        "vi": 250,
+        "step": 2,
+        "objects": 17,
+        "candidates": 50,
+        "elapsed_ms": 410990.666,
+        "empty_exit": null,
+        "started_at": "2026-12-22T01:51:24.830805+00:00",
+        "finished_at": "2026-12-22T01:58:15.821471+00:00",
+        "predecessor": "a63e03d9-4b1c-41fc-9463-8cf8bcd346e7",
+        "publication": "b7827091-6413-469f-989b-fcf9361671ed",
+        "reused_venues": 200,
+        "resumed_venues": 8,
+        "reused_objects": 13,
+        "pinned_previous": true,
+        "wal_delta_bytes": 50474144,
+        "checkpoint_after": {
+          "at": "2026-12-22T01:58:15.826946+00:00",
+          "db": {
+            "hits": 63452286,
+            "reads": 23817,
+            "reset": "2026-12-17T20:13:26.163543+00:00",
+            "read_ms": 0,
+            "write_ms": 0,
+            "deadlocks": 0,
+            "temp_bytes": 10148623,
+            "temp_files": 3
+          },
+          "lsn": "0/860DCE18",
+          "stored": {
+            "bytes": 964652,
+            "objects": 21
+          },
+          "requests": 75,
+          "wal_records": 3727374
+        },
+        "checkpoint_before": {
+          "at": "2026-12-22T01:51:24.837166+00:00",
+          "db": {
+            "hits": 63159787,
+            "reads": 23817,
+            "reset": "2026-12-17T20:13:26.163543+00:00",
+            "read_ms": 0,
+            "write_ms": 0,
+            "deadlocks": 0,
+            "temp_bytes": 10148623,
+            "temp_files": 3
+          },
+          "lsn": "0/830BA178",
+          "stored": {
+            "bytes": 766305,
+            "objects": 17
+          },
+          "requests": 60,
+          "wal_records": 3700905
+        },
+        "all_objects_present": true,
+        "guarded_missing_object": true,
+        "guarded_missing_language": true
+      },
+      {
+        "fr": null,
+        "vi": null,
+        "step": 3,
+        "objects": null,
+        "candidates": 0,
+        "elapsed_ms": 25065.231,
+        "empty_exit": true,
+        "started_at": "2026-12-22T01:58:20.80437+00:00",
+        "finished_at": "2026-12-22T01:58:45.869601+00:00",
+        "predecessor": "b7827091-6413-469f-989b-fcf9361671ed",
+        "publication": null,
+        "reused_venues": null,
+        "resumed_venues": null,
+        "reused_objects": null,
+        "pinned_previous": null,
+        "wal_delta_bytes": 16028696,
+        "checkpoint_after": {
+          "at": "2026-12-22T01:58:45.871345+00:00",
+          "db": {
+            "hits": 63483419,
+            "reads": 23818,
+            "reset": "2026-12-17T20:13:26.163543+00:00",
+            "read_ms": 0,
+            "write_ms": 0,
+            "deadlocks": 0,
+            "temp_bytes": 10148623,
+            "temp_files": 3
+          },
+          "lsn": "0/87026C58",
+          "stored": {
+            "bytes": 964652,
+            "objects": 21
+          },
+          "requests": 75,
+          "wal_records": 3730651
+        },
+        "checkpoint_before": {
+          "at": "2026-12-22T01:58:20.810496+00:00",
+          "db": {
+            "hits": 63459416,
+            "reads": 23817,
+            "reset": "2026-12-17T20:13:26.163543+00:00",
+            "read_ms": 0,
+            "write_ms": 0,
+            "deadlocks": 0,
+            "temp_bytes": 10148623,
+            "temp_files": 3
+          },
+          "lsn": "0/860DD840",
+          "stored": {
+            "bytes": 964652,
+            "objects": 21
+          },
+          "requests": 75,
+          "wal_records": 3728104
+        },
+        "all_objects_present": null,
+        "guarded_missing_object": null,
+        "guarded_missing_language": null
+      }
+    ],
+    "edge": [
+      {
+        "kind": "fragment",
+        "step": 1,
+        "calls": 28,
+        "status": 200,
+        "claimed": 0,
+        "retried": 0,
+        "first_at": "2026-12-22T01:42:13.53295+00:00",
+        "completed": 0,
+        "fragments": 26,
+        "edge_cpu_ms": null,
+        "edge_max_ms": 2533.061,
+        "edge_p50_ms": 335.316,
+        "edge_p95_ms": 1693.247,
+        "reused_proofs": 0,
+        "fragment_bytes": 989268,
+        "provider_calls": 0,
+        "heap_sample_max": 19499864,
+        "reused_rankings": 0,
+        "compile_total_ms": null,
+        "cpu_measured_calls": 0,
+        "interrupted_leases": 0,
+        "last_response_record_at": "2026-12-22T01:51:09.811698+00:00"
+      },
+      {
+        "kind": "venues",
+        "step": 1,
+        "calls": 32,
+        "status": 200,
+        "claimed": 250,
+        "retried": 0,
+        "first_at": "2026-12-22T01:31:57.097023+00:00",
+        "completed": 250,
+        "fragments": 0,
+        "edge_cpu_ms": null,
+        "edge_max_ms": 1118.486,
+        "edge_p50_ms": 493.746,
+        "edge_p95_ms": 753.634,
+        "reused_proofs": 0,
+        "fragment_bytes": 0,
+        "provider_calls": 0,
+        "heap_sample_max": 20242472,
+        "reused_rankings": 0,
+        "compile_total_ms": 3887.539,
+        "cpu_measured_calls": 0,
+        "interrupted_leases": 0,
+        "last_response_record_at": "2026-12-22T01:42:03.52414+00:00"
+      },
+      {
+        "kind": "fragment",
+        "step": 2,
+        "calls": 6,
+        "status": 200,
+        "claimed": 0,
+        "retried": 0,
+        "first_at": "2026-12-22T01:56:15.524467+00:00",
+        "completed": 0,
+        "fragments": 6,
+        "edge_cpu_ms": null,
+        "edge_max_ms": 1206.19,
+        "edge_p50_ms": 468.44,
+        "edge_p95_ms": 1094.729,
+        "reused_proofs": 0,
+        "fragment_bytes": 247266,
+        "provider_calls": 0,
+        "heap_sample_max": 18773144,
+        "reused_rankings": 0,
+        "compile_total_ms": null,
+        "cpu_measured_calls": 0,
+        "interrupted_leases": 0,
+        "last_response_record_at": "2026-12-22T01:58:05.784065+00:00"
+      },
+      {
+        "kind": "venues",
+        "step": 2,
+        "calls": 8,
+        "status": 200,
+        "claimed": 50,
+        "retried": 8,
+        "first_at": "2026-12-22T01:54:00.200429+00:00",
+        "completed": 50,
+        "fragments": 0,
+        "edge_cpu_ms": null,
+        "edge_max_ms": 1122.309,
+        "edge_p50_ms": 430.992,
+        "edge_p95_ms": 1107.725,
+        "reused_proofs": 35,
+        "fragment_bytes": 0,
+        "provider_calls": 0,
+        "heap_sample_max": 18732264,
+        "reused_rankings": 30,
+        "compile_total_ms": 707.81,
+        "cpu_measured_calls": 0,
+        "interrupted_leases": 0,
+        "last_response_record_at": "2026-12-22T01:56:05.516042+00:00"
+      },
+      {
+        "kind": "venues",
+        "step": 2,
+        "calls": 1,
+        "status": 503,
+        "claimed": 0,
+        "retried": 0,
+        "first_at": "2026-12-22T01:51:29.842719+00:00",
+        "completed": 0,
+        "fragments": 0,
+        "edge_cpu_ms": null,
+        "edge_max_ms": null,
+        "edge_p50_ms": null,
+        "edge_p95_ms": null,
+        "reused_proofs": 0,
+        "fragment_bytes": 0,
+        "provider_calls": 0,
+        "heap_sample_max": null,
+        "reused_rankings": 0,
+        "compile_total_ms": null,
+        "cpu_measured_calls": 0,
+        "interrupted_leases": 8,
+        "last_response_record_at": "2026-12-22T01:51:29.8754+00:00"
+      }
+    ],
+    "ticks": [
+      {
+        "step": 1,
+        "calls": 4,
+        "phase": "capture",
+        "max_ms": 881.026,
+        "total_ms": 1677.419
+      },
+      {
+        "step": 1,
+        "calls": 170,
+        "phase": "dispatch_limit",
+        "max_ms": 9.407,
+        "total_ms": 1047.608
+      },
+      {
+        "step": 1,
+        "calls": 1,
+        "phase": "error",
+        "max_ms": 0,
+        "total_ms": 0
+      },
+      {
+        "step": 1,
+        "calls": 28,
+        "phase": "fragment",
+        "max_ms": 9.141,
+        "total_ms": 246.128
+      },
+      {
+        "step": 1,
+        "calls": 1,
+        "phase": "planned",
+        "max_ms": 26.233,
+        "total_ms": 26.233
+      },
+      {
+        "step": 1,
+        "calls": 1,
+        "phase": "published",
+        "max_ms": 23.905,
+        "total_ms": 23.905
+      },
+      {
+        "step": 1,
+        "calls": 1,
+        "phase": "sealing",
+        "max_ms": 31.386,
+        "total_ms": 31.386
+      },
+      {
+        "step": 1,
+        "calls": 32,
+        "phase": "venues",
+        "max_ms": 64.937,
+        "total_ms": 339.576
+      },
+      {
+        "step": 2,
+        "calls": 1,
+        "phase": "capture",
+        "max_ms": 81.66,
+        "total_ms": 81.66
+      },
+      {
+        "step": 2,
+        "calls": 35,
+        "phase": "dispatch_limit",
+        "max_ms": 13.318,
+        "total_ms": 227.708
+      },
+      {
+        "step": 2,
+        "calls": 1,
+        "phase": "expired_ticket",
+        "max_ms": 8.922,
+        "total_ms": 8.922
+      },
+      {
+        "step": 2,
+        "calls": 6,
+        "phase": "fragment",
+        "max_ms": 9.042,
+        "total_ms": 52.638
+      },
+      {
+        "step": 2,
+        "calls": 17,
+        "phase": "in_flight",
+        "max_ms": 1.716,
+        "total_ms": 26.646
+      },
+      {
+        "step": 2,
+        "calls": 11,
+        "phase": "paused",
+        "max_ms": 1.643,
+        "total_ms": 17.01
+      },
+      {
+        "step": 2,
+        "calls": 1,
+        "phase": "planned",
+        "max_ms": 32.312,
+        "total_ms": 32.312
+      },
+      {
+        "step": 2,
+        "calls": 1,
+        "phase": "published",
+        "max_ms": 14.196,
+        "total_ms": 14.196
+      },
+      {
+        "step": 2,
+        "calls": 1,
+        "phase": "sealing",
+        "max_ms": 31.492,
+        "total_ms": 31.492
+      },
+      {
+        "step": 2,
+        "calls": 9,
+        "phase": "venues",
+        "max_ms": 23.085,
+        "total_ms": 96.107
+      },
+      {
+        "step": 3,
+        "calls": 4,
+        "phase": "capture",
+        "max_ms": 69.176,
+        "total_ms": 266.872
+      },
+      {
+        "step": 3,
+        "calls": 1,
+        "phase": "empty",
+        "max_ms": 2.8,
+        "total_ms": 2.8
+      },
+      {
+        "step": 3,
+        "calls": 1,
+        "phase": "no_material_or_waiting_source",
+        "max_ms": 13.368,
+        "total_ms": 13.368
+      }
+    ],
+    "sql": [
+      {
+        "calls": 77,
+        "operation": "authorize",
+        "wal_bytes": 70454,
+        "blocks_hit": 27321,
+        "blocks_read": 0,
+        "total_exec_ms": 262.64,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 41,
+        "operation": "claim",
+        "wal_bytes": 245545,
+        "blocks_hit": 15262,
+        "blocks_read": 0,
+        "total_exec_ms": 837.31,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 74,
+        "operation": "complete",
+        "wal_bytes": 30564,
+        "blocks_hit": 5506,
+        "blocks_read": 0,
+        "total_exec_ms": 42.413,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 327,
+        "operation": "cron_driver",
+        "wal_bytes": 30054650,
+        "blocks_hit": 792891,
+        "blocks_read": 33,
+        "total_exec_ms": 6729.961,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 40,
+        "operation": "finish",
+        "wal_bytes": 34315184,
+        "blocks_hit": 582922,
+        "blocks_read": 10,
+        "total_exec_ms": 5146.68,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 34,
+        "operation": "fragment",
+        "wal_bytes": 60427,
+        "blocks_hit": 33287,
+        "blocks_read": 0,
+        "total_exec_ms": 1712.928,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 32,
+        "operation": "fragment_finish",
+        "wal_bytes": 748927,
+        "blocks_hit": 24016,
+        "blocks_read": 2,
+        "total_exec_ms": 115.896,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 43,
+        "operation": "interrupt",
+        "wal_bytes": 1300,
+        "blocks_hit": 835,
+        "blocks_read": 0,
+        "total_exec_ms": 14.376,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 18,
+        "operation": "nudge",
+        "wal_bytes": 5806,
+        "blocks_hit": 2216,
+        "blocks_read": 0,
+        "total_exec_ms": 48.484,
+        "temp_blocks_written": 0
+      },
+      {
+        "calls": 40,
+        "operation": "proofs",
+        "wal_bytes": 350,
+        "blocks_hit": 4249,
+        "blocks_read": 3,
+        "total_exec_ms": 82.371,
+        "temp_blocks_written": 0
+      }
+    ],
+    "errors": [
+      {
+        "at": "2026-12-22T01:30:21.724859+00:00",
+        "step": 1,
+        "error": "42703:record \"r\" has no field \"step\"",
+        "phase": "error",
+        "wall_ms": 0
+      }
+    ],
+    "failed_or_pending_dispatches": [
+      {
+        "body": {
+          "error": "qualification_interruption",
+          "leased": 8,
+          "provider_calls": 0
+        },
+        "kind": "venues",
+        "step": 2,
+        "cpu_ms": null,
+        "status": 503,
+        "sent_at": "2026-12-22T01:51:29.842719+00:00",
+        "compile_ms": null,
+        "heap_bytes": null,
+        "request_id": 65,
+        "received_at": "2026-12-22T01:51:29.8754+00:00",
+        "edge_wall_ms": null,
+        "network_error": null
+      }
+    ],
+    "fault": [
+      {
+        "step": 2,
+        "injected_at": "2026-12-22T01:51:29.975654+00:00"
+      }
+    ],
+    "publications": [
+      {
+        "active": "a63e03d9-4b1c-41fc-9463-8cf8bcd346e7",
+        "reason": null,
+        "status": "published",
+        "service_day": "2026-12-25",
+        "attempted_at": "2026-12-22T01:51:19.819099+00:00"
+      },
+      {
+        "active": "b7827091-6413-469f-989b-fcf9361671ed",
+        "reason": null,
+        "status": "published",
+        "service_day": "2026-12-26",
+        "attempted_at": "2026-12-22T01:58:15.79273+00:00"
+      }
+    ],
+    "active_crons": [
+      {
+        "name": "helpeat-test-publication-midnight",
+        "jobid": 1,
+        "digest": "001a144f5cf2db1edc45a890b78b8d72",
+        "schedule": "0 17 * * *"
+      },
+      {
+        "name": "helpeat-test-capture-cutoff",
+        "jobid": 2,
+        "digest": "286789daa008ea0a19dd8f75319a37bd",
+        "schedule": "46 16 * * *"
+      },
+      {
+        "name": "helpeat-test-dispatch-cutoff",
+        "jobid": 3,
+        "digest": "43f9c668baaeff8c6213b2d1eab39f38",
+        "schedule": "47 16 * * *"
+      },
+      {
+        "name": "helpeat-test-confirm-ready",
+        "jobid": 4,
+        "digest": "117493fad491b95abd341096e819b506",
+        "schedule": "55 16 * * *"
+      },
+      {
+        "name": "helpeat-storage-final-prepare",
+        "jobid": 5,
+        "digest": "12ade8fe9daa0aa396a1749c640a2ee3",
+        "schedule": "46,48,50,52,54 16 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-before",
+        "jobid": 6,
+        "digest": "3af47e4bec43936c7e1d79e4809d509e",
+        "schedule": "57 16 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-before-collect",
+        "jobid": 7,
+        "digest": "77f2ec3fa233f6cb2c4f4dadbe57ca20",
+        "schedule": "58,59 16 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-midnight",
+        "jobid": 8,
+        "digest": "3b760f772d1998cd4e105d832a186cd0",
+        "schedule": "0 17 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-after",
+        "jobid": 9,
+        "digest": "3e02f92702ee50f2d55106d4c0129c49",
+        "schedule": "1,3 17 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-after-collect",
+        "jobid": 10,
+        "digest": "77f2ec3fa233f6cb2c4f4dadbe57ca20",
+        "schedule": "2,4,6 17 23 12 *"
+      },
+      {
+        "name": "helpeat-storage-final-stop",
+        "jobid": 11,
+        "digest": "cfbe9f54a80409cdf86d1243337cb280",
+        "schedule": "8 17 23 12 *"
+      },
+      {
+        "name": "helpeat-night-qual-20261222",
+        "jobid": 12,
+        "digest": "280068db6189518cab1a2a0d427a9d33",
+        "schedule": "* 18-19 22,23 12 *"
+      }
+    ],
+    "private_bucket": true,
+    "stored_objects": 21,
+    "stored_bytes": "964652",
+    "recipe_secret_exists": false
+  },
+  "independent_verification": {
+    "verified_at": "2026-12-22 01:59:31.777899+00",
+    "cron_runs": [
+      {
+        "runs": 5,
+        "jobid": 13,
+        "max_s": 1.017,
+        "status": "succeeded",
+        "last_at": "2026-12-22T01:30:22.596107+00:00",
+        "first_at": "2026-12-22T01:30:01.676607+00:00"
+      },
+      {
+        "runs": 322,
+        "jobid": 14,
+        "max_s": 0.096,
+        "status": "succeeded",
+        "last_at": "2026-12-22T01:58:45.87542+00:00",
+        "first_at": "2026-12-22T01:31:57.096983+00:00"
+      }
+    ],
+    "manifests": [
+      {
+        "venues": 250,
+        "mismatches": 0,
+        "publication": "a63e03d9-4b1c-41fc-9463-8cf8bcd346e7"
+      },
+      {
+        "venues": 250,
+        "mismatches": 0,
+        "publication": "b7827091-6413-469f-989b-fcf9361671ed"
+      }
+    ],
+    "active_release": "b7827091-6413-469f-989b-fcf9361671ed",
+    "pending_dirty": 0,
+    "pending_material": 0,
+    "recipe_crons": 0
+  },
+  "dashboard": {
+    "url": "https://supabase.com/dashboard/project/jyymmmbzfdxyhocucarv/functions/helpeat-outing-night-recipe",
+    "window_minutes": 60,
+    "invocations": 75,
+    "http_5xx_displayed_pct": 1.3,
+    "http_4xx_displayed_pct": 0,
+    "execution_mean_ms": 943,
+    "execution_max_ms": 4274,
+    "cpu_mean_ms": 241,
+    "cpu_max_ms": 1101,
+    "memory_mean_mb": 4.4,
+    "database_cpu_and_iops_series_available": false
+  },
+  "cost": {
+    "currency": "USD",
+    "prior_estimate_excl_tax": 6.74,
+    "additional_reserve": 0.1,
+    "cumulative_estimate_excl_tax": 6.84,
+    "authorized_cap_excl_tax": 10,
+    "micro_hourly_displayed": 0.01344,
+    "elapsed_compute_allocation_estimate": 0.006437,
+    "billing_receipt_available": false
+  }
+}
