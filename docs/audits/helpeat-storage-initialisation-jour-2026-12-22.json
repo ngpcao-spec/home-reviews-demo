@@ -1,0 +1,2428 @@
+{
+  "project": {
+    "ref": "ihuztjkblywzjdruusdj",
+    "plan": "Pro",
+    "compute": "Nano",
+    "region": "ap-southeast-1"
+  },
+  "checkpoint_utc": "2026-12-22 12:17:25.60634+00",
+  "release": {
+    "day": "2026-12-23",
+    "ready": true,
+    "bucket": "helpeat-outing-regional-v2",
+    "cutoff": "2026-12-22T09:48:00.149327+00:00",
+    "release": "5bcb0eea-e1a4-4806-9d9e-c71b7aef7daa",
+    "captured": 255,
+    "expected": 255,
+    "compatible": true,
+    "published_at": "2026-12-22T12:16:00.337365+00:00",
+    "window_valid": false,
+    "storage_present": true,
+    "publications_this_cycle": 1,
+    "actual_in_authorized_bootstrap_interval": true
+  },
+  "members": {
+    "members": 255,
+    "with_gps": 255,
+    "with_components": 255
+  },
+  "bilingual": {
+    "fr": 255,
+    "vi": 255,
+    "other": 0,
+    "missing": 0
+  },
+  "source_parity": {
+    "with_gps": 255,
+    "with_menu": 255,
+    "report_cells": 255,
+    "bucket_private": true,
+    "member_live_off": 0,
+    "pilot_account_match": 1,
+    "with_structured_hours": 255,
+    "catalogue_active_members": 255,
+    "with_verified_v14_binding": 215,
+    "with_culinary_proofs_fr_vi": 255,
+    "sources_currently_active_missing": 0
+  },
+  "storage": {
+    "objects": 36,
+    "gzip_bytes": 1101131,
+    "uncompressed_bytes": 7104446
+  },
+  "database_dashboard_last_hour": [
+    {
+      "period_end": "2026-12-22T09:33:44.195Z",
+      "cpu": 8,
+      "memory": 59,
+      "disk_io_balance": 94,
+      "connections": 12,
+      "phase": "precontrole"
+    },
+    {
+      "period_end": "2026-12-22T09:40:49.367Z",
+      "cpu": 8,
+      "memory": 72,
+      "disk_io_balance": 94,
+      "connections": 11,
+      "phase": "capture"
+    },
+    {
+      "period_end": "2026-12-22T10:00:20Z",
+      "cpu": 9,
+      "memory": 66,
+      "disk_io_balance": 93,
+      "connections": 10,
+      "phase": "compilation"
+    },
+    {
+      "checked_at": "2026-12-22 10:51:04 UTC",
+      "cpu": 10,
+      "memory": 73,
+      "disk_io_balance": 93,
+      "connections": 14,
+      "phase": "fragments Storage"
+    },
+    {
+      "checked_at": "2026-12-22 12:06:44 UTC",
+      "cpu": 16,
+      "memory": 69,
+      "disk_io_balance": 83,
+      "connections": 12,
+      "phase": "fin de préparation"
+    }
+  ],
+  "db_counter_changes_shared": {
+    "start": "2026-12-22 09:31:19.655835+00",
+    "end": "2026-12-22 12:16:18.955659+00",
+    "blocks_read": 15168,
+    "temp_bytes": 734558805,
+    "deadlocks": 0,
+    "wal_bytes": 123919818
+  },
+  "exceptions": [
+    {
+      "starts": "2026-12-22T09:35:00Z",
+      "ends": "2026-12-22T11:20:00Z",
+      "edge": 2
+    },
+    {
+      "ends": "2026-12-22T12:15:00Z",
+      "edge": 3
+    },
+    {
+      "ends": "2026-12-22T12:35:00Z",
+      "edge": 4
+    }
+  ],
+  "cron": {
+    "preexisting_compared": 43,
+    "changed": 0,
+    "extra": 0,
+    "timezone": "GMT",
+    "aggregate": [
+      {
+        "jobid": 37,
+        "runs": 27,
+        "succeeded": 26,
+        "failed": 1,
+        "total_seconds": "335.528",
+        "max_seconds": "14.686",
+        "first_run": "2026-12-22 09:39:00.25962+00",
+        "last_run": "2026-12-22 12:15:00.543152+00"
+      },
+      {
+        "jobid": 53,
+        "runs": 27,
+        "succeeded": 27,
+        "failed": 0,
+        "total_seconds": "403.938",
+        "max_seconds": "33.195",
+        "first_run": "2026-12-22 09:38:00.186871+00",
+        "last_run": "2026-12-22 12:14:00.143715+00"
+      },
+      {
+        "jobid": 55,
+        "runs": 81,
+        "succeeded": 81,
+        "failed": 0,
+        "total_seconds": "46.391",
+        "max_seconds": "17.333",
+        "first_run": "2026-12-22 09:35:00.174163+00",
+        "last_run": "2026-12-22 12:15:00.568326+00"
+      },
+      {
+        "jobid": 56,
+        "runs": 27,
+        "succeeded": 27,
+        "failed": 0,
+        "total_seconds": "1.406",
+        "max_seconds": "0.087",
+        "first_run": "2026-12-22 09:40:00.218959+00",
+        "last_run": "2026-12-22 12:16:00.29634+00"
+      },
+      {
+        "jobid": 60,
+        "runs": 161,
+        "succeeded": 161,
+        "failed": 0,
+        "total_seconds": "45.891",
+        "max_seconds": "4.744",
+        "first_run": "2026-12-22 09:36:00.144117+00",
+        "last_run": "2026-12-22 12:16:00.337322+00"
+      }
+    ],
+    "ordinary_job37_error": {
+      "start_time": "2026-12-22 10:15:00.260258+00",
+      "end_time": "2026-12-22 10:15:02.216693+00",
+      "error": "SSL connection has been closed unexpectedly\n",
+      "coordinator_overlaps": true
+    }
+  },
+  "day_worker": {
+    "admissions": 108,
+    "phases": [
+      {
+        "calls": 2,
+        "failed": 1,
+        "heap_max_bytes": 13267000,
+        "p50_ms": 2607,
+        "p95_ms": 2607,
+        "paid_calls": 0,
+        "phase": "dictionary",
+        "uploaded_fragments": 0,
+        "venue_rows": 0
+      },
+      {
+        "calls": 74,
+        "failed": 0,
+        "heap_max_bytes": 21440152,
+        "p50_ms": 985.2,
+        "p95_ms": 2394.8,
+        "paid_calls": 0,
+        "phase": "fragment",
+        "uploaded_fragments": 58,
+        "venue_rows": 0
+      },
+      {
+        "calls": 32,
+        "failed": 0,
+        "heap_max_bytes": 25784312,
+        "p50_ms": 3013.5,
+        "p95_ms": 4494,
+        "paid_calls": 0,
+        "phase": "venues",
+        "uploaded_fragments": 0,
+        "venue_rows": 255
+      }
+    ],
+    "first_error": {
+      "at": "2026-12-22T09:42:04.460Z",
+      "app_status": 503,
+      "rpc_status": 400,
+      "reason": "UPDATE requires a WHERE clause",
+      "resolved": true
+    },
+    "logical_fragment_tasks": 58
+  },
+  "strict_restore": {
+    "job59": {
+      "id": 59,
+      "name": "helpeat-outing-night-storage-v1",
+      "role": "postgres",
+      "active": true,
+      "digest": "ebcb8058d74883d4dc98687f67cb3273",
+      "schedule": "* 17-22 * * *"
+    },
+    "worker": {
+      "slug": "helpeat-outing-night-worker",
+      "version": 5,
+      "digest": "d76c45bb3a1b87c6420c16d7986f0b779a8f30ce5dbd5e72d2505787e27cc8d1"
+    },
+    "boundaries": true,
+    "sql_current_window": "daylight",
+    "edge_outside_window_http": 409,
+    "no_day_coordinator": true,
+    "probe_next_window": "cycle_published",
+    "requests_at_probe": 108,
+    "requests_after_probe": 108,
+    "active_publications": 1,
+    "natural_observation": "scheduled at 01:05 Asia/Ho_Chi_Minh"
+  },
+  "production_routes": [
+    {
+      "slug": "restaurant-light-v12-test",
+      "version": 16,
+      "digest": "39fc91406372c355d41f430db51a4850666e0e44a367017e057b0db28126b72c"
+    },
+    {
+      "slug": "restaurant-light-v12",
+      "version": 8,
+      "digest": "183bf5a7a60890c55980d5ffa0bbd9bb72bb4650e30d57954a2734d9aff165f2"
+    },
+    {
+      "slug": "helpeat-daily",
+      "version": 19,
+      "digest": "0d9518a397aa9342544b26eb023ca399f58a779c85cc7a509b5b722b6792323c"
+    },
+    {
+      "slug": "helpeat-outing-storage-pilot",
+      "version": 1,
+      "digest": "74fec49ff28c95328095c06b967bfae0893667914b2655ffa7cf08f8cf61aa0c"
+    }
+  ],
+  "pilot": {
+    "eligible_accounts": 1,
+    "enabled": true,
+    "anonymous_http": 401,
+    "browser": "Chrome, session Google autorisée, formulaire chargé après la mise à jour PWA",
+    "browser_request_log": [
+      {
+        "event_message": "OPTIONS | 204 | https://ihuztjkblywzjdruusdj.supabase.co/functions/v1/helpeat-outing-storage-pilot",
+        "timestamp": "2026-12-22T12:18:09.898000"
+      },
+      {
+        "event_message": "POST | 200 | https://ihuztjkblywzjdruusdj.supabase.co/functions/v1/helpeat-outing-storage-pilot",
+        "timestamp": "2026-12-22T12:18:10.275000"
+      },
+      {
+        "event_message": "OPTIONS | 204 | https://ihuztjkblywzjdruusdj.supabase.co/functions/v1/helpeat-outing-storage-pilot",
+        "timestamp": "2026-12-22T12:18:25.342000"
+      },
+      {
+        "event_message": "POST | 200 | https://ihuztjkblywzjdruusdj.supabase.co/functions/v1/helpeat-outing-storage-pilot",
+        "timestamp": "2026-12-22T12:18:25.704000"
+      }
+    ],
+    "url": "https://ngpcao-spec.github.io/helpeat/?catalogue=storage#outing"
+  },
+  "local_tests": {
+    "server_passed": 159,
+    "pwa_passed": 117,
+    "archived_scenarios": 12
+  },
+  "samples": [
+    {
+      "at": "2026-12-22 09:35:56.042814+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:36:12.582187+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:37:07.92837+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:37:39.702722+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:38:11.893481+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:38:56.939283+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:39:23.417362+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:39:41.338987+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:40:24.710703+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:41:28.194734+00",
+      "requests": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:42:26.777167+00",
+      "requests": 1,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:43:24.654405+00",
+      "requests": 1,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:44:20.562077+00",
+      "requests": 1,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:47:09.09586+00",
+      "requests": 2,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:47:53.850241+00",
+      "requests": 2,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:48:29.953148+00",
+      "requests": 3,
+      "work": 8,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:49:28.978943+00",
+      "requests": 4,
+      "work": 16,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:50:27.689146+00",
+      "requests": 4,
+      "work": 16,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:51:27.791496+00",
+      "requests": 4,
+      "work": 16,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:51:52.877032+00",
+      "requests": 4,
+      "work": 16,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:52:48.33192+00",
+      "requests": 5,
+      "work": 24,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:53:50.236093+00",
+      "requests": 6,
+      "work": 32,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:54:51.363807+00",
+      "requests": 7,
+      "work": 40,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:55:52.32891+00",
+      "requests": 8,
+      "work": 48,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:56:54.737359+00",
+      "requests": 8,
+      "work": 48,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:57:56.37885+00",
+      "requests": 8,
+      "work": 48,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:58:56.524604+00",
+      "requests": 9,
+      "work": 56,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 09:59:57.832524+00",
+      "requests": 10,
+      "work": 64,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:01:05.442465+00",
+      "requests": 12,
+      "work": 80,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:02:03.833245+00",
+      "requests": 12,
+      "work": 80,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:03:03.768692+00",
+      "requests": 12,
+      "work": 80,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:04:03.341863+00",
+      "requests": 13,
+      "work": 80,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:05:05.293704+00",
+      "requests": 14,
+      "work": 88,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:06:04.421442+00",
+      "requests": 15,
+      "work": 104,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:07:01.903772+00",
+      "requests": 16,
+      "work": 104,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:08:00.214287+00",
+      "requests": 16,
+      "work": 112,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:09:18.483455+00",
+      "requests": 16,
+      "work": 112,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:10:17.400039+00",
+      "requests": 17,
+      "work": 120,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:11:16.273334+00",
+      "requests": 18,
+      "work": 128,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:12:14.399253+00",
+      "requests": 19,
+      "work": 136,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:13:14.253873+00",
+      "requests": 20,
+      "work": 144,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:14:13.541533+00",
+      "requests": 20,
+      "work": 144,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:15:13.355383+00",
+      "requests": 20,
+      "work": 144,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:16:11.399125+00",
+      "requests": 21,
+      "work": 152,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:17:09.113603+00",
+      "requests": 22,
+      "work": 160,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:18:08.214124+00",
+      "requests": 23,
+      "work": 168,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:20:17.98337+00",
+      "requests": 23,
+      "work": 168,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:21:17.173642+00",
+      "requests": 23,
+      "work": 168,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:22:15.743573+00",
+      "requests": 24,
+      "work": 176,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:23:15.203475+00",
+      "requests": 25,
+      "work": 184,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:24:12.542571+00",
+      "requests": 26,
+      "work": 192,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 7,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:25:11.707379+00",
+      "requests": 27,
+      "work": 200,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:26:13.5564+00",
+      "requests": 27,
+      "work": 200,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:27:14.603763+00",
+      "requests": 27,
+      "work": 200,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:28:13.818613+00",
+      "requests": 28,
+      "work": 208,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:29:13.284132+00",
+      "requests": 29,
+      "work": 216,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:30:13.19648+00",
+      "requests": 30,
+      "work": 224,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:31:23.489245+00",
+      "requests": 31,
+      "work": 232,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:32:22.878993+00",
+      "requests": 31,
+      "work": 232,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:33:21.920774+00",
+      "requests": 31,
+      "work": 232,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:34:20.09365+00",
+      "requests": 32,
+      "work": 240,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:35:19.000717+00",
+      "requests": 33,
+      "work": 248,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:36:17.944145+00",
+      "requests": 34,
+      "work": 255,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:37:17.032538+00",
+      "requests": 34,
+      "work": 255,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:38:13.843564+00",
+      "requests": 34,
+      "work": 255,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:39:20.450372+00",
+      "requests": 34,
+      "work": 255,
+      "fragments_done": 0,
+      "fragments_expected": 0,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:40:20.226037+00",
+      "requests": 34,
+      "work": 255,
+      "fragments_done": 0,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:41:18.79384+00",
+      "requests": 35,
+      "work": 255,
+      "fragments_done": 1,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:42:17.221473+00",
+      "requests": 36,
+      "work": 255,
+      "fragments_done": 2,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:43:14.925886+00",
+      "requests": 37,
+      "work": 255,
+      "fragments_done": 3,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:44:11.908693+00",
+      "requests": 37,
+      "work": 255,
+      "fragments_done": 3,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:45:14.276583+00",
+      "requests": 37,
+      "work": 255,
+      "fragments_done": 3,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:46:13.247001+00",
+      "requests": 38,
+      "work": 255,
+      "fragments_done": 4,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:47:12.333179+00",
+      "requests": 39,
+      "work": 255,
+      "fragments_done": 5,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 13,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:48:12.495969+00",
+      "requests": 42,
+      "work": 255,
+      "fragments_done": 8,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 13,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:49:10.79313+00",
+      "requests": 43,
+      "work": 255,
+      "fragments_done": 9,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:50:08.802196+00",
+      "requests": 43,
+      "work": 255,
+      "fragments_done": 9,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:51:16.639183+00",
+      "requests": 43,
+      "work": 255,
+      "fragments_done": 9,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:52:16.147071+00",
+      "requests": 44,
+      "work": 255,
+      "fragments_done": 10,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:53:15.167681+00",
+      "requests": 45,
+      "work": 255,
+      "fragments_done": 11,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:54:13.857351+00",
+      "requests": 46,
+      "work": 255,
+      "fragments_done": 12,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:55:09.780773+00",
+      "requests": 47,
+      "work": 255,
+      "fragments_done": 13,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:56:07.631955+00",
+      "requests": 47,
+      "work": 255,
+      "fragments_done": 13,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 13,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:57:06.097393+00",
+      "requests": 47,
+      "work": 255,
+      "fragments_done": 13,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:58:06.458631+00",
+      "requests": 48,
+      "work": 255,
+      "fragments_done": 14,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 10:59:05.688325+00",
+      "requests": 49,
+      "work": 255,
+      "fragments_done": 15,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:00:03.709946+00",
+      "requests": 50,
+      "work": 255,
+      "fragments_done": 15,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:00:55.826391+00",
+      "requests": 50,
+      "work": 255,
+      "fragments_done": 16,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:01:51.617564+00",
+      "requests": 51,
+      "work": 255,
+      "fragments_done": 17,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 13,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:02:51.352665+00",
+      "requests": 51,
+      "work": 255,
+      "fragments_done": 17,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:03:51.489062+00",
+      "requests": 51,
+      "work": 255,
+      "fragments_done": 17,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:04:50.795684+00",
+      "requests": 52,
+      "work": 255,
+      "fragments_done": 18,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:05:52.08687+00",
+      "requests": 53,
+      "work": 255,
+      "fragments_done": 19,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:06:49.056959+00",
+      "requests": 56,
+      "work": 255,
+      "fragments_done": 22,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:07:47.390667+00",
+      "requests": 57,
+      "work": 255,
+      "fragments_done": 23,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:08:43.616074+00",
+      "requests": 57,
+      "work": 255,
+      "fragments_done": 23,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 13,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:09:43.090296+00",
+      "requests": 57,
+      "work": 255,
+      "fragments_done": 23,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:10:41.721748+00",
+      "requests": 58,
+      "work": 255,
+      "fragments_done": 24,
+      "fragments_expected": 42,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:11:39.921636+00",
+      "requests": 59,
+      "work": 255,
+      "fragments_done": 24,
+      "fragments_expected": 43,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:12:47.072451+00",
+      "requests": 62,
+      "work": 255,
+      "fragments_done": 25,
+      "fragments_expected": 45,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:13:46.450216+00",
+      "requests": 63,
+      "work": 255,
+      "fragments_done": 26,
+      "fragments_expected": 45,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:14:44.780892+00",
+      "requests": 63,
+      "work": 255,
+      "fragments_done": 26,
+      "fragments_expected": 45,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:15:43.468506+00",
+      "requests": 63,
+      "work": 255,
+      "fragments_done": 26,
+      "fragments_expected": 45,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:16:42.463887+00",
+      "requests": 64,
+      "work": 255,
+      "fragments_done": 27,
+      "fragments_expected": 45,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:17:40.418152+00",
+      "requests": 65,
+      "work": 255,
+      "fragments_done": 27,
+      "fragments_expected": 46,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:18:39.102168+00",
+      "requests": 66,
+      "work": 255,
+      "fragments_done": 27,
+      "fragments_expected": 47,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:19:37.300497+00",
+      "requests": 68,
+      "work": 255,
+      "fragments_done": 28,
+      "fragments_expected": 48,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:20:36.247125+00",
+      "requests": 68,
+      "work": 255,
+      "fragments_done": 28,
+      "fragments_expected": 48,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:21:35.978461+00",
+      "requests": 68,
+      "work": 255,
+      "fragments_done": 28,
+      "fragments_expected": 48,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:22:34.338634+00",
+      "requests": 69,
+      "work": 255,
+      "fragments_done": 29,
+      "fragments_expected": 48,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:23:33.635723+00",
+      "requests": 70,
+      "work": 255,
+      "fragments_done": 30,
+      "fragments_expected": 48,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:24:29.410602+00",
+      "requests": 71,
+      "work": 255,
+      "fragments_done": 30,
+      "fragments_expected": 49,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:25:28.146473+00",
+      "requests": 72,
+      "work": 255,
+      "fragments_done": 31,
+      "fragments_expected": 49,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:26:25.593255+00",
+      "requests": 72,
+      "work": 255,
+      "fragments_done": 31,
+      "fragments_expected": 49,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:28:00.341999+00",
+      "requests": 72,
+      "work": 255,
+      "fragments_done": 31,
+      "fragments_expected": 49,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:29:02.951413+00",
+      "requests": 74,
+      "work": 255,
+      "fragments_done": 33,
+      "fragments_expected": 49,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:30:00.431665+00",
+      "requests": 75,
+      "work": 255,
+      "fragments_done": 33,
+      "fragments_expected": 49,
+      "activity": {
+        "active": 1,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:30:56.100628+00",
+      "requests": 76,
+      "work": 255,
+      "fragments_done": 34,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:31:54.860175+00",
+      "requests": 77,
+      "work": 255,
+      "fragments_done": 35,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:32:51.774679+00",
+      "requests": 77,
+      "work": 255,
+      "fragments_done": 35,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:33:51.050365+00",
+      "requests": 77,
+      "work": 255,
+      "fragments_done": 35,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:34:49.571778+00",
+      "requests": 78,
+      "work": 255,
+      "fragments_done": 36,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:35:48.933862+00",
+      "requests": 79,
+      "work": 255,
+      "fragments_done": 37,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:36:47.939886+00",
+      "requests": 80,
+      "work": 255,
+      "fragments_done": 38,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:37:46.210314+00",
+      "requests": 82,
+      "work": 255,
+      "fragments_done": 40,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:38:41.954792+00",
+      "requests": 82,
+      "work": 255,
+      "fragments_done": 40,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:39:41.576762+00",
+      "requests": 82,
+      "work": 255,
+      "fragments_done": 40,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:40:37.467829+00",
+      "requests": 83,
+      "work": 255,
+      "fragments_done": 41,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:41:36.664406+00",
+      "requests": 84,
+      "work": 255,
+      "fragments_done": 42,
+      "fragments_expected": 50,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:42:27.545049+00",
+      "requests": 85,
+      "work": 255,
+      "fragments_done": 42,
+      "fragments_expected": 51,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:43:26.253031+00",
+      "requests": 86,
+      "work": 255,
+      "fragments_done": 42,
+      "fragments_expected": 52,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:44:24.280806+00",
+      "requests": 86,
+      "work": 255,
+      "fragments_done": 42,
+      "fragments_expected": 52,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:45:24.32601+00",
+      "requests": 86,
+      "work": 255,
+      "fragments_done": 42,
+      "fragments_expected": 52,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:46:22.889175+00",
+      "requests": 87,
+      "work": 255,
+      "fragments_done": 43,
+      "fragments_expected": 52,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:47:20.896767+00",
+      "requests": 88,
+      "work": 255,
+      "fragments_done": 43,
+      "fragments_expected": 53,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:48:17.406699+00",
+      "requests": 89,
+      "work": 255,
+      "fragments_done": 44,
+      "fragments_expected": 53,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:49:14.525984+00",
+      "requests": 90,
+      "work": 255,
+      "fragments_done": 45,
+      "fragments_expected": 53,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:50:14.18883+00",
+      "requests": 90,
+      "work": 255,
+      "fragments_done": 45,
+      "fragments_expected": 53,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:51:35.950412+00",
+      "requests": 90,
+      "work": 255,
+      "fragments_done": 45,
+      "fragments_expected": 53,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:52:34.727001+00",
+      "requests": 91,
+      "work": 255,
+      "fragments_done": 45,
+      "fragments_expected": 54,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:53:33.733839+00",
+      "requests": 93,
+      "work": 255,
+      "fragments_done": 46,
+      "fragments_expected": 55,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:54:31.990743+00",
+      "requests": 95,
+      "work": 255,
+      "fragments_done": 47,
+      "fragments_expected": 56,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:55:29.950855+00",
+      "requests": 96,
+      "work": 255,
+      "fragments_done": 48,
+      "fragments_expected": 56,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 11:56:28.188927+00",
+      "requests": 96,
+      "work": 255,
+      "fragments_done": 48,
+      "fragments_expected": 56,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 11,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:06:44.842456+00",
+      "requests": 104,
+      "work": 255,
+      "fragments_done": 54,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:07:05.751297+00",
+      "requests": 105,
+      "work": 255,
+      "fragments_done": 55,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 12,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:08:32.748115+00",
+      "requests": 105,
+      "work": 255,
+      "fragments_done": 55,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:09:32.689246+00",
+      "requests": 105,
+      "work": 255,
+      "fragments_done": 55,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:10:30.426451+00",
+      "requests": 106,
+      "work": 255,
+      "fragments_done": 56,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 10,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:11:28.693535+00",
+      "requests": 107,
+      "work": 255,
+      "fragments_done": 57,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 8,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:12:25.713064+00",
+      "requests": 108,
+      "work": 255,
+      "fragments_done": 58,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:13:24.128406+00",
+      "requests": 108,
+      "work": 255,
+      "fragments_done": 58,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:14:22.096282+00",
+      "requests": 108,
+      "work": 255,
+      "fragments_done": 58,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:15:20.453387+00",
+      "requests": 108,
+      "work": 255,
+      "fragments_done": 58,
+      "fragments_expected": 58,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": false
+    },
+    {
+      "at": "2026-12-22 12:16:18.955659+00",
+      "requests": 108,
+      "activity": {
+        "active": 0,
+        "io_waits": 0,
+        "sessions": 9,
+        "lock_waits": 0
+      },
+      "published": true
+    }
+  ]
+}

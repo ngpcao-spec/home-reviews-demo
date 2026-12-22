@@ -322,7 +322,7 @@ begin
     where x.material is distinct from x.before;
   delete from helpeat_nightly.pending p using jsonb_to_recordset(witness) x(venue uuid,stamp uuid)
     where p.venue=x.venue and p.stamp=x.stamp;
-  update helpeat_nightly.settings set draft=draft_id;
+  update helpeat_nightly.settings set draft=draft_id where singleton;
   return draft_id;
 end;
 $$;
@@ -438,7 +438,8 @@ begin
     update helpeat_nightly.settings set ticket=null,ticket_until=null,ticket_kind=null,ticket_started=false,
       paused_until=p_at+interval '1 minute',
       batch_size=case when cfg.ticket_kind='venues' then greatest(1,batch_size/2) else batch_size end,
-      byte_budget=case when cfg.ticket_kind='venues' then greatest(50000,byte_budget/2) else byte_budget end;
+      byte_budget=case when cfg.ticket_kind='venues' then greatest(50000,byte_budget/2) else byte_budget end
+    where singleton and ticket=cfg.ticket;
     return 'expired_ticket';
   end if;
   if cfg.draft is null and cfg.global_source_stamp is null and cfg.dictionary_stamp is null and not exists(select from helpeat_nightly.dirty)
@@ -496,7 +497,8 @@ begin
   if secret !~ '^[a-f0-9]{64}$' then raise exception 'missing nightly worker authorization'; end if;
   token:=gen_random_uuid();
   update helpeat_nightly.settings set ticket=token,ticket_until=p_at+interval '90 seconds',ticket_kind=phase,ticket_started=false,
-    dispatched_minute=minute,dispatched=case when cfg.dispatched_minute=minute then cfg.dispatched+1 else 1 end,requests=requests+1;
+    dispatched_minute=minute,dispatched=case when cfg.dispatched_minute=minute then cfg.dispatched+1 else 1 end,requests=requests+1
+  where singleton;
   perform net.http_post(url:=cfg.endpoint,body:=jsonb_build_object('ticket',token),
     headers:=jsonb_build_object('authorization','Bearer '||secret,'content-type','application/json'),timeout_milliseconds:=45000);
   return phase;
@@ -564,7 +566,8 @@ begin
   perform 1 from helpeat_nightly.settings where enabled and ticket=p_ticket and ticket_kind='dictionary'
     and ticket_started and ticket_until>statement_timestamp() and dictionary_stamp=p_stamp for update;
   if not found then return false; end if;
-  update helpeat_nightly.settings set dictionary=__NATIONAL__.helpeat_outing_national_put_lex(p_terms),dictionary_stamp=null;
+  update helpeat_nightly.settings set dictionary=__NATIONAL__.helpeat_outing_national_put_lex(p_terms),dictionary_stamp=null
+  where singleton and ticket=p_ticket and dictionary_stamp=p_stamp;
   return true;
 end;
 $$;

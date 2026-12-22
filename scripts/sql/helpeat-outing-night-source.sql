@@ -195,7 +195,7 @@ begin
     ) ids(id) where id is not null
     loop perform helpeat_nightly.mark(venue_id,8);end loop;
   elsif tg_table_name in ('menu_dish_ai_settings','shared_restaurant_runtime') then
-    update helpeat_nightly.settings set global_source_stamp=gen_random_uuid(),global_cursor=null;
+    update helpeat_nightly.settings set global_source_stamp=gen_random_uuid(),global_cursor=null where singleton;
   else
     -- Unpublished parser batches normally have no registered published run.
     -- A target switch will mark their venue when they become visible.
@@ -211,7 +211,9 @@ $$;
 create function helpeat_nightly.dictionary_event()
 returns trigger language plpgsql security definer set search_path='' as $$
 begin
-  if old.terms is distinct from new.terms then update helpeat_nightly.settings set dictionary_stamp=gen_random_uuid(); end if;
+  if old.terms is distinct from new.terms then
+    update helpeat_nightly.settings set dictionary_stamp=gen_random_uuid() where singleton;
+  end if;
   return null;
 end;
 $$;
