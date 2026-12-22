@@ -314,5 +314,19 @@
       "claimed": 0,
       "removed": 0
     }
-  ]
+  ],
+  "maintenance_container": {
+    "runner": "GitHub-hosted standard Linux",
+    "workflow_run": 50931248254,
+    "conclusion": "success",
+    "dry_run_modes": [
+      "preview",
+      "nightly-storage"
+    ],
+    "production_provisioned": false
+  },
+  "report_observation": {
+    "scheduled_for": "2026-12-24T00:12:00+07:00",
+    "cloud": true
+  }
 }
