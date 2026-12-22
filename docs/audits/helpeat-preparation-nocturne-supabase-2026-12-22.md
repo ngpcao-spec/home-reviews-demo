@@ -42,6 +42,7 @@ Au rythme maximal de trois admissions par minute, les 762 admissions du scénari
 | Bail expiré, reprise du même brouillon, maintien de la publication active et absence de seconde publication la même nuit | **OK local** |
 | Fragment manquant, bascule refusée, vérification des deux langues et session épinglée à la publication précédente | **OK local** |
 | Simulations jusqu’à 5 000 établissements et planification de 40 000 routes à 20 000 | **OK local** |
+| Entrée de la tâche de qualification, demande Edge et lecture de l’événement de publication | **OK local**, avec horloge, transport HTTP et événement de lecture simulés |
 | Contrôle du créneau sur Helpeat-Test | **OK hébergé.** HTTP 409 `outside_nightly_window`. Le coordinateur SQL a signalé `daylight`, avec zéro demande de préparation. |
 | Protection des recettes précédentes | **OK hébergé.** Les horaires et les empreintes des commandes des 11 tâches existantes sont identiques avant et après l’installation. |
 | Publications, reprises et mesures Edge du nouveau cycle sur Helpeat-Test | **Non vérifié.** Deux passages sont programmés à partir de 01 h 00 au Vietnam les 23 et 24 décembre 2026, après les créneaux protégés. |

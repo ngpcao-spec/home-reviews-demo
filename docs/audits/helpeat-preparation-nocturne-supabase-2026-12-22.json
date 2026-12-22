@@ -241,6 +241,7 @@
     "source_checks": 9,
     "coordination_checks_passed": true,
     "identical_codec_fragments": 6,
+    "qualification_entrypoint_replay_passed": true,
     "terra_calls": 0
   },
   "local_routing_scale": {

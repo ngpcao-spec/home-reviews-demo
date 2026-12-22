@@ -87,7 +87,8 @@ begin
   update helpeat_nightly.qualification q set phase=phase_name,ticks=ticks+1,sql_ms=sql_ms+elapsed,max_sql_ms=greatest(max_sql_ms,elapsed)
     where q.service_day=day;
   -- A worker nudge may have published between two scheduled ticks.
-  select release into published_id from helpeat_night_qual_base.helpeat_outing_national_event where service_day=day and status='published';
+  select e.active into published_id from helpeat_night_qual_base.helpeat_outing_national_event e
+    where e.service_day=day and e.status='published';
   if published_id is null then return; end if;
   select r.base into base from helpeat_night_qual_base.helpeat_outing_national_release r where r.id=published_id;
   update helpeat_nightly.qualification q set published=published_id,phase='published',
