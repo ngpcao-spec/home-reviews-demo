@@ -9217,6 +9217,242 @@
           "changes_to_cron": 0
         },
         "next_event_utc": "2026-12-22T17:00:00Z"
+      },
+      {
+        "project": "Helpeat-Test",
+        "project_ref": "jyymmmbzfdxyhocucarv",
+        "service_day": "2026-12-23",
+        "status": "verified",
+        "read_at": "2026-12-22 17:13:33.194528+00",
+        "sql_observations": {
+          "at": "2026-12-22 17:13:33.194528+00",
+          "current_release": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+          "observations": [
+            {
+              "base": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+              "cutoff": "2026-12-22T16:46:00.133677+00:00",
+              "reason": null,
+              "outcome": "published",
+              "release": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+              "batch_ms": 2470.092186,
+              "expected": 5000,
+              "ready_at": "2026-12-22T16:55:00.109227+00:00",
+              "snapshot": "5294:5294:",
+              "sealed_at": "2026-12-22T16:46:01.763537+00:00",
+              "capture_ms": 1629.86,
+              "compile_ms": 122.193891,
+              "net_status": 200,
+              "net_request": 80,
+              "service_day": "2026-12-23",
+              "late_changes": 8,
+              "published_at": "2026-12-22T17:00:00.039393+00:00",
+              "changed_venues": 8,
+              "compiled_venues": 8,
+              "published_venues": 5000,
+              "batches_completed": 8,
+              "initially_pending": 8,
+              "observed_ready_at": "2026-12-22T16:55:00.109227+00:00",
+              "complete_bilingual": 5000,
+              "ready_from_preview": 0,
+              "publication_delay_ms": 39.393,
+              "batches_reused_proofs": 8,
+              "batches_reused_rankings": 0,
+              "pending_before_midnight": 0
+            }
+          ],
+          "jobs": [
+            {
+              "runs": [
+                {
+                  "error": null,
+                  "runid": 335,
+                  "status": "succeeded",
+                  "end_time": "2026-12-22T17:00:00.121626+00:00",
+                  "start_time": "2026-12-22T17:00:00.039362+00:00"
+                }
+              ],
+              "jobid": 1,
+              "active": true,
+              "jobname": "helpeat-test-publication-midnight",
+              "schedule": "0 17 * * *"
+            },
+            {
+              "runs": [
+                {
+                  "error": null,
+                  "runid": 332,
+                  "status": "succeeded",
+                  "end_time": "2026-12-22T16:46:01.766601+00:00",
+                  "start_time": "2026-12-22T16:46:00.13363+00:00"
+                }
+              ],
+              "jobid": 2,
+              "active": true,
+              "jobname": "helpeat-test-capture-cutoff",
+              "schedule": "46 16 * * *"
+            },
+            {
+              "runs": [
+                {
+                  "error": null,
+                  "runid": 333,
+                  "status": "succeeded",
+                  "end_time": "2026-12-22T16:47:00.172243+00:00",
+                  "start_time": "2026-12-22T16:47:00.143419+00:00"
+                }
+              ],
+              "jobid": 3,
+              "active": true,
+              "jobname": "helpeat-test-dispatch-cutoff",
+              "schedule": "47 16 * * *"
+            },
+            {
+              "runs": [
+                {
+                  "error": null,
+                  "runid": 334,
+                  "status": "succeeded",
+                  "end_time": "2026-12-22T16:55:00.114589+00:00",
+                  "start_time": "2026-12-22T16:55:00.091166+00:00"
+                }
+              ],
+              "jobid": 4,
+              "active": true,
+              "jobname": "helpeat-test-confirm-ready",
+              "schedule": "55 16 * * *"
+            }
+          ],
+          "planned": [
+            {
+              "day": "2026-12-22",
+              "preview": "79b3b082-9038-4d01-bd2d-d6fbc5cb72aa",
+              "expected": 5000
+            },
+            {
+              "day": "2026-12-23",
+              "preview": null,
+              "expected": 5000
+            }
+          ],
+          "publication_events": [
+            {
+              "active": "84022d3c-c3ac-4a42-b1ab-f2b83f7211f8",
+              "reason": null,
+              "status": "published",
+              "service_day": "2026-12-21",
+              "attempted_at": "2026-12-20T17:00:00+00:00"
+            },
+            {
+              "active": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+              "reason": null,
+              "status": "published",
+              "service_day": "2026-12-22",
+              "attempted_at": "2026-12-21T17:00:00.132245+00:00"
+            },
+            {
+              "active": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+              "reason": null,
+              "status": "published",
+              "service_day": "2026-12-23",
+              "attempted_at": "2026-12-22T17:00:00.039393+00:00"
+            }
+          ]
+        },
+        "bilingual_and_previous_pin": {
+          "observed": "2026-12-22 17:13:34.423934+00",
+          "release": {
+            "base": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+            "release": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+            "service_day": "2026-12-23",
+            "published_at": "2026-12-22T17:00:00.039393+00:00"
+          },
+          "active_vi": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+          "active_fr": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+          "regional_vi": 820,
+          "regional_fr": 820,
+          "regional_same_venues": true,
+          "previous_pin": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+          "previous_pin_fr": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+          "preserved_seen_place_ids": [
+            "qualification-900"
+          ],
+          "preserved_seen_place_ids_fr": [
+            "qualification-900"
+          ],
+          "changed_path": {
+            "late_venues": 8,
+            "reused_menu_blobs": 8,
+            "reused_proof_blobs": 8,
+            "changed_rating_blobs": 8
+          }
+        },
+        "freeze_and_unique_event": {
+          "service_day": "2026-12-23",
+          "release": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+          "base": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+          "cutoff": "2026-12-22 16:46:00.133677+00",
+          "published_at": "2026-12-22 17:00:00.039393+00",
+          "expected": 5000,
+          "captured": 5000,
+          "source_sealed_at": "2026-12-22 16:46:00.133677+00",
+          "old_superseded": "2026-12-22 17:00:00.039393+00",
+          "source_snapshot": "5294:5294:",
+          "before_cutoff": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+          "before_publication": "af4da288-413a-4a1f-8677-03b8e1b0a2fa",
+          "after_publication": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+          "midnight_events": 1,
+          "cron_commands": [
+            {
+              "id": 1,
+              "name": "helpeat-test-publication-midnight",
+              "schedule": "0 17 * * *",
+              "active": true,
+              "command_hash": "001a144f5cf2db1edc45a890b78b8d72"
+            },
+            {
+              "id": 2,
+              "name": "helpeat-test-capture-cutoff",
+              "schedule": "46 16 * * *",
+              "active": true,
+              "command_hash": "286789daa008ea0a19dd8f75319a37bd"
+            },
+            {
+              "id": 3,
+              "name": "helpeat-test-dispatch-cutoff",
+              "schedule": "47 16 * * *",
+              "active": true,
+              "command_hash": "43f9c668baaeff8c6213b2d1eab39f38"
+            },
+            {
+              "id": 4,
+              "name": "helpeat-test-confirm-ready",
+              "schedule": "55 16 * * *",
+              "active": true,
+              "command_hash": "117493fad491b95abd341096e819b506"
+            }
+          ]
+        },
+        "version_comparison": {
+          "reused": 4992,
+          "replaced": 8,
+          "added": 0,
+          "removed": 0
+        },
+        "checks": {
+          "jobs_succeeded": 4,
+          "sources_frozen": true,
+          "capture_complete": true,
+          "reused_previous": 4992,
+          "reused_preview": 0,
+          "compiled_after_cutoff": 8,
+          "published_once": true,
+          "fr_vi_equivalent": true,
+          "previous_pin_both_languages": true,
+          "previous_pin_exclusion_placeid_preserved": true,
+          "rollback_on_incomplete_natural": "Non vérifié en situation naturelle. Le rejeu hébergé avec transaction annulée a confirmé le maintien de la publication précédente.",
+          "ai_calls_triggered": 0,
+          "changes_to_cron_during_checks": 0
+        }
       }
     ],
     "before_first": {
@@ -9381,10 +9617,65 @@
       ]
     },
     "follow_up": {
-      "enabled": true,
+      "enabled": false,
       "checks_after_each_midnight": true,
       "first_midnight_verified": true,
-      "second_midnight_verified": false
+      "second_midnight_verified": true
+    },
+    "closure": {
+      "checked_at": "2026-12-22 17:18:46.401651+00",
+      "project_ref": "jyymmmbzfdxyhocucarv",
+      "publication_after_closure": "5a1f3a7e-3a60-4ef2-a194-8ec3d8b5667a",
+      "unique_publication_events": 1,
+      "cron": {
+        "disabled": [
+          {
+            "id": 1,
+            "job": "helpeat-test-publication-midnight",
+            "schedule": "0 17 * * *",
+            "active": false,
+            "digest": "001a144f5cf2db1edc45a890b78b8d72"
+          },
+          {
+            "id": 2,
+            "job": "helpeat-test-capture-cutoff",
+            "schedule": "46 16 * * *",
+            "active": false,
+            "digest": "286789daa008ea0a19dd8f75319a37bd"
+          },
+          {
+            "id": 3,
+            "job": "helpeat-test-dispatch-cutoff",
+            "schedule": "47 16 * * *",
+            "active": false,
+            "digest": "43f9c668baaeff8c6213b2d1eab39f38"
+          },
+          {
+            "id": 4,
+            "job": "helpeat-test-confirm-ready",
+            "schedule": "55 16 * * *",
+            "active": false,
+            "digest": "117493fad491b95abd341096e819b506"
+          }
+        ],
+        "other_jobs_identical": 8
+      },
+      "loader": {
+        "role": "helpeat_qualification_loader",
+        "can_login": false,
+        "live_sessions": 0
+      },
+      "credential": {
+        "vault_name": "helpeat_test_hosted_worker",
+        "vault_present": false,
+        "shared_environment_secret_preserved": true,
+        "worker": "helpeat-outing-national-prepare",
+        "edge_version": 2,
+        "http": 410
+      },
+      "other_services_triggered": 0,
+      "project_status": "ACTIVE_HEALTHY",
+      "region": "ap-southeast-1"
     }
   }
 }

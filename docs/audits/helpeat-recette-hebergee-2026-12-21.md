@@ -45,11 +45,21 @@ Les 5 000 fiches de la nouvelle version comprennent 4 768 fiches reprises de
 
 Le catalogue comporte 5 000 fiches complètes dans les deux langues. Les lectures FR et VI à Nha Trang ont renvoyé le même identifiant de publication et les mêmes 820 établissements. L’ancien identifiant est resté lisible dans les deux langues et a conservé l’exclusion testée par Place ID.
 
-**23 décembre, 00 h 00 au Vietnam — à observer.** Les quatre jobs et le plan de la seconde nuit restent actifs. [Observations et mesures JSON](helpeat-recette-hebergee-2026-12-21.json)
+**23 décembre, 00 h 00 au Vietnam — OK.** Les quatre jobs ont réussi. La capture de 23 h 46 a sélectionné les 5 000 fiches attendues en **1,630 s**. Les contrôles temporels retrouvent la publication précédente avant la clôture et juste avant la bascule. Le catalogue complet était prêt à 23 h 55. Le journal compte une seule bascule, à **00 h 00 min 00,039 s**.
 
-Un rejeu à horloge simulée dans PostgreSQL hébergé a conservé la dernière publication face à une capture incomplète. Sa transaction a été annulée. Aucun échec naturel de publication n’a été observé lors de cette première bascule.
+La seconde publication réutilise **4 992 fiches** et remplace **8 fiches** après mise à jour des notes. Edge a compilé ces huit fiches en 122,2 ms au total et a réutilisé leurs huit menus et leurs huit ensembles de preuves. La préparation du lot a répondu HTTP 200.
+
+Les deux langues ont servi le même identifiant et les mêmes 820 établissements dans la zone de Nha Trang. Les 5 000 fiches possèdent les composants attendus dans les deux langues. L’identifiant de la première nuit reste lisible en FR et VI, avec l’exclusion testée par Place ID. [Observations et mesures JSON](helpeat-recette-hebergee-2026-12-21.json)
+
+Un rejeu à horloge simulée dans PostgreSQL hébergé a conservé la dernière publication face à une capture incomplète. Sa transaction a été annulée. Le maintien du catalogue lors d’un échec naturel reste non vérifié, les deux bascules ordinaires ayant réussi.
 
 Après deux minutes réelles, le bail initial a expiré. Sa tentative de finalisation a été refusée. Le worker Edge a repris la fiche et produit une seule version.
+
+## Clôture de la recette hébergée
+
+Les quatre jobs de cette recette ont été désactivés après archivage des deux observations. Les huit autres jobs du projet concordent avec le précontrôle. Le rôle de chargement temporaire ne permet plus de se connecter. Le jeton d’envoi propre à cette recette a été retiré de Vault et sa fonction Edge dédiée répond HTTP 410. Le secret d’environnement utilisé par les autres recettes reste disponible.
+
+Helpeat-Test est actif à Singapour. Les données et l’identifiant publié le 23 décembre ont été vérifiés après la clôture. Cette intervention s’est terminée dans le créneau de recette autorisé, avec zéro appel IA et aucune nouvelle vague de charge.
 
 ## Coût et périmètre
 
