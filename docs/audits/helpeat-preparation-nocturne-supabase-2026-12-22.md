@@ -1,0 +1,60 @@
+# Helpeat — Préparation nocturne sur Supabase
+
+Le candidat confie la préparation quotidienne à PostgreSQL, Supabase Cron, Edge Functions et Storage privé. Les tests locaux ont préparé un import de 4 000 établissements, puis 4 000 changements sur un catalogue de 5 000 établissements. À 20 000 établissements, la planification SQL seule a produit 40 000 routes FR et VI en 1,05 s à partir de fiches précompilées. La recette du nouveau cycle sur Helpeat-Test est programmée. La production reste hors de cette intervention.
+
+## Architecture
+
+1. **Collecte des changements.** Le job 55 garde ses tâches et sa cadence. Un déclencheur observe les écritures utiles sur sa projection commune, avec des témoins ciblés pour les publications V14, les changements d’identité, les preuves et le dictionnaire. Une transaction d’import enregistre au plus un événement par établissement, avec un masque de composants. Le journal ne partage pas la clé d’écriture entre imports concurrents. Les changements d’horodatage seuls sont ignorés, et une empreinte du contenu écarte les événements sans changement matériel. La collecte nocturne réutilise les preuves déjà capturées lors d’un changement de note ou de rapport. L’amorçage et les rares changements de configuration globale utilisent des parcours paginés. [Adaptateur de la projection et des preuves](../../scripts/sql/helpeat-outing-night-source.sql) · [Déclencheurs proposés](../../scripts/sql/helpeat-outing-night-enable-hooks.sql)
+2. **Clôture.** Après lecture des événements, une seule vue transactionnelle sélectionne les versions immuables et vérifie le journal, le dictionnaire et la disponibilité de la projection commune. Un changement qui arrive après la clôture reste disponible pour la prochaine publication, y compris si le restaurant revient à une version déjà connue. Le brouillon conserve les données et les preuves capturées pour chaque établissement pendant une reprise sur plusieurs nuits. Les transactions sont limitées à un passage SQL, un lot ou une bascule. [Coordinateur et publication](../../scripts/sql/helpeat-outing-night.sql)
+3. **Préparation.** Le worker reprend le compilateur et le format Storage validés. Il part de huit établissements par lot, avec un plafond d’octets et un bail de deux minutes. Les tickets d’invocation sont persistants et utilisables une seule fois. L’expiration ou une erreur déclenche une pause, avec réduction du lot de compilation si nécessaire. Une seule invocation est admise à la fois et le coordinateur en admet au maximum trois par minute. Les empreintes de composants permettent de réutiliser les preuves, le classement préparé et les fragments intacts. [Worker Edge](../../supabase/functions/helpeat-outing-night-worker/index.ts) · [Format des fragments](../../supabase/functions/_shared/restaurant-light-v12-fragment-build.ts)
+4. **Consolidation et publication.** Les fragments sont immuables et adressés par leur empreinte. Les pages de manifeste déjà terminées restent acquises. La transaction contrôle l’existence et la taille des objets du bucket privé, le nombre de fiches dans les deux langues et la compatibilité de la version. Elle publie ensemble les membres, la révision et le journal. Une version incomplète laisse la dernière version valide active. Les sessions épinglées, le cache borné du lecteur et les vérifications immédiates d’accès, de désactivation et d’invalidation restent sur le parcours déjà validé. [Recette de référence du lecteur Storage](helpeat-storage-finale-2026-12-22-preparation.md)
+
+## Planification et contrôle de charge
+
+Le Cron proposé est `* 17-22 * * *` avec `cron.timezone=GMT`. PostgreSQL et Edge vérifient chacun la fenêtre `00:00 ≤ heure Vietnam < 06:00`. Le coordinateur cesse les nouvelles admissions à 05 h 59 min 15 s pour laisser une marge au lot déjà admis. Une préparation validée publie dès qu’elle est complète, une seule fois par nuit. Un brouillon incomplet reprend la nuit suivante. Sans changement matériel, le passage nocturne sort sans invocation et sans publication. [Planification proposée](../../scripts/sql/helpeat-outing-night-schedule.sql) · [Supabase Cron](https://supabase.com/docs/guides/cron) · [Planification des fonctions Edge](https://supabase.com/docs/guides/functions/schedule-functions)
+
+Si du travail attend, le coordinateur contrôle les attentes de verrou, le nombre de sessions actives et les passages des jobs 37 et 53. Les mesures du worker ajustent la taille des lots et la cadence effective. Une pause explicite permet de tenir compte du CPU et du solde Disk I/O du projet. Les contrôles SQL ne remplacent pas ces deux métriques du tableau de bord. Le jeton d’invocation vit dans Vault. Le rôle public ne peut pas appeler les RPC du worker. [Limites du runtime Edge](https://supabase.com/docs/guides/functions/limits) · [Comportement de pg_net](https://supabase.com/docs/guides/database/extensions/pg_net)
+
+## Mesures locales
+
+L’horloge est simulée. Le banc utilise PostgreSQL local, les menus et rapports d’un instantané archivé, le compilateur réel exécuté sous Node et les vrais fichiers gzip. La présence des objets est simulée dans le registre Storage local. Les temps n’incluent pas la cadence Cron ni le réseau hébergé.
+
+| Scénario | Établissements avant → après | Temps local | Lots de compilation | Passages de fragments | Objets gzip supplémentaires |
+|---|---:|---:|---:|---:|---:|
+| File vide ou événement sans changement matériel | 1 000 → 1 000 | Sortie immédiate dans le test | 0 | 0 | 0 |
+| 50 changements, interruption et reprise la nuit suivante | 1 000 → 1 000 | 3,65 s | 7 | 52 | 0,52 Mio |
+| 500 changements | 1 000 → 1 000 | 20,86 s | 63 | 148 | 2,94 Mio |
+| Import massif de 4 000 établissements | 1 000 → 5 000 | 164,24 s | 500 | 431 | 11,97 Mio |
+| 4 000 changements | 5 000 → 5 000 | 154,82 s | 500 | 262 | 11,97 Mio |
+| Planification seule de 20 000 établissements précompilés | 5 000 → 20 000 | 1,05 s SQL | — | 286 tâches initiales | — |
+
+Les passages de fragments comprennent les découpes de tâches volumineuses. La préparation de 4 000 changements a réutilisé 8 000 classements linguistiques déjà compilés et 89 objets du manifeste précédent. Sur les deux scénarios à 4 000, le CPU du processus local atteint respectivement 78,0 s et 73,8 s, et le tas JavaScript échantillonné 55 et 94 Mio. Les lectures de blocs PostgreSQL sur ces deux scénarios atteignent respectivement 95 299 et 108 019. Les écritures temporaires totalisent environ 261 et 16 Mio. Les variations de LSN local correspondent à environ 384 et 591 Mio de WAL. Elles comprennent les écritures de la fixture et peuvent inclure d’autres écritures du cluster. Le Disk I/O physique, le CPU du serveur hébergé et le pic mémoire Edge restent à mesurer. [Mesures brutes](helpeat-preparation-nocturne-supabase-2026-12-22.json)
+
+Au rythme maximal de trois admissions par minute, les 762 admissions du scénario de 4 000 changements occupent au minimum 254 minutes. Le scénario d’import nécessite au minimum 311 minutes pour ses 931 admissions. La capture par 64, la validation du manifeste, les pauses et les reprises s’ajoutent à ces durées. Avec les limites actuelles, 4 000 changements peuvent tenir dans la fenêtre si la cadence est soutenue. L’import massif se planifie sur plusieurs nuits. À raison d’un passage par minute, chacun de ces deux scénarios dépasse une nuit. Le dimensionnement à 20 000 et au-delà s’appuie sur la reprise plutôt que sur un objectif de reconstruction complète en une nuit. Ces estimations sont des bornes de planification, pas des mesures de capacité du projet Micro.
+
+## Contrôles
+
+| Contrôle | Résultat |
+|---|---|
+| Non-régression serveur | **OK local.** 155 tests réussis, dont le rejeu des 12 scénarios archivés. Les six fragments de comparaison ont conservé leurs empreintes gzip et leurs tailles. |
+| Journal, horodatages seuls, notes sans recompilation des preuves, édition V14, priorité au job 53 et droits des RPC | **OK local** |
+| Détection de deux imports sur le même établissement, clôture cohérente et conservation du changement tardif | **OK local** |
+| Bail expiré, reprise du même brouillon, maintien de la publication active et absence de seconde publication la même nuit | **OK local** |
+| Fragment manquant, bascule refusée, vérification des deux langues et session épinglée à la publication précédente | **OK local** |
+| Simulations jusqu’à 5 000 établissements et planification de 40 000 routes à 20 000 | **OK local** |
+| Contrôle du créneau sur Helpeat-Test | **OK hébergé.** HTTP 409 `outside_nightly_window`. Le coordinateur SQL a signalé `daylight`, avec zéro demande de préparation. |
+| Protection des recettes précédentes | **OK hébergé.** Les horaires et les empreintes des commandes des 11 tâches existantes sont identiques avant et après l’installation. |
+| Publications, reprises et mesures Edge du nouveau cycle sur Helpeat-Test | **Non vérifié.** Deux passages sont programmés à partir de 01 h 00 au Vietnam les 23 et 24 décembre 2026, après les créneaux protégés. |
+
+La recette hébergée utilise une instance autonome du coordinateur, des tables de qualification distinctes et le bucket privé déjà disponible. Elle prépare deux fiches synthétiques puis modifie la note d’une fiche la nuit suivante. Elle enregistre le résultat FR/VI, la réutilisation des objets et le maintien de la publication précédente pour une session épinglée. Sa tâche se retire seule et révoque son jeton après le second créneau. La fonction déployée sur Helpeat-Test est `helpeat-outing-night-worker` v1. [Recette des deux passages](../../scripts/sql/helpeat-outing-night-hosted-qualification.sql)
+
+Aucun appel Terra ni nouveau service payant pendant cette intervention. Le prévisionnel cumulé de la recette reste de **6,74 USD HT**, réserve comprise, sous le plafond autorisé de **10 USD HT**. Les deux nouveaux passages ont un volume réduit. Le coût marginal facturé et les limites Edge sous charge restent à relever après exécution. [Budget de référence](helpeat-storage-finale-2026-12-22-preparation.md)
+
+## Reprise et retour arrière
+
+- **Interruption ordinaire.** Laisser le bail expirer. Reprendre le brouillon et les versions déjà capturées au prochain passage autorisé. Les fichiers possèdent une empreinte stable et une relance vérifie l’objet existant. Après trois échecs sur la même tâche, le coordinateur signale le blocage. Examiner la cause avant toute reprise manuelle.
+- **Brouillon à retirer.** Désactiver la coordination dans `helpeat_nightly.settings`, attendre la fin du ticket puis appeler `helpeat_nightly.abandon` avec l’identifiant du brouillon. La fonction replace les versions concernées en attente et préserve les événements plus récents. La version active et les sessions antérieures restent disponibles.
+- **Arrêt complet.** Désactiver la coordination et retirer uniquement son Cron dédié. Les déclencheurs peuvent être retirés si la capture elle-même doit être arrêtée. Une réactivation après retrait des déclencheurs exige un réamorçage paginé pour récupérer les modifications du créneau non couvert. Les tâches existantes sont gérées séparément.
+- **Régression de lecture après une future activation.** Revenir au lecteur public précédent avec `HELPEAT_OUTING_FAST_READ=false`, satisfaisant la procédure de retour déjà validée pour la recherche E. Conserver les publications et leurs fragments pendant l’analyse. Le nettoyage des tables de travail est borné. Les suppressions d’objets Storage doivent respecter toutes les références des publications actives, de secours, des sessions épinglées et des brouillons. [Retour arrière du lecteur](helpeat-storage-finale-2026-12-22-preparation.md)
+
+Avant toute activation publique, constater les deux passages naturels, mesurer la consommation Edge et le coût d’une nuit sur un échantillon représentatif, puis vérifier la couverture des événements avec le contrat V14 réellement déployé. Le catalogue régional Storage, le classement E Medium, Terra Medium et les interfaces utilisateur reposent sur leurs versions validées. Le déploiement de production reste soumis à validation.

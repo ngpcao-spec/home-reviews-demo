@@ -1,12 +1,7 @@
-import {createHash} from 'node:crypto'
-import {gzipSync} from 'node:zlib'
-import {prepareRegionalOutingDetail,type RestaurantSource} from '../supabase/functions/_shared/restaurant-light-v12.ts'
-import type {NationalIndexRow} from '../supabase/functions/_shared/restaurant-light-v12-national-read.ts'
 import {detailFragmentFormat,fragmentFormat} from '../supabase/functions/_shared/restaurant-light-v12-regional-v2.ts'
+import {digest,packRegionalFragment,type Locale,type Kind,type AssetSize} from '../supabase/functions/_shared/restaurant-light-v12-fragment-build.ts'
 
-type Locale='vi'|'fr'
-type Kind='index'|'discovery'|'detail'
-export type Size={sha:string;jsonBytes:number;gzipBytes:number}
+export type Size=AssetSize
 export type Chunk={witness:string;locale:Locale;kind:Kind;tile:string;ids:string[];asset:Size}
 export type Version={venue:string;version:string;tile:string;parts:Record<string,string>}
 type BuildOptions={versions:Version[];previous?:Chunk[];resumed?:Chunk[];
@@ -15,7 +10,6 @@ type BuildOptions={versions:Version[];previous?:Chunk[];resumed?:Chunk[];
   store:(asset:Size,data:Uint8Array)=>Promise<void>|void;
   checkpoint?:(chunk:Chunk)=>Promise<void>|void}
 
-const digest=(value:string|Uint8Array)=>createHash('sha256').update(value).digest('hex')
 const kinds=['index','discovery','detail'] as const
 const locales=['vi','fr'] as const
 const caseLocale=(locale:Locale)=>locale==='vi'?'Vi':'Fr'
@@ -23,21 +17,6 @@ const caseLocale=(locale:Locale)=>locale==='vi'?'Vi':'Fr'
 function selectedParts(kind:Kind,locale:Locale,parts:Record<string,string>) {
   if(kind==='detail') return ['core','menu','images','rating','reports'+caseLocale(locale)].map(key=>parts[key])
   return [parts[kind+caseLocale(locale)]]
-}
-
-function assertShareable(value:unknown) {
-  const pending=[value]
-  while(pending.length) {
-    const item=pending.pop()
-    if(typeof item!=='object'||item===null) continue
-    for(const [name,child] of Object.entries(item)){
-      if(/^(contact|phone|email|user_id|author_id|review_id|source_bindings|evidence_bindings|reportSheets|user_location)$/i.test(name)){
-        throw Error('private_field_in_fragment:'+name)
-      }
-      if(typeof child==='string' && /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/u.test(child)) throw Error('email_in_fragment')
-      if(child!==null&&typeof child==='object') pending.push(child)
-    }
-  }
 }
 
 export async function buildRegionalFragments({versions,previous=[],resumed=[],read,store,checkpoint,packedDetails=false}:BuildOptions) {
@@ -70,24 +49,16 @@ export async function buildRegionalFragments({versions,previous=[],resumed=[],re
     if(!asset) {
       const raw=await read(kind,locale,rows)
       if(raw.length!==rows.length || raw.some(([id],at)=>id!==ids[at])) throw Error('fragment_source_mismatch')
-      const records=raw.map(([id,item]):[string,unknown]=>{
-        const value=kind==='detail'?prepareRegionalOutingDetail(item as RestaurantSource):item as NationalIndexRow['body']
-        assertShareable(value)
-        return [id,value]
-      })
-      const payload=packedDetail?detailFragmentFormat+'\n'+records.map(([id,item])=>id+'\t'+JSON.stringify(item)+'\n').join('')
-        :JSON.stringify({format:fragmentFormat,kind,rows:records})
-      const jsonBytes=Buffer.byteLength(payload)
-      const packed=jsonBytes<=6*1_048_576?gzipSync(payload):null
-      if(!packed||packed.byteLength>2*1_048_576) {
+      const compiled=packRegionalFragment(kind,raw,packedDetails)
+      if(!compiled) {
         if(rows.length===1) throw Error('venue_fragment_too_large')
         const middle=Math.ceil(rows.length/2)
         await prepare(kind,locale,tile,rows.slice(0,middle))
         await prepare(kind,locale,tile,rows.slice(middle))
         return
       }
-      asset={sha:digest(packed),jsonBytes,gzipBytes:packed.byteLength}
-      await store(asset,packed)
+      asset=compiled.asset
+      await store(asset,compiled.packed)
       known.set(witness,asset)
       counts.built++
     } else counts.reused++
