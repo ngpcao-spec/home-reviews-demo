@@ -1,0 +1,318 @@
+{
+  "project": "Helpeat-Test",
+  "archive_reference": "5f8d4ab",
+  "server_reference": "1753ab1",
+  "test_edge_version": 2,
+  "assembled_before_midnight": true,
+  "real_midnight_verified": false,
+  "schedule": {
+    "base": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+    "cutoff": "2026-12-23T16:46:00+00:00",
+    "release": "2c02ed97-52f6-45e7-bbbe-37d53a48d297",
+    "expected": 1000,
+    "midnight": "2026-12-23T17:00:00+00:00",
+    "service_day": "2026-12-24"
+  },
+  "cron_jobs": [
+    [
+      1,
+      "helpeat-test-publication-midnight",
+      "0 17 * * *",
+      true,
+      "001a144f5cf2db1edc45a890b78b8d72"
+    ],
+    [
+      2,
+      "helpeat-test-capture-cutoff",
+      "46 16 * * *",
+      true,
+      "286789daa008ea0a19dd8f75319a37bd"
+    ],
+    [
+      3,
+      "helpeat-test-dispatch-cutoff",
+      "47 16 * * *",
+      true,
+      "43f9c668baaeff8c6213b2d1eab39f38"
+    ],
+    [
+      4,
+      "helpeat-test-confirm-ready",
+      "55 16 * * *",
+      true,
+      "117493fad491b95abd341096e819b506"
+    ],
+    [
+      5,
+      "helpeat-storage-final-prepare",
+      "46,48,50,52,54 16 23 12 *",
+      true,
+      "12ade8fe9daa0aa396a1749c640a2ee3"
+    ],
+    [
+      6,
+      "helpeat-storage-final-before",
+      "57 16 23 12 *",
+      true,
+      "3af47e4bec43936c7e1d79e4809d509e"
+    ],
+    [
+      7,
+      "helpeat-storage-final-before-collect",
+      "58,59 16 23 12 *",
+      true,
+      "77f2ec3fa233f6cb2c4f4dadbe57ca20"
+    ],
+    [
+      8,
+      "helpeat-storage-final-midnight",
+      "0 17 23 12 *",
+      true,
+      "3b760f772d1998cd4e105d832a186cd0"
+    ],
+    [
+      9,
+      "helpeat-storage-final-after",
+      "1,3 17 23 12 *",
+      true,
+      "3e02f92702ee50f2d55106d4c0129c49"
+    ],
+    [
+      10,
+      "helpeat-storage-final-after-collect",
+      "2,4,6 17 23 12 *",
+      true,
+      "77f2ec3fa233f6cb2c4f4dadbe57ca20"
+    ],
+    [
+      11,
+      "helpeat-storage-final-stop",
+      "8 17 23 12 *",
+      true,
+      "cfbe9f54a80409cdf86d1243337cb280"
+    ]
+  ],
+  "protected_dec_23": {
+    "service_day": "2026-12-23",
+    "expected": 5000,
+    "cron_unchanged": true
+  },
+  "dry_run_previous_kept": {
+    "service_day": "2026-12-24",
+    "midnight": "2026-12-23 17:00:00+00",
+    "base": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+    "release": "2c02ed97-52f6-45e7-bbbe-37d53a48d297",
+    "clean_rehearsal": true,
+    "old_still_active": true
+  },
+  "dry_run_positive_restored": {
+    "restored": true,
+    "no_rehearsal_residue": true
+  },
+  "dedicated_pg_net_probe": {
+    "name": "before_vi",
+    "request": 4,
+    "status": 200,
+    "simulated": true,
+    "snapshot": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+    "restaurants": 3,
+    "completed_at": "2026-12-22 00:00:44.100216+00"
+  },
+  "no_preflight_rows_left": true,
+  "cleanup": {
+    "held": 1,
+    "retired": 5,
+    "held_object_present": true
+  },
+  "test_bucket_objects_after_cleanup": 224,
+  "credential_expiry": "2026-12-24T14:37:22+00:00",
+  "test_unit": {
+    "server": 155,
+    "pwa": 117
+  },
+  "base_budget_usd": 6.64,
+  "reserved_usd": 0.1,
+  "maximum_estimated_cumulative_usd": 6.74,
+  "maximum_authorized_usd": 10,
+  "paid_ai_calls": 0,
+  "api": {
+    "at": "2026-12-21T23:52:34.399Z",
+    "checks": [
+      {
+        "name": "Accès sans autorisation",
+        "passed": true,
+        "status": 401
+      },
+      {
+        "name": "Recherche E avec Terra simulé et heure vietnamienne",
+        "passed": true,
+        "status": 200,
+        "source": "ai",
+        "version": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+        "count": 3,
+        "moment": "2026-12-23T19:00"
+      },
+      {
+        "name": "Recherche supplémentaire sur la même publication",
+        "passed": true,
+        "status": 200,
+        "source": "ai",
+        "version": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+        "count": 3,
+        "moment": "2026-12-23T19:00"
+      },
+      {
+        "name": "Exclusions cumulatives",
+        "passed": true,
+        "status": 200,
+        "source": "ai",
+        "version": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+        "count": 3,
+        "moment": "2026-12-23T19:00"
+      },
+      {
+        "name": "Publication FR et VI",
+        "passed": true,
+        "status": 200,
+        "source": "ai",
+        "version": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+        "count": 3,
+        "moment": "2026-12-23T19:00"
+      },
+      {
+        "name": "Position GPS de recette et menu V14",
+        "passed": true,
+        "status": 200,
+        "source": "ai",
+        "version": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+        "count": 3,
+        "moment": "2026-12-23T19:00"
+      },
+      {
+        "name": "Heure personnalisée",
+        "passed": true,
+        "status": 200,
+        "source": "presel",
+        "version": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+        "count": 0,
+        "moment": "2026-12-23T04:30"
+      },
+      {
+        "name": "Aucun candidat et fin des recherches supplémentaires",
+        "passed": true,
+        "status": 200,
+        "source": "presel",
+        "version": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+        "count": 0,
+        "moment": "2026-12-23T19:00"
+      },
+      {
+        "name": "Continuation sans identifiant de publication",
+        "passed": true,
+        "status": 409,
+        "error": "outingRefreshResults"
+      }
+    ]
+  },
+  "browser": [
+    {
+      "engine": "chromium",
+      "device": "iPhone 13",
+      "locale": "vi",
+      "passed": true,
+      "checks": [
+        {
+          "name": "résultats sur Storage et horaire affiché",
+          "count": 3
+        },
+        {
+          "name": "carte Liberty, marqueurs, fiche et itinéraire",
+          "markers": 3,
+          "requests": 9
+        },
+        {
+          "name": "deux recherches supplémentaires à la suite et exclusions cumulatives",
+          "count": 9
+        },
+        {
+          "name": "carte mise à jour et basculement sans nouvelle recherche"
+        },
+        {
+          "name": "GPS autorisé, plat documenté, distance et recentrage"
+        },
+        {
+          "name": "GPS refusé, repli vers la zone et heure personnalisée"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "device": "iPad Pro 11",
+      "locale": "fr",
+      "passed": true,
+      "checks": [
+        {
+          "name": "résultats sur Storage et horaire affiché",
+          "count": 3
+        },
+        {
+          "name": "carte Liberty, marqueurs, fiche et itinéraire",
+          "markers": 3,
+          "requests": 14
+        },
+        {
+          "name": "deux recherches supplémentaires à la suite et exclusions cumulatives",
+          "count": 9
+        },
+        {
+          "name": "carte mise à jour et basculement sans nouvelle recherche"
+        },
+        {
+          "name": "GPS autorisé, plat documenté, distance et recentrage"
+        },
+        {
+          "name": "GPS refusé, repli vers la zone et heure personnalisée"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "guards": [
+    {
+      "kind": "désactivation immédiate",
+      "passed": true
+    },
+    {
+      "kind": "retrait d’accès immédiat",
+      "passed": true
+    },
+    {
+      "kind": "invalidation immédiate du plat",
+      "passed": true,
+      "example": "GRILLED PRAWNS"
+    },
+    {
+      "kind": "fixture restaurée",
+      "passed": true
+    }
+  ],
+  "cleanup_batches": [
+    {
+      "claimed": 2,
+      "removed": 2
+    },
+    {
+      "claimed": 2,
+      "removed": 2
+    },
+    {
+      "claimed": 1,
+      "removed": 1
+    },
+    {
+      "claimed": 0,
+      "removed": 0
+    }
+  ]
+}

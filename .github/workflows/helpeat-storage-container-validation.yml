@@ -1,0 +1,29 @@
+name: Helpeat Storage container validation
+
+on:
+  push:
+    branches: [codex/qualification-storage-minuit-20261222]
+    paths:
+      - '.github/workflows/helpeat-storage-container-validation.yml'
+      - 'ops/helpeat-outing-cloud/**'
+      - 'scripts/helpeat-outing-storage.mjs'
+      - 'scripts/helpeat-outing-regional-v2-build.ts'
+      - 'scripts/run-helpeat-outing-cloud.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the maintenance image
+        run: docker build --file ops/helpeat-outing-cloud/Dockerfile --tag helpeat-storage-validation .
+      - name: Exercise the packaged runner without network or credentials
+        run: |
+          nightly=$(docker run --rm --network none helpeat-storage-validation)
+          preview=$(docker run --rm --network none helpeat-storage-validation preview --dry-run)
+          printf '%s\n%s\n' "$nightly" "$preview"
+          python3 -c 'import json,sys; night,preview=map(json.loads,sys.argv[1:]); assert night["storage"] and night["mode"]=="nightly-storage" and night["cutoff_utc"]=="16:46" and night["pointer_utc"]=="17:00" and night["paid_operations"]==0; assert preview["mode"]=="preview" and preview["paid_operations"]==0' "$nightly" "$preview"

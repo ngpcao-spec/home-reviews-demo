@@ -4,9 +4,11 @@ import {fileURLToPath} from 'node:url'
 import {nationalPgDriver} from './helpeat-outing-national.mjs'
 
 const [mode,option]=process.argv.slice(2)
-if(!['preview','nightly'].includes(mode)||option&&option!=='--dry-run') {
-  throw Error('Use preview or nightly, optionally with --dry-run')
+if(!['preview','nightly','nightly-storage'].includes(mode)||option&&option!=='--dry-run') {
+  throw Error('Use preview, nightly or nightly-storage, optionally with --dry-run')
 }
+const preview=mode==='preview'
+const withStorage=mode==='nightly-storage'
 
 function event(name,fields={}) {
   console.log(JSON.stringify({event:name,mode,...fields}))
@@ -15,7 +17,8 @@ function event(name,fields={}) {
 async function command(operation,release,budget) {
   const launcher=fileURLToPath(new URL('./helpeat-outing-national.mjs',import.meta.url))
   const args=[launcher,operation,...(release?[release]:[])]
-  const env=budget?{...process.env,HELPEAT_OUTING_PREPARE_BUDGET_MS:String(budget)}:process.env
+  const budgetName=operation==='prepare-storage'?'HELPEAT_OUTING_STORAGE_BUDGET_MS':'HELPEAT_OUTING_PREPARE_BUDGET_MS'
+  const env=budget?{...process.env,[budgetName]:String(budget)}:process.env
   return new Promise((resolve,reject)=>{
     const child=spawn(process.execPath,args,{env,stdio:['ignore','pipe','ignore']})
     let stdout=''
@@ -32,7 +35,7 @@ async function command(operation,release,budget) {
 async function run() {
   if(option==='--dry-run') {
     event('helpeat_outing_cloud_plan',{region:'asia-southeast1',
-      trigger_utc:mode==='preview'?'15:00':'16:42',cutoff_utc:'16:46',pointer_utc:'17:00',paid_operations:0})
+      trigger_utc:preview?'15:00':'16:42',cutoff_utc:'16:46',pointer_utc:'17:00',storage:withStorage,paid_operations:0})
     return
   }
   const sourceUrl=process.env.HELPEAT_OUTING_SOURCE_DB
@@ -41,6 +44,8 @@ async function run() {
     !process.env.HELPEAT_OUTING_DAILY_WORKER_TOKEN||!process.env.HELPEAT_OUTING_SOURCE_EPOCH) {
     throw Error('cloud_runner_environment_missing')
   }
+  if(withStorage&&(!process.env.HELPEAT_OUTING_STORAGE_API||!process.env.HELPEAT_OUTING_STORAGE_BUCKET||
+    !process.env.HELPEAT_OUTING_STORAGE_WRITER_KEY)) throw Error('cloud_storage_environment_missing')
   const {Client}=await nationalPgDriver()
   const source=new Client({connectionString:sourceUrl,application_name:'helpeat_outing_cloud_clock'})
   const target=new Client({connectionString:targetUrl,application_name:'helpeat_outing_cloud_runner'})
@@ -58,34 +63,34 @@ async function run() {
     const localTime=()=>clock.local_ms+Date.now()-sinceBoot
     const close=(23*60+46)*60_000
     const hardStop=(23*60+59)*60_000
-    if((mode==='preview' && localTime()>=close) ||
-      (mode==='nightly'&&(localTime()<close-8*60_000||localTime()>=hardStop))) {
+    if((preview && localTime()>=close) ||
+      (!preview&&(localTime()<close-8*60_000||localTime()>=hardStop))) {
       throw Error('outside_cloud_runner_window')
     }
     await target.connect()
     connectedTarget=true
     const {rows:[lock]}=await target.query('select pg_try_advisory_lock(hashtext($1),hashtext($2)) claimed',
-      ['helpeat-outing-cloud-'+mode,clock.service_day])
+      ['helpeat-outing-cloud-'+(preview?'preview':'nightly'),clock.service_day])
     if(!lock.claimed) {
       event('helpeat_outing_cloud_already_running',{service_day:clock.service_day})
       return
     }
     const {rows:[existing]}=await target.query(`select id,ready_at from private.helpeat_outing_national_release
       where service_day=$1 and preview=$2 and sealed_at is not null and failure is null
-      order by cutoff desc limit 1`,[clock.service_day,mode==='preview'])
+      order by cutoff desc limit 1`,[clock.service_day,preview])
     release=existing?.id
     if(!release) {
-      if(mode==='nightly') {
+      if(!preview) {
         const delay=close-localTime()
         if(delay>0) await setTimeout(delay)
         if(localTime()>=close+60_000) throw Error('canonical_capture_window_missed')
       }
-      const captured=await command(mode==='preview'?'preview':'capture')
+      const captured=await command(preview?'preview':'capture')
       release=captured.release
       event('helpeat_outing_cloud_captured',{service_day:clock.service_day,release,examined:captured.examined,loaded:captured.loaded})
     }
-    const deadline=mode==='preview'?close-120_000:hardStop
-    const budget=()=>Math.floor(Math.min(deadline-localTime(),mode==='preview'?19*60_000:10*60_000))
+    const deadline=preview?close-120_000:hardStop
+    const budget=()=>Math.floor(Math.min(deadline-localTime(),preview?19*60_000:10*60_000))
     if(!existing?.ready_at&&budget()>=1000) await command('prepare-edge',release,budget())
     const status=async()=>(await target.query(`select r.ready_at,count(w.venue) filter(where w.version is null and not w.remove)::int pending,
       extract(epoch from (min(w.lease_until) filter(where w.version is null and not w.remove
@@ -99,9 +104,13 @@ async function run() {
       if(budget()>=1000) await command('prepare-edge',release,budget())
       state=await status()
     }
-    event(state?.ready_at?'helpeat_outing_cloud_ready':'helpeat_outing_cloud_incomplete',
-      {service_day:clock.service_day,release,pending:state?.pending??null,until_close_ms:deadline-localTime()})
     if(!state?.ready_at) throw Error('catalogue_preparation_incomplete')
+    const storageBudget=budget()
+    if(withStorage&&storageBudget<1000) throw Error('storage_preparation_window_elapsed')
+    const storage=withStorage?await command('prepare-storage',release,storageBudget):undefined
+    if(withStorage&&!storage?.ready) throw Error('storage_preparation_incomplete')
+    event('helpeat_outing_cloud_ready',
+      {service_day:clock.service_day,release,pending:state.pending,storage,until_close_ms:deadline-localTime()})
   } finally {
     if(connectedSource) await source.end()
     if(connectedTarget) await target.end()

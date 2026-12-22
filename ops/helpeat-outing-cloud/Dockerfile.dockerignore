@@ -6,4 +6,6 @@
 !scripts/
 !scripts/helpeat-outing-national.mjs
 !scripts/helpeat-outing-national-source.mjs
+!scripts/helpeat-outing-storage.mjs
+!scripts/helpeat-outing-regional-v2-build.ts
 !scripts/run-helpeat-outing-cloud.mjs
