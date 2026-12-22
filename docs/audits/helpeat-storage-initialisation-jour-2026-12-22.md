@@ -40,7 +40,11 @@ Le précontrôle SQL ne relevait aucun traitement métier avec bail d’import, 
 
 L’exception ciblait la première publication. Son échéance de 18 h 20 a été portée à 19 h 15 puis à 19 h 35 afin d’absorber la subdivision des gros fragments et la validation FR et VI à la cadence prévue. L’activation du catalogue à 19 h 16 a fermé l’exception. Le Cron provisoire a été retiré. PostgreSQL et le worker Edge v5 appliquent de nouveau le créneau **00 h 00–06 h 00** au Vietnam. La première soumission du SQL de restauration a été rejetée à la validation et corrigée. La restauration finale a été vérifiée avec `daylight` côté SQL et HTTP 409 côté Edge.
 
-Le job 59 a conservé son horaire `* 17-22 * * *` en GMT et son empreinte. Les 43 tâches Cron préexistantes correspondent à leurs définitions de départ. À l’horloge du prochain démarrage nocturne, le coordinateur a renvoyé `cycle_published`. Le compteur est resté à 108, avec une seule publication active et aucun brouillon. Le contrôle du premier passage naturel est programmé à **01 h 05 au Vietnam**. Le contrôle anticipé valide le comportement du coordinateur.
+Le job 59 a conservé son horaire `* 17-22 * * *` en GMT et son empreinte. Les 43 tâches Cron préexistantes correspondaient aux définitions de départ après le retour au créneau nocturne. Le contrôle anticipé du coordinateur avait renvoyé `cycle_published`.
+
+**Premier passage naturel vérifié le 23 décembre à 01 h 06, heure du Vietnam.** Le job 59 a démarré à 00 h 00 min 00,156 s. Les **67 passages** observés ont tous réussi. Le plus long a duré 317,1 ms. Le compteur d’admissions Edge est resté à **108** et la publication active `5bcb0eea-e1a4-4806-9d9e-c71b7aef7daa` correspond à l’unique événement du cycle. Aucun brouillon, ticket actif ou Cron temporaire n’a été trouvé. Les bornes de **00 h 00 et 06 h 00** ont également été contrôlées côté SQL.
+
+Le relevé se termine à 01 h 06. Les passages suivants et la préparation d’une nouvelle publication restent non vérifiés dans ce contrôle ponctuel.
 
 Les versions Edge de la recherche publique, de Daily et de HOME Reviews sont respectivement v16, v19 et v8. Helpeat-Test et la puissance de calcul du projet sont restés hors de l’intervention.
 
