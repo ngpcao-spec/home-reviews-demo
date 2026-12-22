@@ -49,6 +49,39 @@ async function compare(catalogue:Catalogue,wish:string,params:Record<string,unkn
 }
 
 describe('prepared public E search',()=>{
+  it('starts new searches on Storage and continues saved sessions on their original reader',async()=>{
+    const publication=id(50)
+    const catalogue=vi.fn(async()=>fixture)
+    const current=vi.fn(async(search:ReturnType<typeof readSearch>)=>({
+      prepared:prepare(fixture,search,now,'helpeat','menu_v14',rules),publication,
+      availabilityStamp:'guards',verify:vi.fn(async()=>{}),
+    }))
+    const handler=restaurantV12Handler({
+      authorize:async()=>({user:id(100),scope:'helpeat',organization:null}),catalogue,
+      publicHelpeat:true,publicSpecialtyD:true,publicCriteriaE:true,continueLegacyOutings:true,
+      preparePublicOuting:current,now:()=>now,
+    })
+    const send=(extra:Record<string,unknown>)=>handler(new Request('https://fixture.test/public',{
+      method:'POST',body:JSON.stringify({client:'helpeat',...base,wish:'Tôm nướng',...extra}),
+    }))
+    const fresh=await send({})
+    expect(fresh.status).toBe(200)
+    expect(await fresh.json()).toHaveProperty('cataloguePublication',publication)
+    expect(current).toHaveBeenCalledTimes(1)
+    expect(catalogue).not.toHaveBeenCalled()
+    const legacy=await send({seen:[id(1)]})
+    expect(legacy.status).toBe(200)
+    const older=await legacy.json()
+    expect(older).not.toHaveProperty('cataloguePublication')
+    expect([...older.main,...older.alternatives].map(r=>r.id)).not.toContain(id(1))
+    expect(catalogue).toHaveBeenCalledTimes(1)
+    expect(current).toHaveBeenCalledTimes(1)
+    const pinned=await send({seen:[id(1)],cataloguePublication:publication})
+    expect(pinned.status).toBe(200)
+    expect(await pinned.json()).toHaveProperty('cataloguePublication',publication)
+    expect(current.mock.calls).toHaveLength(2)
+  })
+
   it.each([
     ['Hai san tuoi',{}],['Tom nuong',{}],['Nha hang am cung',{}],['Nhà hàng ấm cúng, ưu tiên yên tĩnh',{}],
     ['Hải sản nhưng không ăn tôm',{}],['Tôm nướng',{seen:[id(2)],seenPlaceIds:['test-3']}],

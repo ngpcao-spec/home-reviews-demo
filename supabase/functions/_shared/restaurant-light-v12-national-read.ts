@@ -17,12 +17,15 @@ export type NationalIndexReader = (params:NationalIndexParameters,
 type Details = {items:OutingHydratedVenue[];sql_ms:number}
 type DetailParameters = {p_pin:string;p_language:string;p_ids:string[];p_guards:Record<string,NationalGuard>}
 export type NationalDetailsReader = (params:DetailParameters,read:(params:DetailParameters)=>Promise<Details|null>)=>Promise<Details|null>
+type AvailabilityParameters = Omit<DetailParameters,'p_language'>
+export type NationalAvailabilityCheck = (params:AvailabilityParameters)=>Promise<{valid:boolean;sql_ms:number}>
 type ReadPhase = 'response_body'|'utf8_decode'|'json_parse'|'selection'
 export type NationalReadTrace = (phase:ReadPhase,ms:number)=>void
 
 export async function readNationalOutingE(url:string,key:string,search:ReturnType<typeof readSearch>,visitClock:()=>Date,
   request:OutingPublicationRequest,record?:(read:CatalogueRead)=>void,http=fetch,
-  trace?:NationalReadTrace,readIndex?:NationalIndexReader,readDetails?:NationalDetailsReader):Promise<PreparedOutingPublication> {
+  trace?:NationalReadTrace,readIndex?:NationalIndexReader,readDetails?:NationalDetailsReader,
+  checkAvailability?:NationalAvailabilityCheck):Promise<PreparedOutingPublication> {
   const timing = {sql_ms:0,transfer_ms:0,rpc_ms:0,bytes:0}
   const headers={apikey:key,authorization:'Bearer '+key,'content-type':'application/json'}
   async function rpc<T>(name:string,body:Record<string,unknown>,measure=true) {
@@ -111,9 +114,12 @@ export async function readNationalOutingE(url:string,key:string,search:ReturnTyp
   report()
   return {prepared,publication:head.publication,availabilityStamp:JSON.stringify(shortlistGuards),async verify(){
     const started=performance.now()
-    const valid=await rpc<boolean>('check',{p_pin:head.publication,p_ids:ids,p_guards:shortlistGuards},false)
+    const parameters={p_pin:head.publication,p_ids:ids,p_guards:shortlistGuards}
+    const availability=checkAvailability ? await checkAvailability(parameters)
+      : {valid:await rpc<boolean>('check',parameters,false),sql_ms:0}
     availabilityMs=performance.now()-started
+    timing.sql_ms+=availability.sql_ms
     report()
-    if(valid!==true) throw Error('outingRefreshResults')
+    if(availability.valid!==true) throw Error('outingRefreshResults')
   }}
 }

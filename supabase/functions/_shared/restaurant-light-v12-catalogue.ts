@@ -2,7 +2,7 @@ import type { Catalogue } from './restaurant-light-v12.ts'
 import { lightV12DCache, projectLightV12D, type CulinaryProjectionD, type MenuPublicationD } from './restaurant-light-v12-d.ts'
 
 export type CatalogueRead = {
-  source: 'projected' | 'overlay' | 'direct'
+  source: 'projected' | 'overlay' | 'direct' | 'storage'
   revision: number | null
   sql_ms: number
   transfer_ms: number
@@ -17,6 +17,8 @@ export type CatalogueRead = {
   fast_hydration_ms?: number
   fast_availability_ms?: number
   publication?: string
+  storage_ms?: number
+  storage_bytes?: number
   selection_ms?: number
 }
 

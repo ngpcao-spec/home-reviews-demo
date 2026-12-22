@@ -1,6 +1,10 @@
 import {gzipSync} from 'node:zlib'
 import {describe,expect,it,vi} from 'vitest'
 import {detailFragmentFormat,fragmentDigest,RegionalFragmentCache} from '../../supabase/functions/_shared/restaurant-light-v12-regional-v2.ts'
+import {packRegionalFragment} from '../../supabase/functions/_shared/restaurant-light-v12-fragment-build.ts'
+import {nationalOutingCompatibility,prepareNationalVenue} from '../../supabase/functions/_shared/restaurant-light-v12-national.ts'
+import {readStoredNationalOutingE} from '../../supabase/functions/_shared/restaurant-light-v12-storage-read.ts'
+import {readSearch,type RestaurantSource} from '../../supabase/functions/_shared/restaurant-light-v12.ts'
 
 const venue='00000000-0000-4000-8000-000000000001'
 const other='00000000-0000-4000-8000-000000000002'
@@ -14,6 +18,44 @@ async function fixture() {
 }
 
 describe('Immutable outing Storage fragments',()=>{
+  it('records fragment reads and SQL through the live invalidation check',async()=>{
+    const restaurant:RestaurantSource={id:venue,name:'Bếp Nha Trang',address:'Nha Trang',zones:['Nha Trang'],
+      point:{latitude:12.24,longitude:109.19},menu:[{name:'Tôm nướng'}]}
+    const prepared=prepareNationalVenue({venue:restaurant,organization:other,scope:venue,dishes:[],reportsFr:[],evidence:[]})
+    const index=packRegionalFragment('discovery',[[venue,prepared.parts.discoveryVi]],true)!
+    const detail=packRegionalFragment('detail',[[venue,restaurant]],true)!
+    const fragments=[index,detail]
+    const refs=fragments.map(({asset})=>[asset.sha,asset.jsonBytes,asset.gzipBytes])
+    const http=vi.fn(async (url:URL|RequestInfo)=>{
+      const endpoint=String(url).split('/').at(-1)!
+      if(endpoint==='helpeat_regional_storage_meta') return Response.json({
+        revision:1,publication:other,compatibility:nationalOutingCompatibility,items:[[venue,0,1,null]],refs,
+        lexicon:{terms:[],dishTerms:[],categoryLabels:[],zones:['Nha Trang']},sql_ms:2,
+      })
+      if(endpoint==='helpeat_regional_storage_contacts') return Response.json({contacts:[[venue,null]],sql_ms:3})
+      if(endpoint==='helpeat_outing_storage_check_timed') return Response.json({valid:false,sql_ms:5})
+      const fragment=fragments.find(({asset})=>endpoint===asset.sha+'.gz')
+      if(!fragment) throw Error('Unexpected request to '+endpoint)
+      return new Response(Uint8Array.from(fragment.packed))
+    })
+    const record=vi.fn()
+    const now=new Date('2026-12-22T09:00:00Z')
+    const search=readSearch({party:2,locale:'vi',zone:'Nha Trang',mode:'zone',wish:'',
+      moment:'dinner',visitDateTime:'2026-12-22T19:00'},true,true)
+    const result=await readStoredNationalOutingE('https://outings.invalid','test','test-bucket',
+      search,()=>now,{pin:null,received:now},record,http)
+    expect(result.prepared.candidates.map(item=>item.card.id)).toEqual([venue])
+    expect(record).toHaveBeenLastCalledWith(expect.objectContaining({
+      source:'storage',publication:other,sql_ms:5,storage_bytes:index.asset.gzipBytes+detail.asset.gzipBytes,
+    }))
+    await expect(result.verify()).rejects.toThrow('outingRefreshResults')
+    const last=record.mock.lastCall![0]
+    expect(last).toMatchObject({source:'storage',publication:other,sql_ms:10})
+    expect(last.storage_ms).toBeGreaterThanOrEqual(0)
+    expect(last.bytes).toBeGreaterThan(last.storage_bytes)
+    expect(String(http.mock.lastCall![0])).toContain('/helpeat_outing_storage_check_timed')
+  })
+
   it('shares one pending download on a fresh worker and deserializes only the selected restaurant',async()=>{
     const {ref,bytes,value}=await fixture()
     const cache=new RegionalFragmentCache()

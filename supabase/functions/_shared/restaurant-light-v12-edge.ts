@@ -11,13 +11,14 @@ const adminClient = createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUP
 
 export function createRestaurantLightV12Edge({
   test = false, useCommonPilotCatalogue = false, publicHelpeat = false, publicSpecialtyD = false, publicCriteriaE = false,
-  storagePilot = false,
+  storagePilot = false, publicStorage = false,
 } = {}) {
   const v14 = test && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true')
   const projection = v14 && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_PROJECTION') === 'true'
   const commonCatalogue = publicHelpeat || v14 && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE') === 'true')
-  const fastOuting = publicHelpeat && publicCriteriaE && (storagePilot || Deno.env.get('HELPEAT_OUTING_FAST_READ') === 'true')
-  const storageBucket = storagePilot ? 'helpeat-outing-regional-v2'
+  const fastOuting = publicHelpeat && publicCriteriaE
+    && (storagePilot || publicStorage || Deno.env.get('HELPEAT_OUTING_FAST_READ') === 'true')
+  const storageBucket = storagePilot || publicStorage ? 'helpeat-outing-regional-v2'
     : fastOuting ? Deno.env.get('HELPEAT_OUTING_STORAGE_BUCKET') : undefined
   return restaurantV12Handler({
     async authorize(request,audience) {
@@ -92,6 +93,7 @@ export function createRestaurantLightV12Edge({
     publicHelpeat,
     publicSpecialtyD,
     publicCriteriaE,
+    continueLegacyOutings:publicStorage,
     model: Deno.env.get('RESTAURANT_LIGHT_V12_MODEL')==='terra' ? 'terra' : 'sol',
     prices: (() => {
       const [input,cached,output] = ['INPUT','CACHED_INPUT','OUTPUT'].map(field=>{

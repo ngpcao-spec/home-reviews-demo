@@ -53,4 +53,18 @@ describe('Helpeat restaurant access', () => {
     expect(response.status).toBe(status)
     expect(rpc).toHaveBeenCalledExactlyOnceWith('helpeat_outing_storage_access')
   })
+
+  it.each([true, false])('uses the regular Google claim for public Storage (Google=%s)', async google => {
+    vi.resetModules()
+    vi.stubGlobal('Deno', { env: { get: () => undefined } })
+    const rpc = vi.fn().mockResolvedValue({data: google ? 'member' : null,error: null})
+    requireUser.mockResolvedValue({user: {id: 'member',is_anonymous: false},client: {rpc}})
+    const { createRestaurantLightV12Edge } = await import('../../supabase/functions/_shared/restaurant-light-v12-edge.ts')
+    const handler = createRestaurantLightV12Edge({publicHelpeat:true,publicSpecialtyD:true,publicCriteriaE:true,publicStorage:true})
+    const response = await handler(new Request('https://fixture.test/public', {
+      method:'POST',body: JSON.stringify({client:'helpeat',action:'access'}),
+    }))
+    expect(response.status).toBe(google ? 200 : 403)
+    expect(rpc).toHaveBeenCalledExactlyOnceWith('helpeat_google_user')
+  })
 })

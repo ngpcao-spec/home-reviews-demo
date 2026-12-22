@@ -27,6 +27,7 @@ type Options = {
   publicHelpeat?:boolean
   publicSpecialtyD?:boolean
   publicCriteriaE?:boolean
+  continueLegacyOutings?:boolean
   recordTiming?:(value:Record<string,unknown>)=>void
   prices?:{input:number; cached:number; output:number}
   http?: typeof fetch
@@ -100,7 +101,8 @@ export function restaurantV12Handler(options: Options) {
         input_tokens:metrics?.input_tokens??null,output_tokens:metrics?.output_tokens??null,
         reasoning_tokens:metrics?.reasoning_tokens??null,estimated_usd:metrics?.estimated_usd??null,
       } : {input_tokens:0,output_tokens:0,reasoning_tokens:0,estimated_usd:0}
-      const diagnostics = trace ? {trace_id:trace,visit_datetime:visit,catalogue_read:catalogueRead,stages,usage} : {}
+      const diagnostics = trace ? {trace_id:trace,visit_datetime:visit,catalogue_read:catalogueRead,
+        stages:{ai_ms:0,...stages},usage} : {}
       const loggingStarted = performance.now()
       let auditStored = false
       try { await options.recordSearch(identity.user,{...event,...diagnostics});auditStored=true }
@@ -139,7 +141,9 @@ export function restaurantV12Handler(options: Options) {
       const pin = publicE ? raw.cataloguePublication : undefined
       const continuing = search.seen.length>0 || Boolean(search.seenPlaceIds?.length)
       if (pin!==undefined && (typeof pin!=='string' || !uuid.test(pin) || !continuing)) throw Error('invalidOuting')
-      if (publicE && !identity.organization && options.preparePublicOuting) {
+      // Pages saved before the Storage cutover have exclusions but no publication ID.
+      const legacyContinuation = options.continueLegacyOutings && continuing && !pin
+      if (publicE && !identity.organization && options.preparePublicOuting && !legacyContinuation) {
         if (continuing && !pin) throw Error('outingRefreshResults')
         frozen = await options.preparePublicOuting(search,visitClock,{pin:pin?.toLowerCase()??null,received},read=>{
           recordCatalogue?.(read)

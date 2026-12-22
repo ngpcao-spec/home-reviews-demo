@@ -265,7 +265,9 @@ export function regionalV2Reader(options:Options):{readIndex:NationalIndexReader
     return blobs
   }
   const get=async(refs:Ref[])=>{
+    const started=performance.now()
     const outcome=await cache.get(refs,load,useCache,trace,download)
+    if(download && refs.length) trace('storage_read',performance.now()-started)
     counts(outcome)
     return outcome.documents
   }
