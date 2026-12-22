@@ -601,3 +601,11 @@ verify_jwt = false
 
 [functions.helpeat-outing-national-prepare]
 verify_jwt = false
+
+# The production night worker validates its Vault secret and one-time ticket.
+[functions.helpeat-outing-night-worker]
+verify_jwt = false
+
+# Google session and single-account Storage access are checked inside the Edge handler.
+[functions.helpeat-outing-storage-pilot]
+verify_jwt = false

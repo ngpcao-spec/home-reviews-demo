@@ -34,4 +34,23 @@ describe('Helpeat restaurant access', () => {
 
     expect(response.status).toBe(status)
   })
+
+  it.each([
+    { userId: 'member', bucket: 'helpeat-outing-regional-v2', status: 200 },
+    { userId: 'member', bucket: null, status: 403 },
+    { userId: 'other', bucket: 'helpeat-outing-regional-v2', status: 403 },
+  ])('protects the Storage pilot with the server entitlement for $userId and bucket $bucket', async ({ userId, bucket, status }) => {
+    vi.resetModules()
+    vi.stubGlobal('Deno', { env: { get: () => undefined } })
+    const rpc = vi.fn().mockResolvedValue({data: {userId,bucket},error: null})
+    requireUser.mockResolvedValue({user: {id: 'member',is_anonymous: false},client: {rpc}})
+    const { createRestaurantLightV12Edge } = await import('../../supabase/functions/_shared/restaurant-light-v12-edge.ts')
+    const handler = createRestaurantLightV12Edge({publicHelpeat: true,publicSpecialtyD: true,publicCriteriaE: true,storagePilot: true})
+    const response = await handler(new Request('https://fixture.test', {
+      method: 'POST',body: JSON.stringify({client: 'helpeat',action: 'access',storageBucket: 'helpeat-outing-regional-v2'}),
+    }))
+
+    expect(response.status).toBe(status)
+    expect(rpc).toHaveBeenCalledExactlyOnceWith('helpeat_outing_storage_access')
+  })
 })

@@ -1,0 +1,180 @@
+{
+  "project": {
+    "ref": "ihuztjkblywzjdruusdj",
+    "status": "ACTIVE_HEALTHY",
+    "subscription": "Pro",
+    "compute": "Nano",
+    "memory_limit_mb": 500,
+    "region": "ap-southeast-1"
+  },
+  "observation": {
+    "app_preflight_at_utc": "2026-12-22 07:20:23.252779+00",
+    "disk_provisioned_gb": 2,
+    "disk_dashboard_used_gb": 0.92,
+    "postgres_bytes": 651766931,
+    "pro_disk_allowance_gb": 8,
+    "cpu_mean_last_hour_percent": 8,
+    "ram_mean_last_hour_percent": 63,
+    "disk_io_balance_mean_last_hour_percent": 96,
+    "disk_io_balance_mean_24h_percent": 69,
+    "disk_io_balance_week_min_percent": 0,
+    "disk_io_series_last_hour_end_utc": "2026-12-22T07:21:20.563Z",
+    "storage_inventory_before": {
+      "bytes": 259595983,
+      "count": 774
+    },
+    "org_storage_allowance_gb": 100,
+    "org_storage_dashboard_gb": 0.002,
+    "org_dashboard_invocations": 5211,
+    "org_edge_allowance": 2000000,
+    "edge_count_after": 102,
+    "edge_project_allowance": 1000
+  },
+  "production": {
+    "edge_added": [
+      {
+        "slug": "helpeat-outing-night-worker",
+        "version": 1,
+        "digest": "d76c45bb3a1b87c6420c16d7986f0b779a8f30ce5dbd5e72d2505787e27cc8d1"
+      },
+      {
+        "slug": "helpeat-outing-storage-pilot",
+        "version": 1,
+        "digest": "74fec49ff28c95328095c06b967bfae0893667914b2655ffa7cf08f8cf61aa0c"
+      }
+    ],
+    "edge_existing_count": 100,
+    "edge_existing_changed": [],
+    "public_search": {
+      "slug": "restaurant-light-v12-test/public",
+      "version": 16,
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    "cron": {
+      "at": "2026-12-22 07:49:18.577394+00",
+      "pilot_access_version": "20261222074054",
+      "pilot_enabled": 0,
+      "storage_objects": 0,
+      "requests": 0,
+      "existingDefinitions": 42,
+      "existingChanged": [],
+      "added": [
+        {
+          "id": 59,
+          "name": "helpeat-outing-night-storage-v1",
+          "role": "postgres",
+          "active": true,
+          "digest": "ebcb8058d74883d4dc98687f67cb3273",
+          "schedule": "* 17-22 * * *"
+        }
+      ]
+    },
+    "hook_count": 16,
+    "migrations": [
+      {
+        "name": "helpeat_outing_national_catalogue",
+        "version": "20261222072432"
+      },
+      {
+        "name": "helpeat_outing_storage_nightly_components",
+        "version": "20261222072444"
+      },
+      {
+        "name": "helpeat_outing_night_storage_bootstrap",
+        "version": "20261222072924"
+      },
+      {
+        "name": "helpeat_outing_night_storage_capture_hooks",
+        "version": "20261222072946"
+      },
+      {
+        "name": "helpeat_outing_night_storage_schedule",
+        "version": "20261222072959"
+      },
+      {
+        "name": "helpeat_outing_storage_pilot_access",
+        "version": "20261222074054"
+      }
+    ],
+    "initial_readout": {
+      "checked_at": "2026-12-22 07:47:49.452965+00",
+      "release": null,
+      "components": {
+        "members": 0,
+        "with_gps": 0,
+        "with_components": 0
+      },
+      "bilingual": {
+        "fr": 0,
+        "vi": 0,
+        "other": 0,
+        "missing": 0
+      },
+      "fragments": {
+        "objects": 0,
+        "gzip_bytes": 0,
+        "uncompressed_bytes": 0
+      },
+      "coordinator": {
+        "batch": 8,
+        "draft": null,
+        "enabled": true,
+        "requests": 0,
+        "paused_until": null,
+        "dictionary_pending": true,
+        "initial_capture_pending": true
+      },
+      "currently_active_sources": 255,
+      "dirty_events": 0,
+      "pending_inputs": 0,
+      "enabled_pilot_accounts": 0,
+      "cron_runs": []
+    },
+    "bucket": {
+      "name": "helpeat-outing-regional-v2",
+      "private": true
+    },
+    "expected_first_night_utc": "2026-12-22T17:00:00Z",
+    "production_window": "00:00–06:00 Asia/Ho_Chi_Minh",
+    "helpeat_test_actions": 0,
+    "paid_ai_calls": 0,
+    "production_searches_triggered": 0
+  },
+  "checks": {
+    "server_tests_passed": 160,
+    "archived_scenarios": 12,
+    "archived_fixture_venues": 121,
+    "pwa_tests_passed": 117,
+    "pwa_http_status": 200,
+    "home_reviews_http_status": 200,
+    "public_edge_options_status": 204,
+    "home_reviews_edge_options_status": 204,
+    "worker_daytime_status": 409,
+    "coordinator_daytime": "daylight",
+    "pilot_anonymous_status": 401,
+    "browser_authenticated_pilot_denied": true,
+    "browser_authenticated_public_form_visible": true
+  },
+  "pwa": {
+    "sha": "3d3838514d48f08db4e11f159394f958540cbe87",
+    "deployment_run": 51003186962,
+    "release": "3c8d644690efd569",
+    "deployment_success": true
+  },
+  "pilot": {
+    "approved_google_accounts_configured": 1,
+    "enabled_accounts": 0,
+    "reference_search_ids": [
+      42,
+      47,
+      78
+    ],
+    "url": "https://ngpcao-spec.github.io/helpeat/?catalogue=storage#outing",
+    "initial_publication": "pending",
+    "verification_scheduled_vietnam": [
+      "01:05",
+      "06:05"
+    ]
+  }
+}

@@ -11,12 +11,14 @@ const adminClient = createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUP
 
 export function createRestaurantLightV12Edge({
   test = false, useCommonPilotCatalogue = false, publicHelpeat = false, publicSpecialtyD = false, publicCriteriaE = false,
+  storagePilot = false,
 } = {}) {
   const v14 = test && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_CATALOGUE_V14') === 'true')
   const projection = v14 && Deno.env.get('RESTAURANT_LIGHT_V12_TEST_PROJECTION') === 'true'
   const commonCatalogue = publicHelpeat || v14 && (useCommonPilotCatalogue || Deno.env.get('RESTAURANT_LIGHT_V12_TEST_COMMON_CATALOGUE') === 'true')
-  const fastOuting = publicHelpeat && publicCriteriaE && Deno.env.get('HELPEAT_OUTING_FAST_READ') === 'true'
-  const storageBucket = fastOuting ? Deno.env.get('HELPEAT_OUTING_STORAGE_BUCKET') : undefined
+  const fastOuting = publicHelpeat && publicCriteriaE && (storagePilot || Deno.env.get('HELPEAT_OUTING_FAST_READ') === 'true')
+  const storageBucket = storagePilot ? 'helpeat-outing-regional-v2'
+    : fastOuting ? Deno.env.get('HELPEAT_OUTING_STORAGE_BUCKET') : undefined
   return restaurantV12Handler({
     async authorize(request,audience) {
       const context = await requireUser(request)
@@ -26,8 +28,14 @@ export function createRestaurantLightV12Edge({
         await assertMembership(context.client,context.user.id,audience.organization,['owner','admin','manager'])
         return {user:context.user.id,scope:'home:'+audience.organization,organization:audience.organization}
       }
-      const {data,error} = await context.client.rpc('helpeat_google_user')
-      if (error || context.user.is_anonymous || data!==context.user.id) throw Error('FORBIDDEN')
+      if (context.user.is_anonymous) throw Error('FORBIDDEN')
+      if (storagePilot) {
+        const {data,error} = await context.client.rpc('helpeat_outing_storage_access')
+        if (error || data?.userId!==context.user.id || data?.bucket!==storageBucket) throw Error('FORBIDDEN')
+      } else {
+        const {data,error} = await context.client.rpc('helpeat_google_user')
+        if (error || data!==context.user.id) throw Error('FORBIDDEN')
+      }
       return {user:context.user.id,scope:test?'helpeat:test':'helpeat',organization:null}
     },
     listZones: fastOuting ? async () => {

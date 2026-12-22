@@ -71,3 +71,49 @@ it('only reads a coherent prepared publication and keeps availability checks bef
     expect(roles.rows).toEqual([{anon:false,authenticated:false,service_role:true,raw:false}])
   } finally { await db.close() }
 },15000)
+
+it('opens a ready private Storage publication to exactly the enabled Google pilot',async()=>{
+  const db = new PGlite()
+  const pilot='10000000-0000-4000-8000-000000000001'
+  const other='10000000-0000-4000-8000-000000000002'
+  const release='20000000-0000-4000-8000-000000000001'
+  const bucket='helpeat-outing-regional-v2'
+  try {
+    await db.exec(`create role anon; create role authenticated; create role service_role;
+      create schema auth; create schema private; create schema helpeat_nightly;
+      create schema helpeat_regional_storage; create schema storage;
+      create table auth.users(id uuid primary key);
+      create table private.helpeat_outing_national_active(release uuid);
+      create table private.helpeat_outing_national_release(id uuid,compatibility text,published_at timestamptz,failure text);
+      create table helpeat_regional_storage.releases(publication uuid,bucket text,compatibility text,ready boolean);
+      create table storage.buckets(id text,public boolean);
+      create function public.helpeat_google_user() returns uuid language sql stable set search_path='' as
+        $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+      insert into auth.users values('${pilot}'),('${other}');`)
+    await db.exec(readFileSync('scripts/sql/helpeat-outing-night-pilot-access.sql','utf8'))
+    await db.exec(`insert into helpeat_nightly.pilot(user_id,enabled) values('${pilot}',true);`)
+    const access=async(id:string)=>{
+      await db.exec('set role authenticated')
+      try {
+        await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id])
+        return (await db.query('select public.helpeat_outing_storage_access() as access')).rows[0].access
+      } finally { await db.exec('reset role') }
+    }
+
+    expect(await access(pilot)).toEqual({userId:pilot,bucket:null})
+    await db.exec(`insert into private.helpeat_outing_national_release values('${release}','a',now(),null);
+      insert into private.helpeat_outing_national_active values('${release}');
+      insert into storage.buckets values('${bucket}',false);
+      insert into helpeat_regional_storage.releases values('${release}','${bucket}','a',false);`)
+    expect(await access(pilot)).toEqual({userId:pilot,bucket:null})
+    await db.exec('update helpeat_regional_storage.releases set ready=true')
+    expect(await access(pilot)).toEqual({userId:pilot,bucket})
+    expect(await access(other)).toEqual({userId:other,bucket:null})
+    expect(await access('')).toBeNull()
+    await db.exec('update helpeat_nightly.pilot set enabled=false')
+    expect(await access(pilot)).toEqual({userId:pilot,bucket:null})
+    const grants=await db.query(`select has_function_privilege('anon','public.helpeat_outing_storage_access()','execute') as anon,
+      has_table_privilege('authenticated','helpeat_nightly.pilot','select') as read_pilot`)
+    expect(grants.rows).toEqual([{anon:false,read_pilot:false}])
+  } finally { await db.close() }
+},15000)
