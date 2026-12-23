@@ -1,0 +1,178 @@
+{
+  "title": "Qualification Storage Helpeat — observation finale du 24 décembre 2026",
+  "project": {
+    "name": "Helpeat-Test",
+    "ref": "jyymmmbzfdxyhocucarv",
+    "requested_link_id": "link_6a9e50655d10819183636b8b2986c04c",
+    "scope": "read_only"
+  },
+  "observation": {
+    "attempted_at_local": "2026-12-24T00:08:39+07:00",
+    "attempted_at_utc": "2026-12-23T17:08:39Z",
+    "overall_status": "BLOCKED",
+    "qualification": "NON_VERIFIEE",
+    "manual_switch_triggered": false,
+    "manual_replay_triggered": false,
+    "paid_ai_calls": 0,
+    "load_test_triggered": false
+  },
+  "access_evidence": {
+    "supabase_connector": {
+      "status": "KO",
+      "get_project_error": "MCP error -32600: You do not have permission to perform this action",
+      "execute_sql_error": "MCP error -32600: You do not have permission to perform this action",
+      "error_code": "INVALID_ARGUMENT",
+      "requested_project_visible_on_connection": false,
+      "visible_project_refs": [
+        "eaoefvnpqymngiwiwuff",
+        "kaijnkroiztjryahcdfy",
+        "jtiepqlakyyraimjiikw",
+        "ihuztjkblywzjdruusdj"
+      ]
+    },
+    "browser": {
+      "status": "KO",
+      "observed_page": "Sign in | Supabase Dashboard",
+      "url": "https://supabase.com/dashboard/sign-in?returnTo=%2Forg%2Fipxfndzypzahbjzdrnbo%2Fteam",
+      "reason": "Aucune session Supabase authentifiée disponible dans le navigateur connecté."
+    },
+    "github": {
+      "status": "OK",
+      "repository": "ngpcao-spec/home-reviews-demo",
+      "branch": "codex/qualification-storage-minuit-20261222",
+      "observer_sql_sha": "f2efc3fde0eebf79389c1c9f03682ffd673238d6",
+      "preparation_md_sha": "a8180258e91ea28a09cb74d1abc288ef6c627697",
+      "preparation_json_sha": "8a0924d7ec2dfee704b8168fdbd5a18c3e5410f2"
+    }
+  },
+  "expected_publication": {
+    "service_day": "2026-12-24",
+    "scheduled_at_utc": "2026-12-23T17:00:00Z",
+    "scheduled_at_vietnam": "2026-12-24T00:00:00+07:00",
+    "previous_id": "a34226b0-c72b-4b78-a235-33f9d51c0bd3",
+    "candidate_id": "2c02ed97-52f6-45e7-bbbe-37d53a48d297",
+    "expected_rows_per_language": 1000,
+    "expected_distinct_objects": 68,
+    "expected_chunks": 4,
+    "expected_rows_per_chunk": 500
+  },
+  "final_checks": [
+    {
+      "name": "Événement de publication et heure réelle",
+      "status": "NON_VERIFIE",
+      "reason": "Lecture SQL refusée sur Helpeat-Test."
+    },
+    {
+      "name": "Tranches de préparation et reprise du manifeste",
+      "status": "NON_VERIFIE",
+      "reason": "Aucun résultat réel de helpeat_storage_final.preparation accessible."
+    },
+    {
+      "name": "1 000 fiches FR et 1 000 fiches VI",
+      "status": "NON_VERIFIE",
+      "reason": "Aucun readback réel accessible."
+    },
+    {
+      "name": "Identifiant FR/VI commun",
+      "status": "NON_VERIFIE",
+      "reason": "Aucune ligne réelle du catalogue post-publication accessible."
+    },
+    {
+      "name": "Objets réutilisés",
+      "status": "NON_VERIFIE",
+      "reason": "Le manifeste réel et les références Storage n'ont pas pu être lus."
+    },
+    {
+      "name": "Conservation de l'ancien identifiant",
+      "status": "NON_VERIFIE",
+      "reason": "Le pointeur actif et les références de secours n'ont pas pu être lus."
+    },
+    {
+      "name": "Sondes avant et après",
+      "status": "NON_VERIFIE",
+      "reason": "helpeat_storage_final.probes inaccessible."
+    },
+    {
+      "name": "Accès à la nouvelle version en français et vietnamien",
+      "status": "NON_VERIFIE",
+      "reason": "Les réponses planifiées n'ont pas pu être consultées."
+    },
+    {
+      "name": "continuation_vi : identifiant précédent et exclusions",
+      "status": "NON_VERIFIE",
+      "reason": "Les champs snapshot, returned, place_ids et exclusions_preserved n'ont pas pu être lus."
+    },
+    {
+      "name": "Publication indépendante du 23 décembre",
+      "status": "NON_VERIFIE",
+      "reason": "private.helpeat_outing_national_event du 23 décembre inaccessible."
+    },
+    {
+      "name": "Clôture des seuls nouveaux Cron de recette",
+      "status": "NON_VERIFIE",
+      "reason": "cron.job et cron.job_run_details inaccessibles; aucune clôture manuelle effectuée."
+    }
+  ],
+  "pre_midnight_verified_evidence": {
+    "status": "VERIFIE_DANS_LE_RAPPORT_DE_PREPARATION",
+    "assembled_before_midnight": true,
+    "real_midnight_verified": false,
+    "server_tests_passed": 155,
+    "pwa_tests_passed": 117,
+    "browser_runs": [
+      {
+        "engine": "chromium",
+        "device": "iPhone 13",
+        "locale": "vi",
+        "passed": true,
+        "checks": 6
+      },
+      {
+        "engine": "webkit",
+        "device": "iPad Pro 11",
+        "locale": "fr",
+        "passed": true,
+        "checks": 6
+      }
+    ],
+    "post_removal_protection": {
+      "immediate_deactivation": true,
+      "immediate_access_withdrawal": true,
+      "immediate_dish_invalidation": true,
+      "fixture_restored": true,
+      "example": "GRILLED PRAWNS"
+    },
+    "bounded_cleanup": {
+      "batches": [
+        {"claimed": 2, "removed": 2},
+        {"claimed": 2, "removed": 2},
+        {"claimed": 1, "removed": 1},
+        {"claimed": 0, "removed": 0}
+      ],
+      "held_object_present": true
+    },
+    "rollback_dry_run": {
+      "incomplete_candidate_refused": true,
+      "previous_publication_kept": true,
+      "positive_rehearsal_restored": true,
+      "no_rehearsal_residue": true
+    }
+  },
+  "budget": {
+    "estimated_cumulative_usd_ex_tax": 6.74,
+    "authorized_ceiling_usd_ex_tax": 10.0,
+    "new_cost_in_this_observation_usd": 0.0
+  },
+  "progressive_deployment_plan": [
+    "Conserver HELPEAT_OUTING_FAST_READ=false au démarrage et relever les versions, pointeurs et tâches dédiées.",
+    "Préparer et contrôler deux versions complètes compatibles dans le bucket privé avant d'activer le lecteur.",
+    "Compiler la nuit dans l'environnement hébergé, puis laisser Supabase effectuer la transaction de minuit.",
+    "Après une bascule conforme et validation du propriétaire, ouvrir un pilote puis étendre progressivement en gardant E Medium.",
+    "En cas de problème, remettre HELPEAT_OUTING_FAST_READ=false, conserver la dernière publication valide et limiter le nettoyage aux objets sans référence."
+  ],
+  "decision": {
+    "production_authorized": false,
+    "owner_validation_required": true,
+    "recommended_next_step": "Rétablir l'accès en lecture du projet jyymmmbzfdxyhocucarv à la connexion demandée, puis réexécuter sans modification scripts/sql/helpeat-storage-final-observe.sql."
+  }
+}
